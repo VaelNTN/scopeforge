@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { NICHES } from '../data/niches.ts';
+import { withBase } from '../lib/paths.ts';
+---
+
+<BaseLayout
+  title="Download ScopeForge Pro Offline — 40 Templates + BYOK Any-API"
+  description="Download the standalone offline ScopeForge Pro desktop studio with all 40 templates, unbranded exports, Agency Vault, and Bring-Your-Own-API-Key (OpenAI, Claude, Gemini, Ollama)."
+  canonicalPath="/download/"
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge badge-pro" style="margin-bottom: 0.85rem;">Pro License Required · Works 100% Offline</span>
+      <h1 style="max-width: 24ch;">
+        Download <span class="hero-gradient-text">ScopeForge Pro Offline</span> for Your PC &amp; Mac
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Run all {NICHES.length} niche templates locally with zero internet, zero tracking, and plug in your own OpenAI, Claude, Gemini, OpenRouter, or local Ollama API key.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-download-root>
+    <script type="application/json" class="sf-all-niches" set:html={JSON.stringify(NICHES)} />
+
+    <!-- Locked Pro Gate (Default for Free visitors) -->
+    <div class="glass-card" data-dl-locked style="border: 1.5px solid var(--gold-border); background: linear-gradient(155deg, rgba(245, 199, 120, 0.1), rgba(14, 19, 30, 0.92)); padding: 1.85rem; margin-bottom: 2rem;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.5rem;">
+        <div style="max-width: 60ch;">
+          <span class="badge badge-pro" style="margin-bottom: 0.6rem;">🔒 Pro License Gate ($19 Once)</span>
+          <h2 style="font-size: 1.55rem; margin-bottom: 0.5rem;">Unlock &amp; Download the Standalone Offline App</h2>
+          <p style="color: var(--ink-muted); margin-bottom: 1rem;">
+            The online web studio stays 100% free. Downloading the standalone offline package (with all {NICHES.length} templates, unlocked Vault, and BYOK multi-API support) requires a one-time $19 ScopeForge Pro license.
+          </p>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a
+              href={withBase('/pricing/')}
+              class="btn btn-primary"
+              data-dl-checkout
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Buy ScopeForge Pro ($19 once via Polar.sh) →
+            </a>
+            <a href={withBase('/#builder')} class="btn btn-secondary">Keep Using Free Web Studio</a>
+          </div>
+        </div>
+
+        <div style="min-width: 280px; flex: 1; max-width: 420px; background: rgba(7, 9, 14, 0.7); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem;">
+          <label for="dl-license-input" style="display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 0.45rem;">
+            Already bought Pro? Activate License Key
+          </label>
+          <div style="display: flex; gap: 0.5rem;">
+            <input
+              id="dl-license-input"
+              type="text"
+              placeholder="Paste Polar license key..."
+              data-dl-license-input
+              class="mono"
+              style="flex: 1; min-width: 0; padding: 0.52rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg-input); color: #ffffff; font-size: 0.84rem;"
+            />
+            <button type="button" class="btn btn-amber" data-dl-activate>Unlock</button>
+          </div>
+          <p data-dl-status style="font-size: 0.8rem; margin: 0.55rem 0 0; color: var(--ink-muted);"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unlocked Download Card (Shown ONLY when Polar Pro license is active) -->
+    <div class="glass-card" data-dl-unlocked style="display: none; border: 1.5px solid var(--emerald-border); background: linear-gradient(155deg, rgba(16, 185, 129, 0.14), rgba(14, 19, 30, 0.94)); padding: 1.85rem; margin-bottom: 2rem;">
+      <span class="badge" style="margin-bottom: 0.6rem;">✓ Pro License Verified</span>
+      <h2 style="font-size: 1.6rem; margin-bottom: 0.5rem;">Your Offline Desktop App Is Ready</h2>
+      <p style="color: var(--ink-muted); max-width: 62ch; margin-bottom: 1.25rem;">
+        Click below to download the self-contained <strong>ScopeForge-Pro-Offline.html</strong> studio. Double-click it on Windows, macOS, or Linux—works 100% offline with all {NICHES.length} templates and BYOK AI.
+      </p>
+      <button type="button" class="btn btn-primary" data-download-offline-btn>
+        Download ScopeForge-Pro-Offline.html ({NICHES.length} Templates) ↓
+      </button>
+    </div>
+
+    <!-- Feature Breakdown -->
+    <div class="niche-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+      <div class="glass-card">
+        <span class="badge" style="margin-bottom: 0.55rem;">Zero Dependencies</span>
+        <h3 style="font-size: 1.1rem;">100% Offline Ready</h3>
+        <p style="font-size: 0.86rem; color: var(--ink-muted); margin: 0;">
+          All {NICHES.length} niche templates, milestone math, 3 paper themes, Word <code>.doc</code> export, and PDF printing work offline with zero internet.
+        </p>
+      </div>
+      <div class="glass-card">
+        <span class="badge badge-pro" style="margin-bottom: 0.55rem;">BYOK Multi-API</span>
+        <h3 style="font-size: 1.1rem;">Use Any AI Key You Own</h3>
+        <p style="font-size: 0.86rem; color: var(--ink-muted); margin: 0;">
+          Connect OpenAI, Anthropic Claude, Google Gemini, OpenRouter, local Ollama, or any custom endpoint directly—nothing routes through our servers.
+        </p>
+      </div>
+      <div class="glass-card">
+        <span class="badge" style="margin-bottom: 0.55rem;">Full Vault Unlocked</span>
+        <h3 style="font-size: 1.1rem;">Clean Unbranded Exports</h3>
+        <p style="font-size: 0.86rem; color: var(--ink-muted); margin: 0;">
+          Zero Draft stamps, zero ScopeForge watermarks, custom studio logo support, and the complete Agency Protection Vault built in.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import type { NicheTemplate } from '../data/types.ts';
+  import { generateOfflineAppHtml } from '../lib/offlineAppBuilder.ts';
+  import { getPolarCheckoutUrl, getStoredProState, validatePolarLicenseKey } from '../lib/polar.ts';
+
+  const root = document.querySelector('[data-download-root]');
+  if (root) {
+    const niches = JSON.parse(root.querySelector('.sf-all-niches')?.textContent || '[]') as NicheTemplate[];
+    const lockedBox = root.querySelector('[data-dl-locked]') as HTMLElement;
+    const unlockedBox = root.querySelector('[data-dl-unlocked]') as HTMLElement;
+    const checkoutBtn = root.querySelector('[data-dl-checkout]') as HTMLAnchorElement | null;
+    const input = root.querySelector('[data-dl-license-input]') as HTMLInputElement;
+    const activateBtn = root.querySelector('[data-dl-activate]') as HTMLButtonElement;
+    const statusEl = root.querySelector('[data-dl-status]') as HTMLElement;
+    const downloadBtn = root.querySelector('[data-download-offline-btn]') as HTMLButtonElement;
+
+    const checkoutUrl = getPolarCheckoutUrl();
+    if (checkoutBtn && checkoutUrl) {
+      checkoutBtn.href = checkoutUrl;
+    }
+
+    function syncGate() {
+      const active = getStoredProState().active;
+      lockedBox.style.display = active ? 'none' : 'block';
+      unlockedBox.style.display = active ? 'block' : 'none';
+    }
+
+    activateBtn?.addEventListener('click', async () => {
+      activateBtn.disabled = true;
+      statusEl.textContent = 'Verifying license key with Polar.sh...';
+      const res = await validatePolarLicenseKey(input.value);
+      activateBtn.disabled = false;
+      statusEl.textContent = res.message;
+      statusEl.style.color = res.ok ? 'var(--emerald-bright)' : 'var(--danger)';
+      if (res.ok) {
+        window.dispatchEvent(new CustomEvent('scopeforge:pro-updated'));
+        syncGate();
+      }
+    });
+
+    downloadBtn?.addEventListener('click', () => {
+      if (!getStoredProState().active) {
+        syncGate();
+        return;
+      }
+      const html = generateOfflineAppHtml(niches);
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ScopeForge-Pro-Offline.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    syncGate();
+    window.addEventListener('scopeforge:pro-updated', syncGate);
+  }
+</script>

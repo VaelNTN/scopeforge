@@ -35,3 +35,8 @@
 - **Conversion & Value:** Added `DRAFT PREVIEW` print ribbon for Free PDFs (removed cleanly for Pro) and launched `/vault/` (3 free client pushback scripts + Pro-locked Change Order, MSA Clauses, Overdue Invoice Pack).
 - **Viral Growth Asset:** Launched interactive `/scope-creep-calculator/` with shareable margin-leakage summary & 1-click ROI framing.
 - **Analytics & Distribution:** Provisioned Cloudflare Web Analytics (`site_tag: 91c847511eb149c785e081a853a56d0a`), added IndexNow verification key + `scripts/ping-indexnow.mjs`, added SEO `README.md`, and prepared `marketing/LAUNCH_NOW.md`.
+
+## 2026-11-27 — v3.2 Offline Desktop App (All 40 Templates + BYOK Any-API) & Pro-Gated `/download/`
+- **Built Offline Studio (`src/lib/offlineAppBuilder.ts`):** Self-contained offline desktop HTML5 app bundling all 40 niche templates, unlocked Pro exports (Word `.doc`, clean PDF, custom branding, presets, Agency Vault), and **BYOK AI** supporting OpenAI, Anthropic Claude, Google Gemini, OpenRouter, local Ollama, and any custom endpoint.
+- **Pro-Gated Delivery (`/download/`):** Online studio stays 100% free; `/download/` gates the offline download strictly behind Polar.sh `$19` Pro checkout + license validation.
+- **Local Release Bundle (`releases/ScopeForge-Pro-Offline`):** Generated gitignored offline bundle + Windows/macOS launchers and ZIP archive.

@@ -26,3 +26,7 @@
 - **Expanded:** Added 10 niches (`custom-api-integration`, `airtable-database-setup`, `bubble-no-code-mvp`, `accessibility-wcag-audit`, `packaging-design-project`, `social-media-brand-kit`, `youtube-channel-management`, `newsletter-sponsorship-kit`, `soc2-readiness-consulting`, `cybersecurity-pentest-scope`) → **40 SEO templates**.
 - **Added `/compare/`:** Dedicated high-intent comparison page (ScopeForge vs HoneyBook, Bonsai & PandaDoc) + footer link + tightened mobile header width.
 - **Live Domain Connected:** Configured Cloudflare DNS for `scopeforge.app` (4 GitHub Pages A records + `www` CNAME) and updated `CNAME` + CI/CD deploy to `https://scopeforge.app/`.
+
+## 2026-11-27 — v3.0 "Luminous Flagship SaaS" Complete Redesign
+- **Luminous Dark-Glass UI:** Rebuilt entire site on `#07090E` obsidian canvas with aurora lighting, layered 3D hero stage, 4-tile interactive Bento showcase, and Raycast-style category cards.
+- **Compact Tabbed Studio:** Replaced tall form stack with a 5-tab Linear/Figma-style editor (`Items`, `Basics`, `Schedule`, `Terms`, `Brand`) + persistent live quote bar + 3 live Proposal Paper Themes (`Executive`, `Editorial`, `Minimal`).

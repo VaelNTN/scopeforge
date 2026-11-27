@@ -22,7 +22,7 @@ const relatedTemplates = niche.relatedSlugs
   .map((slug) => NICHES.find((n) => n.slug === slug))
   .filter((n): n is NicheTemplate => Boolean(n));
 
-const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://vaelntn.github.io';
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
 const pagePath = `/templates/${niche.slug}/`;
 const fullPageUrl = `${siteOrigin}${withBase(pagePath)}`;
 
@@ -64,19 +64,19 @@ const jsonLd = [
   canonicalPath={pagePath}
   jsonLd={jsonLd}
 >
-  <section class="hero-obsidian" style="padding: 3rem 0 3.25rem;">
+  <section class="hero-stage" style="padding: 3rem 0 3.25rem;">
     <div class="container">
-      <div style="font-size: 0.84rem; color: var(--silver); margin-bottom: 0.85rem;">
-        <a href={withBase('/')} style="color: var(--silver);">Home</a>
+      <div style="font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 0.85rem;">
+        <a href={withBase('/')} style="color: var(--ink-muted);">Home</a>
         <span style="margin: 0 0.4rem;">/</span>
-        <a href={withBase('/#templates')} style="color: var(--silver);">Templates</a>
+        <a href={withBase('/#templates')} style="color: var(--ink-muted);">Templates</a>
         <span style="margin: 0 0.4rem;">/</span>
         <span style="color: #ffffff; font-weight: 600;">{niche.shortName}</span>
       </div>
       <div style="margin-bottom: 0.85rem;">
-        <span class="badge badge-obsidian">{niche.category} Scope of Work Template</span>
+        <span class="badge">{niche.category} Scope of Work Template</span>
       </div>
-      <h1 style="max-width: 24ch; font-size: clamp(2.2rem, 4vw, 3.4rem);">
+      <h1 style="max-width: 24ch; font-size: clamp(2.15rem, 3.8vw, 3.2rem);">
         {niche.name} Scope of Work &amp; Quote Builder
       </h1>
       <p class="hero-lead" style="margin-bottom: 0;">{niche.heroSubtitle}</p>
@@ -84,7 +84,7 @@ const jsonLd = [
       <div class="benchmark-strip">
         <div class="benchmark-item">
           <div class="benchmark-label">Typical Client Budget</div>
-          <div class="benchmark-value">{niche.typicalBudgetRange}</div>
+          <div class="benchmark-value" style="color: var(--emerald-bright);">{niche.typicalBudgetRange}</div>
         </div>
         <div class="benchmark-item">
           <div class="benchmark-label">Avg Project Timeline</div>
@@ -113,33 +113,17 @@ const jsonLd = [
         How to Prevent Scope Creep on {niche.shortName} Projects
       </h2>
       <p style="color: var(--ink-muted); margin-bottom: 1.4rem;">
-        Every clause below is pre-loaded into the builder above and can be customized before exporting to your client.
+        Every clause below is pre-loaded into the Studio above and ready to customize before exporting.
       </p>
       <div class="guide-grid">
-        <div class="card">
-          <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem;">
-            <span class="pillar-icon" style="width: 32px; height: 32px;">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-            </span>
-            <h3 style="font-size: 1.1rem; margin: 0;">3 Battle-Tested Guardrails</h3>
-          </div>
+        <div class="glass-card">
+          <h3 style="font-size: 1.08rem; margin-bottom: 0.75rem; color: var(--emerald-bright);">3 Battle-Tested Guardrails</h3>
           <ul style="padding-left: 1.2rem; margin: 0; color: var(--ink-muted); display: grid; gap: 0.6rem;">
             {niche.scopeCreepTips.map((tip) => <li>{tip}</li>)}
           </ul>
         </div>
-        <div class="card">
-          <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem;">
-            <span class="pillar-icon" style="width: 32px; height: 32px; background: var(--gold-soft); color: var(--gold);">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" y1="8" x2="12" y2="12" />
-                <line x1="12" y1="16" x2="12.01" y2="16" />
-              </svg>
-            </span>
-            <h3 style="font-size: 1.1rem; margin: 0;">Standard Out-of-Scope Clauses</h3>
-          </div>
+        <div class="glass-card">
+          <h3 style="font-size: 1.08rem; margin-bottom: 0.75rem; color: var(--gold);">Standard Out-of-Scope Clauses</h3>
           <ul style="padding-left: 1.2rem; margin: 0; color: var(--ink-muted); display: grid; gap: 0.6rem;">
             {niche.outOfScope.map((clause) => <li>{clause}</li>)}
           </ul>

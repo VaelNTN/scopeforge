@@ -3,9 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { NICHES } from '../data/niches.ts';
 import { withBase } from '../lib/paths.ts';
 
-const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
-const fullUrl = `${siteOrigin}${withBase('/compare/')}`;
-
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -36,11 +33,11 @@ const faqSchema = {
   canonicalPath="/compare/"
   jsonLd={[faqSchema]}
 >
-  <section class="hero-obsidian" style="padding: 3.25rem 0 3.5rem;">
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
     <div class="container">
-      <span class="badge badge-obsidian" style="margin-bottom: 0.85rem;">Transparent Comparison · Save $1,000+ Over 3 Years</span>
+      <span class="badge" style="margin-bottom: 0.85rem;">Transparent Comparison · Save $1,000+ Over 3 Years</span>
       <h1 style="max-width: 22ch;">
-        ScopeForge vs. <em>$39/month</em> Proposal Subscriptions
+        ScopeForge vs. <span class="hero-gradient-text">$39/month</span> Proposal Subscriptions
       </h1>
       <p class="hero-lead" style="margin-bottom: 0;">
         Most freelancers only need one thing before kickoff: a clean, protected Scope of Work and quote. Here is how ScopeForge compares to bloated monthly suites.
@@ -49,7 +46,7 @@ const faqSchema = {
       <div class="benchmark-strip">
         <div class="benchmark-item">
           <div class="benchmark-label">3-Yr Cost: ScopeForge Pro</div>
-          <div class="benchmark-value" style="color: #6EE7B7;">$19 total</div>
+          <div class="benchmark-value" style="color: var(--emerald-bright);">$19 total</div>
         </div>
         <div class="benchmark-item">
           <div class="benchmark-label">3-Yr Cost: Bonsai</div>
@@ -68,7 +65,7 @@ const faqSchema = {
   </section>
 
   <div class="container" style="margin-top: 2.75rem;">
-    <div class="compare-table-wrap" style="margin-bottom: 2.75rem;">
+    <div class="compare-table-wrap" style="margin-bottom: 2.5rem;">
       <table class="compare-table">
         <thead>
           <tr>
@@ -82,7 +79,7 @@ const faqSchema = {
         <tbody>
           <tr>
             <td><strong>Free Tier</strong></td>
-            <td class="col-sf">Full builder + {NICHES.length} niches ($0)</td>
+            <td class="col-sf">Full studio + {NICHES.length} niches ($0)</td>
             <td>7-day trial only</td>
             <td>7-day trial only</td>
             <td>eSign only</td>
@@ -127,16 +124,16 @@ const faqSchema = {
     </div>
 
     <div class="guide-grid" style="margin-bottom: 2.5rem;">
-      <div class="card">
-        <h2 style="font-size: 1.2rem; margin-bottom: 0.65rem;">Choose ScopeForge if you…</h2>
+      <div class="glass-card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.65rem; color: var(--emerald-bright);">Choose ScopeForge if you…</h2>
         <ul style="padding-left: 1.2rem; color: var(--ink-muted); margin: 0; display: grid; gap: 0.5rem;">
           <li>Already send invoices via Stripe, Wise, QuickBooks, or Xero.</li>
           <li>Want pre-built deliverable breakdowns, hours, and scope-creep clauses for your exact niche.</li>
           <li>Refuse to pay $350–$470/year for features you never open.</li>
         </ul>
       </div>
-      <div class="card">
-        <h2 style="font-size: 1.2rem; margin-bottom: 0.65rem;">Choose a full CRM suite if you…</h2>
+      <div class="glass-card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.65rem;">Choose a full CRM suite if you…</h2>
         <ul style="padding-left: 1.2rem; color: var(--ink-muted); margin: 0; display: grid; gap: 0.5rem;">
           <li>Need multi-step client intake questionnaires and built-in calendar scheduling inside one portal.</li>
           <li>Want automated recurring invoice dunning and built-in bookkeeping under one subscription.</li>

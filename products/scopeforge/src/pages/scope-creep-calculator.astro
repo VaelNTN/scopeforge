@@ -137,14 +137,14 @@ const jsonLd = [
           <div class="glass-card" style="margin-top: 1rem; border-color: var(--emerald-border); background: rgba(16, 185, 129, 0.08);">
             <strong style="color: var(--emerald-bright); font-size: 0.9rem;">Plug the leak before your next kickoff</strong>
             <p style="font-size: 0.84rem; color: var(--ink-muted); margin: 0.3rem 0 0;" data-cc-roi-line>
-              ScopeForge Pro ($19 once) pays for itself in 11 minutes of prevented scope creep.
+              ScopeForge Pro ($24 once) pays for itself in 14 minutes of prevented scope creep.
             </p>
           </div>
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
           <a href={withBase('/#builder')} class="btn btn-primary">Build a Protected SOW Free →</a>
-          <a href={withBase('/pricing/')} class="btn btn-amber">Get Pro + Vault ($19 once)</a>
+          <a href={withBase('/pricing/')} class="btn btn-amber">Get Pro + Vault ($24 once)</a>
           <button type="button" class="btn btn-secondary" data-cc-copy>Copy Shareable Result</button>
         </div>
         <div class="toast" data-cc-toast>Copied result to clipboard!</div>
@@ -195,7 +195,7 @@ const jsonLd = [
       const totalActualHours = billedHoursPerProject + extras + revs;
       const effectiveRate = totalActualHours > 0 ? Math.round((billedHoursPerProject * rate) / totalActualHours) : rate;
       const dropPct = Math.round(((rate - effectiveRate) / rate) * 100);
-      const breakEvenMins = Math.max(1, Math.round((19 / rate) * 60));
+      const breakEvenMins = Math.max(1, Math.round((24 / rate) * 60));
 
       rateLabel.textContent = `${formatCurrency(rate, cur).replace(/\.00$/, '')}/hr`;
       projectsLabel.textContent = `${projects} project${projects === 1 ? '' : 's'}`;
@@ -207,7 +207,7 @@ const jsonLd = [
       lostWeeksEl.textContent = `${weeks} full 40h work weeks/yr`;
       effectiveRateEl.textContent = `${formatCurrency(effectiveRate, cur).replace(/\.00$/, '')}/hr`;
       rateDropEl.textContent = `-${dropPct}% off your quoted rate`;
-      roiLineEl.textContent = `ScopeForge Pro ($19 once) pays for itself in ${breakEvenMins} minutes of prevented scope creep.`;
+      roiLineEl.textContent = `ScopeForge Pro ($24 once) pays for itself in ${breakEvenMins} minutes of prevented scope creep.`;
 
       latestSummary = `I checked my scope-creep leak on ScopeForge: ${lostHours} unpaid hours/year = ${formatCurrency(lostMoney, cur)} lost (effective rate dropped -${dropPct}%). Calculate yours free: https://scopeforge.app/scope-creep-calculator/`;
     }

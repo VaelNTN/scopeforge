@@ -22,7 +22,7 @@
   >
   > It's a static, local-first Scope of Work & Quote Calculator pre-loaded with 15 niche templates (Shopify setups, AI automation, Webflow, SEO retainers, Fractional CFO, etc.). You toggle deliverables, adjust hours/rates, enforce revision limits & out-of-scope clauses, and export Markdown or print-ready PDFs with zero account required.
   >
-  > Pro ($19 one-time via Polar) adds custom logo/color branding, unbranded PDF/Word exports, unlimited presets, and an optional Claude brief polisher.
+  > Pro ($24 one-time via Polar) adds custom logo/color branding, unbranded PDF/Word exports, Client Intake Briefs, 1-Click Invoicing + CSV, Local Deal Pipeline, the Offline Desktop App (BYOK AI), and the Agency Protection Vault.
   >
   > Would love feedback on the default deliverables and pricing assumptions!
 
@@ -31,4 +31,4 @@
 
 ### Product Hunt / Indie Hackers
 - **Tagline:** `Turn messy client calls into ironclad Scopes of Work in 2 minutes.`
-- **Key Differentiator:** `$0` to use, `$19` once to brand—no `$39/mo` SaaS bloat.
+- **Key Differentiator:** `$0` to use, `$24` once for the full Pro suite—still less than 1 month of `$29–$39/mo` SaaS bloat.

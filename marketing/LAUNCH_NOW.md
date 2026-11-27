@@ -1,6 +1,6 @@
 # ScopeForge — Live Launch & Traffic Playbook (Target: First 6+ Pro Sales)
 
-> Alles staat klaar om direct te posten zonder nepaccounts of spam. Kies vandaag 2–3 kanalen uit Fase A — elke post stuurt mensen eerst naar een **gratis high-value tool** (`/scope-creep-calculator/` of `/templates/<niche>/`) waarna de Pro-upgrade (\$19 eenmalig) natuurlijk converteert.
+> Alles staat klaar om direct te posten zonder nepaccounts of spam. Kies vandaag 2–3 kanalen uit Fase A — elke post stuurt mensen eerst naar een **gratis high-value tool** (`/scope-creep-calculator/` of `/templates/<niche>/`) waarna de Pro-upgrade (\$24 eenmalig — minder dan 1 maand Bonsai) natuurlijk converteert.
 
 ---
 
@@ -11,7 +11,7 @@
 - **URL:** `https://scopeforge.app`
 - **Alternatief voor:** HoneyBook, Bonsai, PandaDoc, Better Proposals
 - **Korte beschrijving:**
-  > Free zero-signup Scope of Work & quote builder with 40 industry templates (hours, rates, milestones, and out-of-scope clauses). Pro is a $19 one-time lifetime license for white-label PDF/Word exports and an Agency Protection Vault—no $39/month lock-in.
+  > Free zero-signup Scope of Work & quote builder with 40 industry templates (hours, rates, milestones, and out-of-scope clauses). Pro is a $24 one-time lifetime license (less than 1 month of Bonsai) for Client Intake Briefs, 1-Click Invoicing + Accountant CSV, Local Deal Pipeline, Offline Desktop App (BYOK AI), white-label PDF/Word exports, and an Agency Protection Vault—no $39/month lock-in.
 
 ---
 
@@ -23,7 +23,7 @@
   >
   > Everything runs local-first in your browser with zero signup: pick from 40 niche templates (Shopify, Next.js MVPs, AI automation, SOC 2, Fractional CFO, etc.), toggle deliverables, configure milestone splits, and switch between 3 paper themes (`Executive`, `Editorial`, `Minimal`).
   >
-  > Also added a free Scope-Creep Cost Calculator (`https://scopeforge.app/scope-creep-calculator/`) and free client pushback email scripts (`https://scopeforge.app/vault/`). Pro is $19 once via Polar for unbranded PDFs, Word `.doc` exports, custom logos, and the full vault.
+  > Also added a free Scope-Creep Cost Calculator (`https://scopeforge.app/scope-creep-calculator/`) and free client pushback email scripts (`https://scopeforge.app/vault/`). Pro is $24 once via Polar for unbranded PDFs/Word exports, Client Intake Briefs, 1-Click SOW-to-Invoice + CSV, Local Deal Pipeline, Offline Desktop App (BYOK AI), and the full vault.
   >
   > Would love candid feedback on the deliverable defaults and hourly assumptions!
 
@@ -45,7 +45,7 @@
 ---
 
 ### 4. Product Hunt / Uneed / MicroLaunch
-- **Tagline:** `Ironclad Scopes of Work in 2 minutes—pay $19 once, never $39/mo.`
+- **Tagline:** `Ironclad Scopes, Intake & Invoices in 2 minutes—pay $24 once, never $39/mo.`
 - **Topics:** Freelance, SaaS, Productivity, Developer Tools, Design Tools
 - **Gallery Screenshots:** Gebruik `https://scopeforge.app/` Hero + ScopeForge Studio + Scope-Creep Calculator.
 

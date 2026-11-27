@@ -40,3 +40,8 @@
 - **Built Offline Studio (`src/lib/offlineAppBuilder.ts`):** Self-contained offline desktop HTML5 app bundling all 40 niche templates, unlocked Pro exports (Word `.doc`, clean PDF, custom branding, presets, Agency Vault), and **BYOK AI** supporting OpenAI, Anthropic Claude, Google Gemini, OpenRouter, local Ollama, and any custom endpoint.
 - **Pro-Gated Delivery (`/download/`):** Online studio stays 100% free; `/download/` gates the offline download strictly behind Polar.sh `$19` Pro checkout + license validation.
 - **Local Release Bundle (`releases/ScopeForge-Pro-Offline`):** Generated gitignored offline bundle + Windows/macOS launchers and ZIP archive.
+
+## 2026-11-28 — v3.3 Zero-Server CRM Modules + Optimal `$24` One-Time Pricing
+- **Upgraded Studio & Offline App (`calculator.ts`, `ScopeBuilder.astro`, `offlineAppBuilder.ts`):** Added **Client Intake Brief + Kickoff Booking Link** (PDF/Word/copy), **1-Click SOW-to-Invoice** (full or single milestone billing, IBAN/payment instructions, PDF/Word, `mailto:` reminder), and **Local Deal Pipeline** (`Draft → Sent → Approved → Paid` + accountant CSV export).
+- **Pricing & Positioning:** Upgraded one-time Pro price from `$19` to **`$24`** (still permanently cheaper than a single month of Bonsai at `$29/mo` or HoneyBook at `$39/mo`) and refreshed `/compare/`, `/pricing/`, `/download/`, `/vault/`, `/scope-creep-calculator/`, and marketing playbooks.
+- **Polar & Infra Completed Earlier:** Polar.sh account approved with Stripe payout, Cloudflare Email Routing (`support@scopeforge.app` → `natanhae@gmail.com`) live, `_polar-challenge` TXT verified, Google Search Console sitemap submitted, and twice-daily `ScopeForge Morning & Evening Ops` automation created.

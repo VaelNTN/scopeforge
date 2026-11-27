@@ -78,7 +78,7 @@ const ogImageUrl = `${siteOrigin}${withBase('/og-default.svg')}`;
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <path d="M12 3l2.2 5.6L20 10l-5.8 1.4L12 17l-2.2-5.6L4 10l5.8-1.4L12 3z" />
             </svg>
-            <span data-header-pro-label>Pro · $19</span>
+            <span data-header-pro-label>Pro · $24</span>
           </button>
         </nav>
       </div>
@@ -120,7 +120,7 @@ const ogImageUrl = `${siteOrigin}${withBase('/og-default.svg')}`;
             <li><a href={withBase('/download/')}>Offline Desktop App (Pro)</a></li>
             <li><a href={withBase('/scope-creep-calculator/')}>Scope-Creep Cost Calculator</a></li>
             <li><a href={withBase('/vault/')}>Agency Protection Vault</a></li>
-            <li><a href={withBase('/pricing/')}>ScopeForge Pro ($19 once)</a></li>
+            <li><a href={withBase('/pricing/')}>ScopeForge Pro ($24 once)</a></li>
             <li><a href={withBase('/compare/')}>Compare vs. HoneyBook &amp; Bonsai</a></li>
             <li><a href={withBase('/privacy/')}>Privacy &amp; Terms</a></li>
             <li><a href={withBase('/sitemap-index.xml')}>XML Sitemap</a></li>
@@ -135,7 +135,7 @@ const ogImageUrl = `${siteOrigin}${withBase('/og-default.svg')}`;
       function syncHeaderProBadge() {
         const state = getStoredProState();
         document.querySelectorAll('[data-header-pro-label]').forEach((el) => {
-          el.textContent = state.active ? 'Pro Active ✓' : 'Pro · $19';
+          el.textContent = state.active ? 'Pro Active ✓' : 'Pro · $24';
         });
       }
 

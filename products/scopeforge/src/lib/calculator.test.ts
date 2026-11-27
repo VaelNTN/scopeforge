@@ -1,11 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildReminderMailtoUrl,
   calculateTotals,
   computeValidUntil,
   formatCurrency,
+  generateDealsCsv,
+  generateIntakeBriefHtml,
+  generateInvoiceHtml,
   generateMarkdown,
   generateWordHtml,
+  getDefaultIntakeQuestions,
 } from './calculator.ts';
 import type { ProposalState } from './calculator.ts';
 
@@ -97,4 +102,64 @@ test('generateWordHtml outputs clean signature block and removes branding for Pr
 test('formatCurrency and computeValidUntil return expected strings', () => {
   assert.equal(formatCurrency(1250.5, 'USD'), '$1,250.50');
   assert.equal(computeValidUntil('2026-11-27', 14), '2026-12-11');
+});
+
+test('getDefaultIntakeQuestions and generateIntakeBriefHtml include booking link and Pro white-labeling', () => {
+  const questions = getDefaultIntakeQuestions('Shopify Store Launch');
+  assert.equal(questions.length, 6);
+  const html = generateIntakeBriefHtml(
+    buildFixture({
+      isPro: true,
+      bookingUrl: 'https://cal.com/northstar/kickoff',
+      intakeQuestions: questions,
+    }),
+  );
+  assert.match(html, /Client Onboarding/);
+  assert.match(html, /https:\/\/cal\.com\/northstar\/kickoff/);
+  assert.match(html, /Shopify Store Launch/);
+  assert.doesNotMatch(html, /Generated with ScopeForge/);
+});
+
+test('generateInvoiceHtml supports both full quote and single milestone deposit billing', () => {
+  const fullInv = generateInvoiceHtml(
+    buildFixture({ isPro: true, invoiceNumber: 'INV-2026-042', clientEmail: 'ap@brightgoods.example' }),
+    { dueDays: 14, paymentDetails: 'ACH Routing 123456' },
+  );
+  assert.match(fullInv, /Invoice #INV-2026-042/);
+  assert.match(fullInv, /\$1,980\.00/);
+  assert.match(fullInv, /ACH Routing 123456/);
+  assert.match(fullInv, /2026-12-11/);
+
+  const msInv = generateInvoiceHtml(buildFixture({ isPro: false }), {
+    invoiceNumber: 'INV-2026-043',
+    milestoneLabel: 'Deposit (50%)',
+    milestoneAmount: 990,
+  });
+  assert.match(msInv, /Deposit \(50%\)/);
+  assert.match(msInv, /\$990\.00/);
+  assert.match(msInv, /Generated with ScopeForge/);
+});
+
+test('generateDealsCsv escapes fields per RFC-4180 and buildReminderMailtoUrl encodes parameters', () => {
+  const deal = {
+    id: 'deal-1',
+    projectTitle: 'Shopify, Phase "One"',
+    clientName: 'Alex Morgan',
+    clientCompany: 'Bright Goods LLC',
+    clientEmail: 'alex@brightgoods.example',
+    currency: 'USD' as const,
+    amount: 1980,
+    stage: 'sent' as const,
+    invoiceNumber: 'INV-99',
+    updatedAt: '2026-11-28T00:00:00Z',
+    state: buildFixture(),
+  };
+  const csv = generateDealsCsv([deal]);
+  assert.match(csv, /^Invoice #,Project,Client/);
+  assert.match(csv, /INV-99,"Shopify, Phase ""One""",Alex Morgan,Bright Goods LLC,alex@brightgoods\.example,sent,USD,1980\.00,2026-11-28/);
+
+  const mailto = buildReminderMailtoUrl(deal, 'IBAN NL99INGB0000123456');
+  assert.ok(mailto.startsWith('mailto:alex%40brightgoods.example?subject='));
+  assert.match(mailto, /INV-99/);
+  assert.match(mailto, /1%2C980\.00/);
 });

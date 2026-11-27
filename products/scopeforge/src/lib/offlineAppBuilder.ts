@@ -65,11 +65,14 @@ export function generateOfflineAppHtml(niches: NicheTemplate[]): string {
     .btn-amber { background: rgba(245, 199, 120, 0.15); color: var(--gold); border-color: rgba(245, 199, 120, 0.4); }
     .workspace { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); min-height: calc(100vh - 60px); }
     .editor { background: #0b0f17; border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; }
-    .tabs { display: flex; gap: 0.3rem; padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); overflow-x: auto; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.28rem; padding: 0.65rem 0.95rem; border-bottom: 1px solid var(--border); }
     .tab {
-      border: 1px solid transparent; background: transparent; color: var(--muted); padding: 0.4rem 0.72rem;
-      border-radius: 7px; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: inherit;
+      border: 1px solid transparent; background: transparent; color: var(--muted); padding: 0.36rem 0.64rem;
+      border-radius: 7px; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: inherit;
     }
+    .pipe-kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 0.75rem; }
+    .pipe-kpi { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.65rem; }
+    .pipe-card { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.4rem; }
     .tab.active { background: rgba(16, 185, 129, 0.15); color: var(--emerald-bright); border-color: rgba(16, 185, 129, 0.34); }
     .tab-body { padding: 1.1rem; flex: 1; overflow-y: auto; }
     .pane { display: none; }
@@ -171,6 +174,9 @@ export function generateOfflineAppHtml(niches: NicheTemplate[]): string {
           <button type="button" class="tab" data-tab="schedule">Schedule</button>
           <button type="button" class="tab" data-tab="terms">Terms</button>
           <button type="button" class="tab" data-tab="brand">Brand</button>
+          <button type="button" class="tab" data-tab="intake">Intake</button>
+          <button type="button" class="tab" data-tab="invoice">Invoice</button>
+          <button type="button" class="tab" data-tab="pipeline">Pipeline</button>
           <button type="button" class="tab" data-tab="presets">Presets</button>
           <button type="button" class="tab" data-tab="vault">Vault</button>
           <button type="button" class="tab" data-tab="ai">AI (BYOK)</button>
@@ -192,6 +198,8 @@ export function generateOfflineAppHtml(niches: NicheTemplate[]): string {
               <div class="field"><label>Your Email</label><input type="email" data-bind="providerEmail" /></div>
               <div class="field"><label>Client Name</label><input type="text" data-bind="clientName" /></div>
               <div class="field"><label>Client Company</label><input type="text" data-bind="clientCompany" /></div>
+              <div class="field"><label>Client Email</label><input type="email" data-bind="clientEmail" placeholder="client@company.com" /></div>
+              <div class="field"><label>Booking / Calendar Link</label><input type="url" data-bind="bookingUrl" placeholder="https://cal.com/yourstudio/kickoff" /></div>
               <div class="field"><label>Issue Date</label><input type="date" data-bind="issueDate" /></div>
             </div>
             <div class="grid-4">
@@ -230,6 +238,62 @@ export function generateOfflineAppHtml(niches: NicheTemplate[]): string {
               <div class="field"><label>Studio Logo (Local Data URL)</label><input type="file" accept="image/*" id="logoFile" /></div>
             </div>
             <button type="button" class="btn" id="btnClearLogo" style="margin-top:0.75rem;">Remove Logo</button>
+          </div>
+
+          <div class="pane" data-pane="intake">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
+              <strong>Client Intake Brief &amp; Booking Link</strong>
+              <button type="button" class="btn" id="btnAddIntakeQ">+ Add Question</button>
+            </div>
+            <p style="font-size:0.8rem;color:var(--muted);margin:0 0 0.7rem;">Set your Booking URL inside the <strong>Basics</strong> tab. Export white-label discovery briefs 100% offline.</p>
+            <div id="intakeList" style="margin-bottom:0.75rem;"></div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <button type="button" class="btn" id="btnCopyIntake">Copy Questions</button>
+              <button type="button" class="btn btn-primary" id="btnPrintIntake">Print / PDF Intake</button>
+              <button type="button" class="btn btn-amber" id="btnDocIntake">Download Brief (.doc)</button>
+            </div>
+          </div>
+
+          <div class="pane" data-pane="invoice">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
+              <strong>1-Click SOW-to-Invoice</strong>
+              <span class="mono" id="invAmountLabel" style="color:var(--emerald-bright);font-weight:700;">$0.00</span>
+            </div>
+            <div class="grid-2" style="margin-bottom:0.7rem;">
+              <div class="field"><label>Invoice Number</label><input type="text" data-bind="invoiceNumber" class="mono" /></div>
+              <div class="field"><label>Due In (Days)</label><input type="number" id="invDueDays" min="1" max="90" value="14" class="mono" /></div>
+            </div>
+            <div class="field" style="margin-bottom:0.7rem;">
+              <label>Bill Scope (Full Quote or Single Milestone)</label>
+              <select id="invScopeSelect"><option value="full">Full Quote</option></select>
+            </div>
+            <div class="field" style="margin-bottom:0.75rem;">
+              <label>Payment Instructions (IBAN, ACH, Wise, or Stripe Link)</label>
+              <textarea rows="2" data-bind="paymentDetails"></textarea>
+            </div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="btnPrintInv">Print / PDF Invoice</button>
+              <button type="button" class="btn" id="btnDocInv">Download Invoice (.doc)</button>
+              <button type="button" class="btn btn-amber" id="btnRemindInv">1-Click Reminder (mailto:)</button>
+            </div>
+          </div>
+
+          <div class="pane" data-pane="pipeline">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
+              <strong>Local Deal Pipeline</strong>
+              <button type="button" class="btn btn-primary" id="btnAddDeal">+ Track Current Quote</button>
+            </div>
+            <div class="pipe-kpi-grid mono">
+              <div class="pipe-kpi"><div style="font-size:0.65rem;color:var(--muted);">OPEN</div><strong id="pipeOpen">$0.00</strong></div>
+              <div class="pipe-kpi"><div style="font-size:0.65rem;color:var(--muted);">PAID</div><strong id="pipePaid" style="color:var(--emerald-bright);">$0.00</strong></div>
+              <div class="pipe-kpi"><div style="font-size:0.65rem;color:var(--muted);">DEALS</div><strong id="pipeCount">0</strong></div>
+            </div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+              <button type="button" class="btn" id="btnExportCsv">Export Accountant CSV</button>
+              <button type="button" class="btn" id="btnExportPipeJson">Backup Pipeline JSON</button>
+              <label class="btn" style="cursor:pointer;">Restore Pipeline JSON <input type="file" accept="application/json" id="importPipeJson" style="display:none;" /></label>
+            </div>
+            <div id="pipelineList"></div>
           </div>
 
           <div class="pane" data-pane="presets">
@@ -315,6 +379,7 @@ Timeline Shift: +[N] business days</pre>
       const NICHES = JSON.parse(document.getElementById('sf-offline-niches').textContent || '[]');
       const STORAGE_PREFIX = 'scopeforge_offline_v1_';
       const PRESETS_KEY = 'scopeforge_offline_presets_v1';
+      const PIPELINE_KEY = 'scopeforge_offline_pipeline_v1';
       const AI_CFG_KEY = 'scopeforge_offline_ai_cfg_v1';
 
       const PROVIDER_DEFAULTS = {
@@ -333,8 +398,44 @@ Timeline Shift: +[N] business days</pre>
       const msList = document.getElementById('msList');
       const msWarn = document.getElementById('msWarn');
       const exclList = document.getElementById('exclList');
+      const intakeList = document.getElementById('intakeList');
+      const invScopeSelect = document.getElementById('invScopeSelect');
+      const invAmountLabel = document.getElementById('invAmountLabel');
+      const pipelineList = document.getElementById('pipelineList');
       const presetsList = document.getElementById('presetsList');
       const toastEl = document.getElementById('toast');
+
+      function dlFile(content, mime, name) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(mime === 'application/msword' ? ['\\ufeff', content] : [content], { type: mime }));
+        a.download = name;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }
+
+      function openPrintWin(html) {
+        const w = window.open('', '_blank');
+        if (!w) { showToast('Pop-up blocked — allow pop-ups or download .doc instead.'); return; }
+        w.document.open(); w.document.write(html); w.document.close(); w.focus();
+        setTimeout(() => w.print(), 220);
+      }
+
+      function safeUrl(u) {
+        const s = String(u || '').trim();
+        return /^https?:\\/\\/\\S+$/i.test(s) ? s : '';
+      }
+
+      function defaultQuestions(title) {
+        const label = (title || 'this project').trim();
+        return [
+          'What primary business outcome makes ' + label + ' a clear win 90 days after launch?',
+          'What is your target launch window and any fixed external campaign deadline?',
+          'Who is the single primary stakeholder approving milestone sign-offs?',
+          'Which brand guidelines, logins, analytics, or copy assets are ready at kickoff?',
+          'Which integrations, pages, or legacy items are explicitly excluded from Phase 1?',
+          'Who handles Accounts Payable and preferred invoice settlement (ACH, card, wire)?',
+        ];
+      }
 
       function showToast(msg) {
         toastEl.textContent = msg;
@@ -371,6 +472,11 @@ Timeline Shift: +[N] business days</pre>
           providerEmail: '',
           clientName: 'Client Representative',
           clientCompany: 'Client Company LLC',
+          clientEmail: '',
+          bookingUrl: '',
+          paymentDetails: niche.paymentTerms,
+          invoiceNumber: 'INV-2026-001',
+          intakeQuestions: defaultQuestions(niche.name),
           issueDate: new Date().toISOString().slice(0, 10),
           validDays: 14,
           currency: 'USD',
@@ -450,10 +556,68 @@ Timeline Shift: +[N] business days</pre>
             <input type="text" value="\${esc(c)}" data-ei="\${i}" />
             <button type="button" class="btn" data-er="\${i}">✕</button>
           </div>\`).join('');
+        intakeList.innerHTML = (state.intakeQuestions || []).map((q, i) => \`
+          <div class="excl-row">
+            <input type="text" value="\${esc(q)}" data-qi="\${i}" />
+            <button type="button" class="btn" data-qr="\${i}">✕</button>
+          </div>\`).join('');
+      }
+
+      function getInvSel() {
+        const t = computeTotals();
+        const v = invScopeSelect.value || 'full';
+        if (v.startsWith('ms:')) {
+          const m = t.milestones[Number(v.slice(3))];
+          if (m) return { label: m.label + ' (' + m.percentage + '%)', amount: m.amount };
+        }
+        return { label: null, amount: t.grandTotal };
+      }
+
+      function syncInvControls() {
+        const t = computeTotals();
+        const prev = invScopeSelect.value || 'full';
+        invScopeSelect.innerHTML = '<option value="full">Full Quote (' + esc(fmtMoney(t.grandTotal, state.currency)) + ')</option>' +
+          t.milestones.map((m, i) => '<option value="ms:' + i + '">' + esc(m.label) + ' (' + m.percentage + '% — ' + esc(fmtMoney(m.amount, state.currency)) + ')</option>').join('');
+        if ([...invScopeSelect.options].some((o) => o.value === prev)) invScopeSelect.value = prev;
+        invAmountLabel.textContent = fmtMoney(getInvSel().amount, state.currency);
+      }
+
+      function getPipe() {
+        try { return JSON.parse(localStorage.getItem(PIPELINE_KEY) || '[]'); } catch { return []; }
+      }
+      function savePipe(list) { localStorage.setItem(PIPELINE_KEY, JSON.stringify(list)); }
+
+      function renderPipe() {
+        const list = getPipe();
+        let open = 0, paid = 0;
+        list.forEach((d) => { if (d.stage === 'paid') paid += Number(d.amount) || 0; else open += Number(d.amount) || 0; });
+        const cur = list[0]?.currency || state.currency;
+        document.getElementById('pipeOpen').textContent = fmtMoney(open, cur);
+        document.getElementById('pipePaid').textContent = fmtMoney(paid, cur);
+        document.getElementById('pipeCount').textContent = String(list.length);
+        pipelineList.innerHTML = list.length ? list.map((d) => \`
+          <div class="pipe-card">
+            <div style="min-width:0;flex:1 1 150px;">
+              <strong style="display:block;font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">\${esc(d.projectTitle)}</strong>
+              <span style="font-size:0.75rem;color:var(--muted);">\${esc(d.clientCompany || d.clientName)} · <span class="mono" style="color:var(--emerald-bright);">\${esc(fmtMoney(d.amount, d.currency))}</span></span>
+            </div>
+            <div style="display:flex;gap:0.35rem;align-items:center;flex-wrap:wrap;">
+              <select data-ds="\${esc(d.id)}" style="padding:0.25rem 0.4rem;font-size:0.75rem;">
+                <option value="draft" \${d.stage === 'draft' ? 'selected' : ''}>Draft</option>
+                <option value="sent" \${d.stage === 'sent' ? 'selected' : ''}>Sent</option>
+                <option value="approved" \${d.stage === 'approved' ? 'selected' : ''}>Approved</option>
+                <option value="paid" \${d.stage === 'paid' ? 'selected' : ''}>Paid</option>
+              </select>
+              <button type="button" class="btn" data-dl="\${esc(d.id)}">Load</button>
+              <button type="button" class="btn btn-amber" data-drm="\${esc(d.id)}">Remind</button>
+              <button type="button" class="btn" data-dd="\${esc(d.id)}">✕</button>
+            </div>
+          </div>\`).join('') : '<p style="color:var(--muted);font-size:0.82rem;margin:0;">No tracked deals yet. Click "+ Track Current Quote".</p>';
       }
 
       function renderPaper() {
         const t = computeTotals();
+        syncInvControls();
         document.getElementById('sumCount').textContent = t.includedCount;
         document.getElementById('sumHours').textContent = t.totalHours + 'h';
         document.getElementById('sumTotal').textContent = fmtMoney(t.grandTotal, state.currency);
@@ -465,6 +629,7 @@ Timeline Shift: +[N] business days</pre>
         }
         paperDoc.style.setProperty('--doc-accent', state.brandAccentColor || '#10b981');
         const inc = state.deliverables.filter((d) => d.included);
+        const bk = safeUrl(state.bookingUrl);
         const logo = state.brandLogoDataUrl ? \`<img src="\${state.brandLogoDataUrl}" style="max-height:42px;margin-bottom:0.6rem;display:block;" />\` : '';
         paperDoc.innerHTML = \`
           <div class="doc-header">
@@ -476,6 +641,7 @@ Timeline Shift: +[N] business days</pre>
               <div class="tr mono"><strong>Date:</strong> \${esc(state.issueDate)}</div>
               <div><strong>For:</strong> \${esc(state.clientName)} — \${esc(state.clientCompany)}</div>
               <div class="tr mono"><strong>Revisions:</strong> \${state.revisionRounds} round(s)</div>
+              \${bk ? '<div style="grid-column:1 / -1;"><strong>Schedule Kickoff:</strong> <a href="' + esc(bk) + '" target="_blank" rel="noopener noreferrer">' + esc(bk) + '</a></div>' : ''}
             </div>
           </div>
           <div class="sec-title">01. Deliverables</div>
@@ -522,7 +688,7 @@ Timeline Shift: +[N] business days</pre>
           </div>\`).join('') : '<p style="color:var(--muted);font-size:0.84rem;">No saved presets yet.</p>';
       }
 
-      function syncAll() { renderEditors(); renderPaper(); saveState(); }
+      function syncAll() { renderEditors(); renderPaper(); renderPipe(); saveState(); }
 
       document.querySelectorAll('.tab').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -562,8 +728,30 @@ Timeline Shift: +[N] business days</pre>
         } else if (t.dataset.ei !== undefined) {
           state.outOfScope[Number(t.dataset.ei)] = t.value;
           renderPaper(); saveState();
+        } else if (t.dataset.qi !== undefined) {
+          if (!Array.isArray(state.intakeQuestions)) state.intakeQuestions = [];
+          state.intakeQuestions[Number(t.dataset.qi)] = t.value;
+          saveState();
         }
       });
+
+      invScopeSelect.addEventListener('change', syncInvControls);
+
+      document.addEventListener('change', (e) => {
+        const s = e.target;
+        if (s.dataset && s.dataset.ds) {
+          const list = getPipe();
+          const item = list.find((d) => d.id === s.dataset.ds);
+          if (item) { item.stage = s.value; item.updatedAt = new Date().toISOString(); savePipe(list); renderPipe(); showToast('Stage updated.'); }
+        }
+      });
+
+      function buildReminderUrl(deal) {
+        const subj = encodeURIComponent('Friendly reminder: Invoice ' + (deal.invoiceNumber || 'INV-2026-001') + ' (' + deal.projectTitle + ')');
+        const pay = (deal.state?.paymentDetails || state.paymentDetails || '').trim();
+        const body = encodeURIComponent('Hi ' + (deal.clientName || 'there') + ',\\n\\nFriendly bump on Invoice ' + (deal.invoiceNumber || 'INV-2026-001') + ' (' + fmtMoney(deal.amount, deal.currency) + ') for "' + deal.projectTitle + '".' + (pay ? '\\n\\nPayment details: ' + pay : '') + '\\n\\nThanks!');
+        return 'mailto:' + encodeURIComponent((deal.clientEmail || '').trim()) + '?subject=' + subj + '&body=' + body;
+      }
 
       document.addEventListener('click', async (e) => {
         const b = e.target.closest('button');
@@ -571,6 +759,17 @@ Timeline Shift: +[N] business days</pre>
         if (b.dataset.dr !== undefined) { state.deliverables.splice(Number(b.dataset.dr), 1); syncAll(); }
         else if (b.dataset.mr !== undefined) { state.milestones.splice(Number(b.dataset.mr), 1); syncAll(); }
         else if (b.dataset.er !== undefined) { state.outOfScope.splice(Number(b.dataset.er), 1); syncAll(); }
+        else if (b.dataset.qr !== undefined) { state.intakeQuestions.splice(Number(b.dataset.qr), 1); renderEditors(); saveState(); }
+        else if (b.dataset.dl) {
+          const f = getPipe().find((d) => d.id === b.dataset.dl);
+          if (f?.state) { state = f.state; syncAll(); showToast('Loaded deal.'); }
+        } else if (b.dataset.drm) {
+          const f = getPipe().find((d) => d.id === b.dataset.drm);
+          if (f) window.location.href = buildReminderUrl(f);
+        } else if (b.dataset.dd) {
+          savePipe(getPipe().filter((d) => d.id !== b.dataset.dd));
+          renderPipe();
+        }
         else if (b.dataset.copyEl) {
           await navigator.clipboard.writeText(document.getElementById(b.dataset.copyEl).textContent || '');
           showToast('Copied to clipboard!');
@@ -598,10 +797,61 @@ Timeline Shift: +[N] business days</pre>
       };
       document.getElementById('btnWord').onclick = () => {
         const html = '<!doctype html><html><body style="font-family:Segoe UI,sans-serif;">' + paperDoc.innerHTML + '</body></html>';
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob(['\\ufeff', html], { type: 'application/msword' }));
-        a.download = (state.projectTitle || 'scope').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.doc';
-        a.click();
+        dlFile(html, 'application/msword', (state.projectTitle || 'scope').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.doc');
+      };
+      function buildOfflineIntakeHtml() {
+        const ac = state.brandAccentColor || '#10b981';
+        const bk = safeUrl(state.bookingUrl);
+        const qs = (state.intakeQuestions || []).filter(Boolean);
+        return '<!doctype html><html><head><meta charset="utf-8"><title>Intake Brief</title></head><body style="font-family:Segoe UI,sans-serif;max-width:760px;margin:0 auto;padding:32px;color:#0f172a;">' +
+          '<div style="border-bottom:3px solid ' + esc(ac) + ';padding-bottom:14px;margin-bottom:20px;">' +
+          '<div style="font-size:12px;text-transform:uppercase;color:' + esc(ac) + ';font-weight:700;">Client Intake &amp; Discovery Brief</div>' +
+          '<h1 style="margin:4px 0 6px;">' + esc(state.projectTitle) + '</h1>' +
+          '<div style="font-size:13px;color:#475569;">From: ' + esc(state.providerName) + ' | For: ' + esc(state.clientName) + (bk ? ' | Kickoff: <a href="' + esc(bk) + '">' + esc(bk) + '</a>' : '') + '</div></div>' +
+          qs.map((q, i) => '<div style="margin-bottom:14px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;"><strong>' + (i + 1) + '. ' + esc(q) + '</strong><div style="border-bottom:1px dashed #cbd5e1;height:22px;"></div></div>').join('') +
+          '</body></html>';
+      }
+      function buildOfflineInvoiceHtml() {
+        const t = computeTotals();
+        const sel = getInvSel();
+        const ac = state.brandAccentColor || '#10b981';
+        const inv = (state.invoiceNumber || 'INV-2026-001').trim();
+        const days = Math.max(1, Number(document.getElementById('invDueDays').value) || 14);
+        const due = new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
+        const rows = sel.label
+          ? '<tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;"><strong>' + esc(sel.label) + ' — ' + esc(state.projectTitle) + '</strong></td><td style="padding:8px;border-bottom:1px solid #e2e8f0;text-align:right;">' + esc(fmtMoney(sel.amount, state.currency)) + '</td></tr>'
+          : state.deliverables.filter((d) => d.included).map((d) => '<tr><td style="padding:8px;border-bottom:1px solid #e2e8f0;"><strong>' + esc(d.title) + '</strong> (' + d.hours + 'h)</td><td style="padding:8px;border-bottom:1px solid #e2e8f0;text-align:right;">' + esc(fmtMoney(d.hours * d.rate, state.currency)) + '</td></tr>').join('');
+        return '<!doctype html><html><head><meta charset="utf-8"><title>Invoice ' + esc(inv) + '</title></head><body style="font-family:Segoe UI,sans-serif;max-width:760px;margin:0 auto;padding:32px;color:#0f172a;">' +
+          '<div style="border-bottom:3px solid ' + esc(ac) + ';padding-bottom:14px;margin-bottom:20px;">' +
+          '<div style="font-size:12px;text-transform:uppercase;color:' + esc(ac) + ';font-weight:700;">Commercial Invoice</div>' +
+          '<h1 style="margin:4px 0 6px;">Invoice #' + esc(inv) + '</h1>' +
+          '<div style="font-size:13px;color:#475569;">From: ' + esc(state.providerName) + ' | Bill To: ' + esc(state.clientName) + ' — ' + esc(state.clientCompany) + ' | Due: ' + esc(due) + '</div></div>' +
+          '<table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px;"><thead><tr style="background:#f1f5f9;"><th style="text-align:left;padding:8px;">Description</th><th style="text-align:right;padding:8px;">Amount</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+          '<div style="text-align:right;font-size:18px;font-weight:800;color:' + esc(ac) + ';margin-bottom:18px;">Amount Due: ' + esc(fmtMoney(sel.amount, state.currency)) + '</div>' +
+          '<div style="background:#f8fafc;border-left:3px solid ' + esc(ac) + ';padding:10px 12px;font-size:13px;"><strong>Payment Instructions:</strong> ' + esc(state.paymentDetails || state.paymentTerms) + '</div></body></html>';
+      }
+      document.getElementById('btnAddIntakeQ').onclick = () => { state.intakeQuestions.push('Any additional access credentials or launch dependencies?'); renderEditors(); saveState(); };
+      document.getElementById('btnCopyIntake').onclick = async () => { await navigator.clipboard.writeText((state.intakeQuestions || []).map((q, i) => (i + 1) + '. ' + q).join('\\n')); showToast('Questions copied!'); };
+      document.getElementById('btnPrintIntake').onclick = () => openPrintWin(buildOfflineIntakeHtml());
+      document.getElementById('btnDocIntake').onclick = () => dlFile(buildOfflineIntakeHtml(), 'application/msword', 'client-intake-brief.doc');
+      document.getElementById('btnPrintInv').onclick = () => openPrintWin(buildOfflineInvoiceHtml());
+      document.getElementById('btnDocInv').onclick = () => dlFile(buildOfflineInvoiceHtml(), 'application/msword', (state.invoiceNumber || 'invoice').toLowerCase() + '.doc');
+      document.getElementById('btnRemindInv').onclick = () => { window.location.href = buildReminderUrl({ clientEmail: state.clientEmail, clientName: state.clientName, projectTitle: state.projectTitle, invoiceNumber: state.invoiceNumber, amount: getInvSel().amount, currency: state.currency, state }); };
+      document.getElementById('btnAddDeal').onclick = () => {
+        const list = getPipe();
+        list.unshift({ id: 'd-' + Date.now(), projectTitle: state.projectTitle, clientName: state.clientName, clientCompany: state.clientCompany, clientEmail: state.clientEmail || '', currency: state.currency, amount: computeTotals().grandTotal, stage: 'draft', invoiceNumber: state.invoiceNumber || 'INV-2026-001', updatedAt: new Date().toISOString(), state: JSON.parse(JSON.stringify(state)) });
+        savePipe(list); renderPipe(); showToast('Deal added to pipeline.');
+      };
+      document.getElementById('btnExportCsv').onclick = () => {
+        const list = getPipe(); if (!list.length) { showToast('Track at least one deal first.'); return; }
+        const escCsv = (v) => { const s = String(v ?? ''); return /[",\\n\\r]/.test(s) ? '"' + s.replaceAll('"', '""') + '"' : s; };
+        const csv = ['Invoice #,Project,Client,Company,Email,Stage,Currency,Amount,Updated', ...list.map((d) => [d.invoiceNumber, d.projectTitle, d.clientName, d.clientCompany, d.clientEmail, d.stage, d.currency, Number(d.amount).toFixed(2), d.updatedAt.slice(0, 10)].map(escCsv).join(','))].join('\\n');
+        dlFile(csv, 'text/csv;charset=utf-8', 'scopeforge-pipeline.csv');
+      };
+      document.getElementById('btnExportPipeJson').onclick = () => dlFile(JSON.stringify(getPipe(), null, 2), 'application/json', 'scopeforge-pipeline.json');
+      document.getElementById('importPipeJson').onchange = async (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        try { const arr = JSON.parse(await f.text()); if (Array.isArray(arr)) { savePipe(arr); renderPipe(); showToast('Pipeline restored!'); } } catch { showToast('Invalid pipeline JSON.'); }
       };
       document.getElementById('logoFile').onchange = (e) => {
         const file = e.target.files[0]; if (!file) return;

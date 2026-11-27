@@ -17,6 +17,12 @@ test('generateOfflineAppHtml outputs valid self-contained HTML with all 40 niche
     assert.ok(html.includes(`value="${provider}"`), `Missing BYOK provider option: ${provider}`);
   }
 
+  for (const tab of ['intake', 'invoice', 'pipeline']) {
+    assert.ok(html.includes(`data-tab="${tab}"`), `Missing v3.3 offline tab: ${tab}`);
+  }
+  assert.ok(html.includes('Export Accountant CSV'), 'Missing Accountant CSV export in offline app');
+  assert.ok(html.includes('mailto:'), 'Missing 1-click reminder email helper in offline app');
+
   // Must remain 100% offline / zero external fonts or analytics beacons / zero watermarks
   assert.doesNotMatch(html, /fonts\.googleapis\.com/);
   assert.doesNotMatch(html, /cloudflareinsights\.com/);

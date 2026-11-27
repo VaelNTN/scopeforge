@@ -109,6 +109,9 @@ const pricingHref = withBase('/pricing/');
           <button type="button" class="studio-tab" data-studio-tab="schedule">Schedule</button>
           <button type="button" class="studio-tab" data-studio-tab="terms">Terms</button>
           <button type="button" class="studio-tab" data-studio-tab="brand">Brand</button>
+          <button type="button" class="studio-tab" data-studio-tab="intake">Intake</button>
+          <button type="button" class="studio-tab" data-studio-tab="invoice">Invoice</button>
+          <button type="button" class="studio-tab" data-studio-tab="pipeline">Pipeline</button>
         </div>
 
         <div class="studio-tab-body">
@@ -154,6 +157,14 @@ const pricingHref = withBase('/pricing/');
               <div class="field">
                 <label for="sf-client-company">Client Company</label>
                 <input id="sf-client-company" type="text" data-bind="clientCompany" placeholder="Bright Goods Inc." />
+              </div>
+              <div class="field">
+                <label for="sf-client-email">Client Email (For Invoices)</label>
+                <input id="sf-client-email" type="email" data-bind="clientEmail" placeholder="client@company.com" />
+              </div>
+              <div class="field">
+                <label for="sf-booking-url">Booking / Calendar Link</label>
+                <input id="sf-booking-url" type="url" data-bind="bookingUrl" placeholder="https://cal.com/yourstudio/kickoff" />
               </div>
               <div class="field">
                 <label for="sf-issue-date">Issue Date</label>
@@ -216,7 +227,7 @@ const pricingHref = withBase('/pricing/');
           <div class="tab-pane" data-tab-pane="brand">
             <div class="editor-section-head">
               <h3>White-Label Branding <span class="badge badge-pro" data-pro-pill>Pro</span></h3>
-              <button type="button" class="btn btn-amber btn-sm" data-open-pro-modal data-branding-unlock-btn>Unlock Pro · $19</button>
+              <button type="button" class="btn btn-amber btn-sm" data-open-pro-modal data-branding-unlock-btn>Unlock Pro · $24</button>
             </div>
             <div class="form-grid-2">
               <div class="field">
@@ -234,6 +245,82 @@ const pricingHref = withBase('/pricing/');
               </span>
               <button type="button" class="btn btn-ghost btn-sm" data-action="clear-logo" style="display: none;" data-clear-logo-btn>Remove Logo</button>
             </div>
+          </div>
+
+          <!-- Tab 6: Client Intake Brief + Booking Link -->
+          <div class="tab-pane" data-tab-pane="intake">
+            <div class="editor-section-head">
+              <h3>Client Intake Brief <span class="badge badge-pro" data-pro-pill>Pro</span></h3>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="add-intake-question">+ Add Question</button>
+            </div>
+            <p style="font-size: 0.82rem; color: var(--ink-muted); margin: 0 0 0.75rem;">
+              Send structured discovery questions + your kickoff calendar link before sprint kickoff. Set your Booking URL inside <strong>Basics</strong>.
+            </p>
+            <div data-intake-editor style="margin-bottom: 0.85rem;"></div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="copy-intake">Copy Questions</button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="print-intake">Print / PDF Intake <span class="badge badge-pro" data-pro-pill>Pro</span></button>
+              <button type="button" class="btn btn-amber btn-sm" data-action="export-intake-doc">Download Brief (.doc) <span class="badge badge-pro" data-pro-pill>Pro</span></button>
+            </div>
+          </div>
+
+          <!-- Tab 7: 1-Click SOW-to-Invoice & Reminder -->
+          <div class="tab-pane" data-tab-pane="invoice">
+            <div class="editor-section-head">
+              <h3>1-Click Client Invoice <span class="badge badge-pro" data-pro-pill>Pro</span></h3>
+              <span class="mono" style="font-size: 0.85rem; color: var(--emerald-bright); font-weight: 700;" data-invoice-due-amount>$0.00</span>
+            </div>
+            <div class="form-grid-2" style="margin-bottom: 0.75rem;">
+              <div class="field">
+                <label for="sf-invoice-num">Invoice Number</label>
+                <input id="sf-invoice-num" type="text" data-bind="invoiceNumber" placeholder="INV-2026-001" class="mono" />
+              </div>
+              <div class="field">
+                <label for="sf-invoice-due">Due In (Days)</label>
+                <input id="sf-invoice-due" type="number" min="1" max="90" value="14" data-invoice-due-days class="mono" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom: 0.75rem;">
+              <label for="sf-invoice-scope">Bill Scope (Full Quote or Single Milestone)</label>
+              <select id="sf-invoice-scope" data-invoice-scope>
+                <option value="full">Full Quote (100%)</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom: 0.85rem;">
+              <label for="sf-payment-details">Payment Instructions (IBAN, ACH, Wise, or Stripe Link)</label>
+              <textarea id="sf-payment-details" rows="2" data-bind="paymentDetails" placeholder="Wire / ACH / Stripe payment link: https://buy.stripe.com/..."></textarea>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary btn-sm" data-action="print-invoice">Print / PDF Invoice <span class="badge badge-pro" data-pro-pill>Pro</span></button>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="export-invoice-doc">Download Invoice (.doc) <span class="badge badge-pro" data-pro-pill>Pro</span></button>
+              <button type="button" class="btn btn-amber btn-sm" data-action="send-invoice-reminder">1-Click Reminder Email <span class="badge badge-pro" data-pro-pill>Pro</span></button>
+            </div>
+          </div>
+
+          <!-- Tab 8: Local Deal Pipeline & Accountant CSV -->
+          <div class="tab-pane" data-tab-pane="pipeline">
+            <div class="editor-section-head">
+              <h3>Local Deal Pipeline</h3>
+              <button type="button" class="btn btn-primary btn-sm" data-action="save-deal">+ Track Current Quote</button>
+            </div>
+            <div class="pipeline-kpi-grid mono">
+              <div class="pipeline-kpi">
+                <div class="pipeline-kpi-label">Open Pipeline</div>
+                <div class="pipeline-kpi-val" data-kpi-open>$0.00</div>
+              </div>
+              <div class="pipeline-kpi">
+                <div class="pipeline-kpi-label">Collected (Paid)</div>
+                <div class="pipeline-kpi-val" style="color: var(--emerald-bright);" data-kpi-paid>$0.00</div>
+              </div>
+              <div class="pipeline-kpi">
+                <div class="pipeline-kpi-label">Tracked Deals</div>
+                <div class="pipeline-kpi-val" data-kpi-count>0</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="export-deals-csv">Export Accountant CSV <span class="badge badge-pro" data-pro-pill>Pro</span></button>
+            </div>
+            <div data-pipeline-list style="display: grid; gap: 0.5rem;"></div>
           </div>
         </div>
       </div>
@@ -276,7 +363,7 @@ const pricingHref = withBase('/pricing/');
             </h3>
           </div>
           <div style="display: flex; align-items: center; gap: 0.75rem;">
-            <span class="mono" style="font-size: 1.55rem; font-weight: 700; color: var(--gold);">$19</span>
+            <span class="mono" style="font-size: 1.55rem; font-weight: 700; color: var(--gold);">$24</span>
             <button type="button" class="btn btn-ghost btn-sm" data-close-pro-modal aria-label="Close modal">✕</button>
           </div>
         </div>
@@ -290,23 +377,23 @@ const pricingHref = withBase('/pricing/');
           </li>
           <li style="display: flex; gap: 0.55rem; align-items: center;">
             <span style="color: var(--emerald-bright); font-weight: 800;">✓</span>
-            <span><strong style="color: #ffffff;">Unbranded PDF &amp; Word (.doc) exports</strong> (removes Draft stamp)</span>
+            <span><strong style="color: #ffffff;">Client Intake Brief Builder + Booking Link</strong> (PDF &amp; Word)</span>
           </li>
           <li style="display: flex; gap: 0.55rem; align-items: center;">
             <span style="color: var(--emerald-bright); font-weight: 800;">✓</span>
-            <span><strong style="color: #ffffff;">Agency Protection Vault</strong> (Change Orders, MSA Clauses &amp; Scripts)</span>
+            <span><strong style="color: #ffffff;">1-Click SOW → Invoice + Accountant CSV &amp; Reminders</strong></span>
           </li>
           <li style="display: flex; gap: 0.55rem; align-items: center;">
             <span style="color: var(--emerald-bright); font-weight: 800;">✓</span>
-            <span><strong style="color: #ffffff;">Custom studio logo &amp; brand accent color</strong></span>
+            <span><strong style="color: #ffffff;">Local Deal Pipeline</strong> (Draft → Sent → Approved → Paid)</span>
           </li>
           <li style="display: flex; gap: 0.55rem; align-items: center;">
             <span style="color: var(--emerald-bright); font-weight: 800;">✓</span>
-            <span><strong style="color: #ffffff;">Unlimited saved presets + JSON backup</strong></span>
+            <span><strong style="color: #ffffff;">Unbranded PDF, Word (.doc) &amp; Custom Studio Logo</strong></span>
           </li>
           <li style="display: flex; gap: 0.55rem; align-items: center;">
             <span style="color: var(--emerald-bright); font-weight: 800;">✓</span>
-            <span><strong style="color: #ffffff;">Claude AI Scope Polisher</strong> for messy client briefs</span>
+            <span><strong style="color: #ffffff;">Agency Protection Vault + Claude AI Scope Polisher</strong></span>
           </li>
         </ul>
 
@@ -319,7 +406,7 @@ const pricingHref = withBase('/pricing/');
             target="_blank"
             rel="noopener noreferrer"
           >
-            Buy Pro License ($19 once via Polar.sh) →
+            Buy Pro License ($24 once via Polar.sh) →
           </a>
         </div>
 
@@ -350,15 +437,21 @@ const pricingHref = withBase('/pricing/');
 <script>
   import type { NicheTemplate } from '../data/types.ts';
   import {
+    buildReminderMailtoUrl,
     calculateTotals,
     computeValidUntil,
     escapeHtml,
     formatCurrency,
+    generateDealsCsv,
+    generateIntakeBriefHtml,
+    generateInvoiceHtml,
     generateMarkdown,
     generateWordHtml,
+    getDefaultIntakeQuestions,
     roundMoney,
+    sanitizeHttpUrl,
   } from '../lib/calculator.ts';
-  import type { ProposalState } from '../lib/calculator.ts';
+  import type { DealRecord, DealStage, ProposalState } from '../lib/calculator.ts';
   import {
     getPolarCheckoutUrl,
     getStoredProState,
@@ -367,6 +460,7 @@ const pricingHref = withBase('/pricing/');
   import { withBase } from '../lib/paths.ts';
 
   const PRESETS_STORAGE_KEY = 'scopeforge_presets_v1';
+  const PIPELINE_STORAGE_KEY = 'scopeforge_pipeline_v1';
   const PAPER_THEME_KEY = 'scopeforge_paper_theme_v1';
 
   interface SavedPreset {
@@ -389,6 +483,11 @@ const pricingHref = withBase('/pricing/');
       providerEmail: '',
       clientName: 'Client Representative',
       clientCompany: 'Client Company LLC',
+      clientEmail: '',
+      bookingUrl: '',
+      paymentDetails: niche.paymentTerms,
+      invoiceNumber: 'INV-2026-001',
+      intakeQuestions: getDefaultIntakeQuestions(niche.name),
       issueDate: new Date().toISOString().slice(0, 10),
       validDays: 14,
       currency: 'USD',
@@ -417,6 +516,7 @@ const pricingHref = withBase('/pricing/');
           deliverables: Array.isArray(parsed.deliverables) ? parsed.deliverables : fallback.deliverables,
           milestones: Array.isArray(parsed.milestones) ? parsed.milestones : fallback.milestones,
           outOfScope: Array.isArray(parsed.outOfScope) ? parsed.outOfScope : fallback.outOfScope,
+          intakeQuestions: Array.isArray(parsed.intakeQuestions) ? parsed.intakeQuestions : fallback.intakeQuestions,
           isPro: getStoredProState().active,
         };
       } catch {
@@ -433,6 +533,14 @@ const pricingHref = withBase('/pricing/');
     const milestonesEditor = root.querySelector('[data-milestones-editor]') as HTMLElement;
     const milestoneWarning = root.querySelector('[data-milestone-warning]') as HTMLElement;
     const exclusionsEditor = root.querySelector('[data-exclusions-editor]') as HTMLElement;
+    const intakeEditor = root.querySelector('[data-intake-editor]') as HTMLElement;
+    const invoiceScopeSelect = root.querySelector('[data-invoice-scope]') as HTMLSelectElement;
+    const invoiceDueDaysInput = root.querySelector('[data-invoice-due-days]') as HTMLInputElement;
+    const invoiceDueAmountEl = root.querySelector('[data-invoice-due-amount]') as HTMLElement;
+    const pipelineList = root.querySelector('[data-pipeline-list]') as HTMLElement;
+    const kpiOpenEl = root.querySelector('[data-kpi-open]') as HTMLElement;
+    const kpiPaidEl = root.querySelector('[data-kpi-paid]') as HTMLElement;
+    const kpiCountEl = root.querySelector('[data-kpi-count]') as HTMLElement;
     const toastEl = root.querySelector('[data-toast]') as HTMLElement;
     const proModal = root.querySelector('[data-pro-modal]') as HTMLElement;
     const aiDrawer = root.querySelector('[data-ai-drawer]') as HTMLElement;
@@ -441,6 +549,30 @@ const pricingHref = withBase('/pricing/');
     const summaryItemsEl = root.querySelector('[data-summary-items]') as HTMLElement | null;
     const summaryHoursEl = root.querySelector('[data-summary-hours]') as HTMLElement | null;
     const summaryTotalEl = root.querySelector('[data-summary-total]') as HTMLElement | null;
+
+    const downloadBlobFile = (content: string, mime: string, filename: string) => {
+      const parts = mime === 'application/msword' ? ['\ufeff', content] : [content];
+      const blob = new Blob(parts, { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    const openPrintableHtml = (html: string) => {
+      const win = window.open('', '_blank');
+      if (!win) {
+        showToast('Pop-up blocked — allow pop-ups or download .doc instead.');
+        return;
+      }
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+      win.focus();
+      window.setTimeout(() => win.print(), 220);
+    };
 
     let toastTimer: number | undefined;
     const showToast = (msg: string) => {
@@ -487,11 +619,11 @@ const pricingHref = withBase('/pricing/');
       if (checkoutBtn) {
         if (checkoutUrl) {
           checkoutBtn.href = checkoutUrl;
-          checkoutBtn.textContent = 'Buy Pro License ($19 once via Polar.sh) →';
+          checkoutBtn.textContent = 'Buy Pro License ($24 once via Polar.sh) →';
         } else {
           checkoutBtn.href = root.dataset.pricingHref || withBase('/pricing/');
           checkoutBtn.removeAttribute('target');
-          checkoutBtn.textContent = 'View Pro Setup & Pricing ($19) →';
+          checkoutBtn.textContent = 'View Pro Setup & Pricing ($24) →';
         }
       }
       proModal.classList.add('open');
@@ -580,9 +712,109 @@ const pricingHref = withBase('/pricing/');
         .join('');
     };
 
+    const renderIntakeEditor = () => {
+      const questions = state.intakeQuestions || [];
+      intakeEditor.innerHTML = questions
+        .map(
+          (q, index) => `
+          <div class="clause-row">
+            <input type="text" class="studio-mini-input" value="${escapeHtml(q)}" data-intake-idx="${index}" placeholder="Intake question..." />
+            <button type="button" class="btn btn-ghost btn-sm" data-intake-remove="${index}" aria-label="Remove question" style="padding:0.28rem 0.45rem;">✕</button>
+          </div>`,
+        )
+        .join('');
+    };
+
+    const getInvoiceSelection = () => {
+      const totals = calculateTotals(state);
+      const selected = invoiceScopeSelect?.value || 'full';
+      if (selected.startsWith('ms:')) {
+        const idx = Number(selected.slice(3));
+        const ms = totals.milestoneAmounts[idx];
+        if (ms) {
+          return {
+            milestoneLabel: `${ms.label} (${ms.percentage}%)`,
+            milestoneAmount: ms.amount,
+            amount: ms.amount,
+          };
+        }
+      }
+      return { milestoneLabel: undefined, milestoneAmount: undefined, amount: totals.grandTotal };
+    };
+
+    const syncInvoiceControls = () => {
+      const totals = calculateTotals(state);
+      const prev = invoiceScopeSelect.value || 'full';
+      const msOptions = totals.milestoneAmounts
+        .map((m, idx) => `<option value="ms:${idx}">${escapeHtml(m.label)} (${m.percentage}% — ${escapeHtml(formatCurrency(m.amount, state.currency))})</option>`)
+        .join('');
+      invoiceScopeSelect.innerHTML = `<option value="full">Full Quote (${escapeHtml(formatCurrency(totals.grandTotal, state.currency))})</option>${msOptions}`;
+      if ([...invoiceScopeSelect.options].some((o) => o.value === prev)) {
+        invoiceScopeSelect.value = prev;
+      }
+      const sel = getInvoiceSelection();
+      invoiceDueAmountEl.textContent = formatCurrency(sel.amount, state.currency);
+    };
+
+    const getDeals = (): DealRecord[] => {
+      try {
+        const raw = window.localStorage.getItem(PIPELINE_STORAGE_KEY);
+        return raw ? (JSON.parse(raw) as DealRecord[]) : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const saveDeals = (deals: DealRecord[]) => {
+      window.localStorage.setItem(PIPELINE_STORAGE_KEY, JSON.stringify(deals));
+    };
+
+    const renderPipeline = () => {
+      const deals = getDeals();
+      let openSum = 0;
+      let paidSum = 0;
+      deals.forEach((d) => {
+        if (d.stage === 'paid') paidSum += Number(d.amount) || 0;
+        else openSum += Number(d.amount) || 0;
+      });
+      const displayCur = deals[0]?.currency || state.currency;
+      kpiOpenEl.textContent = formatCurrency(openSum, displayCur);
+      kpiPaidEl.textContent = formatCurrency(paidSum, displayCur);
+      kpiCountEl.textContent = String(deals.length);
+
+      if (!deals.length) {
+        pipelineList.innerHTML = `<p style="font-size:0.82rem;color:var(--ink-muted);margin:0;">No tracked deals yet. Click "+ Track Current Quote" to monitor status &amp; export CSV.</p>`;
+        return;
+      }
+
+      pipelineList.innerHTML = deals
+        .map(
+          (d) => `
+          <div class="pipeline-card">
+            <div style="min-width: 0; flex: 1 1 170px;">
+              <strong style="font-size:0.84rem;color:#ffffff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(d.projectTitle)}</strong>
+              <span style="font-size:0.75rem;color:var(--ink-muted);">${escapeHtml(d.clientCompany || d.clientName)} · <span class="mono" style="color:var(--emerald-bright);">${escapeHtml(formatCurrency(d.amount, d.currency))}</span></span>
+            </div>
+            <div style="display:flex;gap:0.35rem;align-items:center;flex-wrap:wrap;">
+              <select class="stage-select" data-deal-stage="${escapeHtml(d.id)}" aria-label="Deal stage">
+                <option value="draft" ${d.stage === 'draft' ? 'selected' : ''}>Draft</option>
+                <option value="sent" ${d.stage === 'sent' ? 'selected' : ''}>Sent</option>
+                <option value="approved" ${d.stage === 'approved' ? 'selected' : ''}>Approved</option>
+                <option value="paid" ${d.stage === 'paid' ? 'selected' : ''}>Paid</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" data-load-deal="${escapeHtml(d.id)}">Load</button>
+              <button type="button" class="btn btn-amber btn-sm" data-remind-deal="${escapeHtml(d.id)}">Remind</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-delete-deal="${escapeHtml(d.id)}" aria-label="Delete deal">✕</button>
+            </div>
+          </div>`,
+        )
+        .join('');
+    };
+
     const renderPreview = () => {
       const totals = calculateTotals(state);
       const validUntil = computeValidUntil(state.issueDate, state.validDays);
+      const bookingUrl = sanitizeHttpUrl(state.bookingUrl);
       const accent = state.isPro && /^#[0-9a-fA-F]{6}$/.test(state.brandAccentColor)
         ? state.brandAccentColor
         : '#0D6B63';
@@ -590,6 +822,7 @@ const pricingHref = withBase('/pricing/');
       if (summaryItemsEl) summaryItemsEl.textContent = String(totals.includedCount);
       if (summaryHoursEl) summaryHoursEl.textContent = `${totals.totalHours}h`;
       if (summaryTotalEl) summaryTotalEl.textContent = formatCurrency(totals.grandTotal, state.currency);
+      syncInvoiceControls();
 
       previewDoc.style.setProperty('--doc-accent', accent);
       previewDoc.classList.toggle('is-pro', state.isPro);
@@ -647,7 +880,7 @@ const pricingHref = withBase('/pricing/');
           : '';
 
       previewContent.innerHTML = `
-        <div class="print-draft-ribbon">DRAFT PREVIEW — Unlock clean unbranded client PDF &amp; Agency Vault at scopeforge.app ($19 once)</div>
+        <div class="print-draft-ribbon">DRAFT PREVIEW — Unlock clean unbranded client PDF &amp; Agency Vault at scopeforge.app ($24 once)</div>
         <div class="doc-header">
           ${logoHtml}
           <div class="doc-eyebrow">Scope of Work &amp; Investment Proposal</div>
@@ -657,6 +890,7 @@ const pricingHref = withBase('/pricing/');
             <div class="text-right mono"><strong>Issued:</strong> ${escapeHtml(state.issueDate || 'TBD')}</div>
             <div><strong>Prepared for:</strong> ${escapeHtml(state.clientName || 'Client Name')}${state.clientCompany ? ` — ${escapeHtml(state.clientCompany)}` : ''}</div>
             <div class="text-right mono"><strong>Valid Until:</strong> ${escapeHtml(validUntil || 'TBD')}</div>
+            ${bookingUrl ? `<div style="grid-column: 1 / -1;"><strong>Schedule Kickoff Call:</strong> <a href="${escapeHtml(bookingUrl)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">${escapeHtml(bookingUrl)}</a></div>` : ''}
           </div>
         </div>
 
@@ -761,6 +995,8 @@ const pricingHref = withBase('/pricing/');
       renderDeliverablesEditor();
       renderMilestonesEditor();
       renderExclusionsEditor();
+      renderIntakeEditor();
+      renderPipeline();
       renderPreview();
       persistDraft();
     };
@@ -825,6 +1061,32 @@ const pricingHref = withBase('/pricing/');
           state.outOfScope[idx] = target.value;
           renderPreview();
           persistDraft();
+          return;
+        }
+
+        if (target.dataset.intakeIdx !== undefined) {
+          const idx = Number(target.dataset.intakeIdx);
+          if (!Array.isArray(state.intakeQuestions)) state.intakeQuestions = [];
+          state.intakeQuestions[idx] = target.value;
+          persistDraft();
+        }
+      }
+    });
+
+    invoiceScopeSelect?.addEventListener('change', syncInvoiceControls);
+
+    root.addEventListener('change', (event) => {
+      const target = event.target as HTMLElement;
+      if (target instanceof HTMLSelectElement && target.dataset.dealStage) {
+        const dealId = target.dataset.dealStage;
+        const deals = getDeals();
+        const found = deals.find((d) => d.id === dealId);
+        if (found) {
+          found.stage = target.value as DealStage;
+          found.updatedAt = new Date().toISOString();
+          saveDeals(deals);
+          renderPipeline();
+          showToast(`Deal moved to ${found.stage}.`);
         }
       }
     });
@@ -922,6 +1184,43 @@ const pricingHref = withBase('/pricing/');
         return;
       }
 
+      if (target.dataset.intakeRemove !== undefined) {
+        if (!Array.isArray(state.intakeQuestions)) state.intakeQuestions = [];
+        state.intakeQuestions.splice(Number(target.dataset.intakeRemove), 1);
+        renderIntakeEditor();
+        persistDraft();
+        return;
+      }
+
+      if (target.dataset.loadDeal) {
+        const found = getDeals().find((d) => d.id === target.dataset.loadDeal);
+        if (found?.state) {
+          state = { ...buildDefaultState(), ...found.state, isPro: getStoredProState().active };
+          fullSync();
+          showToast(`Loaded "${found.projectTitle}"`);
+        }
+        return;
+      }
+
+      if (target.dataset.remindDeal) {
+        if (!state.isPro) {
+          openProModal();
+          return;
+        }
+        const found = getDeals().find((d) => d.id === target.dataset.remindDeal);
+        if (found) {
+          window.location.href = buildReminderMailtoUrl(found, found.state?.paymentDetails || state.paymentDetails);
+        }
+        return;
+      }
+
+      if (target.dataset.deleteDeal) {
+        const next = getDeals().filter((d) => d.id !== target.dataset.deleteDeal);
+        saveDeals(next);
+        renderPipeline();
+        return;
+      }
+
       if (target.dataset.loadPreset) {
         const found = getSavedPresets().find((p) => p.id === target.dataset.loadPreset);
         if (found) {
@@ -996,15 +1295,120 @@ const pricingHref = withBase('/pricing/');
           openProModal();
           return;
         }
-        const html = generateWordHtml(state);
-        const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${(state.projectTitle || 'scope-of-work').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.doc`;
-        a.click();
-        URL.revokeObjectURL(url);
+        const slugName = (state.projectTitle || 'scope-of-work').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        downloadBlobFile(generateWordHtml(state), 'application/msword', `${slugName}.doc`);
         showToast('Word (.doc) downloaded.');
+      } else if (action === 'add-intake-question') {
+        if (!Array.isArray(state.intakeQuestions)) state.intakeQuestions = [];
+        state.intakeQuestions.push('Any additional technical constraints or asset links we should review?');
+        renderIntakeEditor();
+        persistDraft();
+      } else if (action === 'copy-intake') {
+        const qs = (state.intakeQuestions || []).filter(Boolean);
+        const bookingLine = sanitizeHttpUrl(state.bookingUrl);
+        const text = [
+          `Client Intake Brief — ${state.projectTitle || 'Project'}`,
+          ...(bookingLine ? [`Book kickoff call: ${bookingLine}`] : []),
+          '',
+          ...qs.map((q, i) => `${i + 1}. ${q}`),
+        ].join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Intake questions copied!');
+        } catch {
+          showToast('Clipboard blocked—use PDF/Word instead.');
+        }
+      } else if (action === 'print-intake' || action === 'export-intake-doc') {
+        if (!state.isPro) {
+          openProModal();
+          return;
+        }
+        const html = generateIntakeBriefHtml(state, state.intakeQuestions);
+        if (action === 'print-intake') {
+          openPrintableHtml(html);
+        } else {
+          const slugName = (state.projectTitle || 'client').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          downloadBlobFile(html, 'application/msword', `${slugName}-intake-brief.doc`);
+          showToast('Intake Brief (.doc) downloaded.');
+        }
+      } else if (action === 'print-invoice' || action === 'export-invoice-doc') {
+        if (!state.isPro) {
+          openProModal();
+          return;
+        }
+        const sel = getInvoiceSelection();
+        const html = generateInvoiceHtml(state, {
+          invoiceNumber: state.invoiceNumber,
+          dueDays: Number(invoiceDueDaysInput?.value) || 14,
+          paymentDetails: state.paymentDetails,
+          milestoneLabel: sel.milestoneLabel,
+          milestoneAmount: sel.milestoneAmount,
+        });
+        if (action === 'print-invoice') {
+          openPrintableHtml(html);
+        } else {
+          const invSlug = (state.invoiceNumber || 'invoice').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          downloadBlobFile(html, 'application/msword', `${invSlug}.doc`);
+          showToast('Invoice (.doc) downloaded.');
+        }
+      } else if (action === 'send-invoice-reminder') {
+        if (!state.isPro) {
+          openProModal();
+          return;
+        }
+        const sel = getInvoiceSelection();
+        window.location.href = buildReminderMailtoUrl(
+          {
+            clientEmail: state.clientEmail || '',
+            clientName: state.clientName || 'there',
+            projectTitle: state.projectTitle || 'Project',
+            invoiceNumber: state.invoiceNumber || 'INV-2026-001',
+            amount: sel.amount,
+            currency: state.currency,
+          },
+          state.paymentDetails,
+        );
+      } else if (action === 'save-deal') {
+        const deals = getDeals();
+        if (!state.isPro && deals.length >= 1) {
+          showToast('Free tier includes 1 tracked deal. Unlock Pro for unlimited pipeline.');
+          openProModal();
+          return;
+        }
+        const totals = calculateTotals(state);
+        const rec: DealRecord = {
+          id: `deal-${Date.now()}`,
+          projectTitle: state.projectTitle || niche.shortName,
+          clientName: state.clientName || 'Client',
+          clientCompany: state.clientCompany || '',
+          clientEmail: state.clientEmail || '',
+          currency: state.currency,
+          amount: totals.grandTotal,
+          stage: 'draft',
+          invoiceNumber: state.invoiceNumber || 'INV-2026-001',
+          updatedAt: new Date().toISOString(),
+          state: structuredClone(state),
+        };
+        deals.unshift(rec);
+        saveDeals(deals);
+        renderPipeline();
+        showToast('Quote added to local pipeline.');
+      } else if (action === 'export-deals-csv') {
+        if (!state.isPro) {
+          openProModal();
+          return;
+        }
+        const deals = getDeals();
+        if (!deals.length) {
+          showToast('Add at least one deal to export CSV.');
+          return;
+        }
+        downloadBlobFile(
+          generateDealsCsv(deals),
+          'text/csv;charset=utf-8',
+          `scopeforge-pipeline-${new Date().toISOString().slice(0, 10)}.csv`,
+        );
+        showToast('Accountant CSV downloaded.');
       } else if (action === 'toggle-presets') {
         const open = presetsDrawer.style.display === 'none';
         presetsDrawer.style.display = open ? 'block' : 'none';
@@ -1031,13 +1435,7 @@ const pricingHref = withBase('/pricing/');
           openProModal();
           return;
         }
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${state.nicheSlug}-proposal.json`;
-        a.click();
-        URL.revokeObjectURL(url);
+        downloadBlobFile(JSON.stringify(state, null, 2), 'application/json', `${state.nicheSlug}-proposal.json`);
       } else if (action === 'toggle-ai-drawer') {
         if (!state.isPro) {
           openProModal();

@@ -1,5 +1,7 @@
 import type { CurrencyCode, DeliverableItem, MilestoneItem } from '../data/types.ts';
 
+export type DealStage = 'draft' | 'sent' | 'approved' | 'paid';
+
 export interface ProposalState {
   nicheSlug: string;
   projectTitle: string;
@@ -7,6 +9,11 @@ export interface ProposalState {
   providerEmail: string;
   clientName: string;
   clientCompany: string;
+  clientEmail?: string;
+  bookingUrl?: string;
+  paymentDetails?: string;
+  invoiceNumber?: string;
+  intakeQuestions?: string[];
   issueDate: string;
   validDays: number;
   currency: CurrencyCode;
@@ -21,6 +28,20 @@ export interface ProposalState {
   brandAccentColor: string;
   brandLogoDataUrl: string;
   isPro: boolean;
+}
+
+export interface DealRecord {
+  id: string;
+  projectTitle: string;
+  clientName: string;
+  clientCompany: string;
+  clientEmail: string;
+  currency: CurrencyCode;
+  amount: number;
+  stage: DealStage;
+  invoiceNumber: string;
+  updatedAt: string;
+  state: ProposalState;
 }
 
 export interface MilestoneAmount {
@@ -127,6 +148,24 @@ export function escapeHtml(raw: string): string {
     .replaceAll("'", '&#39;');
 }
 
+export function sanitizeHttpUrl(raw?: string): string {
+  const trimmed = String(raw ?? '').trim();
+  if (!/^https?:\/\/\S+$/i.test(trimmed)) return '';
+  return trimmed;
+}
+
+export function getDefaultIntakeQuestions(projectTitle: string): string[] {
+  const label = projectTitle.trim() || 'this project';
+  return [
+    `What primary business outcome or measurable KPI makes ${label} a win 90 days after launch?`,
+    'What is your target launch window, and are there any fixed external deadlines or campaign dates?',
+    'Who is the single primary decision-maker responsible for consolidated milestone approvals?',
+    'Which brand guidelines, technical logins, analytics accounts, or existing assets are ready at kickoff?',
+    'Are there any specific features, integrations, or legacy items explicitly excluded from Phase 1?',
+    'Who handles Accounts Payable / invoice settlement, and which payment method (ACH, card, wire) do you prefer?',
+  ];
+}
+
 export function computeValidUntil(issueDate: string, validDays: number): string {
   const base = issueDate ? new Date(`${issueDate}T00:00:00Z`) : new Date();
   if (Number.isNaN(base.getTime())) return '';
@@ -138,6 +177,7 @@ export function generateMarkdown(state: ProposalState): string {
   const totals = calculateTotals(state);
   const included = state.deliverables.filter((item) => item.included);
   const validUntil = computeValidUntil(state.issueDate, state.validDays);
+  const bookingUrl = sanitizeHttpUrl(state.bookingUrl);
 
   const lines: string[] = [
     `# Scope of Work: ${state.projectTitle || 'Client Project'}`,
@@ -146,6 +186,7 @@ export function generateMarkdown(state: ProposalState): string {
     `- **Prepared for:** ${state.clientName || 'Client Name'}${state.clientCompany ? ` — ${state.clientCompany}` : ''}`,
     `- **Issue Date:** ${state.issueDate || 'TBD'}`,
     `- **Valid Until:** ${validUntil || 'TBD'}`,
+    ...(bookingUrl ? [`- **Schedule Kickoff Call:** ${bookingUrl}`] : []),
     '',
     '## 1. Included Deliverables & Estimate',
     '',
@@ -218,6 +259,7 @@ export function generateWordHtml(state: ProposalState): string {
   const accent = state.isPro && /^#[0-9a-fA-F]{6}$/.test(state.brandAccentColor)
     ? state.brandAccentColor
     : '#0F766E';
+  const bookingUrl = sanitizeHttpUrl(state.bookingUrl);
 
   const deliverableRows = included
     .map((item) => {
@@ -279,6 +321,7 @@ export function generateWordHtml(state: ProposalState): string {
         <td><strong>Prepared for:</strong> ${escapeHtml(state.clientName || 'Client Name')}${state.clientCompany ? ` — ${escapeHtml(state.clientCompany)}` : ''}</td>
         <td style="text-align:right;"><strong>Valid Until:</strong> ${escapeHtml(validUntil || 'TBD')}</td>
       </tr>
+      ${bookingUrl ? `<tr><td colspan="2"><strong>Schedule Kickoff Call:</strong> <a href="${escapeHtml(bookingUrl)}">${escapeHtml(bookingUrl)}</a></td></tr>` : ''}
     </table>
   </div>
 
@@ -347,4 +390,229 @@ export function generateWordHtml(state: ProposalState): string {
   ${footerBlock}
 </body>
 </html>`;
+}
+
+export interface InvoiceOptions {
+  invoiceNumber?: string;
+  dueDays?: number;
+  paymentDetails?: string;
+  milestoneLabel?: string;
+  milestoneAmount?: number;
+}
+
+/** Generate a white-label print/Word-ready Client Invoice derived from a Scope of Work. */
+export function generateInvoiceHtml(state: ProposalState, options: InvoiceOptions = {}): string {
+  const totals = calculateTotals(state);
+  const included = state.deliverables.filter((item) => item.included);
+  const issueDate = state.issueDate || new Date().toISOString().slice(0, 10);
+  const dueDate = computeValidUntil(issueDate, Math.max(1, Number(options.dueDays) || 14));
+  const invoiceNumber = (options.invoiceNumber || state.invoiceNumber || 'INV-2026-001').trim();
+  const paymentDetails = (
+    options.paymentDetails ??
+    state.paymentDetails ??
+    state.paymentTerms ??
+    'Payable via ACH, Wire, or card link within terms.'
+  ).trim();
+  const accent =
+    state.isPro && /^#[0-9a-fA-F]{6}$/.test(state.brandAccentColor) ? state.brandAccentColor : '#0F766E';
+  const isMilestone = Boolean(options.milestoneLabel) && Number.isFinite(options.milestoneAmount);
+  const amountDue = isMilestone ? roundMoney(Math.max(0, Number(options.milestoneAmount))) : totals.grandTotal;
+
+  const lineItemsHtml = isMilestone
+    ? `<tr>
+        <td style="padding:10px 8px;border-bottom:1px solid #E5E2DC;">
+          <strong>${escapeHtml(options.milestoneLabel || 'Milestone Payment')} — ${escapeHtml(state.projectTitle || 'Client Project')}</strong>
+          <div style="color:#526071;font-size:12px;margin-top:3px;">Progress milestone billing per agreed Scope of Work (Total Contract: ${escapeHtml(formatCurrency(totals.grandTotal, state.currency))})</div>
+        </td>
+        <td style="padding:10px 8px;border-bottom:1px solid #E5E2DC;text-align:right;">1</td>
+        <td style="padding:10px 8px;border-bottom:1px solid #E5E2DC;text-align:right;font-weight:600;">${escapeHtml(formatCurrency(amountDue, state.currency))}</td>
+      </tr>`
+    : included
+        .map((item) => {
+          const lineTotal = roundMoney(Math.max(0, item.hours) * Math.max(0, item.rate));
+          return `<tr>
+            <td style="padding:10px 8px;border-bottom:1px solid #E5E2DC;">
+              <strong>${escapeHtml(item.title)}</strong>
+              ${item.description ? `<div style="color:#526071;font-size:12px;margin-top:3px;">${escapeHtml(item.description)}</div>` : ''}
+            </td>
+            <td style="padding:10px 8px;border-bottom:1px solid #E5E2DC;text-align:right;">${item.hours}h @ ${escapeHtml(formatCurrency(item.rate, state.currency))}</td>
+            <td style="padding:10px 8px;border-bottom:1px solid #E5E2DC;text-align:right;font-weight:600;">${escapeHtml(formatCurrency(lineTotal, state.currency))}</td>
+          </tr>`;
+        })
+        .join('');
+
+  const logoBlock =
+    state.isPro && state.brandLogoDataUrl.startsWith('data:image/')
+      ? `<img src="${state.brandLogoDataUrl}" alt="Studio Logo" style="max-height:44px;max-width:180px;margin-bottom:12px;display:block;" />`
+      : '';
+
+  const footerBlock = state.isPro
+    ? ''
+    : `<p style="margin-top:28px;font-size:11px;color:#64748B;text-align:center;">Generated with ScopeForge — scopeforge.app</p>`;
+
+  return `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Invoice ${escapeHtml(invoiceNumber)} — ${escapeHtml(state.projectTitle || 'Client Project')}</title>
+</head>
+<body style="font-family:Segoe UI, Arial, sans-serif;color:#14181F;line-height:1.5;max-width:780px;margin:0 auto;padding:32px;">
+  <div style="border-bottom:3px solid ${accent};padding-bottom:16px;margin-bottom:24px;">
+    ${logoBlock}
+    <div style="font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:${accent};font-weight:700;">Commercial Invoice</div>
+    <h1 style="margin:6px 0 8px 0;font-size:24px;">Invoice #${escapeHtml(invoiceNumber)}</h1>
+    <table style="width:100%;font-size:13px;color:#526071;">
+      <tr>
+        <td><strong>From:</strong> ${escapeHtml(state.providerName || 'Your Studio')}${state.providerEmail ? ` (${escapeHtml(state.providerEmail)})` : ''}</td>
+        <td style="text-align:right;"><strong>Issue Date:</strong> ${escapeHtml(issueDate)}</td>
+      </tr>
+      <tr>
+        <td><strong>Bill To:</strong> ${escapeHtml(state.clientName || 'Client Name')}${state.clientCompany ? ` — ${escapeHtml(state.clientCompany)}` : ''}${state.clientEmail ? ` (${escapeHtml(state.clientEmail)})` : ''}</td>
+        <td style="text-align:right;"><strong>Due Date:</strong> ${escapeHtml(dueDate || 'Upon Receipt')}</td>
+      </tr>
+      <tr>
+        <td colspan="2"><strong>Project Reference:</strong> ${escapeHtml(state.projectTitle || 'Client Project')}</td>
+      </tr>
+    </table>
+  </div>
+
+  <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px;">
+    <thead>
+      <tr style="background:#F3F1EC;">
+        <th style="text-align:left;padding:8px;">Description</th>
+        <th style="text-align:right;padding:8px;">Qty / Rate</th>
+        <th style="text-align:right;padding:8px;">Amount</th>
+      </tr>
+    </thead>
+    <tbody>${lineItemsHtml}</tbody>
+  </table>
+
+  <table style="width:320px;margin-left:auto;font-size:13px;border-collapse:collapse;margin-bottom:24px;">
+    ${
+      !isMilestone
+        ? `<tr><td style="padding:4px 0;">Subtotal</td><td style="text-align:right;">${escapeHtml(formatCurrency(totals.subtotal, state.currency))}</td></tr>
+           ${totals.rushFeeAmount > 0 ? `<tr><td style="padding:4px 0;">Rush Fee (${state.rushFeePercent}%)</td><td style="text-align:right;">${escapeHtml(formatCurrency(totals.rushFeeAmount, state.currency))}</td></tr>` : ''}
+           ${totals.taxAmount > 0 ? `<tr><td style="padding:4px 0;">Tax / VAT (${state.taxPercent}%)</td><td style="text-align:right;">${escapeHtml(formatCurrency(totals.taxAmount, state.currency))}</td></tr>` : ''}`
+        : ''
+    }
+    <tr style="border-top:2px solid ${accent};font-size:16px;font-weight:700;">
+      <td style="padding:8px 0;">Amount Due</td>
+      <td style="text-align:right;padding:8px 0;color:${accent};">${escapeHtml(formatCurrency(amountDue, state.currency))}</td>
+    </tr>
+  </table>
+
+  <div style="background:#F8FAFC;border-left:3px solid ${accent};padding:12px 14px;border-radius:0 8px 8px 0;margin-bottom:20px;">
+    <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:${accent};margin-bottom:4px;">Payment Instructions</div>
+    <p style="font-size:13px;margin:0;color:#334155;">${escapeHtml(paymentDetails)}</p>
+  </div>
+  ${footerBlock}
+</body>
+</html>`;
+}
+
+/** Generate a print/Word-ready Client Intake Questionnaire & Kickoff Brief. */
+export function generateIntakeBriefHtml(state: ProposalState, questions?: string[]): string {
+  const list = (questions && questions.length ? questions : state.intakeQuestions || getDefaultIntakeQuestions(state.projectTitle))
+    .map((q) => q.trim())
+    .filter(Boolean);
+  const bookingUrl = sanitizeHttpUrl(state.bookingUrl);
+  const accent =
+    state.isPro && /^#[0-9a-fA-F]{6}$/.test(state.brandAccentColor) ? state.brandAccentColor : '#0F766E';
+
+  const logoBlock =
+    state.isPro && state.brandLogoDataUrl.startsWith('data:image/')
+      ? `<img src="${state.brandLogoDataUrl}" alt="Studio Logo" style="max-height:44px;max-width:180px;margin-bottom:12px;display:block;" />`
+      : '';
+
+  const questionsHtml = list
+    .map(
+      (q, i) => `
+      <div style="margin-bottom:16px;padding:12px 14px;border:1px solid #E2E8F0;border-radius:8px;">
+        <div style="font-size:13px;font-weight:700;color:#0F172A;margin-bottom:8px;">${i + 1}. ${escapeHtml(q)}</div>
+        <div style="border-bottom:1px dashed #CBD5E1;height:22px;margin-bottom:6px;"></div>
+        <div style="border-bottom:1px dashed #CBD5E1;height:22px;"></div>
+      </div>`,
+    )
+    .join('');
+
+  const footerBlock = state.isPro
+    ? ''
+    : `<p style="margin-top:28px;font-size:11px;color:#64748B;text-align:center;">Generated with ScopeForge — scopeforge.app</p>`;
+
+  return `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Client Intake Brief — ${escapeHtml(state.projectTitle || 'Client Project')}</title>
+</head>
+<body style="font-family:Segoe UI, Arial, sans-serif;color:#14181F;line-height:1.5;max-width:780px;margin:0 auto;padding:32px;">
+  <div style="border-bottom:3px solid ${accent};padding-bottom:16px;margin-bottom:24px;">
+    ${logoBlock}
+    <div style="font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:${accent};font-weight:700;">Client Onboarding &amp; Discovery</div>
+    <h1 style="margin:6px 0 8px 0;font-size:24px;">Intake Questionnaire: ${escapeHtml(state.projectTitle || 'Client Project')}</h1>
+    <table style="width:100%;font-size:13px;color:#526071;">
+      <tr>
+        <td><strong>Studio:</strong> ${escapeHtml(state.providerName || 'Your Studio')}${state.providerEmail ? ` (${escapeHtml(state.providerEmail)})` : ''}</td>
+        <td style="text-align:right;"><strong>Date:</strong> ${escapeHtml(state.issueDate || 'TBD')}</td>
+      </tr>
+      <tr>
+        <td><strong>Client:</strong> ${escapeHtml(state.clientName || 'Client Name')}${state.clientCompany ? ` — ${escapeHtml(state.clientCompany)}` : ''}</td>
+        <td style="text-align:right;">${bookingUrl ? `<strong>Kickoff Call:</strong> <a href="${escapeHtml(bookingUrl)}">${escapeHtml(bookingUrl)}</a>` : ''}</td>
+      </tr>
+    </table>
+  </div>
+
+  <p style="font-size:13px;color:#475569;margin-bottom:18px;">
+    Please complete these kickoff questions before our first sprint starts so deliverables, timelines, and access permissions are locked cleanly.
+  </p>
+
+  ${questionsHtml}
+  ${footerBlock}
+</body>
+</html>`;
+}
+
+function escapeCsvCell(raw: string | number): string {
+  const str = String(raw ?? '');
+  if (/[",\n\r]/.test(str)) {
+    return `"${str.replaceAll('"', '""')}"`;
+  }
+  return str;
+}
+
+/** Export local deal pipeline records to an accountant-ready CSV string. */
+export function generateDealsCsv(deals: DealRecord[]): string {
+  const header = ['Invoice #', 'Project', 'Client', 'Company', 'Email', 'Stage', 'Currency', 'Amount', 'Updated'];
+  const rows = deals.map((d) =>
+    [
+      d.invoiceNumber,
+      d.projectTitle,
+      d.clientName,
+      d.clientCompany,
+      d.clientEmail,
+      d.stage,
+      d.currency,
+      roundMoney(d.amount).toFixed(2),
+      d.updatedAt.slice(0, 10),
+    ]
+      .map(escapeCsvCell)
+      .join(','),
+  );
+  return [header.join(','), ...rows].join('\n');
+}
+
+/** Build a 1-click mailto: payment reminder link for an open invoice or deal. */
+export function buildReminderMailtoUrl(
+  deal: Pick<DealRecord, 'clientEmail' | 'clientName' | 'projectTitle' | 'invoiceNumber' | 'amount' | 'currency'>,
+  paymentDetails?: string,
+): string {
+  const recipient = encodeURIComponent((deal.clientEmail || '').trim());
+  const inv = deal.invoiceNumber || 'INV-2026-001';
+  const formatted = formatCurrency(deal.amount, deal.currency);
+  const subject = encodeURIComponent(`Friendly reminder: Invoice ${inv} (${deal.projectTitle})`);
+  const detailsLine = paymentDetails?.trim() ? `\n\nPayment details: ${paymentDetails.trim()}` : '';
+  const body = encodeURIComponent(
+    `Hi ${deal.clientName || 'there'},\n\nQuick friendly bump on Invoice ${inv} (${formatted}) for "${deal.projectTitle}". Please let me know once payment is scheduled so we stay right on timeline.${detailsLine}\n\nThanks so much!`,
+  );
+  return `mailto:${recipient}?subject=${subject}&body=${body}`;
 }

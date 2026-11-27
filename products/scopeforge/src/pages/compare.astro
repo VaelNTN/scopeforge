@@ -9,10 +9,10 @@ const faqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'Why is ScopeForge $19 one-time while HoneyBook, Bonsai, and PandaDoc charge $29–$39/month?',
+      name: 'Why is ScopeForge $24 one-time while HoneyBook, Bonsai, and PandaDoc charge $29–$39/month?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'ScopeForge runs local-first inside your browser with static edge delivery, avoiding bloated CRM database overhead. You pay $19 once for white-label exports instead of $350–$470 every year.',
+        text: 'ScopeForge runs local-first inside your browser with static edge delivery, avoiding bloated CRM database overhead. You pay $24 once—less than a single month of Bonsai—for white-label proposals, intake briefs, 1-click invoicing, and a local deal pipeline instead of $350–$470 every year.',
       },
     },
     {
@@ -20,7 +20,7 @@ const faqSchema = {
       name: 'When should I pick HoneyBook or Bonsai instead of ScopeForge?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'If you want an all-in-one CRM with client messaging portals, automated invoice reminders, and tax bookkeeping, a monthly suite makes sense. If you already invoice via Stripe, Wise, or QuickBooks and just need airtight Scopes of Work fast, ScopeForge saves hundreds per year.',
+        text: 'Only if you manage a large multi-rep sales team needing shared cloud permissions, automated bank-connected tax bookkeeping, or hosted client messaging portals. For solo consultants and lean agencies, ScopeForge covers proposals, intake briefs, 1-click invoices, CSV accounting exports, and deal tracking for $24 once.',
       },
     },
   ],
@@ -29,7 +29,7 @@ const faqSchema = {
 
 <BaseLayout
   title="ScopeForge vs HoneyBook, Bonsai & PandaDoc — SOW Builder Comparison"
-  description={`Compare ScopeForge ($19 once) against HoneyBook ($468/yr), Bonsai ($348/yr), and PandaDoc ($420/yr). Zero signup, ${NICHES.length} niche SOW templates, local-first privacy.`}
+  description={`Compare ScopeForge ($24 once) against HoneyBook ($468/yr), Bonsai ($348/yr), and PandaDoc ($420/yr). Zero signup, ${NICHES.length} niche SOW templates, intake briefs, 1-click invoicing, and local deal pipeline.`}
   canonicalPath="/compare/"
   jsonLd={[faqSchema]}
 >
@@ -40,13 +40,13 @@ const faqSchema = {
         ScopeForge vs. <span class="hero-gradient-text">$39/month</span> Proposal Subscriptions
       </h1>
       <p class="hero-lead" style="margin-bottom: 0;">
-        Most freelancers only need one thing before kickoff: a clean, protected Scope of Work and quote. Here is how ScopeForge compares to bloated monthly suites.
+        Pay $24 once—still less than one month of Bonsai ($29/mo)—and get Scopes of Work, Client Intake Briefs, 1-Click Invoices, and a Deal Pipeline locally.
       </p>
 
       <div class="benchmark-strip">
         <div class="benchmark-item">
           <div class="benchmark-label">3-Yr Cost: ScopeForge Pro</div>
-          <div class="benchmark-value" style="color: var(--emerald-bright);">$19 total</div>
+          <div class="benchmark-value" style="color: var(--emerald-bright);">$24 total</div>
         </div>
         <div class="benchmark-item">
           <div class="benchmark-label">3-Yr Cost: Bonsai</div>
@@ -86,7 +86,7 @@ const faqSchema = {
           </tr>
           <tr>
             <td><strong>Paid Plan</strong></td>
-            <td class="col-sf mono">$19 one-time</td>
+            <td class="col-sf mono">$24 one-time</td>
             <td class="mono">$39/month</td>
             <td class="mono">$29/month</td>
             <td class="mono">$35/month</td>
@@ -107,10 +107,31 @@ const faqSchema = {
           </tr>
           <tr>
             <td><strong>White-Label PDF &amp; Word (.doc)</strong></td>
-            <td class="col-sf">Included in Pro ($19 once)</td>
+            <td class="col-sf">Included in Pro ($24 once)</td>
             <td>PDF only</td>
             <td>PDF only</td>
             <td>Paid tier</td>
+          </tr>
+          <tr>
+            <td><strong>Client Intake Brief + Booking Link</strong></td>
+            <td class="col-sf">Included in Pro ($24 once)</td>
+            <td>$39/mo tier</td>
+            <td>$29/mo tier</td>
+            <td>Forms add-on</td>
+          </tr>
+          <tr>
+            <td><strong>1-Click SOW → Invoice + Accountant CSV</strong></td>
+            <td class="col-sf">Included in Pro ($24 once)</td>
+            <td>$39/mo tier</td>
+            <td>$29/mo tier</td>
+            <td>No bookkeeping CSV</td>
+          </tr>
+          <tr>
+            <td><strong>Local Deal Pipeline (Draft → Paid)</strong></td>
+            <td class="col-sf">Included (Zero-Server)</td>
+            <td>Cloud CRM</td>
+            <td>Cloud CRM</td>
+            <td>Deal rooms add-on</td>
           </tr>
           <tr>
             <td><strong>Data Privacy</strong></td>
@@ -127,24 +148,24 @@ const faqSchema = {
       <div class="glass-card">
         <h2 style="font-size: 1.15rem; margin-bottom: 0.65rem; color: var(--emerald-bright);">Choose ScopeForge if you…</h2>
         <ul style="padding-left: 1.2rem; color: var(--ink-muted); margin: 0; display: grid; gap: 0.5rem;">
-          <li>Already send invoices via Stripe, Wise, QuickBooks, or Xero.</li>
-          <li>Want pre-built deliverable breakdowns, hours, and scope-creep clauses for your exact niche.</li>
-          <li>Refuse to pay $350–$470/year for features you never open.</li>
+          <li>Want Proposals, Client Intake Briefs, 1-Click Invoices, and a Deal Pipeline for $24 once instead of $348–$468/yr.</li>
+          <li>Want pre-built deliverable breakdowns, hours, and scope-creep clauses for your exact niche + an Offline Desktop App.</li>
+          <li>Already send payment links via Stripe, Wise, ACH, or bank wire and export clean CSVs for your accountant.</li>
         </ul>
       </div>
       <div class="glass-card">
-        <h2 style="font-size: 1.15rem; margin-bottom: 0.65rem;">Choose a full CRM suite if you…</h2>
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.65rem;">Choose an enterprise cloud CRM if you…</h2>
         <ul style="padding-left: 1.2rem; color: var(--ink-muted); margin: 0; display: grid; gap: 0.5rem;">
-          <li>Need multi-step client intake questionnaires and built-in calendar scheduling inside one portal.</li>
-          <li>Want automated recurring invoice dunning and built-in bookkeeping under one subscription.</li>
-          <li>Manage a larger sales team needing shared pipeline stage tracking.</li>
+          <li>Manage a multi-rep sales team needing real-time shared cloud permissions and live team sync across seats.</li>
+          <li>Need bank-connected automated double-entry tax bookkeeping inside a monthly SaaS account.</li>
+          <li>Want a hosted two-way client messaging portal hosted on a vendor cloud.</li>
         </ul>
       </div>
     </div>
 
     <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
       <a href={withBase('/#builder')} class="btn btn-primary">Try the Free Studio Now →</a>
-      <a href={withBase('/pricing/')} class="btn btn-secondary">Unlock Pro ($19 Once)</a>
+      <a href={withBase('/pricing/')} class="btn btn-secondary">Unlock Pro ($24 Once)</a>
     </div>
   </div>
 </BaseLayout>

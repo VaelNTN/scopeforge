@@ -285,7 +285,11 @@ const pricingHref = withBase('/pricing/');
         <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; font-size: 0.9rem; color: var(--ink-muted); display: grid; gap: 0.55rem;">
           <li style="display: flex; gap: 0.55rem; align-items: center;">
             <span style="color: var(--emerald-bright); font-weight: 800;">✓</span>
-            <span><strong style="color: #ffffff;">Unbranded PDF &amp; Word (.doc) exports</strong> with signature lines</span>
+            <span><strong style="color: #ffffff;">Unbranded PDF &amp; Word (.doc) exports</strong> (removes Draft stamp)</span>
+          </li>
+          <li style="display: flex; gap: 0.55rem; align-items: center;">
+            <span style="color: var(--emerald-bright); font-weight: 800;">✓</span>
+            <span><strong style="color: #ffffff;">Agency Protection Vault</strong> (Change Orders, MSA Clauses &amp; Scripts)</span>
           </li>
           <li style="display: flex; gap: 0.55rem; align-items: center;">
             <span style="color: var(--emerald-bright); font-weight: 800;">✓</span>
@@ -638,6 +642,7 @@ const pricingHref = withBase('/pricing/');
           : '';
 
       previewContent.innerHTML = `
+        <div class="print-draft-ribbon">DRAFT PREVIEW — Unlock clean unbranded client PDF &amp; Agency Vault at scopeforge.app ($19 once)</div>
         <div class="doc-header">
           ${logoHtml}
           <div class="doc-eyebrow">Scope of Work &amp; Investment Proposal</div>

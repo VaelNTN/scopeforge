@@ -1261,7 +1261,12 @@ p {
   color: #64748b;
 }
 
-.proposal-doc.is-pro .doc-watermark {
+.proposal-doc.is-pro .doc-watermark,
+.proposal-doc.is-pro .print-draft-ribbon {
+  display: none !important;
+}
+
+.print-draft-ribbon {
   display: none;
 }
 
@@ -1633,5 +1638,20 @@ p {
   .doc-signatures,
   .doc-protection-box {
     break-inside: avoid;
+  }
+
+  .print-draft-ribbon {
+    display: block !important;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #991b1b;
+    border: 1px dashed #ef4444;
+    background: #fef2f2;
+    padding: 6px 10px;
+    margin-bottom: 12px;
+    border-radius: 4px;
   }
 }

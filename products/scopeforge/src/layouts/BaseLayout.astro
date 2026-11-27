@@ -46,6 +46,14 @@ const ogImageUrl = `${siteOrigin}${withBase('/og-default.svg')}`;
     {jsonLd.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
+
+    {import.meta.env.PROD && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: '4f0e71f0b7224c89a1106d721530f1f3' })}
+      ></script>
+    )}
   </head>
   <body>
     <header class="site-header">
@@ -62,7 +70,8 @@ const ogImageUrl = `${siteOrigin}${withBase('/og-default.svg')}`;
 
         <nav class="nav-links" aria-label="Main navigation">
           <a href={withBase('/#templates')}>Templates</a>
-          <a href={withBase('/#builder')} class="nav-hide-mobile">Studio</a>
+          <a href={withBase('/scope-creep-calculator/')} class="nav-hide-mobile">Calculator</a>
+          <a href={withBase('/vault/')} class="nav-hide-mobile">Vault</a>
           <a href={withBase('/compare/')} class="nav-hide-mobile">Compare</a>
           <a href={withBase('/pricing/')}>Pricing</a>
           <button type="button" class="btn btn-sm btn-amber" data-open-pro-modal>
@@ -106,8 +115,10 @@ const ogImageUrl = `${siteOrigin}${withBase('/og-default.svg')}`;
           </ul>
         </div>
         <div>
-          <strong>Product &amp; Legal</strong>
+          <strong>Product &amp; Growth Tools</strong>
           <ul style="list-style: none; padding: 0; margin: 0.65rem 0 0; display: grid; gap: 0.45rem;">
+            <li><a href={withBase('/scope-creep-calculator/')}>Scope-Creep Cost Calculator</a></li>
+            <li><a href={withBase('/vault/')}>Agency Protection Vault</a></li>
             <li><a href={withBase('/pricing/')}>ScopeForge Pro ($19 once)</a></li>
             <li><a href={withBase('/compare/')}>Compare vs. HoneyBook &amp; Bonsai</a></li>
             <li><a href={withBase('/privacy/')}>Privacy &amp; Terms</a></li>

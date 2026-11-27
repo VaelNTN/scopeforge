@@ -1,16 +1,24 @@
 {
   "project": "ScopeForge",
-  "version": "3.0.0",
-  "phase": "LIVE_ON_CUSTOM_DOMAIN",
+  "version": "3.1.0",
+  "phase": "LIVE_GROWTH_ENGINE_ACTIVE",
   "lastUpdated": "2026-11-27",
   "nicheCount": 40,
   "monetizationProvider": "Polar.sh",
   "polarConnected": true,
   "priceUsdOneTime": 19,
+  "analyticsEnabled": true,
+  "cloudflareRumSiteTag": "91c847511eb149c785e081a853a56d0a",
+  "indexNowKey": "8f3c2a9d4e7b1056a2c4f8e1d9b37620",
   "hostingTarget": "GitHub Pages + Cloudflare DNS (scopeforge.app)",
   "customDomain": "https://scopeforge.app",
   "repoUrl": "https://github.com/VaelNTN/scopeforge",
   "liveUrl": "https://scopeforge.app/",
+  "growthAssets": [
+    "/scope-creep-calculator/",
+    "/vault/",
+    "/compare/"
+  ],
   "revenueMonthlyEur": 0,
   "milestones": [
     { "id": "phase-0", "name": "Workspace OS & Containment Setup", "status": "done" },
@@ -18,11 +26,11 @@
     { "id": "phase-2", "name": "ScopeForge MVP (40 Niches + Polar + AI Function)", "status": "done" },
     { "id": "phase-3", "name": "Autonomous Custom Domain Live Deployment (scopeforge.app)", "status": "done" },
     { "id": "phase-4", "name": "Connect Polar.sh Payout Details & Start Selling", "status": "done" },
-    { "id": "phase-5", "name": "Autonomous Weekly pSEO & Conversion Sprints", "status": "queued" }
+    { "id": "phase-5", "name": "Growth Engine (Analytics, IndexNow, Viral Calculator & Vault)", "status": "done" }
   ],
   "nextAutonomousTasks": [
     "Expand niche templates from 40 to 50 using the remaining backlog in research/niche-analysis.md",
-    "Add interactive regional rate benchmark multipliers (US/EU/UK/Remote) to ScopeBuilder",
-    "Submit https://scopeforge.app/sitemap-index.xml to Google Search Console & Bing Webmaster Tools"
+    "Track Cloudflare Web Analytics traffic after initial AlternativeTo / Show HN / Reddit launches",
+    "Deploy optional Cloudflare Pages Function for server-side Claude AI Scope Polisher once Pro sales begin"
   ]
 }

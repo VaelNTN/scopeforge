@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/scope-creep-calculator/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge Scope-Creep Cost Calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Free calculator showing how much annual freelance or agency revenue is lost to unpaid scope creep, extra revisions, and quick favors.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How much revenue does the average freelancer lose to scope creep?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Giving away just 6 unpaid hours per project across 12 projects a year at $100/hr equals $7,200 to $10,800 in lost annual income—nearly three full unpaid work weeks.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How do I stop scope creep without sounding difficult to clients?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Define deliverables, revision round limits, and explicit out-of-scope exclusions inside a written Scope of Work before kickoff, then route extra requests through a polite Change Order.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Scope-Creep Cost Calculator — How Much Free Work Are You Giving Away?"
+  description="Calculate how much revenue you lose every year to unpaid client favors and extra revision rounds—and learn how to plug the leak in 2 minutes."
+  canonicalPath="/scope-creep-calculator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">Free Margin Diagnostic · Zero Signup</span>
+      <h1 style="max-width: 22ch;">
+        How much <span class="hero-gradient-text">free work</span> are you giving away every year?
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        “Can you just tweak this one section?” adds up fast. Plug in your rate and project count to see your hidden annual scope-creep tax.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-creep-calc>
+    <div class="builder-grid" style="background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card);">
+      <!-- Left Inputs -->
+      <div style="padding: 1.75rem; background: #0b0f17; border-right: 1px solid var(--border); display: grid; gap: 1.25rem;">
+        <div class="field">
+          <label for="cc-currency">Currency</label>
+          <select id="cc-currency" data-cc-currency>
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+            <label for="cc-rate" style="margin: 0;">Your Hourly Rate</label>
+            <span class="mono" style="color: var(--emerald-bright); font-weight: 700;" data-cc-rate-label>$100/hr</span>
+          </div>
+          <input id="cc-rate" type="range" min="25" max="350" step="5" value="100" data-cc-rate />
+        </div>
+
+        <div class="field">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+            <label for="cc-projects" style="margin: 0;">Client Projects Per Year</label>
+            <span class="mono" style="color: #ffffff; font-weight: 700;" data-cc-projects-label>12 projects</span>
+          </div>
+          <input id="cc-projects" type="range" min="1" max="60" step="1" value="12" data-cc-projects />
+        </div>
+
+        <div class="field">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+            <label for="cc-extras" style="margin: 0;">Unpaid "Quick Extra" Hours / Project</label>
+            <span class="mono" style="color: var(--gold); font-weight: 700;" data-cc-extras-label>6h</span>
+          </div>
+          <input id="cc-extras" type="range" min="0" max="30" step="1" value="6" data-cc-extras />
+        </div>
+
+        <div class="field">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+            <label for="cc-revisions" style="margin: 0;">Extra Unbilled Revision Hours / Project</label>
+            <span class="mono" style="color: var(--gold); font-weight: 700;" data-cc-revisions-label>3h</span>
+          </div>
+          <input id="cc-revisions" type="range" min="0" max="20" step="1" value="3" data-cc-revisions />
+        </div>
+
+        <div style="font-size: 0.8rem; color: var(--ink-muted); padding-top: 0.25rem;">
+          Assumes an average quoted project size of 30 billed hours. Adjust sliders to match your studio.
+        </div>
+      </div>
+
+      <!-- Right Live Impact Dashboard -->
+      <div style="padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.65rem;">Annual Margin Leakage</span>
+          <div class="mono" style="font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 800; color: #f87171; line-height: 1.05;" data-cc-lost-money>
+            $10,800.00
+          </div>
+          <p style="color: var(--ink-muted); font-size: 0.92rem; margin-top: 0.4rem;">
+            Lost every year to unbilled work and uncapped revisions.
+          </p>
+
+          <div class="guide-grid" style="margin-top: 1.25rem;">
+            <div class="glass-card" style="padding: 1rem;">
+              <div class="benchmark-label">Unpaid Time Given Away</div>
+              <div class="mono" style="font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-top: 0.25rem;" data-cc-lost-hours>108 hrs</div>
+              <div style="font-size: 0.78rem; color: var(--ink-muted);" data-cc-lost-weeks>2.7 full work weeks/yr</div>
+            </div>
+            <div class="glass-card" style="padding: 1rem;">
+              <div class="benchmark-label">Effective Rate Drop</div>
+              <div class="mono" style="font-size: 1.25rem; font-weight: 700; color: var(--gold); margin-top: 0.25rem;" data-cc-effective-rate>$77/hr</div>
+              <div style="font-size: 0.78rem; color: var(--ink-muted);" data-cc-rate-drop>-23% off your quoted rate</div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="margin-top: 1rem; border-color: var(--emerald-border); background: rgba(16, 185, 129, 0.08);">
+            <strong style="color: var(--emerald-bright); font-size: 0.9rem;">Plug the leak before your next kickoff</strong>
+            <p style="font-size: 0.84rem; color: var(--ink-muted); margin: 0.3rem 0 0;" data-cc-roi-line>
+              ScopeForge Pro ($19 once) pays for itself in 11 minutes of prevented scope creep.
+            </p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+          <a href={withBase('/#builder')} class="btn btn-primary">Build a Protected SOW Free →</a>
+          <a href={withBase('/pricing/')} class="btn btn-amber">Get Pro + Vault ($19 once)</a>
+          <button type="button" class="btn btn-secondary" data-cc-copy>Copy Shareable Result</button>
+        </div>
+        <div class="toast" data-cc-toast>Copied result to clipboard!</div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { formatCurrency } from '../lib/calculator.ts';
+  import type { CurrencyCode } from '../data/types.ts';
+
+  const root = document.querySelector('[data-creep-calc]');
+  if (root) {
+    const currencyEl = root.querySelector('[data-cc-currency]') as HTMLSelectElement;
+    const rateEl = root.querySelector('[data-cc-rate]') as HTMLInputElement;
+    const projectsEl = root.querySelector('[data-cc-projects]') as HTMLInputElement;
+    const extrasEl = root.querySelector('[data-cc-extras]') as HTMLInputElement;
+    const revEl = root.querySelector('[data-cc-revisions]') as HTMLInputElement;
+
+    const rateLabel = root.querySelector('[data-cc-rate-label]') as HTMLElement;
+    const projectsLabel = root.querySelector('[data-cc-projects-label]') as HTMLElement;
+    const extrasLabel = root.querySelector('[data-cc-extras-label]') as HTMLElement;
+    const revLabel = root.querySelector('[data-cc-revisions-label]') as HTMLElement;
+
+    const lostMoneyEl = root.querySelector('[data-cc-lost-money]') as HTMLElement;
+    const lostHoursEl = root.querySelector('[data-cc-lost-hours]') as HTMLElement;
+    const lostWeeksEl = root.querySelector('[data-cc-lost-weeks]') as HTMLElement;
+    const effectiveRateEl = root.querySelector('[data-cc-effective-rate]') as HTMLElement;
+    const rateDropEl = root.querySelector('[data-cc-rate-drop]') as HTMLElement;
+    const roiLineEl = root.querySelector('[data-cc-roi-line]') as HTMLElement;
+    const copyBtn = root.querySelector('[data-cc-copy]') as HTMLButtonElement;
+    const toastEl = root.querySelector('[data-cc-toast]') as HTMLElement;
+
+    let latestSummary = '';
+
+    function update() {
+      const cur = (currencyEl.value || 'USD') as CurrencyCode;
+      const rate = Number(rateEl.value) || 100;
+      const projects = Number(projectsEl.value) || 1;
+      const extras = Number(extrasEl.value) || 0;
+      const revs = Number(revEl.value) || 0;
+
+      const lostHours = projects * (extras + revs);
+      const lostMoney = lostHours * rate;
+      const weeks = (lostHours / 40).toFixed(1);
+      const billedHoursPerProject = 30;
+      const totalActualHours = billedHoursPerProject + extras + revs;
+      const effectiveRate = totalActualHours > 0 ? Math.round((billedHoursPerProject * rate) / totalActualHours) : rate;
+      const dropPct = Math.round(((rate - effectiveRate) / rate) * 100);
+      const breakEvenMins = Math.max(1, Math.round((19 / rate) * 60));
+
+      rateLabel.textContent = `${formatCurrency(rate, cur).replace(/\.00$/, '')}/hr`;
+      projectsLabel.textContent = `${projects} project${projects === 1 ? '' : 's'}`;
+      extrasLabel.textContent = `${extras}h`;
+      revLabel.textContent = `${revs}h`;
+
+      lostMoneyEl.textContent = formatCurrency(lostMoney, cur);
+      lostHoursEl.textContent = `${lostHours} hrs`;
+      lostWeeksEl.textContent = `${weeks} full 40h work weeks/yr`;
+      effectiveRateEl.textContent = `${formatCurrency(effectiveRate, cur).replace(/\.00$/, '')}/hr`;
+      rateDropEl.textContent = `-${dropPct}% off your quoted rate`;
+      roiLineEl.textContent = `ScopeForge Pro ($19 once) pays for itself in ${breakEvenMins} minutes of prevented scope creep.`;
+
+      latestSummary = `I checked my scope-creep leak on ScopeForge: ${lostHours} unpaid hours/year = ${formatCurrency(lostMoney, cur)} lost (effective rate dropped -${dropPct}%). Calculate yours free: https://scopeforge.app/scope-creep-calculator/`;
+    }
+
+    [currencyEl, rateEl, projectsEl, extrasEl, revEl].forEach((el) => el.addEventListener('input', update));
+
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(latestSummary);
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2200);
+      } catch {
+        // Ignore clipboard errors
+      }
+    });
+
+    update();
+  }
+</script>

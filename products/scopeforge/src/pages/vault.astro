@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths.ts';
+---
+
+<BaseLayout
+  title="Agency Protection Vault — Change Orders, MSA Clauses & Pushback Scripts"
+  description="Protect your freelance and agency margins with ready-to-copy client pushback scripts, written Change Order templates, essential MSA clauses, and overdue invoice follow-ups."
+  canonicalPath="/vault/"
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge badge-pro" style="margin-bottom: 0.85rem;">Included Free With ScopeForge Pro ($19 Once)</span>
+      <h1 style="max-width: 22ch;">
+        The Agency <span class="hero-gradient-text">Protection Vault</span>
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Even with a clear Scope of Work, clients test boundaries. Grab our 3 free pushback scripts below—or unlock the full Change Order, MSA Clause Pack, and Overdue Invoice Playbook with Pro.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-vault-root>
+    <!-- Module 1: FREE for everyone -->
+    <section style="margin-bottom: 2.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+        <div>
+          <span class="badge" style="margin-bottom: 0.4rem;">Module 01 · Free For Everyone</span>
+          <h2 style="font-size: 1.5rem;">3 Polite-but-Firm Client Pushback Scripts</h2>
+        </div>
+      </div>
+
+      <div class="niche-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
+          <div>
+            <strong style="color: #ffffff;">1. "Can you add one quick feature?"</strong>
+            <p style="font-size: 0.84rem; color: var(--ink-muted); margin-top: 0.55rem;" data-script-1>
+              "Happy to help with that! Since [Feature] sits outside our agreed SOW deliverables, I can either keep it out so we hit Friday's launch date, or send a quick Change Order for [+X hours / $Y] and schedule it right after milestone 2. Which do you prefer?"
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-target="data-script-1">Copy Email Script</button>
+        </div>
+
+        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
+          <div>
+            <strong style="color: #ffffff;">2. "Just one more revision round?"</strong>
+            <p style="font-size: 0.84rem; color: var(--ink-muted); margin-top: 0.55rem;" data-script-2>
+              "We've completed the 2 consolidated revision rounds included in our agreement. I'd love to refine this further—I'll log additional polish at our standard [$X/hr] Change Order rate and send an estimate before touching the files. Shall I go ahead?"
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-target="data-script-2">Copy Email Script</button>
+        </div>
+
+        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
+          <div>
+            <strong style="color: #ffffff;">3. Stalled client feedback (>7 days)</strong>
+            <p style="font-size: 0.84rem; color: var(--ink-muted); margin-top: 0.55rem;" data-script-3>
+              "Quick timeline check: we're holding your sprint slot open while waiting on staging sign-off. If consolidated feedback arrives after [Date], our delivery window shifts by the delay length so active client sprints aren't impacted. Let me know if you need another 48h!"
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-target="data-script-3">Copy Email Script</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pro Locked Banner (shown when Pro is NOT active) -->
+    <div class="glass-card" data-vault-locked-banner style="margin-bottom: 2rem; border-color: var(--gold-border); background: linear-gradient(135deg, rgba(245, 199, 120, 0.1), rgba(17, 23, 36, 0.88));">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.45rem;">Modules 02–04 · Pro License Required</span>
+          <h2 style="font-size: 1.45rem;">Unlock the Complete Agency Protection Vault ($19 once)</h2>
+          <p style="color: var(--ink-muted); margin: 0.35rem 0 0; max-width: 62ch;">
+            Includes the Written Change Order Form, Freelance MSA Essential Clauses, Overdue Invoice Scripts, plus unbranded PDF &amp; Word exports across all 40 templates.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <a href={withBase('/pricing/')} class="btn btn-primary" data-vault-checkout target="_blank" rel="noopener noreferrer">
+            Unlock Full Vault + Pro ($19) →
+          </a>
+          <a href={withBase('/pricing/#activate')} class="btn btn-secondary">Activate Key</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pro Modules 2–4 -->
+    <section style="display: grid; gap: 1.25rem;" data-vault-pro-modules>
+      <div class="glass-card" data-pro-module>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem;">
+          <h3 style="font-size: 1.15rem; margin: 0;">Module 02 · Written Scope Change Order Template</h3>
+          <span class="badge badge-pro" data-module-badge>Pro</span>
+        </div>
+        <div data-locked-placeholder style="color: var(--ink-muted); font-size: 0.9rem;">
+          🔒 Ready-to-send Markdown &amp; email Change Order addendum specifying added deliverables, revised milestone total, and shifted launch date.
+        </div>
+        <div data-unlocked-content style="display: none;">
+          <pre class="mono" style="white-space: pre-wrap; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; font-size: 0.8rem; color: #e2e8f0;" data-change-order-text># CHANGE ORDER #01 — [Project Title]
+
+- **Original SOW Date:** [Date]
+- **Client / Provider:** [Client Name] / [Your Studio]
+
+## Added Deliverables
+1. **[New Feature / Scope Addition]** — [Exact boundaries] ([X] hrs @ $[Rate]/hr = $[Amount])
+
+## Impact on Timeline & Investment
+- **Additional Investment:** $[Amount] (50% due upon Change Order approval, 50% upon delivery)
+- **Updated Target Launch Date:** Shifted by +[N] business days
+
+Reply **"Approved"** or sign below to authorize work.</pre>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-target="data-change-order-text">Copy Change Order</button>
+        </div>
+      </div>
+
+      <div class="glass-card" data-pro-module>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem;">
+          <h3 style="font-size: 1.15rem; margin: 0;">Module 03 · 4 Essential Freelance MSA Clauses</h3>
+          <span class="badge badge-pro" data-module-badge>Pro</span>
+        </div>
+        <div data-locked-placeholder style="color: var(--ink-muted); font-size: 0.9rem;">
+          🔒 Copyable clauses for IP Transfer Upon Final Payment, Kill Fee / Pause Fee, Total Liability Cap, and Consolidated Feedback Windows.
+        </div>
+        <div data-unlocked-content style="display: none;">
+          <pre class="mono" style="white-space: pre-wrap; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; font-size: 0.8rem; color: #e2e8f0;" data-msa-text>1. IP TRANSFER ON PAYMENT: Full intellectual property rights to final deliverables transfer to Client strictly upon receipt of all milestone payments in full.
+2. KILL / PAUSE FEE: If Client cancels or pauses the project for >21 days, Provider retains the deposit plus payment for all work completed to date, and a 15% restart fee applies if resumed after 45 days.
+3. LIABILITY CAP: Provider's maximum aggregate liability under this agreement shall not exceed total fees actually paid by Client under this SOW.
+4. CONSOLIDATED FEEDBACK: Client designates one primary reviewer to deliver consolidated written feedback within 5 business days per milestone.</pre>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-target="data-msa-text">Copy All 4 Clauses</button>
+        </div>
+      </div>
+
+      <div class="glass-card" data-pro-module>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem;">
+          <h3 style="font-size: 1.15rem; margin: 0;">Module 04 · 3 Overdue Invoice Follow-Up Scripts (Day +3, +14, +30)</h3>
+          <span class="badge badge-pro" data-module-badge>Pro</span>
+        </div>
+        <div data-locked-placeholder style="color: var(--ink-muted); font-size: 0.9rem;">
+          🔒 Escalating, relationship-safe payment reminders including the polite Day +30 work-pause notice.
+        </div>
+        <div data-unlocked-content style="display: none;">
+          <pre class="mono" style="white-space: pre-wrap; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; font-size: 0.8rem; color: #e2e8f0;" data-invoice-text>DAY +3 (Friendly Nudge):
+"Hi [Name], quick bump on Invoice #[Number] ($[Amount]) which came due on [Date]. Attaching the payment link again in case it slipped past AP!"
+
+DAY +14 (Firm Reminder):
+"Hi [Name], Invoice #[Number] is now 14 days overdue. Please confirm the scheduled payment date this week so we can keep upcoming sprint work on track."
+
+DAY +30 (Work Pause Notice):
+"Hi [Name], per our Scope of Work terms, we temporarily pause active work and staging access when an invoice exceeds 30 days overdue. As soon as Invoice #[Number] clears, we'll resume immediately!"</pre>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-target="data-invoice-text">Copy Invoice Scripts</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" data-vault-toast>Copied to clipboard!</div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { getPolarCheckoutUrl, getStoredProState } from '../lib/polar.ts';
+
+  const root = document.querySelector('[data-vault-root]');
+  if (root) {
+    const checkoutUrl = getPolarCheckoutUrl();
+    const checkoutBtn = root.querySelector('[data-vault-checkout]') as HTMLAnchorElement | null;
+    if (checkoutBtn && checkoutUrl) {
+      checkoutBtn.href = checkoutUrl;
+    }
+
+    function syncVaultAccess() {
+      const active = getStoredProState().active;
+      const banner = root.querySelector('[data-vault-locked-banner]') as HTMLElement | null;
+      if (banner) banner.style.display = active ? 'none' : 'block';
+
+      root.querySelectorAll('[data-pro-module]').forEach((mod) => {
+        const locked = mod.querySelector('[data-locked-placeholder]') as HTMLElement | null;
+        const unlocked = mod.querySelector('[data-unlocked-content]') as HTMLElement | null;
+        const badge = mod.querySelector('[data-module-badge]') as HTMLElement | null;
+        if (locked) locked.style.display = active ? 'none' : 'block';
+        if (unlocked) unlocked.style.display = active ? 'block' : 'none';
+        if (badge) badge.textContent = active ? 'Unlocked ✓' : 'Pro';
+      });
+    }
+
+    const toastEl = root.querySelector('[data-vault-toast]') as HTMLElement;
+    root.addEventListener('click', async (event) => {
+      const btn = (event.target as HTMLElement).closest('button[data-copy-target]') as HTMLButtonElement | null;
+      if (!btn) return;
+      const attr = btn.dataset.copyTarget;
+      if (!attr) return;
+      const targetEl = root.querySelector(`[${attr}]`);
+      const text = targetEl?.textContent?.trim() || '';
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2200);
+      } catch {
+        // Ignore clipboard errors
+      }
+    });
+
+    syncVaultAccess();
+    window.addEventListener('scopeforge:pro-updated', syncVaultAccess);
+  }
+</script>

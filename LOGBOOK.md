@@ -30,3 +30,8 @@
 ## 2026-11-27 — v3.0 "Luminous Flagship SaaS" Complete Redesign
 - **Luminous Dark-Glass UI:** Rebuilt entire site on `#07090E` obsidian canvas with aurora lighting, layered 3D hero stage, 4-tile interactive Bento showcase, and Raycast-style category cards.
 - **Compact Tabbed Studio:** Replaced tall form stack with a 5-tab Linear/Figma-style editor (`Items`, `Basics`, `Schedule`, `Terms`, `Brand`) + persistent live quote bar + 3 live Proposal Paper Themes (`Executive`, `Editorial`, `Minimal`).
+
+## 2026-11-27 — v3.1 Growth Engine, Conversion Upgrade, Analytics & IndexNow
+- **Conversion & Value:** Added `DRAFT PREVIEW` print ribbon for Free PDFs (removed cleanly for Pro) and launched `/vault/` (3 free client pushback scripts + Pro-locked Change Order, MSA Clauses, Overdue Invoice Pack).
+- **Viral Growth Asset:** Launched interactive `/scope-creep-calculator/` with shareable margin-leakage summary & 1-click ROI framing.
+- **Analytics & Distribution:** Provisioned Cloudflare Web Analytics (`site_tag: 91c847511eb149c785e081a853a56d0a`), added IndexNow verification key + `scripts/ping-indexnow.mjs`, added SEO `README.md`, and prepared `marketing/LAUNCH_NOW.md`.

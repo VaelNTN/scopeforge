@@ -205,7 +205,7 @@ export function generateMarkdown(state: ProposalState): string {
   if (!state.isPro) {
     lines.push('');
     lines.push('---');
-    lines.push('*Generated with ScopeForge — https://scopeforge.tools*');
+    lines.push('*Generated with ScopeForge — https://scopeforge.app*');
   }
 
   return lines.join('\n');
@@ -257,7 +257,7 @@ export function generateWordHtml(state: ProposalState): string {
 
   const footerBlock = state.isPro
     ? ''
-    : `<p style="margin-top:28px;font-size:11px;color:#64748B;text-align:center;">Generated with ScopeForge — scopeforge.tools</p>`;
+    : `<p style="margin-top:28px;font-size:11px;color:#64748B;text-align:center;">Generated with ScopeForge — scopeforge.app</p>`;
 
   return `<!DOCTYPE html>
 <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="en">

@@ -7,6 +7,7 @@
   "monetizationProvider": "Polar.sh",
   "priceUsdOneTime": 19,
   "hostingTarget": "GitHub Pages (Auto CI/CD)",
+  "customDomain": "https://scopeforge.app",
   "repoUrl": "https://github.com/VaelNTN/scopeforge",
   "liveUrl": "https://vaelntn.github.io/scopeforge/",
   "revenueMonthlyEur": 0,

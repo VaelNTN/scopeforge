@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 44" fill="none">
+  <rect x="2" y="4" width="36" height="36" rx="9" fill="#0F766E"/>
+  <path d="M12 15.5H28M12 22H23M12 28.5H19" stroke="#FAF9F6" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="27" cy="28.5" r="3" fill="#F59E0B"/>
+  <text x="48" y="29" fill="#14181F" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.03em">ScopeForge</text>
+</svg>

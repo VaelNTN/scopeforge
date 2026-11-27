@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy & Terms — ScopeForge"
+  description="ScopeForge is local-first: your client quotes, rates, and logo never leave your browser unless you explicitly invoke the optional AI Scope Polisher."
+  canonicalPath="/privacy/"
+>
+  <section class="hero" style="padding-bottom: 1rem;">
+    <div class="container">
+      <h1>Privacy Policy &amp; Terms</h1>
+      <p class="hero-lead">Local-first by architecture. Simple, transparent terms.</p>
+    </div>
+  </section>
+
+  <div class="container" style="max-width: 820px;">
+    <div class="card" style="display: grid; gap: 1rem;">
+      <div>
+        <h2 style="font-size: 1.2rem;">1. Local-First Proposal Data</h2>
+        <p style="color: var(--ink-muted); margin-bottom: 0;">
+          All client names, deliverables, rates, presets, and uploaded studio logos stay strictly inside your own browser's <code>localStorage</code>. ScopeForge does not run an account database or collect your proposal contents.
+        </p>
+      </div>
+      <div>
+        <h2 style="font-size: 1.2rem;">2. Payments &amp; License Verification</h2>
+        <p style="color: var(--ink-muted); margin-bottom: 0;">
+          ScopeForge Pro purchases, VAT/sales tax compliance, and receipts are processed by Polar.sh as Merchant of Record. License key validation sends only your license key to Polar's validation endpoint.
+        </p>
+      </div>
+      <div>
+        <h2 style="font-size: 1.2rem;">3. Optional AI Scope Polisher (Pro)</h2>
+        <p style="color: var(--ink-muted); margin-bottom: 0;">
+          Only when you explicitly click "Generate Deliverables &amp; Exclusions" inside the Pro AI drawer is your pasted brief sent to our serverless endpoint to structure the scope via Anthropic Claude. Nothing is stored afterward.
+        </p>
+      </div>
+      <div>
+        <h2 style="font-size: 1.2rem;">4. Disclaimer</h2>
+        <p style="color: var(--ink-muted); margin-bottom: 0;">
+          ScopeForge templates and clauses are practical business frameworks and do not constitute formal legal advice. Review high-value contracts with qualified counsel in your jurisdiction.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,1005 @@
+---
+import type { NicheTemplate } from '../data/types.ts';
+import { withBase } from '../lib/paths.ts';
+
+interface Props {
+  niche: NicheTemplate;
+}
+
+const { niche } = Astro.props;
+const pricingHref = withBase('/pricing/');
+---
+
+<section id="builder" class="builder-shell" data-scope-builder data-pricing-href={pricingHref}>
+  <script type="application/json" class="sf-niche-seed" set:html={JSON.stringify(niche)} />
+
+  <!-- Top Action Toolbar -->
+  <div class="builder-toolbar no-print">
+    <div class="toolbar-group">
+      <button type="button" class="btn btn-primary btn-sm" data-action="copy-markdown">
+        Copy Markdown
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" data-action="print-pdf">
+        Print / Save PDF
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" data-action="export-word">
+        Export Word (.doc) <span class="badge badge-pro" data-pro-pill>Pro</span>
+      </button>
+      <button type="button" class="btn btn-amber btn-sm" data-action="toggle-ai-drawer">
+        AI Polish Brief <span class="badge badge-pro" data-pro-pill>Pro</span>
+      </button>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" class="btn btn-ghost btn-sm" data-action="save-preset">Save Preset</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-presets">Saved Presets</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="reset-default">Reset</button>
+    </div>
+  </div>
+
+  <!-- Optional AI Polish Drawer -->
+  <div class="card no-print" data-ai-drawer style="display: none; margin-bottom: 1rem; border-color: #fcd34d;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+      <div>
+        <strong style="font-size: 0.96rem;">Claude AI Scope Polisher (Pro)</strong>
+        <p style="font-size: 0.83rem; color: var(--ink-muted); margin: 0.15rem 0 0;">
+          Paste messy client emails or discovery call notes. Claude extracts deliverables, hour estimates, and scope-creep protections.
+        </p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-ai-drawer">Close</button>
+    </div>
+    <div class="field" style="margin-bottom: 0.65rem;">
+      <textarea
+        rows="4"
+        data-ai-brief
+        placeholder="Example: Client wants a Shopify store for 40 skincare SKUs, needs Klaviyo popup, wants us to also write all product descriptions if we have time, launch in 3 weeks..."
+      ></textarea>
+    </div>
+    <div style="display: flex; gap: 0.65rem; align-items: center; flex-wrap: wrap;">
+      <button type="button" class="btn btn-primary btn-sm" data-action="run-ai-polish">
+        Generate Deliverables &amp; Exclusions
+      </button>
+      <span style="font-size: 0.82rem; color: var(--ink-muted);" data-ai-status></span>
+    </div>
+  </div>
+
+  <!-- Presets Drawer -->
+  <div class="card no-print" data-presets-drawer style="display: none; margin-bottom: 1rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; flex-wrap: wrap; gap: 0.5rem;">
+      <strong style="font-size: 0.95rem;">Saved Proposal Presets (Browser LocalStorage)</strong>
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="export-json">Export JSON (Pro)</button>
+        <label class="btn btn-secondary btn-sm" style="margin: 0; cursor: pointer;">
+          Import JSON (Pro)
+          <input type="file" accept="application/json" data-import-json style="display: none;" />
+        </label>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-presets">Close</button>
+      </div>
+    </div>
+    <div data-presets-list style="display: grid; gap: 0.45rem;"></div>
+  </div>
+
+  <!-- Split Builder Workspace -->
+  <div class="builder-grid">
+    <!-- Left Column: Editor Controls -->
+    <div class="editor-panel no-print">
+      <!-- Project & Client Metadata -->
+      <div class="editor-section">
+        <div class="editor-section-head">
+          <h3>1. Project &amp; Pricing Settings</h3>
+          <span class="badge">{niche.category}</span>
+        </div>
+        <div class="form-grid-2" style="margin-bottom: 0.75rem;">
+          <div class="field">
+            <label for="sf-project-title">Project Title</label>
+            <input id="sf-project-title" type="text" data-bind="projectTitle" />
+          </div>
+          <div class="field">
+            <label for="sf-provider-name">Your Studio / Name</label>
+            <input id="sf-provider-name" type="text" data-bind="providerName" placeholder="Acme Studio" />
+          </div>
+          <div class="field">
+            <label for="sf-provider-email">Your Email</label>
+            <input id="sf-provider-email" type="email" data-bind="providerEmail" placeholder="hello@studio.com" />
+          </div>
+          <div class="field">
+            <label for="sf-client-name">Client Contact</label>
+            <input id="sf-client-name" type="text" data-bind="clientName" placeholder="Jane Doe" />
+          </div>
+          <div class="field">
+            <label for="sf-client-company">Client Company</label>
+            <input id="sf-client-company" type="text" data-bind="clientCompany" placeholder="Bright Goods Inc." />
+          </div>
+          <div class="field">
+            <label for="sf-issue-date">Issue Date</label>
+            <input id="sf-issue-date" type="date" data-bind="issueDate" />
+          </div>
+        </div>
+
+        <div class="form-grid-4">
+          <div class="field">
+            <label for="sf-currency">Currency</label>
+            <select id="sf-currency" data-bind="currency">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sf-tax">Tax / VAT %</label>
+            <input id="sf-tax" type="number" min="0" max="50" step="0.5" data-bind="taxPercent" />
+          </div>
+          <div class="field">
+            <label for="sf-rush">Rush Fee %</label>
+            <input id="sf-rush" type="number" min="0" max="100" step="5" data-bind="rushFeePercent" />
+          </div>
+          <div class="field">
+            <label for="sf-revisions">Revisions</label>
+            <input id="sf-revisions" type="number" min="0" max="10" step="1" data-bind="revisionRounds" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Deliverables -->
+      <div class="editor-section">
+        <div class="editor-section-head">
+          <h3>2. Deliverables &amp; Hours</h3>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="add-deliverable">+ Add Deliverable</button>
+        </div>
+        <div data-deliverables-editor></div>
+      </div>
+
+      <!-- Milestones -->
+      <div class="editor-section">
+        <div class="editor-section-head">
+          <h3>3. Payment Milestones</h3>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="add-milestone">+ Add Milestone</button>
+        </div>
+        <div data-milestones-editor></div>
+        <div class="alert-warning" data-milestone-warning style="display: none;"></div>
+      </div>
+
+      <!-- Out of Scope & Terms -->
+      <div class="editor-section">
+        <div class="editor-section-head">
+          <h3>4. Scope-Creep Exclusions &amp; Terms</h3>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="add-exclusion">+ Add Exclusion</button>
+        </div>
+        <div data-exclusions-editor></div>
+        <div class="field" style="margin-top: 0.75rem;">
+          <label for="sf-payment-terms">Payment Terms</label>
+          <textarea id="sf-payment-terms" rows="2" data-bind="paymentTerms"></textarea>
+        </div>
+        <div class="field" style="margin-top: 0.65rem;">
+          <label for="sf-notes">Additional Notes (Optional)</label>
+          <textarea id="sf-notes" rows="2" data-bind="notes" placeholder="Assumptions, dependencies, or kickoff timeline..."></textarea>
+        </div>
+      </div>
+
+      <!-- Pro Branding -->
+      <div class="editor-section">
+        <div class="editor-section-head">
+          <h3>5. White-Label Branding <span class="badge badge-pro" data-pro-pill>Pro</span></h3>
+          <button type="button" class="btn btn-amber btn-sm" data-open-pro-modal data-branding-unlock-btn>Unlock Pro · $19</button>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="sf-accent-color">Brand Accent Color</label>
+            <input id="sf-accent-color" type="color" data-bind="brandAccentColor" style="height: 38px; padding: 2px;" />
+          </div>
+          <div class="field">
+            <label for="sf-logo-upload">Studio Logo (PNG / SVG / JPG)</label>
+            <input id="sf-logo-upload" type="file" accept="image/*" data-logo-input />
+          </div>
+        </div>
+        <div style="margin-top: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 0.8rem; color: var(--ink-muted);" data-branding-hint>
+            Free proposals show a subtle ScopeForge footer. Pro removes all branding &amp; unlocks custom logos.
+          </span>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="clear-logo" style="display: none;" data-clear-logo-btn>Remove Logo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Live Executive Proposal Preview -->
+    <div class="preview-sticky">
+      <article class="proposal-doc" data-preview-doc>
+        <div data-preview-content></div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Pro Unlock Modal -->
+  <div class="modal-backdrop no-print" data-pro-modal aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sf-pro-modal-title">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+        <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.45rem;">One-Time Purchase · No Subscription</span>
+          <h3 id="sf-pro-modal-title" style="font-size: 1.3rem;">Unlock ScopeForge Pro — $19</h3>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-pro-modal>✕</button>
+      </div>
+
+      <ul style="padding-left: 1.2rem; margin: 0.75rem 0 1rem; font-size: 0.9rem; color: var(--ink-muted); display: grid; gap: 0.35rem;">
+        <li><strong style="color: var(--ink);">Unbranded PDF &amp; Word (.doc) exports</strong> with signature lines</li>
+        <li><strong style="color: var(--ink);">Custom studio logo &amp; brand accent color</strong></li>
+        <li><strong style="color: var(--ink);">Unlimited saved presets + JSON backup</strong></li>
+        <li><strong style="color: var(--ink);">Claude AI Scope Polisher</strong> for messy client briefs</li>
+      </ul>
+
+      <div style="margin-bottom: 1rem;">
+        <a
+          href={pricingHref}
+          class="btn btn-primary"
+          style="width: 100%;"
+          data-polar-checkout-btn
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Buy Pro License ($19 once via Polar.sh) →
+        </a>
+      </div>
+
+      <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
+        <label for="sf-license-input" style="display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.35rem;">
+          Already have a Polar license key?
+        </label>
+        <div style="display: flex; gap: 0.5rem;">
+          <input
+            id="sf-license-input"
+            type="text"
+            placeholder="Paste your Polar license key..."
+            data-license-input
+            style="flex: 1; padding: 0.5rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 8px; font-family: inherit;"
+          />
+          <button type="button" class="btn btn-secondary" data-action="activate-license">Activate</button>
+        </div>
+        <p data-license-status style="font-size: 0.82rem; margin: 0.5rem 0 0; color: var(--ink-muted);"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast no-print" data-toast></div>
+</section>
+
+<script>
+  import type { NicheTemplate } from '../data/types.ts';
+  import {
+    calculateTotals,
+    computeValidUntil,
+    escapeHtml,
+    formatCurrency,
+    generateMarkdown,
+    generateWordHtml,
+    roundMoney,
+  } from '../lib/calculator.ts';
+  import type { ProposalState } from '../lib/calculator.ts';
+  import {
+    getPolarCheckoutUrl,
+    getStoredProState,
+    validatePolarLicenseKey,
+  } from '../lib/polar.ts';
+  import { withBase } from '../lib/paths.ts';
+
+  const PRESETS_STORAGE_KEY = 'scopeforge_presets_v1';
+
+  interface SavedPreset {
+    id: string;
+    name: string;
+    savedAt: string;
+    state: ProposalState;
+  }
+
+  function initBuilder(root: HTMLElement) {
+    const seedEl = root.querySelector('.sf-niche-seed');
+    if (!seedEl?.textContent) return;
+    const niche = JSON.parse(seedEl.textContent) as NicheTemplate;
+    const draftKey = `scopeforge_draft_${niche.slug}_v1`;
+
+    const buildDefaultState = (): ProposalState => ({
+      nicheSlug: niche.slug,
+      projectTitle: niche.name,
+      providerName: 'Your Studio Name',
+      providerEmail: '',
+      clientName: 'Client Representative',
+      clientCompany: 'Client Company LLC',
+      issueDate: new Date().toISOString().slice(0, 10),
+      validDays: 14,
+      currency: 'USD',
+      taxPercent: 0,
+      rushFeePercent: 0,
+      revisionRounds: niche.defaultRevisionRounds,
+      deliverables: structuredClone(niche.deliverables),
+      milestones: structuredClone(niche.milestones),
+      outOfScope: [...niche.outOfScope],
+      paymentTerms: niche.paymentTerms,
+      notes: '',
+      brandAccentColor: '#0F766E',
+      brandLogoDataUrl: '',
+      isPro: getStoredProState().active,
+    });
+
+    const loadInitialState = (): ProposalState => {
+      const fallback = buildDefaultState();
+      try {
+        const raw = window.localStorage.getItem(draftKey);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw) as Partial<ProposalState>;
+        return {
+          ...fallback,
+          ...parsed,
+          deliverables: Array.isArray(parsed.deliverables) ? parsed.deliverables : fallback.deliverables,
+          milestones: Array.isArray(parsed.milestones) ? parsed.milestones : fallback.milestones,
+          outOfScope: Array.isArray(parsed.outOfScope) ? parsed.outOfScope : fallback.outOfScope,
+          isPro: getStoredProState().active,
+        };
+      } catch {
+        return fallback;
+      }
+    };
+
+    let state: ProposalState = loadInitialState();
+
+    const previewDoc = root.querySelector('[data-preview-doc]') as HTMLElement;
+    const previewContent = root.querySelector('[data-preview-content]') as HTMLElement;
+    const deliverablesEditor = root.querySelector('[data-deliverables-editor]') as HTMLElement;
+    const milestonesEditor = root.querySelector('[data-milestones-editor]') as HTMLElement;
+    const milestoneWarning = root.querySelector('[data-milestone-warning]') as HTMLElement;
+    const exclusionsEditor = root.querySelector('[data-exclusions-editor]') as HTMLElement;
+    const toastEl = root.querySelector('[data-toast]') as HTMLElement;
+    const proModal = root.querySelector('[data-pro-modal]') as HTMLElement;
+    const aiDrawer = root.querySelector('[data-ai-drawer]') as HTMLElement;
+    const presetsDrawer = root.querySelector('[data-presets-drawer]') as HTMLElement;
+    const presetsList = root.querySelector('[data-presets-list]') as HTMLElement;
+
+    let toastTimer: number | undefined;
+    const showToast = (msg: string) => {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), 2600);
+    };
+
+    const persistDraft = () => {
+      try {
+        window.localStorage.setItem(draftKey, JSON.stringify(state));
+      } catch {
+        // Ignore storage quota errors cleanly
+      }
+    };
+
+    const openProModal = () => {
+      const checkoutUrl = getPolarCheckoutUrl();
+      const checkoutBtn = root.querySelector('[data-polar-checkout-btn]') as HTMLAnchorElement | null;
+      if (checkoutBtn) {
+        if (checkoutUrl) {
+          checkoutBtn.href = checkoutUrl;
+          checkoutBtn.textContent = 'Buy Pro License ($19 once via Polar.sh) →';
+        } else {
+          checkoutBtn.href = root.dataset.pricingHref || withBase('/pricing/');
+          checkoutBtn.removeAttribute('target');
+          checkoutBtn.textContent = 'View Pro Setup & Pricing ($19) →';
+        }
+      }
+      proModal.classList.add('open');
+      proModal.setAttribute('aria-hidden', 'false');
+    };
+
+    const closeProModal = () => {
+      proModal.classList.remove('open');
+      proModal.setAttribute('aria-hidden', 'true');
+    };
+
+    const syncSimpleInputs = () => {
+      root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[data-bind]').forEach((el) => {
+        const key = el.dataset.bind as keyof ProposalState;
+        const val = state[key];
+        if (typeof val === 'string' || typeof val === 'number') {
+          el.value = String(val);
+        }
+      });
+
+      const proActive = getStoredProState().active;
+      state.isPro = proActive;
+
+      root.querySelectorAll('[data-pro-pill]').forEach((pill) => {
+        (pill as HTMLElement).textContent = proActive ? 'Unlocked' : 'Pro';
+      });
+      const brandingUnlockBtn = root.querySelector('[data-branding-unlock-btn]') as HTMLElement | null;
+      if (brandingUnlockBtn) {
+        brandingUnlockBtn.style.display = proActive ? 'none' : 'inline-flex';
+      }
+      const clearLogoBtn = root.querySelector('[data-clear-logo-btn]') as HTMLElement | null;
+      if (clearLogoBtn) {
+        clearLogoBtn.style.display = state.brandLogoDataUrl ? 'inline-flex' : 'none';
+      }
+      const brandingHint = root.querySelector('[data-branding-hint]') as HTMLElement | null;
+      if (brandingHint) {
+        brandingHint.textContent = proActive
+          ? 'Pro active: custom accent color, studio logo, and unbranded exports are enabled.'
+          : 'Free proposals show a subtle ScopeForge footer. Pro removes all branding & unlocks custom logos.';
+      }
+    };
+
+    const renderDeliverablesEditor = () => {
+      deliverablesEditor.innerHTML = state.deliverables
+        .map(
+          (item, index) => `
+          <div class="deliverable-row ${item.included ? '' : 'excluded'}" data-deliv-idx="${index}">
+            <div class="deliverable-top">
+              <input type="checkbox" ${item.included ? 'checked' : ''} data-deliv-field="included" aria-label="Include deliverable" />
+              <input type="text" value="${escapeHtml(item.title)}" data-deliv-field="title" placeholder="Deliverable title" style="padding:0.35rem 0.5rem;border:1px solid var(--border-strong);border-radius:6px;font-weight:600;font-size:0.86rem;" />
+              <input type="number" min="0" step="0.5" value="${item.hours}" data-deliv-field="hours" title="Hours" style="padding:0.35rem 0.45rem;border:1px solid var(--border-strong);border-radius:6px;text-align:right;font-size:0.86rem;" />
+              <input type="number" min="0" step="5" value="${item.rate}" data-deliv-field="rate" title="Hourly rate" style="padding:0.35rem 0.45rem;border:1px solid var(--border-strong);border-radius:6px;text-align:right;font-size:0.86rem;" />
+              <button type="button" class="btn btn-ghost btn-sm" data-deliv-remove="${index}" aria-label="Remove deliverable">✕</button>
+            </div>
+            <div class="deliverable-desc">
+              <input type="text" value="${escapeHtml(item.description)}" data-deliv-field="description" placeholder="Brief description of what is included..." />
+            </div>
+          </div>`,
+        )
+        .join('');
+    };
+
+    const renderMilestonesEditor = () => {
+      milestonesEditor.innerHTML = state.milestones
+        .map(
+          (m, index) => `
+          <div class="milestone-row" data-ms-idx="${index}">
+            <input type="text" value="${escapeHtml(m.label)}" data-ms-field="label" placeholder="Milestone label" style="padding:0.4rem 0.55rem;border:1px solid var(--border-strong);border-radius:6px;font-size:0.85rem;" />
+            <input type="number" min="0" max="100" step="1" value="${m.percentage}" data-ms-field="percentage" placeholder="%" style="padding:0.4rem 0.5rem;border:1px solid var(--border-strong);border-radius:6px;text-align:right;font-size:0.85rem;" />
+            <input type="text" value="${escapeHtml(m.timing)}" data-ms-field="timing" placeholder="Trigger timing" style="padding:0.4rem 0.55rem;border:1px solid var(--border-strong);border-radius:6px;font-size:0.85rem;" />
+            <button type="button" class="btn btn-ghost btn-sm" data-ms-remove="${index}" aria-label="Remove milestone">✕</button>
+          </div>`,
+        )
+        .join('');
+    };
+
+    const renderExclusionsEditor = () => {
+      exclusionsEditor.innerHTML = state.outOfScope
+        .map(
+          (clause, index) => `
+          <div class="clause-row">
+            <input type="text" value="${escapeHtml(clause)}" data-excl-idx="${index}" placeholder="Out-of-scope item..." style="padding:0.4rem 0.55rem;border:1px solid var(--border-strong);border-radius:6px;font-size:0.85rem;" />
+            <button type="button" class="btn btn-ghost btn-sm" data-excl-remove="${index}" aria-label="Remove exclusion">✕</button>
+          </div>`,
+        )
+        .join('');
+    };
+
+    const renderPreview = () => {
+      const totals = calculateTotals(state);
+      const validUntil = computeValidUntil(state.issueDate, state.validDays);
+      const accent = state.isPro && /^#[0-9a-fA-F]{6}$/.test(state.brandAccentColor)
+        ? state.brandAccentColor
+        : '#0F766E';
+
+      previewDoc.style.setProperty('--doc-accent', accent);
+      previewDoc.classList.toggle('is-pro', state.isPro);
+
+      if (Math.abs(totals.milestonePercentageTotal - 100) > 0.01) {
+        milestoneWarning.style.display = 'block';
+        milestoneWarning.textContent = `Milestone percentages currently sum to ${totals.milestonePercentageTotal}%. Adjust them to equal 100%.`;
+      } else {
+        milestoneWarning.style.display = 'none';
+      }
+
+      const included = state.deliverables.filter((d) => d.included);
+      const delivRowsHtml = included.length
+        ? included
+            .map((item) => {
+              const lineTotal = roundMoney(Math.max(0, item.hours) * Math.max(0, item.rate));
+              return `<tr>
+                <td>
+                  <strong>${escapeHtml(item.title || 'Untitled Deliverable')}</strong>
+                  ${item.description ? `<div style="font-size:0.78rem;color:var(--ink-muted);margin-top:2px;">${escapeHtml(item.description)}</div>` : ''}
+                </td>
+                <td class="text-right tabular-nums">${item.hours}h</td>
+                <td class="text-right tabular-nums">${escapeHtml(formatCurrency(item.rate, state.currency))}</td>
+                <td class="text-right tabular-nums"><strong>${escapeHtml(formatCurrency(lineTotal, state.currency))}</strong></td>
+              </tr>`;
+            })
+            .join('')
+        : `<tr><td colspan="4" style="text-align:center;color:var(--ink-muted);padding:1rem;">Select at least one deliverable on the left.</td></tr>`;
+
+      const milestoneRowsHtml = totals.milestoneAmounts
+        .map(
+          (m) => `<tr>
+            <td><strong>${escapeHtml(m.label)}</strong></td>
+            <td style="color:var(--ink-muted);">${escapeHtml(m.timing)}</td>
+            <td class="text-right tabular-nums">${m.percentage}%</td>
+            <td class="text-right tabular-nums"><strong>${escapeHtml(formatCurrency(m.amount, state.currency))}</strong></td>
+          </tr>`,
+        )
+        .join('');
+
+      const exclHtml = state.outOfScope
+        .filter((c) => c.trim().length > 0)
+        .map((c) => `<li>${escapeHtml(c.trim())}</li>`)
+        .join('');
+
+      const logoHtml =
+        state.isPro && state.brandLogoDataUrl.startsWith('data:image/')
+          ? `<img src="${state.brandLogoDataUrl}" alt="Studio Logo" style="max-height:42px;max-width:170px;margin-bottom:0.65rem;display:block;" />`
+          : '';
+
+      previewContent.innerHTML = `
+        <div class="doc-header">
+          ${logoHtml}
+          <div class="doc-eyebrow">Scope of Work &amp; Investment Proposal</div>
+          <h2 class="doc-title">${escapeHtml(state.projectTitle || 'Client Project')}</h2>
+          <div class="doc-meta-grid">
+            <div><strong>Prepared by:</strong> ${escapeHtml(state.providerName || 'Your Studio')}${state.providerEmail ? ` (${escapeHtml(state.providerEmail)})` : ''}</div>
+            <div class="text-right"><strong>Issue Date:</strong> ${escapeHtml(state.issueDate || 'TBD')}</div>
+            <div><strong>Prepared for:</strong> ${escapeHtml(state.clientName || 'Client Name')}${state.clientCompany ? ` — ${escapeHtml(state.clientCompany)}` : ''}</div>
+            <div class="text-right"><strong>Valid Until:</strong> ${escapeHtml(validUntil || 'TBD')}</div>
+          </div>
+        </div>
+
+        <div class="doc-section-title">1. Included Deliverables (${totals.includedCount})</div>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Deliverable</th>
+              <th class="text-right">Hours</th>
+              <th class="text-right">Rate</th>
+              <th class="text-right">Total</th>
+            </tr>
+          </thead>
+          <tbody>${delivRowsHtml}</tbody>
+        </table>
+
+        <div class="doc-totals tabular-nums">
+          <div class="doc-total-row"><span>Estimated Effort</span><span>${totals.totalHours}h</span></div>
+          <div class="doc-total-row"><span>Subtotal</span><span>${escapeHtml(formatCurrency(totals.subtotal, state.currency))}</span></div>
+          ${totals.rushFeeAmount > 0 ? `<div class="doc-total-row"><span>Rush Fee (${state.rushFeePercent}%)</span><span>${escapeHtml(formatCurrency(totals.rushFeeAmount, state.currency))}</span></div>` : ''}
+          ${totals.taxAmount > 0 ? `<div class="doc-total-row"><span>Tax / VAT (${state.taxPercent}%)</span><span>${escapeHtml(formatCurrency(totals.taxAmount, state.currency))}</span></div>` : ''}
+          <div class="doc-total-row doc-total-grand"><span>Total Investment</span><span data-preview-grand-total>${escapeHtml(formatCurrency(totals.grandTotal, state.currency))}</span></div>
+        </div>
+
+        <div class="doc-section-title">2. Payment Schedule</div>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Milestone</th>
+              <th>Trigger</th>
+              <th class="text-right">Share</th>
+              <th class="text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody>${milestoneRowsHtml}</tbody>
+        </table>
+
+        <div class="doc-section-title">3. Revision Policy &amp; Exclusions</div>
+        <p style="font-size:0.84rem;margin-bottom:0.45rem;">
+          <strong>Revisions:</strong> Up to <strong>${state.revisionRounds} consolidated revision round(s)</strong> per milestone. Additions or pivots outside these deliverables require a written Change Order.
+        </p>
+        <ul style="font-size:0.83rem;color:var(--ink-muted);padding-left:1.2rem;margin:0 0 0.75rem;">${exclHtml}</ul>
+
+        <div class="doc-section-title">4. Payment &amp; General Terms</div>
+        <p style="font-size:0.83rem;color:var(--ink-muted);margin-bottom:0.5rem;">${escapeHtml(state.paymentTerms)}</p>
+        ${state.notes.trim() ? `<div class="doc-section-title">5. Notes</div><p style="font-size:0.83rem;color:var(--ink-muted);margin:0;">${escapeHtml(state.notes)}</p>` : ''}
+
+        <div class="doc-signatures">
+          <div>
+            <div class="sig-line"></div>
+            <strong>${escapeHtml(state.providerName || 'Service Provider')}</strong><br />
+            <span style="color:var(--ink-muted);">Provider Signature &amp; Date</span>
+          </div>
+          <div>
+            <div class="sig-line"></div>
+            <strong>${escapeHtml(state.clientName || 'Client Representative')}</strong><br />
+            <span style="color:var(--ink-muted);">Client Acceptance &amp; Date</span>
+          </div>
+        </div>
+
+        <div class="doc-watermark">Generated with ScopeForge — scopeforge.tools</div>
+      `;
+    };
+
+    const getSavedPresets = (): SavedPreset[] => {
+      try {
+        const raw = window.localStorage.getItem(PRESETS_STORAGE_KEY);
+        return raw ? (JSON.parse(raw) as SavedPreset[]) : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const renderPresetsList = () => {
+      const presets = getSavedPresets();
+      if (!presets.length) {
+        presetsList.innerHTML = `<p style="font-size:0.85rem;color:var(--ink-muted);margin:0;">No saved presets yet. Click "Save Preset" to store this proposal locally.</p>`;
+        return;
+      }
+      presetsList.innerHTML = presets
+        .map(
+          (p) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0.7rem;border:1px solid var(--border);border-radius:8px;gap:0.5rem;">
+            <div>
+              <strong style="font-size:0.86rem;">${escapeHtml(p.name)}</strong>
+              <span style="font-size:0.78rem;color:var(--ink-muted);margin-left:0.5rem;">${escapeHtml(p.savedAt.slice(0, 10))}</span>
+            </div>
+            <div style="display:flex;gap:0.4rem;">
+              <button type="button" class="btn btn-secondary btn-sm" data-load-preset="${escapeHtml(p.id)}">Load</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-delete-preset="${escapeHtml(p.id)}">Delete</button>
+            </div>
+          </div>`,
+        )
+        .join('');
+    };
+
+    const fullSync = () => {
+      syncSimpleInputs();
+      renderDeliverablesEditor();
+      renderMilestonesEditor();
+      renderExclusionsEditor();
+      renderPreview();
+      persistDraft();
+    };
+
+    // Simple bound field updates
+    root.addEventListener('input', (event) => {
+      const target = event.target as HTMLElement;
+      if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement) {
+        if (target.dataset.bind) {
+          const key = target.dataset.bind as keyof ProposalState;
+          if (key === 'brandAccentColor' && !state.isPro) {
+            openProModal();
+            target.value = state.brandAccentColor;
+            return;
+          }
+          if (target.type === 'number') {
+            (state[key] as unknown as number) = Number(target.value) || 0;
+          } else {
+            (state[key] as unknown as string) = target.value;
+          }
+          renderPreview();
+          persistDraft();
+          return;
+        }
+
+        const delivRow = target.closest('[data-deliv-idx]') as HTMLElement | null;
+        if (delivRow && target.dataset.delivField) {
+          const idx = Number(delivRow.dataset.delivIdx);
+          const field = target.dataset.delivField;
+          const item = state.deliverables[idx];
+          if (!item) return;
+          if (field === 'included' && target instanceof HTMLInputElement) {
+            item.included = target.checked;
+            delivRow.classList.toggle('excluded', !item.included);
+          } else if (field === 'hours' || field === 'rate') {
+            item[field] = Math.max(0, Number(target.value) || 0);
+          } else if (field === 'title' || field === 'description') {
+            item[field] = target.value;
+          }
+          renderPreview();
+          persistDraft();
+          return;
+        }
+
+        const msRow = target.closest('[data-ms-idx]') as HTMLElement | null;
+        if (msRow && target.dataset.msField) {
+          const idx = Number(msRow.dataset.msIdx);
+          const field = target.dataset.msField;
+          const m = state.milestones[idx];
+          if (!m) return;
+          if (field === 'percentage') {
+            m.percentage = Math.max(0, Number(target.value) || 0);
+          } else if (field === 'label' || field === 'timing') {
+            m[field] = target.value;
+          }
+          renderPreview();
+          persistDraft();
+          return;
+        }
+
+        if (target.dataset.exclIdx !== undefined) {
+          const idx = Number(target.dataset.exclIdx);
+          state.outOfScope[idx] = target.value;
+          renderPreview();
+          persistDraft();
+        }
+      }
+    });
+
+    // Logo upload (Pro)
+    const logoInput = root.querySelector('[data-logo-input]') as HTMLInputElement | null;
+    logoInput?.addEventListener('change', () => {
+      if (!state.isPro) {
+        logoInput.value = '';
+        openProModal();
+        return;
+      }
+      const file = logoInput.files?.[0];
+      if (!file) return;
+      if (file.size > 400_000) {
+        showToast('Please choose a logo image under 400KB.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') {
+          state.brandLogoDataUrl = reader.result;
+          syncSimpleInputs();
+          renderPreview();
+          persistDraft();
+          showToast('Studio logo added.');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // JSON Import (Pro)
+    const importInput = root.querySelector('[data-import-json]') as HTMLInputElement | null;
+    importInput?.addEventListener('change', async () => {
+      if (!state.isPro) {
+        importInput.value = '';
+        openProModal();
+        return;
+      }
+      const file = importInput.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text()) as Partial<ProposalState>;
+        if (!Array.isArray(parsed.deliverables)) throw new Error('Invalid');
+        state = { ...buildDefaultState(), ...parsed, isPro: true };
+        fullSync();
+        showToast('Proposal JSON imported.');
+      } catch {
+        showToast('Could not import JSON file.');
+      }
+    });
+
+    // Click actions
+    root.addEventListener('click', async (event) => {
+      const target = (event.target as HTMLElement).closest('button') as HTMLButtonElement | null;
+      if (!target) return;
+
+      if (target.hasAttribute('data-open-pro-modal')) {
+        openProModal();
+        return;
+      }
+      if (target.hasAttribute('data-close-pro-modal')) {
+        closeProModal();
+        return;
+      }
+
+      if (target.dataset.delivRemove !== undefined) {
+        state.deliverables.splice(Number(target.dataset.delivRemove), 1);
+        renderDeliverablesEditor();
+        renderPreview();
+        persistDraft();
+        return;
+      }
+
+      if (target.dataset.msRemove !== undefined) {
+        state.milestones.splice(Number(target.dataset.msRemove), 1);
+        renderMilestonesEditor();
+        renderPreview();
+        persistDraft();
+        return;
+      }
+
+      if (target.dataset.exclRemove !== undefined) {
+        state.outOfScope.splice(Number(target.dataset.exclRemove), 1);
+        renderExclusionsEditor();
+        renderPreview();
+        persistDraft();
+        return;
+      }
+
+      if (target.dataset.loadPreset) {
+        const found = getSavedPresets().find((p) => p.id === target.dataset.loadPreset);
+        if (found) {
+          state = { ...found.state, isPro: getStoredProState().active };
+          fullSync();
+          showToast(`Loaded "${found.name}"`);
+        }
+        return;
+      }
+
+      if (target.dataset.deletePreset) {
+        const next = getSavedPresets().filter((p) => p.id !== target.dataset.deletePreset);
+        window.localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(next));
+        renderPresetsList();
+        return;
+      }
+
+      const action = target.dataset.action;
+      if (!action) return;
+
+      if (action === 'add-deliverable') {
+        state.deliverables.push({
+          id: `custom-${Date.now()}`,
+          title: 'Additional Deliverable',
+          description: 'Describe exact scope boundaries',
+          hours: 4,
+          rate: niche.defaultHourlyRate,
+          included: true,
+        });
+        renderDeliverablesEditor();
+        renderPreview();
+        persistDraft();
+      } else if (action === 'add-milestone') {
+        state.milestones.push({
+          id: `ms-${Date.now()}`,
+          label: 'Additional Milestone',
+          percentage: 0,
+          timing: 'Upon approval',
+        });
+        renderMilestonesEditor();
+        renderPreview();
+        persistDraft();
+      } else if (action === 'add-exclusion') {
+        state.outOfScope.push('Third-party software subscriptions or licensing fees.');
+        renderExclusionsEditor();
+        renderPreview();
+        persistDraft();
+      } else if (action === 'clear-logo') {
+        state.brandLogoDataUrl = '';
+        syncSimpleInputs();
+        renderPreview();
+        persistDraft();
+      } else if (action === 'reset-default') {
+        state = buildDefaultState();
+        fullSync();
+        showToast('Template reset to defaults.');
+      } else if (action === 'copy-markdown') {
+        const md = generateMarkdown(state);
+        try {
+          await navigator.clipboard.writeText(md);
+          showToast('Markdown copied to clipboard!');
+        } catch {
+          showToast('Clipboard blocked—use Print / Save PDF instead.');
+        }
+      } else if (action === 'print-pdf') {
+        window.print();
+      } else if (action === 'export-word') {
+        if (!state.isPro) {
+          openProModal();
+          return;
+        }
+        const html = generateWordHtml(state);
+        const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${(state.projectTitle || 'scope-of-work').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.doc`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Word (.doc) downloaded.');
+      } else if (action === 'toggle-presets') {
+        const open = presetsDrawer.style.display === 'none';
+        presetsDrawer.style.display = open ? 'block' : 'none';
+        if (open) renderPresetsList();
+      } else if (action === 'save-preset') {
+        const current = getSavedPresets();
+        if (!state.isPro && current.length >= 1) {
+          showToast('Free tier includes 1 preset slot. Unlock Pro for unlimited presets.');
+          openProModal();
+          return;
+        }
+        const name = `${state.projectTitle || niche.shortName} (${state.clientCompany || 'Draft'})`;
+        current.unshift({
+          id: `preset-${Date.now()}`,
+          name,
+          savedAt: new Date().toISOString(),
+          state: structuredClone(state),
+        });
+        window.localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(current));
+        renderPresetsList();
+        showToast('Preset saved locally.');
+      } else if (action === 'export-json') {
+        if (!state.isPro) {
+          openProModal();
+          return;
+        }
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${state.nicheSlug}-proposal.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } else if (action === 'toggle-ai-drawer') {
+        if (!state.isPro) {
+          openProModal();
+          return;
+        }
+        aiDrawer.style.display = aiDrawer.style.display === 'none' ? 'block' : 'none';
+      } else if (action === 'run-ai-polish') {
+        const pro = getStoredProState();
+        if (!pro.active) {
+          openProModal();
+          return;
+        }
+        const briefEl = root.querySelector('[data-ai-brief]') as HTMLTextAreaElement;
+        const statusEl = root.querySelector('[data-ai-status]') as HTMLElement;
+        const brief = briefEl.value.trim();
+        if (brief.length < 20) {
+          statusEl.textContent = 'Please enter at least 20 characters of client notes.';
+          return;
+        }
+        target.disabled = true;
+        statusEl.textContent = 'Analyzing client brief with Claude...';
+        try {
+          const res = await fetch('/api/polish-scope', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              brief,
+              nicheName: niche.name,
+              licenseKey: pro.key,
+            }),
+          });
+          const data = (await res.json()) as {
+            ok?: boolean;
+            error?: string;
+            result?: {
+              deliverables?: Array<{ title: string; description: string; hours: number }>;
+              outOfScope?: string[];
+            };
+          };
+          if (!res.ok || !data.result) {
+            statusEl.textContent = data.error || 'AI service unavailable on this environment.';
+          } else {
+            if (Array.isArray(data.result.deliverables) && data.result.deliverables.length) {
+              state.deliverables = data.result.deliverables.map((d, i) => ({
+                id: `ai-gen-${Date.now()}-${i}`,
+                title: String(d.title || 'Deliverable'),
+                description: String(d.description || ''),
+                hours: Math.max(1, Number(d.hours) || 4),
+                rate: niche.defaultHourlyRate,
+                included: true,
+              }));
+            }
+            if (Array.isArray(data.result.outOfScope) && data.result.outOfScope.length) {
+              state.outOfScope = data.result.outOfScope.map((s) => String(s));
+            }
+            fullSync();
+            statusEl.textContent = 'Proposal updated with AI-extracted deliverables & protections!';
+          }
+        } catch {
+          statusEl.textContent = 'Could not reach /api/polish-scope (requires Cloudflare Pages + ANTHROPIC_API_KEY).';
+        } finally {
+          target.disabled = false;
+        }
+      } else if (action === 'activate-license') {
+        const input = root.querySelector('[data-license-input]') as HTMLInputElement;
+        const statusEl = root.querySelector('[data-license-status]') as HTMLElement;
+        target.disabled = true;
+        statusEl.textContent = 'Verifying license key with Polar.sh...';
+        const res = await validatePolarLicenseKey(input.value);
+        target.disabled = false;
+        statusEl.textContent = res.message;
+        statusEl.style.color = res.ok ? 'var(--accent)' : 'var(--danger)';
+        if (res.ok) {
+          state.isPro = true;
+          fullSync();
+          window.dispatchEvent(new CustomEvent('scopeforge:pro-updated'));
+          showToast('ScopeForge Pro unlocked!');
+        }
+      }
+    });
+
+    // Global trigger from Header "Unlock Pro" button
+    document.querySelectorAll('.site-header [data-open-pro-modal]').forEach((btn) => {
+      btn.addEventListener('click', openProModal);
+    });
+
+    // Close modal on backdrop click
+    proModal.addEventListener('click', (event) => {
+      if (event.target === proModal) closeProModal();
+    });
+
+    window.addEventListener('scopeforge:pro-updated', () => {
+      state.isPro = getStoredProState().active;
+      fullSync();
+    });
+
+    fullSync();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-scope-builder]').forEach(initBuilder);
+</script>

@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NicheCard from '../components/NicheCard.astro';
+import ScopeBuilder from '../components/ScopeBuilder.astro';
+import { CATEGORIES, NICHES, getNicheBySlug } from '../data/niches.ts';
+import { withBase } from '../lib/paths.ts';
+
+const defaultNiche = getNicheBySlug('freelance-web-developer') || NICHES[0];
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://vaelntn.github.io';
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'ScopeForge',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  url: `${siteOrigin}${withBase('/')}`,
+  description:
+    `Interactive Scope of Work generator, freelance quote calculator, and scope-creep protection builder across ${NICHES.length}+ service niches.`,
+  offers: [
+    { '@type': 'Offer', price: '0', priceCurrency: 'USD', name: 'Free Builder' },
+    { '@type': 'Offer', price: '19', priceCurrency: 'USD', name: 'ScopeForge Pro (One-Time)' },
+  ],
+};
+---
+
+<BaseLayout
+  title="ScopeForge — Freelance Scope of Work & Quote Calculator"
+  description={`Stop losing margin to scope creep. Build client-ready Scopes of Work, milestone payment schedules, and quotes in 2 minutes across ${NICHES.length} freelance & agency niches.`}
+  canonicalPath="/"
+  jsonLd={[appSchema]}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="badge">Zero Signup · {NICHES.length} Industry Templates · Local-First</span>
+      </div>
+      <h1>Stop losing margin to scope creep. Build ironclad Scopes of Work in 2 minutes.</h1>
+      <p class="hero-lead">
+        Pick a niche template, toggle deliverables, customize hourly rates and milestone splits, and export a client-ready proposal or PDF immediately—without paying $39/month for bloated CRM suites.
+      </p>
+      <div class="hero-actions">
+        <a href="#builder" class="btn btn-primary">Launch Interactive Builder ↓</a>
+        <a href="#templates" class="btn btn-secondary">Browse {NICHES.length} Niche Templates</a>
+        <a href={withBase('/pricing/')} class="btn btn-ghost">Free vs. $19 Pro</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Builder Right on Homepage -->
+  <div class="container">
+    <div style="margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;">
+      <div>
+        <h2 style="font-size: 1.45rem; margin: 0;">Interactive Scope of Work &amp; Quote Builder</h2>
+        <p style="font-size: 0.92rem; color: var(--ink-muted); margin: 0.2rem 0 0;">
+          Currently loaded: <strong>{defaultNiche.name}</strong> — or choose a specialized industry template below.
+        </p>
+      </div>
+      <a href={withBase(`/templates/${defaultNiche.slug}/`)} style="font-size: 0.88rem; font-weight: 600;">
+        Open dedicated template guide →
+      </a>
+    </div>
+
+    <ScopeBuilder niche={defaultNiche} />
+  </div>
+
+  <!-- Searchable Template Directory -->
+  <section id="templates" class="section-block">
+    <div class="container">
+      <h2 style="font-size: 1.75rem; margin-bottom: 0.4rem;">{NICHES.length} Industry-Specific Scope of Work Templates</h2>
+      <p style="color: var(--ink-muted); margin-bottom: 1.25rem; max-width: 65ch;">
+        Each template comes pre-loaded with realistic deliverable hours, typical market rates, milestone schedules, and niche-specific out-of-scope protections.
+      </p>
+
+      <div class="directory-controls">
+        <div class="filter-pills" role="tablist" aria-label="Filter templates by category">
+          <button type="button" class="pill-btn active" data-filter-cat="All">All ({NICHES.length})</button>
+          {CATEGORIES.map((cat) => (
+            <button type="button" class="pill-btn" data-filter-cat={cat}>
+              {cat} ({NICHES.filter((n) => n.category === cat).length})
+            </button>
+          ))}
+        </div>
+
+        <input
+          type="search"
+          class="search-input"
+          placeholder="Search templates (e.g. Shopify, SEO, AI)..."
+          aria-label="Search Scope of Work templates"
+          data-template-search
+        />
+      </div>
+
+      <div class="niche-grid" data-template-grid>
+        {NICHES.map((niche) => <NicheCard niche={niche} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Free vs Pro Comparison -->
+  <section class="section-block">
+    <div class="container">
+      <div class="guide-grid">
+        <div class="card">
+          <span class="badge badge-neutral" style="margin-bottom: 0.6rem;">Always Free</span>
+          <h3 style="font-size: 1.3rem;">ScopeForge Free</h3>
+          <p style="color: var(--ink-muted); font-size: 0.92rem;">Everything you need to scope, price, and send proposals immediately.</p>
+          <ul style="padding-left: 1.2rem; color: var(--ink-muted); font-size: 0.92rem; display: grid; gap: 0.4rem;">
+            <li>All {NICHES.length}+ niche Scope of Work calculators</li>
+            <li>Live totals, rush fees, tax &amp; milestone splits</li>
+            <li>One-click Markdown copy &amp; Print / PDF export</li>
+            <li>1 local browser preset slot (zero signup)</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-color: var(--accent);">
+          <span class="badge badge-pro" style="margin-bottom: 0.6rem;">$19 One-Time · Lifetime License</span>
+          <h3 style="font-size: 1.3rem;">ScopeForge Pro</h3>
+          <p style="color: var(--ink-muted); font-size: 0.92rem;">Pay once, close bigger client retainers, and white-label every export.</p>
+          <ul style="padding-left: 1.2rem; color: var(--ink-muted); font-size: 0.92rem; display: grid; gap: 0.4rem; margin-bottom: 1.1rem;">
+            <li>Remove ScopeForge footer &amp; add custom studio logo + accent color</li>
+            <li>Export formatted Microsoft Word (<code>.doc</code>) files with signature lines</li>
+            <li>Unlimited saved presets + JSON backup &amp; restore</li>
+            <li>Claude AI Scope Polisher to turn messy client emails into line items</li>
+          </ul>
+          <a href={withBase('/pricing/')} class="btn btn-primary">See Pro Details &amp; Activate →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const pills = document.querySelectorAll<HTMLButtonElement>('[data-filter-cat]');
+  const searchInput = document.querySelector<HTMLInputElement>('[data-template-search]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-template-grid] .niche-card');
+  let activeCategory = 'All';
+
+  function applyFilters() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    cards.forEach((card) => {
+      const cat = card.dataset.category || '';
+      const hay = card.dataset.search || '';
+      const catMatch = activeCategory === 'All' || cat === activeCategory;
+      const textMatch = !query || hay.includes(query);
+      card.style.display = catMatch && textMatch ? 'flex' : 'none';
+    });
+  }
+
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      pills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeCategory = pill.dataset.filterCat || 'All';
+      applyFilters();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilters);
+</script>

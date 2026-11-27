@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vaelntn.github.io/scopeforge/sitemap-index.xml

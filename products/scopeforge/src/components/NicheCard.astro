@@ -1,0 +1,33 @@
+---
+import type { NicheTemplate } from '../data/types.ts';
+import { withBase } from '../lib/paths.ts';
+
+interface Props {
+  niche: NicheTemplate;
+}
+
+const { niche } = Astro.props;
+---
+
+<a
+  href={withBase(`/templates/${niche.slug}/`)}
+  class="niche-card"
+  data-category={niche.category}
+  data-search={`${niche.name} ${niche.shortName} ${niche.category} ${niche.heroSubtitle}`.toLowerCase()}
+>
+  <div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.55rem;">
+      <span class="badge">{niche.category}</span>
+      <span class="badge badge-neutral">{niche.deliverables.filter((d) => d.included).length} items</span>
+    </div>
+    <h3 style="font-size: 1.05rem; margin-bottom: 0.4rem;">{niche.name}</h3>
+    <p style="font-size: 0.87rem; color: var(--ink-muted); margin: 0;">
+      {niche.heroSubtitle}
+    </p>
+  </div>
+
+  <div class="niche-card-meta tabular-nums">
+    <span><strong>{niche.typicalBudgetRange}</strong></span>
+    <span>{niche.typicalDurationWeeks} wks avg →</span>
+  </div>
+</a>

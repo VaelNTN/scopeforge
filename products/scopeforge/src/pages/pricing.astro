@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { NICHES } from '../data/niches.ts';
+import { withBase } from '../lib/paths.ts';
+---
+
+<BaseLayout
+  title="Pricing — ScopeForge Pro ($19 One-Time)"
+  description="Use ScopeForge free forever, or unlock white-label PDF/Word exports, custom studio branding, unlimited presets, and the Claude AI Scope Polisher for $19 once."
+  canonicalPath="/pricing/"
+>
+  <section class="hero">
+    <div class="container">
+      <span class="badge badge-pro" style="margin-bottom: 0.65rem;">Simple One-Time Pricing · Powered by Polar.sh</span>
+      <h1 style="max-width: 22ch;">Pay $19 once. Never pay a monthly proposal subscription.</h1>
+      <p class="hero-lead">
+        Most proposal tools lock basic branding behind $29–$49/month SaaS plans. ScopeForge runs fast in your browser for free—and Pro is a single $19 license key.
+      </p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="guide-grid" style="margin-bottom: 2.5rem;">
+      <div class="card">
+        <span class="badge badge-neutral" style="margin-bottom: 0.5rem;">Free Forever</span>
+        <h2 style="font-size: 1.5rem;">$0</h2>
+        <p style="color: var(--ink-muted);">Instant SOW builder with zero signup required.</p>
+        <ul style="padding-left: 1.2rem; color: var(--ink-muted); display: grid; gap: 0.45rem; margin-bottom: 1.25rem;">
+          <li>All {NICHES.length}+ niche templates &amp; calculators</li>
+          <li>Live deliverable toggles, rush fee &amp; tax math</li>
+          <li>Markdown copy &amp; printable PDF (with footer)</li>
+          <li>1 browser-saved preset slot</li>
+        </ul>
+        <a href={withBase('/#builder')} class="btn btn-secondary">Use Free Builder →</a>
+      </div>
+
+      <div class="card" style="border-color: var(--accent);">
+        <span class="badge badge-pro" style="margin-bottom: 0.5rem;">ScopeForge Pro</span>
+        <h2 style="font-size: 1.5rem;">$19 <span style="font-size: 0.9rem; font-weight: 500; color: var(--ink-muted);">one-time</span></h2>
+        <p style="color: var(--ink-muted);">White-label exports, unlimited presets &amp; AI scope polishing.</p>
+        <ul style="padding-left: 1.2rem; color: var(--ink-muted); display: grid; gap: 0.45rem; margin-bottom: 1.25rem;">
+          <li>Clean PDF exports with zero ScopeForge watermark</li>
+          <li>Custom studio logo upload &amp; brand accent color</li>
+          <li>One-click Microsoft Word (<code>.doc</code>) export with signature lines</li>
+          <li>Unlimited local presets + JSON export/import</li>
+          <li>Claude AI Scope Polisher (turn messy emails into structured SOWs)</li>
+        </ul>
+        <a
+          href="#"
+          class="btn btn-primary"
+          data-pricing-checkout
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Buy ScopeForge Pro ($19) →
+        </a>
+        <p data-checkout-note style="font-size: 0.82rem; color: var(--ink-muted); margin-top: 0.65rem; margin-bottom: 0;"></p>
+      </div>
+    </div>
+
+    <!-- License Activation Card -->
+    <div class="card" style="max-width: 640px;">
+      <h2 style="font-size: 1.25rem;">Activate Your Polar License Key</h2>
+      <p style="color: var(--ink-muted); font-size: 0.92rem;">
+        After checkout on Polar.sh, paste your license key below to unlock Pro across every ScopeForge template in this browser.
+      </p>
+      <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+        <input
+          type="text"
+          placeholder="Enter your Polar license key..."
+          data-pricing-license-input
+          style="flex: 1; min-width: 240px; padding: 0.55rem 0.75rem; border: 1px solid var(--border-strong); border-radius: 8px; font-family: inherit;"
+        />
+        <button type="button" class="btn btn-primary" data-pricing-activate>Activate License</button>
+        <button type="button" class="btn btn-ghost" data-pricing-deactivate style="display: none;">Deactivate</button>
+      </div>
+      <p data-pricing-status style="font-size: 0.86rem; margin: 0.65rem 0 0; color: var(--ink-muted);"></p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import {
+    clearStoredProState,
+    getPolarCheckoutUrl,
+    getStoredProState,
+    validatePolarLicenseKey,
+  } from '../lib/polar.ts';
+
+  const checkoutBtn = document.querySelector('[data-pricing-checkout]') as HTMLAnchorElement | null;
+  const checkoutNote = document.querySelector('[data-checkout-note]') as HTMLElement | null;
+  const input = document.querySelector('[data-pricing-license-input]') as HTMLInputElement | null;
+  const activateBtn = document.querySelector('[data-pricing-activate]') as HTMLButtonElement | null;
+  const deactivateBtn = document.querySelector('[data-pricing-deactivate]') as HTMLButtonElement | null;
+  const statusEl = document.querySelector('[data-pricing-status]') as HTMLElement | null;
+
+  const checkoutUrl = getPolarCheckoutUrl();
+  if (checkoutBtn) {
+    if (checkoutUrl) {
+      checkoutBtn.href = checkoutUrl;
+    } else {
+      checkoutBtn.href = '#activate';
+      checkoutBtn.removeAttribute('target');
+      if (checkoutNote) {
+        checkoutNote.textContent = 'Checkout link pending owner configuration (PUBLIC_POLAR_CHECKOUT_URL).';
+      }
+    }
+  }
+
+  function refreshStatus() {
+    const state = getStoredProState();
+    if (state.active) {
+      if (statusEl) {
+        statusEl.textContent = `Pro license active (${state.key.slice(0, 6)}•••).`;
+        statusEl.style.color = 'var(--accent)';
+      }
+      if (deactivateBtn) deactivateBtn.style.display = 'inline-flex';
+    } else {
+      if (deactivateBtn) deactivateBtn.style.display = 'none';
+    }
+  }
+
+  activateBtn?.addEventListener('click', async () => {
+    if (!input || !statusEl) return;
+    activateBtn.disabled = true;
+    statusEl.textContent = 'Verifying license with Polar.sh...';
+    const res = await validatePolarLicenseKey(input.value);
+    activateBtn.disabled = false;
+    statusEl.textContent = res.message;
+    statusEl.style.color = res.ok ? 'var(--accent)' : 'var(--danger)';
+    if (res.ok) {
+      window.dispatchEvent(new CustomEvent('scopeforge:pro-updated'));
+      refreshStatus();
+    }
+  });
+
+  deactivateBtn?.addEventListener('click', () => {
+    clearStoredProState();
+    if (statusEl) {
+      statusEl.textContent = 'License removed from this browser.';
+      statusEl.style.color = 'var(--ink-muted)';
+    }
+    window.dispatchEvent(new CustomEvent('scopeforge:pro-updated'));
+    refreshStatus();
+  });
+
+  refreshStatus();
+</script>

@@ -1,0 +1,65 @@
+name: Deploy ScopeForge to GitHub Pages
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: products/scopeforge/package-lock.json
+
+      - name: Install dependencies
+        working-directory: products/scopeforge
+        run: npm ci
+
+      - name: Run unit tests
+        working-directory: products/scopeforge
+        run: npm test
+
+      - name: Validate niche templates
+        run: node scripts/validate-niches.mjs
+
+      - name: Build static site
+        working-directory: products/scopeforge
+        env:
+          PUBLIC_SITE_URL: https://vaelntn.github.io
+          PUBLIC_BASE_PATH: /scopeforge
+          PUBLIC_POLAR_ORGANIZATION_ID: ${{ vars.PUBLIC_POLAR_ORGANIZATION_ID }}
+          PUBLIC_POLAR_CHECKOUT_URL: ${{ vars.PUBLIC_POLAR_CHECKOUT_URL }}
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: products/scopeforge/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

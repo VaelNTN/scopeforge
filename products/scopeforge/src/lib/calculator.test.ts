@@ -1,0 +1,100 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  calculateTotals,
+  computeValidUntil,
+  formatCurrency,
+  generateMarkdown,
+  generateWordHtml,
+} from './calculator.ts';
+import type { ProposalState } from './calculator.ts';
+
+function buildFixture(overrides: Partial<ProposalState> = {}): ProposalState {
+  return {
+    nicheSlug: 'shopify-store-setup',
+    projectTitle: 'Shopify Store Launch',
+    providerName: 'Northstar Studio',
+    providerEmail: 'hello@northstar.example',
+    clientName: 'Alex Morgan',
+    clientCompany: 'Bright Goods LLC',
+    issueDate: '2026-11-27',
+    validDays: 14,
+    currency: 'USD',
+    taxPercent: 10,
+    rushFeePercent: 20,
+    revisionRounds: 2,
+    deliverables: [
+      { id: 'd1', title: 'Theme Setup', description: 'Configure OS 2.0 theme', hours: 10, rate: 100, included: true },
+      { id: 'd2', title: 'Product Import', description: 'Import 50 SKUs', hours: 5, rate: 100, included: true },
+      { id: 'd3', title: 'Custom App', description: 'Excluded optional scope', hours: 20, rate: 150, included: false },
+    ],
+    milestones: [
+      { id: 'm1', label: 'Deposit', percentage: 50, timing: 'Upon signing' },
+      { id: 'm2', label: 'Staging Sign-Off', percentage: 30, timing: 'Before launch' },
+      { id: 'm3', label: 'Final Launch', percentage: 20, timing: 'Upon go-live' },
+    ],
+    outOfScope: ['Paid Shopify app subscriptions', 'Original product photography'],
+    paymentTerms: 'Net 14 days via ACH or card.',
+    notes: 'Timeline assumes timely client assets.',
+    brandAccentColor: '#1D4ED8',
+    brandLogoDataUrl: '',
+    isPro: false,
+    ...overrides,
+  };
+}
+
+test('calculateTotals excludes unchecked deliverables and compounds rush fee before tax', () => {
+  const totals = calculateTotals(buildFixture());
+  assert.equal(totals.includedCount, 2);
+  assert.equal(totals.totalHours, 15);
+  assert.equal(totals.subtotal, 1500);
+  assert.equal(totals.rushFeeAmount, 300);
+  assert.equal(totals.taxableAmount, 1800);
+  assert.equal(totals.taxAmount, 180);
+  assert.equal(totals.grandTotal, 1980);
+});
+
+test('calculateTotals splits milestones accurately and reconciles rounding on final milestone', () => {
+  const totals = calculateTotals(
+    buildFixture({
+      taxPercent: 0,
+      rushFeePercent: 0,
+      deliverables: [{ id: 'd1', title: 'Audit', description: '', hours: 1, rate: 100, included: true }],
+      milestones: [
+        { id: 'm1', label: 'One', percentage: 33.33, timing: 'Start' },
+        { id: 'm2', label: 'Two', percentage: 33.33, timing: 'Mid' },
+        { id: 'm3', label: 'Three', percentage: 33.34, timing: 'End' },
+      ],
+    }),
+  );
+  const sum = totals.milestoneAmounts.reduce((acc, m) => acc + m.amount, 0);
+  assert.equal(Math.round(sum * 100) / 100, 100);
+  assert.equal(totals.milestonePercentageTotal, 100);
+});
+
+test('generateMarkdown includes checked items, omits unchecked items, and handles Pro watermark', () => {
+  const freeMd = generateMarkdown(buildFixture({ isPro: false }));
+  assert.match(freeMd, /Theme Setup/);
+  assert.match(freeMd, /Product Import/);
+  assert.doesNotMatch(freeMd, /Custom App/);
+  assert.match(freeMd, /Paid Shopify app subscriptions/);
+  assert.match(freeMd, /Generated with ScopeForge/);
+
+  const proMd = generateMarkdown(buildFixture({ isPro: true }));
+  assert.doesNotMatch(proMd, /Generated with ScopeForge/);
+});
+
+test('generateWordHtml outputs clean signature block and removes branding for Pro', () => {
+  const freeHtml = generateWordHtml(buildFixture({ isPro: false }));
+  assert.match(freeHtml, /Acceptance &amp; Signatures/);
+  assert.match(freeHtml, /Generated with ScopeForge/);
+
+  const proHtml = generateWordHtml(buildFixture({ isPro: true, brandAccentColor: '#1D4ED8' }));
+  assert.match(proHtml, /#1D4ED8/);
+  assert.doesNotMatch(proHtml, /Generated with ScopeForge/);
+});
+
+test('formatCurrency and computeValidUntil return expected strings', () => {
+  assert.equal(formatCurrency(1250.5, 'USD'), '$1,250.50');
+  assert.equal(computeValidUntil('2026-11-27', 14), '2026-12-11');
+});

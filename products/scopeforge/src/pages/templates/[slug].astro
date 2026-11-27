@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NicheCard from '../../components/NicheCard.astro';
+import ScopeBuilder from '../../components/ScopeBuilder.astro';
+import { NICHES } from '../../data/niches.ts';
+import type { NicheTemplate } from '../../data/types.ts';
+import { withBase } from '../../lib/paths.ts';
+
+export function getStaticPaths() {
+  return NICHES.map((niche) => ({
+    params: { slug: niche.slug },
+    props: { niche },
+  }));
+}
+
+interface Props {
+  niche: NicheTemplate;
+}
+
+const { niche } = Astro.props;
+const relatedTemplates = niche.relatedSlugs
+  .map((slug) => NICHES.find((n) => n.slug === slug))
+  .filter((n): n is NicheTemplate => Boolean(n));
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://vaelntn.github.io';
+const pagePath = `/templates/${niche.slug}/`;
+const fullPageUrl = `${siteOrigin}${withBase(pagePath)}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `ScopeForge — ${niche.name} SOW Builder`,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: fullPageUrl,
+    description: niche.metaDescription,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: niche.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}${withBase('/')}` },
+      { '@type': 'ListItem', position: 2, name: 'Templates', item: `${siteOrigin}${withBase('/#templates')}` },
+      { '@type': 'ListItem', position: 3, name: niche.shortName, item: fullPageUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={niche.seoTitle}
+  description={niche.metaDescription}
+  canonicalPath={pagePath}
+  jsonLd={jsonLd}
+>
+  <section class="hero" style="padding-bottom: 1rem;">
+    <div class="container">
+      <div style="font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 0.75rem;">
+        <a href={withBase('/')}>Home</a> / <a href={withBase('/#templates')}>Templates</a> / <span>{niche.shortName}</span>
+      </div>
+      <div class="hero-eyebrow">
+        <span class="badge">{niche.category} Scope of Work Template</span>
+      </div>
+      <h1 style="max-width: 24ch;">{niche.name} Scope of Work &amp; Quote Builder</h1>
+      <p class="hero-lead">{niche.heroSubtitle}</p>
+
+      <div class="benchmark-strip tabular-nums">
+        <div class="benchmark-item">
+          <div class="benchmark-label">Typical Project Range</div>
+          <div class="benchmark-value">{niche.typicalBudgetRange}</div>
+        </div>
+        <div class="benchmark-item">
+          <div class="benchmark-label">Typical Timeline</div>
+          <div class="benchmark-value">{niche.typicalDurationWeeks} weeks</div>
+        </div>
+        <div class="benchmark-item">
+          <div class="benchmark-label">Suggested Base Rate</div>
+          <div class="benchmark-value">${niche.defaultHourlyRate}/hr</div>
+        </div>
+        <div class="benchmark-item">
+          <div class="benchmark-label">Included Revisions</div>
+          <div class="benchmark-value">{niche.defaultRevisionRounds} round(s)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <ScopeBuilder niche={niche} />
+  </div>
+
+  <!-- Scope-Creep Protection Guide -->
+  <section class="section-block">
+    <div class="container">
+      <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">
+        How to Prevent Scope Creep on {niche.shortName} Projects
+      </h2>
+      <div class="guide-grid">
+        <div class="card">
+          <h3 style="font-size: 1.1rem; margin-bottom: 0.65rem;">3 Battle-Tested Guardrails</h3>
+          <ul style="padding-left: 1.2rem; margin: 0; color: var(--ink-muted); display: grid; gap: 0.55rem;">
+            {niche.scopeCreepTips.map((tip) => <li>{tip}</li>)}
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="font-size: 1.1rem; margin-bottom: 0.65rem;">Standard Out-of-Scope Clauses</h3>
+          <ul style="padding-left: 1.2rem; margin: 0; color: var(--ink-muted); display: grid; gap: 0.55rem;">
+            {niche.outOfScope.map((clause) => <li>{clause}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Niche FAQs -->
+  <section class="section-block">
+    <div class="container">
+      <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        {niche.faqs.map((faq, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Templates -->
+  {relatedTemplates.length > 0 && (
+    <section class="section-block">
+      <div class="container">
+        <h2 style="font-size: 1.45rem; margin-bottom: 1rem;">Related Scope of Work Templates</h2>
+        <div class="niche-grid">
+          {relatedTemplates.map((rel) => <NicheCard niche={rel} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

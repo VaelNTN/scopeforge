@@ -1,0 +1,14 @@
+# ScopeForge — Operations Logbook
+
+## 2026-11-27 — Phase 0 & 1: Strategy, Research & Workspace Initialization
+- **Decision:** Selected **ScopeForge** (Programmatic SEO Scope of Work, Quote Calculator & Client Proposal Builder) as the optimal autonomous income stream for zero-touch maintenance, $0/mo static hosting, and strong B2B willingness-to-pay (\$19 one-time).
+- **Market & MoR Research:** Verified late-2026 Merchant of Record landscape: Lemon Squeezy stopped new store signups on Nov 16, 2026 and shuts down March 31, 2027. Selected **Polar.sh** (`$0/mo` Starter tier, 5% + \$0.50, global VAT handled, built-in license keys API).
+- **Initialized:** Workspace OS (`PLAN.md`, `STATE.json`, `OWNER_HANDOFF.md`, `research/niche-analysis.md`, `marketing/launch-playbook.md`, `assets/brand-logo.svg`).
+
+## 2026-11-27 — Phase 2: MVP Build & Verification (15 Niches)
+- **Built:** `products/scopeforge` (Astro 5 + TypeScript) with 15 niche SOW templates, pure unit-tested calculator engine, `@media print` PDF export, Word `.doc` export, Polar.sh license key validator, and `/api/polish-scope` Cloudflare Pages Function.
+- **Verified:** 5/5 unit tests passed, 15/15 niches validated, local browser QA passed with 0 console errors.
+
+## 2026-11-27 — Phase 3: Batch 2 Expansion (30 Niches) & Autonomous GitHub Pages CI/CD
+- **Expanded:** Added 15 high-intent niches (`nextjs-saas-mvp`, `stripe-billing-integration`, `chrome-extension-development`, `website-speed-optimization`, `hubspot-crm-implementation`, `notion-workspace-build`, `bookkeeping-monthly-retainer`, `pitch-deck-design`, `shopify-cro-redesign`, `saas-design-system`, `email-marketing-klaviyo-flows`, `b2b-linkedin-ghostwriting`, `conversion-rate-audit`, `ugc-video-ad-bundle`, `motion-graphics-explainer`) → **30 total SEO templates**.
+- **Base-path & CI/CD:** Added `src/lib/paths.ts` (`withBase`), updated `astro.config.mjs` (`PUBLIC_BASE_PATH`), and added `.github/workflows/deploy.yml` for automated testing, validation, and deployment to `https://vaelntn.github.io/scopeforge/`.

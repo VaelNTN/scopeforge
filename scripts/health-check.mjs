@@ -1,0 +1,35 @@
+const URLS = [
+  'https://scopeforge.app/',
+  'https://scopeforge.app/pricing/',
+  'https://scopeforge.app/download/',
+  'https://scopeforge.app/scope-creep-calculator/',
+  'https://scopeforge.app/vault/',
+  'https://scopeforge.app/compare/',
+];
+
+let failed = false;
+
+for (const url of URLS) {
+  const start = performance.now();
+  try {
+    const res = await fetch(url, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: AbortSignal.timeout(15000),
+    });
+    const elapsedMs = Math.round(performance.now() - start);
+    const status = res.status;
+    console.log(`${status === 200 ? 'OK' : 'FAIL'} ${status} ${elapsedMs}ms ${url}`);
+    if (status !== 200) {
+      failed = true;
+    }
+  } catch (err) {
+    const elapsedMs = Math.round(performance.now() - start);
+    console.error(`FAIL ERR ${elapsedMs}ms ${url} -> ${err instanceof Error ? err.message : String(err)}`);
+    failed = true;
+  }
+}
+
+if (failed) {
+  process.exit(1);
+}

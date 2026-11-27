@@ -1,29 +1,28 @@
 {
   "project": "ScopeForge",
-  "version": "2.0.0",
-  "phase": "LIVE_MONETIZED_PENDING_CUSTOM_DOMAIN",
+  "version": "2.1.0",
+  "phase": "LIVE_ON_CUSTOM_DOMAIN",
   "lastUpdated": "2026-11-27",
-  "nicheCount": 30,
+  "nicheCount": 40,
   "monetizationProvider": "Polar.sh",
   "polarConnected": true,
   "priceUsdOneTime": 19,
-  "hostingTarget": "GitHub Pages (Auto CI/CD)",
+  "hostingTarget": "GitHub Pages + Cloudflare DNS (scopeforge.app)",
   "customDomain": "https://scopeforge.app",
   "repoUrl": "https://github.com/VaelNTN/scopeforge",
-  "liveUrl": "https://vaelntn.github.io/scopeforge/",
+  "liveUrl": "https://scopeforge.app/",
   "revenueMonthlyEur": 0,
   "milestones": [
     { "id": "phase-0", "name": "Workspace OS & Containment Setup", "status": "done" },
     { "id": "phase-1", "name": "Niche & Merchant-of-Record Research", "status": "done" },
-    { "id": "phase-2", "name": "ScopeForge MVP (30 Niches + Polar + AI Function)", "status": "done" },
-    { "id": "phase-3", "name": "Autonomous GitHub Pages Live Deployment", "status": "done" },
+    { "id": "phase-2", "name": "ScopeForge MVP (40 Niches + Polar + AI Function)", "status": "done" },
+    { "id": "phase-3", "name": "Autonomous Custom Domain Live Deployment (scopeforge.app)", "status": "done" },
     { "id": "phase-4", "name": "Connect Polar.sh Payout Details & Start Selling", "status": "done" },
     { "id": "phase-5", "name": "Autonomous Weekly pSEO & Conversion Sprints", "status": "queued" }
   ],
   "nextAutonomousTasks": [
-    "Connect custom domain scopeforge.app via Cloudflare Pages or DNS",
-    "Expand niche templates from 30 to 50 using the remaining backlog in research/niche-analysis.md (Batch 3: 20 niches)",
+    "Expand niche templates from 40 to 50 using the remaining backlog in research/niche-analysis.md",
     "Add interactive regional rate benchmark multipliers (US/EU/UK/Remote) to ScopeBuilder",
-    "Create comparison landing pages (e.g., ScopeForge vs Bonsai / HoneyBook for solo freelancers)"
+    "Submit https://scopeforge.app/sitemap-index.xml to Google Search Console & Bing Webmaster Tools"
   ]
 }

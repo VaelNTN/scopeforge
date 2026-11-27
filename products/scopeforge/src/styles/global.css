@@ -1307,12 +1307,17 @@ p {
 
 @media (max-width: 720px) {
   .container {
-    padding: 0 1rem;
+    padding: 0 0.85rem;
   }
 
   .brand-link {
-    font-size: 1rem;
-    gap: 0.45rem;
+    font-size: 0.96rem;
+    gap: 0.4rem;
+  }
+
+  .brand-link svg {
+    width: 26px;
+    height: 26px;
   }
 
   .nav-hide-mobile {
@@ -1320,16 +1325,20 @@ p {
   }
 
   .nav-links {
-    gap: 0.65rem;
+    gap: 0.55rem;
   }
 
   .nav-links a {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
   }
 
   .site-header .btn-sm {
-    padding: 0.34rem 0.58rem;
-    font-size: 0.78rem;
+    padding: 0.32rem 0.52rem;
+    font-size: 0.76rem;
+  }
+
+  .site-header .btn-sm svg {
+    display: none;
   }
 
   .form-grid-4,

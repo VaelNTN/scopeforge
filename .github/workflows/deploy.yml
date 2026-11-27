@@ -42,8 +42,8 @@ jobs:
       - name: Build static site
         working-directory: products/scopeforge
         env:
-          PUBLIC_SITE_URL: https://vaelntn.github.io
-          PUBLIC_BASE_PATH: /scopeforge
+          PUBLIC_SITE_URL: https://scopeforge.app
+          PUBLIC_BASE_PATH: /
           PUBLIC_POLAR_ORGANIZATION_ID: ${{ vars.PUBLIC_POLAR_ORGANIZATION_ID }}
           PUBLIC_POLAR_CHECKOUT_URL: ${{ vars.PUBLIC_POLAR_CHECKOUT_URL }}
         run: npm run build

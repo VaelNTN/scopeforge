@@ -1,15 +1,13 @@
-# Enige Actie om Betalingen te Ontvangen (Polar.sh)
+# ScopeForge — Volledig Live!
 
-De volledige website (**ScopeForge** met 30 SEO-niches) draait al live en automatisch op GitHub Pages:
-- **Live site:** https://vaelntn.github.io/scopeforge/
-- **GitHub repo:** https://github.com/VaelNTN/scopeforge
+Alles staat volledig live en automatisch gekoppeld:
+- **Live website:** https://scopeforge.app/
+- **40 SEO-templates + vergelijkingspagina:** https://scopeforge.app/compare/
+- **Live betalingen & licenties:** Polar.sh (`$19` eenmalig) + License Key verificatie actief op `https://scopeforge.app/pricing/`
+- **GitHub repo & CI/CD:** https://github.com/VaelNTN/scopeforge (elke push update automatisch de live site)
 
-Omdat een AI juridisch geen eigen bank-/uitbetalingsaccount op jouw naam mag aanmaken, hoef je alleen nog dit eenmalig te doen:
+## Optioneel (alleen als je de Pro AI-knop ook wilt aanzetten)
+De website draait nu gratis op GitHub Pages + Cloudflare DNS. Wil je ooit ook de server-side **Claude AI Scope Polisher** activeren, koppel dan `VaelNTN/scopeforge` in Cloudflare Pages en voeg `ANTHROPIC_API_KEY` toe als secret.
 
-1. Maak een gratis account op **[polar.sh](https://polar.sh)** en koppel je uitbetaling (Stripe/bank).
-2. Maak 1 product aan: **`ScopeForge Pro` — `$19` (One-time purchase)** en zet **License Keys** aan.
-3. Plak deze 2 dingen gewoon in onze chat:
-   - Jouw **Polar Organization ID**
-   - Jouw **Polar Checkout Link**
-
-Zodra je die 2 regels in de chat plakt, zet ik zelf de GitHub-variabelen goed en herdeploy ik de live site automatisch!
+## Autonome groeisprints via chat
+Zeg in deze chat gewoon **"Draai de volgende groeisprint"** of gebruik `/schedule` om periodiek extra niches uit `research/niche-analysis.md` te laten bouwen en automatisch live te zetten.

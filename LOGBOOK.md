@@ -21,3 +21,8 @@
 ## 2026-11-27 — Polar.sh Live Monetization Activated
 - **Connected Polar.sh:** Configured `PUBLIC_POLAR_ORGANIZATION_ID` and `PUBLIC_POLAR_CHECKOUT_URL` in GitHub Actions repository variables (`VaelNTN/scopeforge`) and local gitignored `.env`.
 - **Custom Domain:** Owner registered `scopeforge.app` on Cloudflare; repo defaults updated to `https://scopeforge.app`.
+
+## 2026-11-27 — v2.1: 40 Niches, `/compare/` SEO Page & Custom Domain `https://scopeforge.app`
+- **Expanded:** Added 10 niches (`custom-api-integration`, `airtable-database-setup`, `bubble-no-code-mvp`, `accessibility-wcag-audit`, `packaging-design-project`, `social-media-brand-kit`, `youtube-channel-management`, `newsletter-sponsorship-kit`, `soc2-readiness-consulting`, `cybersecurity-pentest-scope`) → **40 SEO templates**.
+- **Added `/compare/`:** Dedicated high-intent comparison page (ScopeForge vs HoneyBook, Bonsai & PandaDoc) + footer link + tightened mobile header width.
+- **Live Domain Connected:** Configured Cloudflare DNS for `scopeforge.app` (4 GitHub Pages A records + `www` CNAME) and updated `CNAME` + CI/CD deploy to `https://scopeforge.app/`.

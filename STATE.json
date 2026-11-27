@@ -1,10 +1,11 @@
 {
   "project": "ScopeForge",
   "version": "2.0.0",
-  "phase": "LIVE_ON_GITHUB_PAGES",
+  "phase": "LIVE_MONETIZED_PENDING_CUSTOM_DOMAIN",
   "lastUpdated": "2026-11-27",
   "nicheCount": 30,
   "monetizationProvider": "Polar.sh",
+  "polarConnected": true,
   "priceUsdOneTime": 19,
   "hostingTarget": "GitHub Pages (Auto CI/CD)",
   "customDomain": "https://scopeforge.app",
@@ -16,13 +17,13 @@
     { "id": "phase-1", "name": "Niche & Merchant-of-Record Research", "status": "done" },
     { "id": "phase-2", "name": "ScopeForge MVP (30 Niches + Polar + AI Function)", "status": "done" },
     { "id": "phase-3", "name": "Autonomous GitHub Pages Live Deployment", "status": "done" },
-    { "id": "phase-4", "name": "Connect Polar.sh Payout Details & Start Selling", "status": "pending_owner" },
+    { "id": "phase-4", "name": "Connect Polar.sh Payout Details & Start Selling", "status": "done" },
     { "id": "phase-5", "name": "Autonomous Weekly pSEO & Conversion Sprints", "status": "queued" }
   ],
   "nextAutonomousTasks": [
+    "Connect custom domain scopeforge.app via Cloudflare Pages or DNS",
     "Expand niche templates from 30 to 50 using the remaining backlog in research/niche-analysis.md (Batch 3: 20 niches)",
     "Add interactive regional rate benchmark multipliers (US/EU/UK/Remote) to ScopeBuilder",
-    "Create comparison landing pages (e.g., ScopeForge vs Bonsai / HoneyBook for solo freelancers)",
-    "Configure Polar.sh repo variables & redeploy as soon as owner shares Checkout URL + Org ID"
+    "Create comparison landing pages (e.g., ScopeForge vs Bonsai / HoneyBook for solo freelancers)"
   ]
 }

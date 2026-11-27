@@ -17,3 +17,7 @@
 - **Upgraded Visual Identity:** Replaced bare utility layout with Obsidian (`#0B1215`) editorial hero & footer, Warm Alabaster (`#F6F4EF`) workspace canvas, `Instrument Serif` + `Plus Jakarta Sans` + `JetBrains Mono` typography, and floating executive proposal mockup.
 - **Studio Workspace & Modal:** Added dark Studio Chrome bar, numbered step pills (`01`–`05`), custom emerald checkboxes, recessed desk preview with live visual Milestone Split Bar, and two-tone dark/white Pro Unlock Modal.
 - **Added Value Comparison:** Added ScopeForge Pro ($19 once) vs. HoneyBook / Bonsai / PandaDoc comparison table on the homepage.
+
+## 2026-11-27 — Polar.sh Live Monetization Activated
+- **Connected Polar.sh:** Configured `PUBLIC_POLAR_ORGANIZATION_ID` and `PUBLIC_POLAR_CHECKOUT_URL` in GitHub Actions repository variables (`VaelNTN/scopeforge`) and local gitignored `.env`.
+- **Custom Domain:** Owner registered `scopeforge.app` on Cloudflare; repo defaults updated to `https://scopeforge.app`.

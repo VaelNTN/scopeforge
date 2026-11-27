@@ -64,58 +64,83 @@ const jsonLd = [
   canonicalPath={pagePath}
   jsonLd={jsonLd}
 >
-  <section class="hero" style="padding-bottom: 1rem;">
+  <section class="hero-obsidian" style="padding: 3rem 0 3.25rem;">
     <div class="container">
-      <div style="font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 0.75rem;">
-        <a href={withBase('/')}>Home</a> / <a href={withBase('/#templates')}>Templates</a> / <span>{niche.shortName}</span>
+      <div style="font-size: 0.84rem; color: var(--silver); margin-bottom: 0.85rem;">
+        <a href={withBase('/')} style="color: var(--silver);">Home</a>
+        <span style="margin: 0 0.4rem;">/</span>
+        <a href={withBase('/#templates')} style="color: var(--silver);">Templates</a>
+        <span style="margin: 0 0.4rem;">/</span>
+        <span style="color: #ffffff; font-weight: 600;">{niche.shortName}</span>
       </div>
-      <div class="hero-eyebrow">
-        <span class="badge">{niche.category} Scope of Work Template</span>
+      <div style="margin-bottom: 0.85rem;">
+        <span class="badge badge-obsidian">{niche.category} Scope of Work Template</span>
       </div>
-      <h1 style="max-width: 24ch;">{niche.name} Scope of Work &amp; Quote Builder</h1>
-      <p class="hero-lead">{niche.heroSubtitle}</p>
+      <h1 style="max-width: 24ch; font-size: clamp(2.2rem, 4vw, 3.4rem);">
+        {niche.name} Scope of Work &amp; Quote Builder
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">{niche.heroSubtitle}</p>
 
-      <div class="benchmark-strip tabular-nums">
+      <div class="benchmark-strip">
         <div class="benchmark-item">
-          <div class="benchmark-label">Typical Project Range</div>
+          <div class="benchmark-label">Typical Client Budget</div>
           <div class="benchmark-value">{niche.typicalBudgetRange}</div>
         </div>
         <div class="benchmark-item">
-          <div class="benchmark-label">Typical Timeline</div>
+          <div class="benchmark-label">Avg Project Timeline</div>
           <div class="benchmark-value">{niche.typicalDurationWeeks} weeks</div>
         </div>
         <div class="benchmark-item">
-          <div class="benchmark-label">Suggested Base Rate</div>
+          <div class="benchmark-label">Market Base Rate</div>
           <div class="benchmark-value">${niche.defaultHourlyRate}/hr</div>
         </div>
         <div class="benchmark-item">
-          <div class="benchmark-label">Included Revisions</div>
+          <div class="benchmark-label">Standard Revisions</div>
           <div class="benchmark-value">{niche.defaultRevisionRounds} round(s)</div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="container">
+  <div class="container" style="margin-top: 2rem;">
     <ScopeBuilder niche={niche} />
   </div>
 
   <!-- Scope-Creep Protection Guide -->
   <section class="section-block">
     <div class="container">
-      <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">
+      <h2 class="section-heading">
         How to Prevent Scope Creep on {niche.shortName} Projects
       </h2>
+      <p style="color: var(--ink-muted); margin-bottom: 1.4rem;">
+        Every clause below is pre-loaded into the builder above and can be customized before exporting to your client.
+      </p>
       <div class="guide-grid">
         <div class="card">
-          <h3 style="font-size: 1.1rem; margin-bottom: 0.65rem;">3 Battle-Tested Guardrails</h3>
-          <ul style="padding-left: 1.2rem; margin: 0; color: var(--ink-muted); display: grid; gap: 0.55rem;">
+          <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem;">
+            <span class="pillar-icon" style="width: 32px; height: 32px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </span>
+            <h3 style="font-size: 1.1rem; margin: 0;">3 Battle-Tested Guardrails</h3>
+          </div>
+          <ul style="padding-left: 1.2rem; margin: 0; color: var(--ink-muted); display: grid; gap: 0.6rem;">
             {niche.scopeCreepTips.map((tip) => <li>{tip}</li>)}
           </ul>
         </div>
         <div class="card">
-          <h3 style="font-size: 1.1rem; margin-bottom: 0.65rem;">Standard Out-of-Scope Clauses</h3>
-          <ul style="padding-left: 1.2rem; margin: 0; color: var(--ink-muted); display: grid; gap: 0.55rem;">
+          <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem;">
+            <span class="pillar-icon" style="width: 32px; height: 32px; background: var(--gold-soft); color: var(--gold);">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </span>
+            <h3 style="font-size: 1.1rem; margin: 0;">Standard Out-of-Scope Clauses</h3>
+          </div>
+          <ul style="padding-left: 1.2rem; margin: 0; color: var(--ink-muted); display: grid; gap: 0.6rem;">
             {niche.outOfScope.map((clause) => <li>{clause}</li>)}
           </ul>
         </div>
@@ -126,7 +151,7 @@ const jsonLd = [
   <!-- Niche FAQs -->
   <section class="section-block">
     <div class="container">
-      <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">Frequently Asked Questions</h2>
+      <h2 class="section-heading" style="margin-bottom: 1.15rem;">Frequently Asked Questions</h2>
       <div class="faq-list">
         {niche.faqs.map((faq, idx) => (
           <details class="faq-item" open={idx === 0}>
@@ -142,7 +167,7 @@ const jsonLd = [
   {relatedTemplates.length > 0 && (
     <section class="section-block">
       <div class="container">
-        <h2 style="font-size: 1.45rem; margin-bottom: 1rem;">Related Scope of Work Templates</h2>
+        <h2 class="section-heading" style="margin-bottom: 1.15rem;">Related Scope of Work Templates</h2>
         <div class="niche-grid">
           {relatedTemplates.map((rel) => <NicheCard niche={rel} />)}
         </div>

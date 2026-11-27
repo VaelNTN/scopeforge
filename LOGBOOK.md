@@ -12,3 +12,8 @@
 ## 2026-11-27 — Phase 3: Batch 2 Expansion (30 Niches) & Autonomous GitHub Pages CI/CD
 - **Expanded:** Added 15 high-intent niches (`nextjs-saas-mvp`, `stripe-billing-integration`, `chrome-extension-development`, `website-speed-optimization`, `hubspot-crm-implementation`, `notion-workspace-build`, `bookkeeping-monthly-retainer`, `pitch-deck-design`, `shopify-cro-redesign`, `saas-design-system`, `email-marketing-klaviyo-flows`, `b2b-linkedin-ghostwriting`, `conversion-rate-audit`, `ugc-video-ad-bundle`, `motion-graphics-explainer`) → **30 total SEO templates**.
 - **Base-path & CI/CD:** Added `src/lib/paths.ts` (`withBase`), updated `astro.config.mjs` (`PUBLIC_BASE_PATH`), and added `.github/workflows/deploy.yml` for automated testing, validation, and deployment to `https://vaelntn.github.io/scopeforge/`.
+
+## 2026-11-27 — v2.0 Prestige Visual Redesign ("Architectural Swiss Atelier")
+- **Upgraded Visual Identity:** Replaced bare utility layout with Obsidian (`#0B1215`) editorial hero & footer, Warm Alabaster (`#F6F4EF`) workspace canvas, `Instrument Serif` + `Plus Jakarta Sans` + `JetBrains Mono` typography, and floating executive proposal mockup.
+- **Studio Workspace & Modal:** Added dark Studio Chrome bar, numbered step pills (`01`–`05`), custom emerald checkboxes, recessed desk preview with live visual Milestone Split Bar, and two-tone dark/white Pro Unlock Modal.
+- **Added Value Comparison:** Added ScopeForge Pro ($19 once) vs. HoneyBook / Bonsai / PandaDoc comparison table on the homepage.

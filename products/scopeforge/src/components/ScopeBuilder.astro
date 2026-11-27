@@ -13,35 +13,53 @@ const pricingHref = withBase('/pricing/');
 <section id="builder" class="builder-shell" data-scope-builder data-pricing-href={pricingHref}>
   <script type="application/json" class="sf-niche-seed" set:html={JSON.stringify(niche)} />
 
-  <!-- Top Action Toolbar -->
+  <!-- Top Studio Action Toolbar -->
   <div class="builder-toolbar no-print">
-    <div class="toolbar-group">
-      <button type="button" class="btn btn-primary btn-sm" data-action="copy-markdown">
-        Copy Markdown
-      </button>
-      <button type="button" class="btn btn-secondary btn-sm" data-action="print-pdf">
-        Print / Save PDF
-      </button>
-      <button type="button" class="btn btn-secondary btn-sm" data-action="export-word">
-        Export Word (.doc) <span class="badge badge-pro" data-pro-pill>Pro</span>
-      </button>
-      <button type="button" class="btn btn-amber btn-sm" data-action="toggle-ai-drawer">
-        AI Polish Brief <span class="badge badge-pro" data-pro-pill>Pro</span>
-      </button>
+    <div class="studio-identity">
+      <span class="studio-dot" aria-hidden="true"></span>
+      <span>ScopeForge Studio</span>
+      <span class="badge badge-obsidian" style="font-size: 0.7rem;">Client Quote Preview</span>
     </div>
 
     <div class="toolbar-group">
-      <button type="button" class="btn btn-ghost btn-sm" data-action="save-preset">Save Preset</button>
-      <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-presets">Saved Presets</button>
+      <button type="button" class="btn btn-hero-primary btn-sm" data-action="copy-markdown">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+        Copy Markdown
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" data-action="print-pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+          <rect x="6" y="14" width="12" height="8" />
+        </svg>
+        Print / PDF
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" data-action="export-word">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+        </svg>
+        Word (.doc) <span class="badge badge-pro" data-pro-pill>Pro</span>
+      </button>
+      <button type="button" class="btn btn-amber btn-sm" data-action="toggle-ai-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 3l2.2 5.6L20 10l-5.8 1.4L12 17l-2.2-5.6L4 10l5.8-1.4L12 3z" />
+        </svg>
+        AI Polish <span class="badge badge-pro" data-pro-pill>Pro</span>
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="save-preset">Save</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-presets">Presets</button>
       <button type="button" class="btn btn-ghost btn-sm" data-action="reset-default">Reset</button>
     </div>
   </div>
 
   <!-- Optional AI Polish Drawer -->
-  <div class="card no-print" data-ai-drawer style="display: none; margin-bottom: 1rem; border-color: #fcd34d;">
+  <div class="no-print" data-ai-drawer style="display: none; padding: 1.15rem 1.25rem; background: var(--gold-soft); border-bottom: 1px solid var(--gold-border);">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
       <div>
-        <strong style="font-size: 0.96rem;">Claude AI Scope Polisher (Pro)</strong>
+        <strong style="font-size: 0.96rem; color: var(--ink);">Claude AI Scope Polisher (Pro)</strong>
         <p style="font-size: 0.83rem; color: var(--ink-muted); margin: 0.15rem 0 0;">
           Paste messy client emails or discovery call notes. Claude extracts deliverables, hour estimates, and scope-creep protections.
         </p>
@@ -64,7 +82,7 @@ const pricingHref = withBase('/pricing/');
   </div>
 
   <!-- Presets Drawer -->
-  <div class="card no-print" data-presets-drawer style="display: none; margin-bottom: 1rem;">
+  <div class="no-print" data-presets-drawer style="display: none; padding: 1.15rem 1.25rem; background: var(--bg-subtle); border-bottom: 1px solid var(--border);">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; flex-wrap: wrap; gap: 0.5rem;">
       <strong style="font-size: 0.95rem;">Saved Proposal Presets (Browser LocalStorage)</strong>
       <div style="display: flex; gap: 0.5rem; align-items: center;">
@@ -86,10 +104,10 @@ const pricingHref = withBase('/pricing/');
       <!-- Project & Client Metadata -->
       <div class="editor-section">
         <div class="editor-section-head">
-          <h3>1. Project &amp; Pricing Settings</h3>
+          <h3><span class="step-num">01</span> Project &amp; Pricing Settings</h3>
           <span class="badge">{niche.category}</span>
         </div>
-        <div class="form-grid-2" style="margin-bottom: 0.75rem;">
+        <div class="form-grid-2" style="margin-bottom: 0.85rem;">
           <div class="field">
             <label for="sf-project-title">Project Title</label>
             <input id="sf-project-title" type="text" data-bind="projectTitle" />
@@ -127,15 +145,15 @@ const pricingHref = withBase('/pricing/');
           </div>
           <div class="field">
             <label for="sf-tax">Tax / VAT %</label>
-            <input id="sf-tax" type="number" min="0" max="50" step="0.5" data-bind="taxPercent" />
+            <input id="sf-tax" type="number" min="0" max="50" step="0.5" data-bind="taxPercent" class="mono" />
           </div>
           <div class="field">
             <label for="sf-rush">Rush Fee %</label>
-            <input id="sf-rush" type="number" min="0" max="100" step="5" data-bind="rushFeePercent" />
+            <input id="sf-rush" type="number" min="0" max="100" step="5" data-bind="rushFeePercent" class="mono" />
           </div>
           <div class="field">
             <label for="sf-revisions">Revisions</label>
-            <input id="sf-revisions" type="number" min="0" max="10" step="1" data-bind="revisionRounds" />
+            <input id="sf-revisions" type="number" min="0" max="10" step="1" data-bind="revisionRounds" class="mono" />
           </div>
         </div>
       </div>
@@ -143,8 +161,15 @@ const pricingHref = withBase('/pricing/');
       <!-- Deliverables -->
       <div class="editor-section">
         <div class="editor-section-head">
-          <h3>2. Deliverables &amp; Hours</h3>
+          <h3><span class="step-num">02</span> Deliverables &amp; Hours</h3>
           <button type="button" class="btn btn-secondary btn-sm" data-action="add-deliverable">+ Add Deliverable</button>
+        </div>
+        <div class="deliv-cols-head" aria-hidden="true">
+          <span></span>
+          <span>Deliverable</span>
+          <span style="text-align: right;">Hrs</span>
+          <span style="text-align: right;">Rate</span>
+          <span></span>
         </div>
         <div data-deliverables-editor></div>
       </div>
@@ -152,7 +177,7 @@ const pricingHref = withBase('/pricing/');
       <!-- Milestones -->
       <div class="editor-section">
         <div class="editor-section-head">
-          <h3>3. Payment Milestones</h3>
+          <h3><span class="step-num">03</span> Payment Milestones</h3>
           <button type="button" class="btn btn-secondary btn-sm" data-action="add-milestone">+ Add Milestone</button>
         </div>
         <div data-milestones-editor></div>
@@ -162,11 +187,11 @@ const pricingHref = withBase('/pricing/');
       <!-- Out of Scope & Terms -->
       <div class="editor-section">
         <div class="editor-section-head">
-          <h3>4. Scope-Creep Exclusions &amp; Terms</h3>
+          <h3><span class="step-num">04</span> Scope-Creep Exclusions &amp; Terms</h3>
           <button type="button" class="btn btn-secondary btn-sm" data-action="add-exclusion">+ Add Exclusion</button>
         </div>
         <div data-exclusions-editor></div>
-        <div class="field" style="margin-top: 0.75rem;">
+        <div class="field" style="margin-top: 0.85rem;">
           <label for="sf-payment-terms">Payment Terms</label>
           <textarea id="sf-payment-terms" rows="2" data-bind="paymentTerms"></textarea>
         </div>
@@ -179,7 +204,7 @@ const pricingHref = withBase('/pricing/');
       <!-- Pro Branding -->
       <div class="editor-section">
         <div class="editor-section-head">
-          <h3>5. White-Label Branding <span class="badge badge-pro" data-pro-pill>Pro</span></h3>
+          <h3><span class="step-num">05</span> White-Label Branding <span class="badge badge-pro" data-pro-pill>Pro</span></h3>
           <button type="button" class="btn btn-amber btn-sm" data-open-pro-modal data-branding-unlock-btn>Unlock Pro · $19</button>
         </div>
         <div class="form-grid-2">
@@ -192,7 +217,7 @@ const pricingHref = withBase('/pricing/');
             <input id="sf-logo-upload" type="file" accept="image/*" data-logo-input />
           </div>
         </div>
-        <div style="margin-top: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+        <div style="margin-top: 0.6rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
           <span style="font-size: 0.8rem; color: var(--ink-muted);" data-branding-hint>
             Free proposals show a subtle ScopeForge footer. Pro removes all branding &amp; unlocks custom logos.
           </span>
@@ -201,60 +226,88 @@ const pricingHref = withBase('/pricing/');
       </div>
     </div>
 
-    <!-- Right Column: Live Executive Proposal Preview -->
-    <div class="preview-sticky">
-      <article class="proposal-doc" data-preview-doc>
-        <div data-preview-content></div>
-      </article>
+    <!-- Right Column: Recessed Desk + Live Executive Proposal Preview -->
+    <div class="preview-desk">
+      <div class="preview-sticky">
+        <div class="preview-desk-label no-print">
+          <span>Live Client Document</span>
+          <span>Print-Ready A4 / Letter</span>
+        </div>
+        <article class="proposal-doc" data-preview-doc>
+          <div data-preview-content></div>
+        </article>
+      </div>
     </div>
   </div>
 
-  <!-- Pro Unlock Modal -->
+  <!-- Redesigned Two-Tone Pro Unlock Modal -->
   <div class="modal-backdrop no-print" data-pro-modal aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sf-pro-modal-title">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
-        <div>
-          <span class="badge badge-pro" style="margin-bottom: 0.45rem;">One-Time Purchase · No Subscription</span>
-          <h3 id="sf-pro-modal-title" style="font-size: 1.3rem;">Unlock ScopeForge Pro — $19</h3>
+      <div class="modal-hero">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+          <div>
+            <span class="badge badge-obsidian" style="margin-bottom: 0.55rem;">Lifetime License · Pay Once</span>
+            <h3 id="sf-pro-modal-title" class="font-serif" style="font-size: 1.95rem; color: #ffffff; margin: 0;">
+              Unlock ScopeForge Pro
+            </h3>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span class="mono" style="font-size: 1.5rem; font-weight: 700; color: var(--champagne);">$19</span>
+            <button type="button" class="btn btn-ghost btn-sm" style="color: var(--silver);" data-close-pro-modal aria-label="Close modal">✕</button>
+          </div>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" data-close-pro-modal>✕</button>
       </div>
 
-      <ul style="padding-left: 1.2rem; margin: 0.75rem 0 1rem; font-size: 0.9rem; color: var(--ink-muted); display: grid; gap: 0.35rem;">
-        <li><strong style="color: var(--ink);">Unbranded PDF &amp; Word (.doc) exports</strong> with signature lines</li>
-        <li><strong style="color: var(--ink);">Custom studio logo &amp; brand accent color</strong></li>
-        <li><strong style="color: var(--ink);">Unlimited saved presets + JSON backup</strong></li>
-        <li><strong style="color: var(--ink);">Claude AI Scope Polisher</strong> for messy client briefs</li>
-      </ul>
+      <div class="modal-body">
+        <ul style="list-style: none; padding: 0; margin: 0 0 1.15rem; font-size: 0.9rem; color: var(--ink-muted); display: grid; gap: 0.55rem;">
+          <li style="display: flex; gap: 0.55rem; align-items: center;">
+            <span style="color: var(--accent); font-weight: 800;">✓</span>
+            <span><strong style="color: var(--ink);">Unbranded PDF &amp; Word (.doc) exports</strong> with signature lines</span>
+          </li>
+          <li style="display: flex; gap: 0.55rem; align-items: center;">
+            <span style="color: var(--accent); font-weight: 800;">✓</span>
+            <span><strong style="color: var(--ink);">Custom studio logo &amp; brand accent color</strong></span>
+          </li>
+          <li style="display: flex; gap: 0.55rem; align-items: center;">
+            <span style="color: var(--accent); font-weight: 800;">✓</span>
+            <span><strong style="color: var(--ink);">Unlimited saved presets + JSON backup</strong></span>
+          </li>
+          <li style="display: flex; gap: 0.55rem; align-items: center;">
+            <span style="color: var(--accent); font-weight: 800;">✓</span>
+            <span><strong style="color: var(--ink);">Claude AI Scope Polisher</strong> for messy client briefs</span>
+          </li>
+        </ul>
 
-      <div style="margin-bottom: 1rem;">
-        <a
-          href={pricingHref}
-          class="btn btn-primary"
-          style="width: 100%;"
-          data-polar-checkout-btn
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Buy Pro License ($19 once via Polar.sh) →
-        </a>
-      </div>
-
-      <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
-        <label for="sf-license-input" style="display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.35rem;">
-          Already have a Polar license key?
-        </label>
-        <div style="display: flex; gap: 0.5rem;">
-          <input
-            id="sf-license-input"
-            type="text"
-            placeholder="Paste your Polar license key..."
-            data-license-input
-            style="flex: 1; padding: 0.5rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 8px; font-family: inherit;"
-          />
-          <button type="button" class="btn btn-secondary" data-action="activate-license">Activate</button>
+        <div style="margin-bottom: 1.1rem;">
+          <a
+            href={pricingHref}
+            class="btn btn-primary"
+            style="width: 100%;"
+            data-polar-checkout-btn
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Buy Pro License ($19 once via Polar.sh) →
+          </a>
         </div>
-        <p data-license-status style="font-size: 0.82rem; margin: 0.5rem 0 0; color: var(--ink-muted);"></p>
+
+        <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
+          <label for="sf-license-input" style="display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); margin-bottom: 0.4rem;">
+            Already have a Polar license key?
+          </label>
+          <div style="display: flex; gap: 0.5rem;">
+            <input
+              id="sf-license-input"
+              type="text"
+              placeholder="Paste your Polar license key..."
+              data-license-input
+              class="mono"
+              style="flex: 1; min-width: 0; padding: 0.52rem 0.72rem; border: 1px solid var(--border-strong); border-radius: 8px; font-size: 0.85rem;"
+            />
+            <button type="button" class="btn btn-secondary" data-action="activate-license">Activate</button>
+          </div>
+          <p data-license-status style="font-size: 0.82rem; margin: 0.5rem 0 0; color: var(--ink-muted);"></p>
+        </div>
       </div>
     </div>
   </div>
@@ -314,7 +367,7 @@ const pricingHref = withBase('/pricing/');
       outOfScope: [...niche.outOfScope],
       paymentTerms: niche.paymentTerms,
       notes: '',
-      brandAccentColor: '#0F766E',
+      brandAccentColor: '#0D6B63',
       brandLogoDataUrl: '',
       isPro: getStoredProState().active,
     });
@@ -427,11 +480,11 @@ const pricingHref = withBase('/pricing/');
           (item, index) => `
           <div class="deliverable-row ${item.included ? '' : 'excluded'}" data-deliv-idx="${index}">
             <div class="deliverable-top">
-              <input type="checkbox" ${item.included ? 'checked' : ''} data-deliv-field="included" aria-label="Include deliverable" />
-              <input type="text" value="${escapeHtml(item.title)}" data-deliv-field="title" placeholder="Deliverable title" style="padding:0.35rem 0.5rem;border:1px solid var(--border-strong);border-radius:6px;font-weight:600;font-size:0.86rem;" />
-              <input type="number" min="0" step="0.5" value="${item.hours}" data-deliv-field="hours" title="Hours" style="padding:0.35rem 0.45rem;border:1px solid var(--border-strong);border-radius:6px;text-align:right;font-size:0.86rem;" />
-              <input type="number" min="0" step="5" value="${item.rate}" data-deliv-field="rate" title="Hourly rate" style="padding:0.35rem 0.45rem;border:1px solid var(--border-strong);border-radius:6px;text-align:right;font-size:0.86rem;" />
-              <button type="button" class="btn btn-ghost btn-sm" data-deliv-remove="${index}" aria-label="Remove deliverable">✕</button>
+              <input class="sf-check" type="checkbox" ${item.included ? 'checked' : ''} data-deliv-field="included" aria-label="Include deliverable" />
+              <input type="text" value="${escapeHtml(item.title)}" data-deliv-field="title" placeholder="Deliverable title" style="padding:0.38rem 0.55rem;border:1px solid var(--border-strong);border-radius:7px;font-weight:600;font-size:0.86rem;min-width:0;" />
+              <input type="number" min="0" step="0.5" value="${item.hours}" data-deliv-field="hours" title="Hours" class="mono" style="padding:0.38rem 0.45rem;border:1px solid var(--border-strong);border-radius:7px;text-align:right;font-size:0.84rem;" />
+              <input type="number" min="0" step="5" value="${item.rate}" data-deliv-field="rate" title="Hourly rate" class="mono" style="padding:0.38rem 0.45rem;border:1px solid var(--border-strong);border-radius:7px;text-align:right;font-size:0.84rem;" />
+              <button type="button" class="btn btn-ghost btn-sm" data-deliv-remove="${index}" aria-label="Remove deliverable" style="padding:0.32rem 0.5rem;">✕</button>
             </div>
             <div class="deliverable-desc">
               <input type="text" value="${escapeHtml(item.description)}" data-deliv-field="description" placeholder="Brief description of what is included..." />
@@ -446,10 +499,10 @@ const pricingHref = withBase('/pricing/');
         .map(
           (m, index) => `
           <div class="milestone-row" data-ms-idx="${index}">
-            <input type="text" value="${escapeHtml(m.label)}" data-ms-field="label" placeholder="Milestone label" style="padding:0.4rem 0.55rem;border:1px solid var(--border-strong);border-radius:6px;font-size:0.85rem;" />
-            <input type="number" min="0" max="100" step="1" value="${m.percentage}" data-ms-field="percentage" placeholder="%" style="padding:0.4rem 0.5rem;border:1px solid var(--border-strong);border-radius:6px;text-align:right;font-size:0.85rem;" />
-            <input type="text" value="${escapeHtml(m.timing)}" data-ms-field="timing" placeholder="Trigger timing" style="padding:0.4rem 0.55rem;border:1px solid var(--border-strong);border-radius:6px;font-size:0.85rem;" />
-            <button type="button" class="btn btn-ghost btn-sm" data-ms-remove="${index}" aria-label="Remove milestone">✕</button>
+            <input type="text" value="${escapeHtml(m.label)}" data-ms-field="label" placeholder="Milestone label" style="padding:0.42rem 0.55rem;border:1px solid var(--border-strong);border-radius:7px;font-size:0.85rem;min-width:0;" />
+            <input type="number" min="0" max="100" step="1" value="${m.percentage}" data-ms-field="percentage" placeholder="%" class="mono" style="padding:0.42rem 0.5rem;border:1px solid var(--border-strong);border-radius:7px;text-align:right;font-size:0.85rem;" />
+            <input type="text" value="${escapeHtml(m.timing)}" data-ms-field="timing" placeholder="Trigger timing" style="padding:0.42rem 0.55rem;border:1px solid var(--border-strong);border-radius:7px;font-size:0.85rem;min-width:0;" />
+            <button type="button" class="btn btn-ghost btn-sm" data-ms-remove="${index}" aria-label="Remove milestone" style="padding:0.32rem 0.5rem;">✕</button>
           </div>`,
         )
         .join('');
@@ -460,8 +513,8 @@ const pricingHref = withBase('/pricing/');
         .map(
           (clause, index) => `
           <div class="clause-row">
-            <input type="text" value="${escapeHtml(clause)}" data-excl-idx="${index}" placeholder="Out-of-scope item..." style="padding:0.4rem 0.55rem;border:1px solid var(--border-strong);border-radius:6px;font-size:0.85rem;" />
-            <button type="button" class="btn btn-ghost btn-sm" data-excl-remove="${index}" aria-label="Remove exclusion">✕</button>
+            <input type="text" value="${escapeHtml(clause)}" data-excl-idx="${index}" placeholder="Out-of-scope item..." style="padding:0.42rem 0.55rem;border:1px solid var(--border-strong);border-radius:7px;font-size:0.85rem;" />
+            <button type="button" class="btn btn-ghost btn-sm" data-excl-remove="${index}" aria-label="Remove exclusion" style="padding:0.32rem 0.5rem;">✕</button>
           </div>`,
         )
         .join('');
@@ -472,7 +525,7 @@ const pricingHref = withBase('/pricing/');
       const validUntil = computeValidUntil(state.issueDate, state.validDays);
       const accent = state.isPro && /^#[0-9a-fA-F]{6}$/.test(state.brandAccentColor)
         ? state.brandAccentColor
-        : '#0F766E';
+        : '#0D6B63';
 
       previewDoc.style.setProperty('--doc-accent', accent);
       previewDoc.classList.toggle('is-pro', state.isPro);
@@ -494,21 +547,27 @@ const pricingHref = withBase('/pricing/');
                   <strong>${escapeHtml(item.title || 'Untitled Deliverable')}</strong>
                   ${item.description ? `<div style="font-size:0.78rem;color:var(--ink-muted);margin-top:2px;">${escapeHtml(item.description)}</div>` : ''}
                 </td>
-                <td class="text-right tabular-nums">${item.hours}h</td>
-                <td class="text-right tabular-nums">${escapeHtml(formatCurrency(item.rate, state.currency))}</td>
-                <td class="text-right tabular-nums"><strong>${escapeHtml(formatCurrency(lineTotal, state.currency))}</strong></td>
+                <td class="text-right mono">${item.hours}h</td>
+                <td class="text-right mono">${escapeHtml(formatCurrency(item.rate, state.currency))}</td>
+                <td class="text-right mono"><strong>${escapeHtml(formatCurrency(lineTotal, state.currency))}</strong></td>
               </tr>`;
             })
             .join('')
         : `<tr><td colspan="4" style="text-align:center;color:var(--ink-muted);padding:1rem;">Select at least one deliverable on the left.</td></tr>`;
+
+      const milestoneBarHtml = totals.milestoneAmounts.length
+        ? `<div class="ms-split-bar" aria-hidden="true">${totals.milestoneAmounts
+            .map((m) => `<div class="ms-split-seg" style="width:${Math.max(4, m.percentage)}%;" title="${escapeHtml(m.label)}: ${m.percentage}%"></div>`)
+            .join('')}</div>`
+        : '';
 
       const milestoneRowsHtml = totals.milestoneAmounts
         .map(
           (m) => `<tr>
             <td><strong>${escapeHtml(m.label)}</strong></td>
             <td style="color:var(--ink-muted);">${escapeHtml(m.timing)}</td>
-            <td class="text-right tabular-nums">${m.percentage}%</td>
-            <td class="text-right tabular-nums"><strong>${escapeHtml(formatCurrency(m.amount, state.currency))}</strong></td>
+            <td class="text-right mono">${m.percentage}%</td>
+            <td class="text-right mono"><strong>${escapeHtml(formatCurrency(m.amount, state.currency))}</strong></td>
           </tr>`,
         )
         .join('');
@@ -530,13 +589,13 @@ const pricingHref = withBase('/pricing/');
           <h2 class="doc-title">${escapeHtml(state.projectTitle || 'Client Project')}</h2>
           <div class="doc-meta-grid">
             <div><strong>Prepared by:</strong> ${escapeHtml(state.providerName || 'Your Studio')}${state.providerEmail ? ` (${escapeHtml(state.providerEmail)})` : ''}</div>
-            <div class="text-right"><strong>Issue Date:</strong> ${escapeHtml(state.issueDate || 'TBD')}</div>
+            <div class="text-right mono"><strong>Issued:</strong> ${escapeHtml(state.issueDate || 'TBD')}</div>
             <div><strong>Prepared for:</strong> ${escapeHtml(state.clientName || 'Client Name')}${state.clientCompany ? ` — ${escapeHtml(state.clientCompany)}` : ''}</div>
-            <div class="text-right"><strong>Valid Until:</strong> ${escapeHtml(validUntil || 'TBD')}</div>
+            <div class="text-right mono"><strong>Valid Until:</strong> ${escapeHtml(validUntil || 'TBD')}</div>
           </div>
         </div>
 
-        <div class="doc-section-title">1. Included Deliverables (${totals.includedCount})</div>
+        <div class="doc-section-title">01. Included Deliverables (${totals.includedCount})</div>
         <table class="doc-table">
           <thead>
             <tr>
@@ -549,15 +608,16 @@ const pricingHref = withBase('/pricing/');
           <tbody>${delivRowsHtml}</tbody>
         </table>
 
-        <div class="doc-totals tabular-nums">
+        <div class="doc-totals mono">
           <div class="doc-total-row"><span>Estimated Effort</span><span>${totals.totalHours}h</span></div>
           <div class="doc-total-row"><span>Subtotal</span><span>${escapeHtml(formatCurrency(totals.subtotal, state.currency))}</span></div>
           ${totals.rushFeeAmount > 0 ? `<div class="doc-total-row"><span>Rush Fee (${state.rushFeePercent}%)</span><span>${escapeHtml(formatCurrency(totals.rushFeeAmount, state.currency))}</span></div>` : ''}
           ${totals.taxAmount > 0 ? `<div class="doc-total-row"><span>Tax / VAT (${state.taxPercent}%)</span><span>${escapeHtml(formatCurrency(totals.taxAmount, state.currency))}</span></div>` : ''}
-          <div class="doc-total-row doc-total-grand"><span>Total Investment</span><span data-preview-grand-total>${escapeHtml(formatCurrency(totals.grandTotal, state.currency))}</span></div>
+          <div class="doc-total-row doc-total-grand"><span>Total Quote</span><span data-preview-grand-total>${escapeHtml(formatCurrency(totals.grandTotal, state.currency))}</span></div>
         </div>
 
-        <div class="doc-section-title">2. Payment Schedule</div>
+        <div class="doc-section-title">02. Payment Schedule</div>
+        ${milestoneBarHtml}
         <table class="doc-table">
           <thead>
             <tr>
@@ -570,15 +630,17 @@ const pricingHref = withBase('/pricing/');
           <tbody>${milestoneRowsHtml}</tbody>
         </table>
 
-        <div class="doc-section-title">3. Revision Policy &amp; Exclusions</div>
-        <p style="font-size:0.84rem;margin-bottom:0.45rem;">
-          <strong>Revisions:</strong> Up to <strong>${state.revisionRounds} consolidated revision round(s)</strong> per milestone. Additions or pivots outside these deliverables require a written Change Order.
-        </p>
-        <ul style="font-size:0.83rem;color:var(--ink-muted);padding-left:1.2rem;margin:0 0 0.75rem;">${exclHtml}</ul>
+        <div class="doc-section-title">03. Revision Policy &amp; Exclusions</div>
+        <div class="doc-protection-box">
+          <p style="font-size:0.84rem;margin-bottom:0.45rem;">
+            <strong>Included Revisions:</strong> Up to <strong>${state.revisionRounds} consolidated revision round(s)</strong> per milestone. Requests beyond these deliverables require a written Change Order.
+          </p>
+          <ul style="font-size:0.82rem;color:var(--ink-muted);padding-left:1.2rem;margin:0;">${exclHtml}</ul>
+        </div>
 
-        <div class="doc-section-title">4. Payment &amp; General Terms</div>
+        <div class="doc-section-title">04. Payment &amp; General Terms</div>
         <p style="font-size:0.83rem;color:var(--ink-muted);margin-bottom:0.5rem;">${escapeHtml(state.paymentTerms)}</p>
-        ${state.notes.trim() ? `<div class="doc-section-title">5. Notes</div><p style="font-size:0.83rem;color:var(--ink-muted);margin:0;">${escapeHtml(state.notes)}</p>` : ''}
+        ${state.notes.trim() ? `<div class="doc-section-title">05. Additional Notes</div><p style="font-size:0.83rem;color:var(--ink-muted);margin:0;">${escapeHtml(state.notes)}</p>` : ''}
 
         <div class="doc-signatures">
           <div>
@@ -593,7 +655,7 @@ const pricingHref = withBase('/pricing/');
           </div>
         </div>
 
-        <div class="doc-watermark">Generated with ScopeForge — scopeforge.tools</div>
+        <div class="doc-watermark">Generated with ScopeForge — scopeforge.app</div>
       `;
     };
 
@@ -609,16 +671,16 @@ const pricingHref = withBase('/pricing/');
     const renderPresetsList = () => {
       const presets = getSavedPresets();
       if (!presets.length) {
-        presetsList.innerHTML = `<p style="font-size:0.85rem;color:var(--ink-muted);margin:0;">No saved presets yet. Click "Save Preset" to store this proposal locally.</p>`;
+        presetsList.innerHTML = `<p style="font-size:0.85rem;color:var(--ink-muted);margin:0;">No saved presets yet. Click "Save" to store this proposal locally.</p>`;
         return;
       }
       presetsList.innerHTML = presets
         .map(
           (p) => `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0.7rem;border:1px solid var(--border);border-radius:8px;gap:0.5rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.55rem 0.75rem;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;gap:0.5rem;">
             <div>
               <strong style="font-size:0.86rem;">${escapeHtml(p.name)}</strong>
-              <span style="font-size:0.78rem;color:var(--ink-muted);margin-left:0.5rem;">${escapeHtml(p.savedAt.slice(0, 10))}</span>
+              <span class="mono" style="font-size:0.76rem;color:var(--ink-muted);margin-left:0.5rem;">${escapeHtml(p.savedAt.slice(0, 10))}</span>
             </div>
             <div style="display:flex;gap:0.4rem;">
               <button type="button" class="btn btn-secondary btn-sm" data-load-preset="${escapeHtml(p.id)}">Load</button>
@@ -638,7 +700,6 @@ const pricingHref = withBase('/pricing/');
       persistDraft();
     };
 
-    // Simple bound field updates
     root.addEventListener('input', (event) => {
       const target = event.target as HTMLElement;
       if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement) {
@@ -703,7 +764,6 @@ const pricingHref = withBase('/pricing/');
       }
     });
 
-    // Logo upload (Pro)
     const logoInput = root.querySelector('[data-logo-input]') as HTMLInputElement | null;
     logoInput?.addEventListener('change', () => {
       if (!state.isPro) {
@@ -730,7 +790,6 @@ const pricingHref = withBase('/pricing/');
       reader.readAsDataURL(file);
     });
 
-    // JSON Import (Pro)
     const importInput = root.querySelector('[data-import-json]') as HTMLInputElement | null;
     importInput?.addEventListener('change', async () => {
       if (!state.isPro) {
@@ -751,7 +810,6 @@ const pricingHref = withBase('/pricing/');
       }
     });
 
-    // Click actions
     root.addEventListener('click', async (event) => {
       const target = (event.target as HTMLElement).closest('button') as HTMLButtonElement | null;
       if (!target) return;
@@ -851,7 +909,7 @@ const pricingHref = withBase('/pricing/');
           await navigator.clipboard.writeText(md);
           showToast('Markdown copied to clipboard!');
         } catch {
-          showToast('Clipboard blocked—use Print / Save PDF instead.');
+          showToast('Clipboard blocked—use Print / PDF instead.');
         }
       } else if (action === 'print-pdf') {
         window.print();
@@ -983,12 +1041,10 @@ const pricingHref = withBase('/pricing/');
       }
     });
 
-    // Global trigger from Header "Unlock Pro" button
     document.querySelectorAll('.site-header [data-open-pro-modal]').forEach((btn) => {
       btn.addEventListener('click', openProModal);
     });
 
-    // Close modal on backdrop click
     proModal.addEventListener('click', (event) => {
       if (event.target === proModal) closeProModal();
     });

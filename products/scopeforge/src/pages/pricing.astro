@@ -9,41 +9,46 @@ import { withBase } from '../lib/paths.ts';
   description="Use ScopeForge free forever, or unlock white-label PDF/Word exports, custom studio branding, unlimited presets, and the Claude AI Scope Polisher for $19 once."
   canonicalPath="/pricing/"
 >
-  <section class="hero">
+  <section class="hero-obsidian" style="padding: 3.25rem 0 3.5rem;">
     <div class="container">
-      <span class="badge badge-pro" style="margin-bottom: 0.65rem;">Simple One-Time Pricing · Powered by Polar.sh</span>
-      <h1 style="max-width: 22ch;">Pay $19 once. Never pay a monthly proposal subscription.</h1>
-      <p class="hero-lead">
-        Most proposal tools lock basic branding behind $29–$49/month SaaS plans. ScopeForge runs fast in your browser for free—and Pro is a single $19 license key.
+      <span class="badge badge-obsidian" style="margin-bottom: 0.85rem;">One-Time Purchase · Powered by Polar.sh</span>
+      <h1 style="max-width: 20ch;">
+        Pay <em>$19 once</em>. Never pay a monthly proposal subscription.
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Most proposal tools lock basic branding behind $29–$49/month SaaS plans. ScopeForge runs fast in your browser for free—and Pro is a single $19 lifetime license key.
       </p>
     </div>
   </section>
 
-  <div class="container">
+  <div class="container" style="margin-top: 2.5rem;">
     <div class="guide-grid" style="margin-bottom: 2.5rem;">
-      <div class="card">
-        <span class="badge badge-neutral" style="margin-bottom: 0.5rem;">Free Forever</span>
-        <h2 style="font-size: 1.5rem;">$0</h2>
-        <p style="color: var(--ink-muted);">Instant SOW builder with zero signup required.</p>
-        <ul style="padding-left: 1.2rem; color: var(--ink-muted); display: grid; gap: 0.45rem; margin-bottom: 1.25rem;">
-          <li>All {NICHES.length}+ niche templates &amp; calculators</li>
-          <li>Live deliverable toggles, rush fee &amp; tax math</li>
-          <li>Markdown copy &amp; printable PDF (with footer)</li>
-          <li>1 browser-saved preset slot</li>
+      <div class="card" style="padding: 1.75rem;">
+        <span class="badge badge-neutral" style="margin-bottom: 0.75rem;">Free Forever</span>
+        <div class="mono" style="font-size: 2.25rem; font-weight: 700; margin-bottom: 0.35rem;">$0</div>
+        <p style="color: var(--ink-muted); margin-bottom: 1.25rem;">Instant SOW builder with zero signup required.</p>
+        <ul style="list-style: none; padding: 0; margin: 0 0 1.5rem; color: var(--ink-muted); display: grid; gap: 0.55rem;">
+          <li>✓ All {NICHES.length}+ niche templates &amp; calculators</li>
+          <li>✓ Live deliverable toggles, rush fee &amp; tax math</li>
+          <li>✓ Markdown copy &amp; printable PDF (with footer)</li>
+          <li>✓ 1 browser-saved preset slot</li>
         </ul>
         <a href={withBase('/#builder')} class="btn btn-secondary">Use Free Builder →</a>
       </div>
 
-      <div class="card" style="border-color: var(--accent);">
-        <span class="badge badge-pro" style="margin-bottom: 0.5rem;">ScopeForge Pro</span>
-        <h2 style="font-size: 1.5rem;">$19 <span style="font-size: 0.9rem; font-weight: 500; color: var(--ink-muted);">one-time</span></h2>
-        <p style="color: var(--ink-muted);">White-label exports, unlimited presets &amp; AI scope polishing.</p>
-        <ul style="padding-left: 1.2rem; color: var(--ink-muted); display: grid; gap: 0.45rem; margin-bottom: 1.25rem;">
-          <li>Clean PDF exports with zero ScopeForge watermark</li>
-          <li>Custom studio logo upload &amp; brand accent color</li>
-          <li>One-click Microsoft Word (<code>.doc</code>) export with signature lines</li>
-          <li>Unlimited local presets + JSON export/import</li>
-          <li>Claude AI Scope Polisher (turn messy emails into structured SOWs)</li>
+      <div class="card" style="padding: 1.75rem; border: 2px solid var(--accent); box-shadow: var(--shadow-md);">
+        <span class="badge badge-pro" style="margin-bottom: 0.75rem;">ScopeForge Pro · Lifetime License</span>
+        <div style="display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.35rem;">
+          <span class="mono" style="font-size: 2.25rem; font-weight: 700; color: var(--accent);">$19</span>
+          <span style="font-size: 0.92rem; font-weight: 600; color: var(--ink-muted);">one-time payment</span>
+        </div>
+        <p style="color: var(--ink-muted); margin-bottom: 1.25rem;">White-label client exports, unlimited presets &amp; AI brief polishing.</p>
+        <ul style="list-style: none; padding: 0; margin: 0 0 1.5rem; color: var(--ink-muted); display: grid; gap: 0.55rem;">
+          <li><strong style="color: var(--accent);">✓</strong> Clean PDF exports with zero ScopeForge watermark</li>
+          <li><strong style="color: var(--accent);">✓</strong> Custom studio logo upload &amp; brand accent color</li>
+          <li><strong style="color: var(--accent);">✓</strong> One-click Microsoft Word (<code>.doc</code>) export with signature lines</li>
+          <li><strong style="color: var(--accent);">✓</strong> Unlimited local presets + JSON export/import</li>
+          <li><strong style="color: var(--accent);">✓</strong> Claude AI Scope Polisher (turn messy emails into structured SOWs)</li>
         </ul>
         <a
           href="#"
@@ -54,22 +59,23 @@ import { withBase } from '../lib/paths.ts';
         >
           Buy ScopeForge Pro ($19) →
         </a>
-        <p data-checkout-note style="font-size: 0.82rem; color: var(--ink-muted); margin-top: 0.65rem; margin-bottom: 0;"></p>
+        <p data-checkout-note style="font-size: 0.82rem; color: var(--ink-muted); margin-top: 0.7rem; margin-bottom: 0;"></p>
       </div>
     </div>
 
     <!-- License Activation Card -->
-    <div class="card" style="max-width: 640px;">
-      <h2 style="font-size: 1.25rem;">Activate Your Polar License Key</h2>
+    <div id="activate" class="card" style="max-width: 680px; padding: 1.65rem;">
+      <h2 class="font-serif" style="font-size: 1.65rem; margin-bottom: 0.35rem;">Activate Your Polar License Key</h2>
       <p style="color: var(--ink-muted); font-size: 0.92rem;">
-        After checkout on Polar.sh, paste your license key below to unlock Pro across every ScopeForge template in this browser.
+        After checkout on Polar.sh, paste your license key below to unlock Pro across all {NICHES.length} ScopeForge templates in this browser.
       </p>
       <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
         <input
           type="text"
           placeholder="Enter your Polar license key..."
           data-pricing-license-input
-          style="flex: 1; min-width: 240px; padding: 0.55rem 0.75rem; border: 1px solid var(--border-strong); border-radius: 8px; font-family: inherit;"
+          class="mono"
+          style="flex: 1; min-width: 240px; padding: 0.58rem 0.8rem; border: 1px solid var(--border-strong); border-radius: 8px; font-size: 0.88rem;"
         />
         <button type="button" class="btn btn-primary" data-pricing-activate>Activate License</button>
         <button type="button" class="btn btn-ghost" data-pricing-deactivate style="display: none;">Deactivate</button>

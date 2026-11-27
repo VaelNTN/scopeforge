@@ -16,18 +16,18 @@ const { niche } = Astro.props;
   data-search={`${niche.name} ${niche.shortName} ${niche.category} ${niche.heroSubtitle}`.toLowerCase()}
 >
   <div>
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.55rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
       <span class="badge">{niche.category}</span>
-      <span class="badge badge-neutral">{niche.deliverables.filter((d) => d.included).length} items</span>
+      <span class="badge badge-neutral mono">{niche.deliverables.filter((d) => d.included).length} items</span>
     </div>
-    <h3 style="font-size: 1.05rem; margin-bottom: 0.4rem;">{niche.name}</h3>
+    <h3 style="font-size: 1.06rem; font-weight: 700; margin-bottom: 0.45rem;">{niche.name}</h3>
     <p style="font-size: 0.87rem; color: var(--ink-muted); margin: 0;">
       {niche.heroSubtitle}
     </p>
   </div>
 
-  <div class="niche-card-meta tabular-nums">
-    <span><strong>{niche.typicalBudgetRange}</strong></span>
-    <span>{niche.typicalDurationWeeks} wks avg →</span>
+  <div class="niche-card-meta mono">
+    <span style="color: var(--ink); font-weight: 600;">{niche.typicalBudgetRange}</span>
+    <span style="color: var(--accent); font-weight: 600;">{niche.typicalDurationWeeks}w · Open →</span>
   </div>
 </a>

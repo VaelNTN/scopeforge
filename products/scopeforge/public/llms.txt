@@ -31,8 +31,10 @@
 - Client Onboarding Checklist Generator: https://scopeforge.app/client-onboarding-checklist/
 - Hourly to Salary Calculator: https://scopeforge.app/hourly-to-salary-calculator/
 - VAT / GST & Sales Tax Calculator: https://scopeforge.app/vat-gst-calculator/
-- Client Quote & Estimate Generator: https://scopeforge.app/quote-generator/
+- Quote & Estimate Generator: https://scopeforge.app/quote-generator/
 - Weekly Timesheet & Overtime Calculator: https://scopeforge.app/timesheet-calculator/
+- Global VAT & GST Calculators (30 Countries): https://scopeforge.app/vat/
+- Freelance Role Rate Benchmarks (30 Roles): https://scopeforge.app/rates/
 - Agency Protection Vault (Pushback Scripts, Change Orders, MSA Clauses): https://scopeforge.app/vault/
 
 ## Category Hubs

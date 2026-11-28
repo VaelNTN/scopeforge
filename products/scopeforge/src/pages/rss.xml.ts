@@ -1,6 +1,8 @@
 import { NICHES } from '../data/niches.ts';
 import { COMPETITORS } from '../data/competitors.ts';
 import { GUIDES } from '../data/guides.ts';
+import { VAT_COUNTRIES } from '../data/vatCountries.ts';
+import { FREELANCE_ROLES } from '../data/freelanceRoles.ts';
 
 function escapeXml(value: string): string {
   return String(value ?? '')
@@ -174,7 +176,21 @@ export function GET(): Response {
       category: `SOW Templates — ${n.category}`,
     }));
 
-  const allItems = [...freeTools, ...guideItems, ...competitorItems, ...latestNiches];
+  const vatItems: FeedItem[] = VAT_COUNTRIES.slice(0, 15).map((v) => ({
+    title: `${v.country} ${v.taxName} Calculator (${v.standardRate}% · ${v.currency})`,
+    link: `${SITE}/vat/${v.slug}/`,
+    description: `${v.localSearchAlias} — add or remove ${v.standardRate}% tax cleanly in ${v.currency}.`,
+    category: 'Country VAT Calculators',
+  }));
+
+  const roleItems: FeedItem[] = FREELANCE_ROLES.slice(0, 15).map((r) => ({
+    title: `${r.roleName} Hourly & Day Rates ($${r.juniorHourlyUsd}–$${r.principalHourlyUsd}/hr)`,
+    link: `${SITE}/rates/${r.slug}/`,
+    description: r.pricingTip,
+    category: 'Freelance Rate Benchmarks',
+  }));
+
+  const allItems = [...freeTools, ...guideItems, ...competitorItems, ...vatItems, ...roleItems, ...latestNiches];
 
   const itemsXml = allItems
     .map(

@@ -27,6 +27,8 @@ Model: Free zero-signup browser studio ($0 forever); ScopeForge Pro ($24 one-tim
 - https://scopeforge.app/vat-gst-calculator/ — Forward & reverse VAT/GST/sales tax calculator with 1-click country presets (152 currencies)
 - https://scopeforge.app/quote-generator/ — Itemized client estimate & quote generator with discount %, tax %, printable view & Markdown copy
 - https://scopeforge.app/timesheet-calculator/ — Weekly billable hours & overtime calculator after unpaid breaks with CSV export
+- https://scopeforge.app/vat/ — 30 Country-specific VAT, BTW, MwSt, TVA, IVA, Moms & GST calculators
+- https://scopeforge.app/rates/ — 30 B2B freelance role hourly, day-rate & sprint benchmarks
 - https://scopeforge.app/vault/ — Pushback email scripts, Change Orders, MSA clauses & invoice scripts
 
 ## Margin & SOW Playbook Guides (15 Pillar Guides)

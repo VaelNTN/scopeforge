@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CurrencyOptions from '../../components/CurrencyOptions.astro';
+import { FREELANCE_ROLES, type FreelanceRole } from '../../data/freelanceRoles.ts';
+import { NICHES } from '../../data/niches.ts';
+import { calculateHourlyToSalary, formatCurrency } from '../../lib/freeTools.ts';
+import { withBase } from '../../lib/paths.ts';
+
+export function getStaticPaths() {
+  return FREELANCE_ROLES.map((role) => ({
+    params: { slug: role.slug },
+    props: { role },
+  }));
+}
+
+interface Props {
+  role: FreelanceRole;
+}
+
+const { role } = Astro.props;
+const initialCalc = calculateHourlyToSalary({
+  hourlyRate: role.seniorHourlyUsd,
+  hoursPerWeek: 40,
+  billableWeeksPerYear: 48,
+  unbillablePct: 20,
+  freelanceOverheadPct: 15,
+});
+
+const relatedTemplates = role.relatedTemplateSlugs
+  .map((s) => NICHES.find((n) => n.slug === s))
+  .filter((n): n is NonNullable<typeof n> => Boolean(n));
+
+const tiers = [
+  { label: 'Junior', rate: role.juniorHourlyUsd },
+  { label: 'Mid-Level', rate: role.midHourlyUsd },
+  { label: 'Senior (Benchmark)', rate: role.seniorHourlyUsd },
+  { label: 'Principal / Specialist', rate: role.principalHourlyUsd },
+];
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase(`/rates/${role.slug}/`)}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `${role.roleName} Rate & Salary Calculator`,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description: `2026 hourly rate (${role.juniorHourlyUsd}–${role.principalHourlyUsd} USD/hr), day rate, and annual gross calculator for ${role.roleName}s.`,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: role.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ScopeForge', item: siteOrigin },
+      { '@type': 'ListItem', position: 2, name: 'Freelance Role Rates', item: `${siteOrigin}${withBase('/rates/')}` },
+      { '@type': 'ListItem', position: 3, name: role.roleName, item: fullUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`${role.roleName} Hourly Rate & Day Rate (2026) — $${role.juniorHourlyUsd}–$${role.principalHourlyUsd}/hr | ScopeForge`}
+  description={`2026 B2B ${role.roleName} rates: Junior $${role.juniorHourlyUsd}/hr, Mid $${role.midHourlyUsd}/hr, Senior $${role.seniorHourlyUsd}/hr, Principal $${role.principalHourlyUsd}/hr. Convert to annual gross across 152 currencies.`}
+  canonicalPath={`/rates/${role.slug}/`}
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+        <span class="badge">{role.category} · 2026 Market Rates</span>
+        <span class="badge badge-pro">Senior Avg: ${role.seniorHourlyUsd}/hr · Day: ${role.typicalDayRateUsd}</span>
+      </div>
+      <h1 style="max-width: 26ch;">
+        {role.roleName} <span class="hero-gradient-text">Hourly &amp; Day Rates</span>
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Market benchmark spans ${role.juniorHourlyUsd}–${role.principalHourlyUsd}/hr USD (typical sprint: ${role.typicalSprintUsd.toLocaleString()}). Click any tier below to model annual gross &amp; W-2 equivalent.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-rr-calc>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 0.85rem; margin-bottom: 1.5rem;">
+      {tiers.map((t) => (
+        <button
+          type="button"
+          class="glass-card"
+          data-rr-load={String(t.rate)}
+          style="text-align: left; cursor: pointer; font-family: inherit;"
+        >
+          <div style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted);">{t.label}</div>
+          <div class="mono" style="font-size: 1.35rem; font-weight: 800; color: var(--emerald-bright); margin: 0.25rem 0;">${t.rate}/hr</div>
+          <div style="font-size: 0.76rem; color: var(--gold);">Load into calculator →</div>
+        </button>
+      ))}
+    </div>
+
+    <div class="calc-grid">
+      <div class="glass-card" style="padding: 1.75rem;">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="rr-cur">Currency</label>
+            <select id="rr-cur" data-rr="currency">
+              <CurrencyOptions />
+            </select>
+          </div>
+          <div class="field">
+            <label for="rr-rate">Hourly Rate</label>
+            <input id="rr-rate" type="number" min="1" step="5" value={role.seniorHourlyUsd} data-rr="hourlyRate" class="mono" />
+          </div>
+          <div class="field">
+            <label for="rr-hrs">Work Hours / Week</label>
+            <input id="rr-hrs" type="number" min="1" max="84" value="40" data-rr="hoursPerWeek" class="mono" />
+          </div>
+          <div class="field">
+            <label for="rr-wks">Billable Weeks / Yr</label>
+            <input id="rr-wks" type="number" min="1" max="52" value="48" data-rr="billableWeeksPerYear" class="mono" />
+          </div>
+          <div class="field">
+            <label for="rr-unb">Non-Billable Admin (%)</label>
+            <input id="rr-unb" type="number" min="0" max="80" step="5" value="20" data-rr="unbillablePct" class="mono" />
+          </div>
+          <div class="field">
+            <label for="rr-ovh">Freelance Overhead (%)</label>
+            <input id="rr-ovh" type="number" min="0" max="60" step="1" value="15" data-rr="freelanceOverheadPct" class="mono" />
+          </div>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--ink-muted); margin: 1rem 0 0;">
+          <strong style="color: var(--gold);">Pricing Tip:</strong> {role.pricingTip}
+        </p>
+      </div>
+
+      <div class="calc-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.65rem;">Annual Freelance Gross</span>
+          <div class="mono" style="font-size: clamp(2rem, 4vw, 2.85rem); font-weight: 800; color: var(--emerald-bright);" data-rr-annual>{formatCurrency(initialCalc.annualGross, 'USD')}</div>
+          <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.35rem 0 1.15rem;">
+            W-2 Equivalent: <strong style="color: var(--gold);" data-rr-w2>{formatCurrency(initialCalc.equivalentW2Salary, 'USD')}/yr</strong>
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 0.85rem;">
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">8-Hour Day Rate</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: #ffffff;" data-rr-day>{formatCurrency(initialCalc.dailyRate8h, 'USD')}</div>
+            </div>
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">Monthly Gross</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: var(--emerald-bright);" data-rr-month>{formatCurrency(initialCalc.monthlyGross, 'USD')}</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <a href={withBase('/project-pricing-calculator/')} class="btn btn-primary btn-sm">Turn Into 3-Tier Fixed Quote →</a>
+          <a href={withBase('/rates/')} class="btn btn-secondary btn-sm">All 30 Role Benchmarks</a>
+        </div>
+      </div>
+    </div>
+
+    <section style="margin-top: 2.5rem;">
+      <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">Pre-Priced SOW Templates for {role.roleName}s</h2>
+      <div class="niche-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));">
+        {relatedTemplates.map((n) => (
+          <a href={withBase(`/templates/${n.slug}/`)} class="glass-card" style="text-decoration: none; color: inherit; display: grid; gap: 0.45rem;">
+            <span class="badge">{n.category} · {n.typicalBudgetRange}</span>
+            <strong style="color: #ffffff; font-size: 1.02rem;">{n.name}</strong>
+            <p style="font-size: 0.84rem; color: var(--ink-muted); margin: 0;">{n.subtitle}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section style="margin-top: 2.25rem;">
+      <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        {role.faqs.map((f) => (
+          <div class="glass-card">
+            <h3 style="font-size: 1rem; margin-bottom: 0.45rem;">{f.question}</h3>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); margin: 0;">{f.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { calculateHourlyToSalary, formatCurrency } from '../../lib/freeTools.ts';
+
+  const root = document.querySelector('[data-rr-calc]');
+  if (root) {
+    const rateInput = root.querySelector<HTMLInputElement>('[data-rr="hourlyRate"]')!;
+    const annualEl = root.querySelector('[data-rr-annual]') as HTMLElement;
+    const w2El = root.querySelector('[data-rr-w2]') as HTMLElement;
+    const dayEl = root.querySelector('[data-rr-day]') as HTMLElement;
+    const monthEl = root.querySelector('[data-rr-month]') as HTMLElement;
+
+    function readVal(key: string): string {
+      return root!.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-rr="${key}"]`)?.value ?? '';
+    }
+
+    function render() {
+      const cur = readVal('currency') || 'USD';
+      const res = calculateHourlyToSalary({
+        hourlyRate: Number(readVal('hourlyRate')) || 0,
+        hoursPerWeek: Number(readVal('hoursPerWeek')) || 0,
+        billableWeeksPerYear: Number(readVal('billableWeeksPerYear')) || 0,
+        unbillablePct: Number(readVal('unbillablePct')),
+        freelanceOverheadPct: Number(readVal('freelanceOverheadPct')),
+      });
+      annualEl.textContent = formatCurrency(res.annualGross, cur);
+      w2El.textContent = `${formatCurrency(res.equivalentW2Salary, cur)}/yr`;
+      dayEl.textContent = formatCurrency(res.dailyRate8h, cur);
+      monthEl.textContent = formatCurrency(res.monthlyGross, cur);
+    }
+
+    root.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-rr]').forEach((el) => el.addEventListener('input', render));
+    root.querySelectorAll<HTMLButtonElement>('[data-rr-load]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        rateInput.value = btn.dataset.rrLoad || '100';
+        render();
+      });
+    });
+    render();
+  }
+</script>

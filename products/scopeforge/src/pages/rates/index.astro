@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FREELANCE_ROLES } from '../../data/freelanceRoles.ts';
+import { withBase } from '../../lib/paths.ts';
+
+const categories = ['Development', 'Design', 'Marketing', 'Media', 'Consulting'] as const;
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/rates/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '2026 Freelance Hourly, Day & Sprint Rate Benchmarks (30 Roles)',
+    url: fullUrl,
+    description:
+      'Explore Junior, Mid-Level, Senior, and Principal hourly rate benchmarks across 30 high-demand B2B freelance specialties with interactive salary & day-rate conversion.',
+  },
+];
+---
+
+<BaseLayout
+  title="2026 Freelance Hourly & Day Rate Benchmarks (30 Roles) | ScopeForge"
+  description="Benchmark freelance hourly rates, 8-hour day rates, and fixed sprint packages across 30 B2B specialties—plus live W-2 salary conversion across 152 currencies."
+  canonicalPath="/rates/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">30 Role Rate Guides · Zero Signup</span>
+      <h1 style="max-width: 24ch;">
+        2026 <span class="hero-gradient-text">Freelance Hourly &amp; Day Rate</span> Benchmarks
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 1.35rem;">
+        Click any freelance specialty below to load Junior-to-Principal market rates directly into our interactive Hourly-to-Salary &amp; Scope Pricing calculator.
+      </p>
+      <a href={withBase('/freelance-rate-calculator/')} class="btn btn-primary">Back-Calculate From Target Income →</a>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;">
+    {categories.map((cat) => {
+      const roles = FREELANCE_ROLES.filter((r) => r.category === cat);
+      return (
+        <section style="margin-bottom: 2.75rem;">
+          <h2 style="font-size: 1.45rem; margin-bottom: 1rem;">{cat} ({roles.length})</h2>
+          <div class="niche-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));">
+            {roles.map((r) => (
+              <a href={withBase(`/rates/${r.slug}/`)} class="glass-card" style="text-decoration: none; color: inherit; display: grid; gap: 0.45rem;">
+                <strong style="color: #ffffff; font-size: 1.02rem;">{r.roleName}</strong>
+                <div class="mono" style="font-size: 0.9rem; color: var(--emerald-bright);">${r.juniorHourlyUsd}–${r.principalHourlyUsd}/hr</div>
+                <div style="font-size: 0.8rem; color: var(--ink-muted);">Senior Avg: ${r.seniorHourlyUsd}/hr · Day: ${r.typicalDayRateUsd}</div>
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

@@ -19,6 +19,10 @@ import {
   generateContractMarkdown,
   generateNdaMarkdown,
 } from './freeTools.ts';
+import { CURRENCIES } from '../data/currencies.ts';
+import { NICHES } from '../data/niches.ts';
+import { VAT_COUNTRIES } from '../data/vatCountries.ts';
+import { FREELANCE_ROLES } from '../data/freelanceRoles.ts';
 
 test('calculateRetainerTiers produces Bronze, Silver, and Gold monthly tiers with volume discounts', () => {
   const tiers = calculateRetainerTiers({ baseHourlyRate: 100, monthlyHours: 20, discountPct: 10 });
@@ -280,4 +284,31 @@ test('calculateTimesheet deducts unpaid breaks and splits regular vs overtime pa
   assert.equal(res.regularPay, 3200);
   assert.equal(res.overtimePay, 480);
   assert.equal(res.totalPay, 3680);
+});
+
+test('VAT_COUNTRIES has 30 unique slugs with valid ISO currency codes', () => {
+  assert.equal(VAT_COUNTRIES.length, 30);
+  const slugs = new Set(VAT_COUNTRIES.map((c) => c.slug));
+  assert.equal(slugs.size, 30);
+  const currencyCodes = new Set(CURRENCIES.map((c) => c.code));
+  for (const c of VAT_COUNTRIES) {
+    assert.ok(currencyCodes.has(c.currency), `Invalid VAT currency ${c.currency} for ${c.slug}`);
+    assert.ok(c.altRates.length >= 1, `Missing altRates for ${c.slug}`);
+  }
+});
+
+test('FREELANCE_ROLES has 30 unique slugs, increasing tiers, and valid niche template slugs', () => {
+  assert.equal(FREELANCE_ROLES.length, 30);
+  const slugs = new Set(FREELANCE_ROLES.map((r) => r.slug));
+  assert.equal(slugs.size, 30);
+  const nicheSlugs = new Set(NICHES.map((n) => n.slug));
+  for (const r of FREELANCE_ROLES) {
+    assert.ok(r.juniorHourlyUsd < r.midHourlyUsd, `${r.slug}: junior < mid`);
+    assert.ok(r.midHourlyUsd < r.seniorHourlyUsd, `${r.slug}: mid < senior`);
+    assert.ok(r.seniorHourlyUsd < r.principalHourlyUsd, `${r.slug}: senior < principal`);
+    assert.ok(r.relatedTemplateSlugs.length >= 2, `${r.slug}: relatedTemplateSlugs`);
+    for (const tplSlug of r.relatedTemplateSlugs) {
+      assert.ok(nicheSlugs.has(tplSlug), `${r.slug}: missing template slug ${tplSlug}`);
+    }
+  }
 });

@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { VAT_COUNTRIES } from '../../data/vatCountries.ts';
+import { withBase } from '../../lib/paths.ts';
+
+const regions = ['Europe', 'Asia-Pacific', 'Americas & Middle East/Africa'] as const;
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/vat/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Global VAT, GST & Sales Tax Calculators (30 Countries)',
+    url: fullUrl,
+    description:
+      'Country-specific VAT, BTW, MwSt, TVA, IVA, Moms, MVA, and GST calculators supporting forward calculation, reverse extraction, local rate presets, and 152 currencies.',
+  },
+];
+---
+
+<BaseLayout
+  title="Global VAT & GST Calculators (30 Countries) — Add or Remove Tax | ScopeForge"
+  description="Calculate VAT, BTW, MwSt, TVA, IVA, Moms, and GST across 30 countries with pre-loaded standard and reduced tax rates and native local currency formatting."
+  canonicalPath="/vat/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">30 Country Tax Calculators · Zero Signup</span>
+      <h1 style="max-width: 24ch;">
+        Global <span class="hero-gradient-text">VAT, BTW, MwSt &amp; GST</span> Calculators
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 1.35rem;">
+        Choose your country below for local standard and reduced tax presets, native currency formatting, reverse tax extraction, and B2B invoice wording rules.
+      </p>
+      <a href={withBase('/vat-gst-calculator/')} class="btn btn-primary">Open Universal VAT / GST Calculator →</a>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;">
+    {regions.map((region) => {
+      const list = VAT_COUNTRIES.filter((c) => c.region === region);
+      return (
+        <section style="margin-bottom: 2.75rem;">
+          <h2 style="font-size: 1.45rem; margin-bottom: 1rem;">{region} ({list.length})</h2>
+          <div class="niche-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));">
+            {list.map((c) => (
+              <a href={withBase(`/vat/${c.slug}/`)} class="glass-card" style="text-decoration: none; color: inherit; display: grid; gap: 0.45rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                  <strong style="color: #ffffff; font-size: 1.02rem;">{c.country}</strong>
+                  <span class="badge">{c.standardRate}% · {c.currency}</span>
+                </div>
+                <div style="font-size: 0.84rem; color: var(--emerald-bright);">{c.taxName}</div>
+                <div style="font-size: 0.8rem; color: var(--ink-muted);">{c.localSearchAlias}</div>
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

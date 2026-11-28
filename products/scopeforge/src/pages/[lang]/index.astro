@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LOCALE_HUBS, LOCALIZED_TOOLS, type LocaleHub } from '../../data/locales.ts';
+import { withBase } from '../../lib/paths.ts';
+
+export function getStaticPaths() {
+  return LOCALE_HUBS.map((hub) => ({
+    params: { lang: hub.lang },
+    props: { hub },
+  }));
+}
+
+interface Props {
+  hub: LocaleHub;
+}
+
+const { hub } = Astro.props;
+const tools = LOCALIZED_TOOLS.filter((t) => t.lang === hub.lang);
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const alternates = [
+  { hreflang: 'en', href: `${siteOrigin}/` },
+  ...LOCALE_HUBS.map((h) => ({ hreflang: h.lang, href: `${siteOrigin}${withBase(`/${h.lang}/`)}` })),
+];
+---
+
+<BaseLayout
+  title={hub.title}
+  description={hub.metaDescription}
+  canonicalPath={`/${hub.lang}/`}
+  lang={hub.lang}
+  alternates={alternates}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 0.85rem;">
+        <span class="badge">{hub.badge}</span>
+        {LOCALE_HUBS.map((l) => (
+          <a
+            href={withBase(`/${l.lang}/`)}
+            class="badge"
+            style={l.lang === hub.lang ? 'background: var(--emerald); color: #031f16; border-color: var(--emerald); font-weight: 800; text-decoration: none;' : 'text-decoration: none;'}
+          >
+            {l.languageName}
+          </a>
+        ))}
+      </div>
+      <h1 style="max-width: 24ch;">{hub.heroTitle}</h1>
+      <p class="hero-lead" style="max-width: 62ch; margin-bottom: 1.5rem;">{hub.heroSubtitle}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+        <a href={withBase('/')} class="btn btn-primary">{hub.ctaPrimary}</a>
+        <a href={withBase('/pricing/')} class="btn btn-amber">{hub.ctaPro}</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;">
+    <h2 style="font-size: 1.5rem; margin-bottom: 1.15rem;">{hub.toolsHeading}</h2>
+    <div class="niche-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-bottom: 2.5rem;">
+      {tools.map((t) => (
+        <a href={withBase(`/${t.lang}/${t.tool}/`)} class="glass-card" style="text-decoration: none; color: inherit; display: grid; gap: 0.5rem;">
+          <span class="badge">{t.badge}</span>
+          <strong style="color: #ffffff; font-size: 1.06rem;">{t.h1}</strong>
+          <p style="font-size: 0.86rem; color: var(--ink-muted); margin: 0;">{t.lead}</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="glass-card" style="padding: 1.65rem; border: 1px solid var(--emerald-border);">
+      <h2 style="font-size: 1.25rem; margin-bottom: 0.45rem;">{hub.proPitchTitle}</h2>
+      <p style="color: var(--ink-muted); font-size: 0.92rem; margin: 0 0 1rem;">{hub.proPitchBody}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+        <a href={withBase('/download/')} class="btn btn-primary btn-sm">{hub.ctaPro}</a>
+        <a href={withBase('/templates/')} class="btn btn-secondary btn-sm">150 SOW Templates</a>
+        <a href={withBase('/vat/')} class="btn btn-ghost btn-sm">30 Country VAT Calculators</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

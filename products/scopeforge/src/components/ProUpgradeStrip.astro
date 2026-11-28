@@ -1,0 +1,60 @@
+---
+import { withBase } from '../lib/paths.ts';
+---
+
+<section class="container no-print" style="margin-top: 3rem;" data-global-pro-strip>
+  <div
+    class="glass-card"
+    style="border: 1.5px solid var(--gold-border); background: linear-gradient(145deg, rgba(245, 199, 120, 0.11), rgba(14, 19, 30, 0.94)); padding: 1.65rem 1.85rem;"
+  >
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.25rem;">
+      <div style="max-width: 60ch;">
+        <span class="badge badge-pro" style="margin-bottom: 0.55rem;">ScopeForge Pro · $24 One-Time vs. $468/yr CRM Subscriptions</span>
+        <h2 style="font-size: 1.38rem; margin-bottom: 0.45rem;">Own the Complete Freelance &amp; Agency Suite Offline Forever</h2>
+        <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
+          Remove Draft watermarks across PDF &amp; Word exports, download the standalone <strong>Offline Desktop App</strong> (150 SOW Templates, 20 Tools, 152 Currencies), ship <strong>Two-Way Client Portals</strong>, sync live Stripe/Bank feeds into your Quarterly Tax Ledger, and run <strong>$0 Free / $5 Budget OpenRouter AI</strong> with zero monthly per-seat fees.
+        </p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.55rem; min-width: min(100%, 250px);">
+        <a
+          href={withBase('/pricing/')}
+          class="btn btn-primary"
+          data-global-pro-checkout
+          target="_blank"
+          rel="noopener noreferrer"
+          style="justify-content: center; text-align: center;"
+        >
+          Unlock ScopeForge Pro ($24 Once) →
+        </a>
+        <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+          <a href={withBase('/download/')} class="btn btn-secondary btn-sm">See Offline Pro App</a>
+          <a href={withBase('/pricing/#activate')} class="btn btn-ghost btn-sm">Already Bought? Activate</a>
+        </div>
+        <div style="text-align: center; font-size: 0.74rem; color: var(--ink-subtle);">
+          One-time payment · Instant license key · Local-first privacy
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { getPolarCheckoutUrl, getStoredProState } from '../lib/polar.ts';
+
+  function syncGlobalProStrip() {
+    const strip = document.querySelector<HTMLElement>('[data-global-pro-strip]');
+    if (!strip) return;
+    const state = getStoredProState();
+    strip.style.display = state.active ? 'none' : '';
+    const cta = strip.querySelector<HTMLAnchorElement>('[data-global-pro-checkout]');
+    const url = getPolarCheckoutUrl();
+    if (cta && url) {
+      cta.href = url;
+    } else if (cta) {
+      cta.removeAttribute('target');
+    }
+  }
+
+  syncGlobalProStrip();
+  window.addEventListener('scopeforge:pro-updated', syncGlobalProStrip);
+</script>

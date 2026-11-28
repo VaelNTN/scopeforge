@@ -146,3 +146,9 @@
 ## 2026-11-28 — v4.4.0 Global 30 Country VAT/GST & 30 Freelance Role Rate Hubs (280 Pages Live)
 - **30 Country VAT/GST Calculator Pages (`/vat/` + `/vat/[slug]/`):** Shipped country-native VAT/BTW/MwSt/TVA/IVA/Moms/MVA/GST calculators across Europe, APAC, and Americas/MEA with local rate presets, native ISO formatting (`EUR`, `GBP`, `PLN`, `SEK`, `NOK`, `DKK`, `CHF`, `CZK`, `RON`, `HUF`, `AUD`, `NZD`, `CAD`, `INR`, `SGD`, `JPY`, `KRW`, `AED`, `SAR`, `ZAR`), and B2B invoice wording.
 - **30 Freelance Role Rate Benchmark Pages (`/rates/` + `/rates/[slug]/`):** Shipped Junior/Mid/Senior/Principal hourly, day-rate, and sprint benchmark hubs across Development, Design, Marketing, Media, and Consulting with 1-click live salary/W-2 conversion across all 152 currencies and validated SOW template links.
+
+## 2026-11-28 — v4.5.0 Multilingual SEO (NL/ES/DE/FR/PT), Embeddable Widgets & Site-Wide Pro Funnel (309 Pages)
+- **Site-Wide Conversion Upgrade (`ProUpgradeStrip.astro`, `BaseLayout.astro`):** Added persistent Polar.sh checkout upgrade banner across all content/calculator/SEO pages (`$24` one-time vs. `$468/yr` CRM lock-in) plus `<html lang>` + `hreflang` alternates support.
+- **Viral Embeddable Widgets (`/embed/` + `/embed/vat/`, `/embed/hourly-to-salary/`, `/embed/scope-creep/`):** Launched responsive zero-chrome widgets in 152 currencies with `Powered by ScopeForge ↗` attribution and 1-click `<iframe>` snippet builder.
+- **25 Localized Pages (`NL`, `ES`, `DE`, `FR`, `PT`):** Launched native-language hubs & interactive VAT/TJM/Hourly/Quote/Invoice tools across 5 major languages (`locales.ts`, `[lang]/index.astro`, `[lang]/[tool].astro`).
+- **Distribution Kit (`marketing/viral-launch-kit.md`) & Wave 8 Directory Sweep:** Logged Wave 8 sweep across 8 directories (`SourceForge`, `CodeHype`, `Lifto`, `Alternative.me`, `SideProjectors` = login-gated free; `SpotSaaS`, `Toolfolio` = paid-only; `ProductBurst` = Cloudflare 403).

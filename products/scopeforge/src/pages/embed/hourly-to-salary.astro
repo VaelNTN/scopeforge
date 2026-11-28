@@ -1,0 +1,83 @@
+---
+import EmbedLayout from '../../layouts/EmbedLayout.astro';
+import CurrencyOptions from '../../components/CurrencyOptions.astro';
+---
+
+<EmbedLayout title="Hourly to Salary Calculator Widget — ScopeForge">
+  <div class="glass-card" style="padding: 1.15rem;" data-eh-root>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+      <strong style="color: #ffffff; font-size: 0.98rem;">Freelance Hourly → Salary Calculator</strong>
+      <span class="badge">152 Currencies</span>
+    </div>
+    <div class="form-grid-2" style="margin-bottom: 0.9rem;">
+      <div class="field">
+        <label for="eh-cur">Currency</label>
+        <select id="eh-cur" data-eh="currency"><CurrencyOptions /></select>
+      </div>
+      <div class="field">
+        <label for="eh-rate">Hourly Rate</label>
+        <input id="eh-rate" type="number" min="1" step="5" value="85" data-eh="rate" class="mono" />
+      </div>
+      <div class="field">
+        <label for="eh-hrs">Hrs / Wk</label>
+        <input id="eh-hrs" type="number" min="1" max="84" value="40" data-eh="hrs" class="mono" />
+      </div>
+      <div class="field">
+        <label for="eh-unb">Unbillable (%)</label>
+        <input id="eh-unb" type="number" min="0" max="80" value="20" data-eh="unb" class="mono" />
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 10px; padding: 0.85rem;">
+      <div>
+        <div style="font-size: 0.7rem; color: var(--ink-muted);">Day Rate (8h)</div>
+        <div class="mono" style="font-weight: 700; color: #ffffff;" data-eh-day>$680.00</div>
+      </div>
+      <div>
+        <div style="font-size: 0.7rem; color: var(--ink-muted);">Annual Gross</div>
+        <div class="mono" style="font-weight: 800; color: var(--emerald-bright);" data-eh-annual>$130,560.00</div>
+      </div>
+      <div>
+        <div style="font-size: 0.7rem; color: var(--ink-muted);">W-2 Equiv.</div>
+        <div class="mono" style="font-weight: 700; color: var(--gold);" data-eh-w2>$110,976.00</div>
+      </div>
+    </div>
+  </div>
+</EmbedLayout>
+
+<script>
+  import { calculateHourlyToSalary, formatCurrency } from '../../lib/freeTools.ts';
+
+  const root = document.querySelector('[data-eh-root]');
+  if (root) {
+    const params = new URLSearchParams(window.location.search);
+    const curSel = root.querySelector<HTMLSelectElement>('[data-eh="currency"]')!;
+    const rateEl = root.querySelector<HTMLInputElement>('[data-eh="rate"]')!;
+    const hrsEl = root.querySelector<HTMLInputElement>('[data-eh="hrs"]')!;
+    const unbEl = root.querySelector<HTMLInputElement>('[data-eh="unb"]')!;
+
+    const pCur = (params.get('cur') || '').toUpperCase();
+    if (pCur && curSel.querySelector(`option[value="${pCur}"]`)) curSel.value = pCur;
+    if (params.get('rate')) rateEl.value = params.get('rate')!;
+
+    const dayOut = root.querySelector('[data-eh-day]') as HTMLElement;
+    const annualOut = root.querySelector('[data-eh-annual]') as HTMLElement;
+    const w2Out = root.querySelector('[data-eh-w2]') as HTMLElement;
+
+    function render() {
+      const cur = curSel.value || 'USD';
+      const res = calculateHourlyToSalary({
+        hourlyRate: Number(rateEl.value) || 0,
+        hoursPerWeek: Number(hrsEl.value) || 40,
+        billableWeeksPerYear: 48,
+        unbillablePct: Number(unbEl.value),
+        freelanceOverheadPct: 15,
+      });
+      dayOut.textContent = formatCurrency(res.dailyRate8h, cur);
+      annualOut.textContent = formatCurrency(res.annualGross, cur);
+      w2Out.textContent = formatCurrency(res.equivalentW2Salary, cur);
+    }
+
+    [curSel, rateEl, hrsEl, unbEl].forEach((el) => el.addEventListener('input', render));
+    render();
+  }
+</script>

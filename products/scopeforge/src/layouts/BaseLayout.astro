@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ProUpgradeStrip from '../components/ProUpgradeStrip.astro';
 import { withBase } from '../lib/paths.ts';
 
 interface Props {
@@ -7,22 +8,36 @@ interface Props {
   description: string;
   canonicalPath?: string;
   jsonLd?: Record<string, unknown>[];
+  lang?: string;
+  alternates?: Array<{ hreflang: string; href: string }>;
+  hideProStrip?: boolean;
 }
 
-const { title, description, canonicalPath = '/', jsonLd = [] } = Astro.props;
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  jsonLd = [],
+  lang = 'en',
+  alternates = [],
+  hideProStrip = false,
+} = Astro.props;
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
 const canonicalUrl = `${siteOrigin}${withBase(canonicalPath)}`;
 const ogImageUrl = `${siteOrigin}${withBase('/og-default.svg')}`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {alternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -88,6 +103,8 @@ const ogImageUrl = `${siteOrigin}${withBase('/og-default.svg')}`;
       <slot />
     </main>
 
+    {!hideProStrip && <ProUpgradeStrip />}
+
     <footer class="site-footer">
       <div class="container footer-grid">
         <div>
@@ -148,6 +165,8 @@ const ogImageUrl = `${siteOrigin}${withBase('/og-default.svg')}`;
             <li><a href={withBase('/timesheet-calculator/')}>Weekly Timesheet Calculator</a></li>
             <li><a href={withBase('/vat/')}>Global VAT &amp; GST Calculators (30 Countries)</a></li>
             <li><a href={withBase('/rates/')}>Freelance Rate Benchmarks (30 Roles)</a></li>
+            <li><a href={withBase('/embed/')}>Free Embeddable Widgets</a></li>
+            <li><a href={withBase('/nl/')}>Nederlands (NL)</a> · <a href={withBase('/es/')}>Español (ES)</a> · <a href={withBase('/de/')}>Deutsch (DE)</a> · <a href={withBase('/fr/')}>Français (FR)</a> · <a href={withBase('/pt/')}>Português (PT)</a></li>
             <li><a href={withBase('/guides/')}>Margin &amp; SOW Guides</a></li>
             <li><a href={withBase('/vault/')}>Agency Protection Vault</a></li>
             <li><a href={withBase('/pricing/')}>ScopeForge Pro ($24 once)</a></li>

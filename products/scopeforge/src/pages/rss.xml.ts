@@ -3,6 +3,7 @@ import { COMPETITORS } from '../data/competitors.ts';
 import { GUIDES } from '../data/guides.ts';
 import { VAT_COUNTRIES } from '../data/vatCountries.ts';
 import { FREELANCE_ROLES } from '../data/freelanceRoles.ts';
+import { LOCALE_HUBS, LOCALIZED_TOOLS } from '../data/locales.ts';
 
 function escapeXml(value: string): string {
   return String(value ?? '')
@@ -190,7 +191,28 @@ export function GET(): Response {
     category: 'Freelance Rate Benchmarks',
   }));
 
-  const allItems = [...freeTools, ...guideItems, ...competitorItems, ...vatItems, ...roleItems, ...latestNiches];
+  const localeItems: FeedItem[] = [
+    {
+      title: 'Free Embeddable Calculator Widgets (152 Currencies)',
+      link: `${SITE}/embed/`,
+      description: 'Embed zero-signup VAT/GST, Hourly-to-Salary, and Scope-Creep widgets cleanly on your blog or agency site.',
+      category: 'Widgets',
+    },
+    ...LOCALE_HUBS.map((l) => ({
+      title: l.title,
+      link: `${SITE}/${l.lang}/`,
+      description: l.metaDescription,
+      category: `Localized Tools — ${l.languageName}`,
+    })),
+    ...LOCALIZED_TOOLS.slice(0, 10).map((lt) => ({
+      title: lt.h1,
+      link: `${SITE}/${lt.lang}/${lt.tool}/`,
+      description: lt.metaDescription,
+      category: `Localized Tools — ${lt.lang.toUpperCase()}`,
+    })),
+  ];
+
+  const allItems = [...freeTools, ...guideItems, ...competitorItems, ...vatItems, ...roleItems, ...localeItems, ...latestNiches];
 
   const itemsXml = allItems
     .map(

@@ -1,0 +1,82 @@
+---
+import EmbedLayout from '../../layouts/EmbedLayout.astro';
+import CurrencyOptions from '../../components/CurrencyOptions.astro';
+---
+
+<EmbedLayout title="Scope-Creep Cost Calculator Widget — ScopeForge">
+  <div class="glass-card" style="padding: 1.15rem;" data-es-root>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+      <strong style="color: #ffffff; font-size: 0.98rem;">Annual Scope-Creep Margin Leakage Calculator</strong>
+      <span class="badge">152 Currencies</span>
+    </div>
+    <div class="form-grid-2" style="margin-bottom: 0.9rem;">
+      <div class="field">
+        <label for="es-cur">Currency</label>
+        <select id="es-cur" data-es="currency"><CurrencyOptions /></select>
+      </div>
+      <div class="field">
+        <label for="es-rate">Hourly Rate</label>
+        <input id="es-rate" type="number" min="10" step="5" value="100" data-es="rate" class="mono" />
+      </div>
+      <div class="field">
+        <label for="es-proj">Projects / Yr</label>
+        <input id="es-proj" type="number" min="1" max="100" value="12" data-es="projects" class="mono" />
+      </div>
+      <div class="field">
+        <label for="es-ext">Unbilled Hrs / Project</label>
+        <input id="es-ext" type="number" min="0" max="50" value="9" data-es="extraHours" class="mono" />
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; background: rgba(248, 113, 113, 0.08); border: 1px solid rgba(248, 113, 113, 0.35); border-radius: 10px; padding: 0.85rem;">
+      <div>
+        <div style="font-size: 0.7rem; color: var(--ink-muted);">Annual Leakage</div>
+        <div class="mono" style="font-weight: 800; color: #f87171;" data-es-lost>$10,800.00</div>
+      </div>
+      <div>
+        <div style="font-size: 0.7rem; color: var(--ink-muted);">Unpaid Hours</div>
+        <div class="mono" style="font-weight: 700; color: #ffffff;" data-es-hrs>108 hrs/yr</div>
+      </div>
+      <div>
+        <div style="font-size: 0.7rem; color: var(--ink-muted);">Effective Rate</div>
+        <div class="mono" style="font-weight: 700; color: var(--gold);" data-es-eff>$77/hr</div>
+      </div>
+    </div>
+  </div>
+</EmbedLayout>
+
+<script>
+  import { formatCurrency } from '../../lib/freeTools.ts';
+
+  const root = document.querySelector('[data-es-root]');
+  if (root) {
+    const params = new URLSearchParams(window.location.search);
+    const curSel = root.querySelector<HTMLSelectElement>('[data-es="currency"]')!;
+    const rateEl = root.querySelector<HTMLInputElement>('[data-es="rate"]')!;
+    const projEl = root.querySelector<HTMLInputElement>('[data-es="projects"]')!;
+    const extEl = root.querySelector<HTMLInputElement>('[data-es="extraHours"]')!;
+
+    const pCur = (params.get('cur') || '').toUpperCase();
+    if (pCur && curSel.querySelector(`option[value="${pCur}"]`)) curSel.value = pCur;
+    if (params.get('rate')) rateEl.value = params.get('rate')!;
+
+    const lostOut = root.querySelector('[data-es-lost]') as HTMLElement;
+    const hrsOut = root.querySelector('[data-es-hrs]') as HTMLElement;
+    const effOut = root.querySelector('[data-es-eff]') as HTMLElement;
+
+    function render() {
+      const cur = curSel.value || 'USD';
+      const rate = Math.max(1, Number(rateEl.value) || 100);
+      const projects = Math.max(1, Number(projEl.value) || 12);
+      const extra = Math.max(0, Number(extEl.value) || 0);
+      const lostHrs = projects * extra;
+      const lostMoney = lostHrs * rate;
+      const eff = Math.round((rate * 30) / (30 + extra));
+      lostOut.textContent = formatCurrency(lostMoney, cur);
+      hrsOut.textContent = `${lostHrs} hrs/yr`;
+      effOut.textContent = `${formatCurrency(eff, cur).replace(/\.00$/, '')}/hr`;
+    }
+
+    [curSel, rateEl, projEl, extEl].forEach((el) => el.addEventListener('input', render));
+    render();
+  }
+</script>

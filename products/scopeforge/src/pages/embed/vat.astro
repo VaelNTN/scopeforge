@@ -1,0 +1,86 @@
+---
+import EmbedLayout from '../../layouts/EmbedLayout.astro';
+import CurrencyOptions from '../../components/CurrencyOptions.astro';
+---
+
+<EmbedLayout title="VAT & GST Calculator Widget — ScopeForge">
+  <div class="glass-card" style="padding: 1.15rem;" data-ev-root>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+      <strong style="color: #ffffff; font-size: 0.98rem;">VAT / GST &amp; Sales Tax Calculator</strong>
+      <span class="badge">152 Currencies</span>
+    </div>
+    <div class="form-grid-2" style="margin-bottom: 0.9rem;">
+      <div class="field">
+        <label for="ev-cur">Currency</label>
+        <select id="ev-cur" data-ev="currency"><CurrencyOptions /></select>
+      </div>
+      <div class="field">
+        <label for="ev-mode">Mode</label>
+        <select id="ev-mode" data-ev="mode">
+          <option value="add">Add Tax (Net → Gross)</option>
+          <option value="remove">Remove Tax (Gross → Net)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ev-amt">Amount</label>
+        <input id="ev-amt" type="number" min="0" step="10" value="1000" data-ev="amount" class="mono" />
+      </div>
+      <div class="field">
+        <label for="ev-rate">Tax Rate (%)</label>
+        <input id="ev-rate" type="number" min="0" max="50" step="0.1" value="21" data-ev="rate" class="mono" />
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 10px; padding: 0.85rem;">
+      <div>
+        <div style="font-size: 0.7rem; color: var(--ink-muted);">Net</div>
+        <div class="mono" style="font-weight: 700; color: #ffffff;" data-ev-net>$1,000.00</div>
+      </div>
+      <div>
+        <div style="font-size: 0.7rem; color: var(--ink-muted);">Tax</div>
+        <div class="mono" style="font-weight: 700; color: var(--gold);" data-ev-tax>$210.00</div>
+      </div>
+      <div>
+        <div style="font-size: 0.7rem; color: var(--ink-muted);">Gross</div>
+        <div class="mono" style="font-weight: 800; color: var(--emerald-bright);" data-ev-gross>$1,210.00</div>
+      </div>
+    </div>
+  </div>
+</EmbedLayout>
+
+<script>
+  import { calculateVatGst, formatCurrency } from '../../lib/freeTools.ts';
+
+  const root = document.querySelector('[data-ev-root]');
+  if (root) {
+    const params = new URLSearchParams(window.location.search);
+    const curSel = root.querySelector<HTMLSelectElement>('[data-ev="currency"]')!;
+    const modeSel = root.querySelector<HTMLSelectElement>('[data-ev="mode"]')!;
+    const amtEl = root.querySelector<HTMLInputElement>('[data-ev="amount"]')!;
+    const rateEl = root.querySelector<HTMLInputElement>('[data-ev="rate"]')!;
+
+    const pCur = (params.get('cur') || '').toUpperCase();
+    if (pCur && curSel.querySelector(`option[value="${pCur}"]`)) curSel.value = pCur;
+    if (params.get('rate')) rateEl.value = params.get('rate')!;
+    if (params.get('amount')) amtEl.value = params.get('amount')!;
+    if (params.get('mode') === 'remove') modeSel.value = 'remove';
+
+    const netOut = root.querySelector('[data-ev-net]') as HTMLElement;
+    const taxOut = root.querySelector('[data-ev-tax]') as HTMLElement;
+    const grossOut = root.querySelector('[data-ev-gross]') as HTMLElement;
+
+    function render() {
+      const cur = curSel.value || 'USD';
+      const res = calculateVatGst({
+        amount: Number(amtEl.value) || 0,
+        taxRatePct: Number(rateEl.value),
+        mode: modeSel.value === 'remove' ? 'remove' : 'add',
+      });
+      netOut.textContent = formatCurrency(res.netAmount, cur);
+      taxOut.textContent = formatCurrency(res.taxAmount, cur);
+      grossOut.textContent = formatCurrency(res.grossAmount, cur);
+    }
+
+    [curSel, modeSel, amtEl, rateEl].forEach((el) => el.addEventListener('input', render));
+    render();
+  }
+</script>

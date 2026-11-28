@@ -23,6 +23,7 @@ import { CURRENCIES } from '../data/currencies.ts';
 import { NICHES } from '../data/niches.ts';
 import { VAT_COUNTRIES } from '../data/vatCountries.ts';
 import { FREELANCE_ROLES } from '../data/freelanceRoles.ts';
+import { LOCALIZED_TOOLS, LOCALE_HUBS } from '../data/locales.ts';
 
 test('calculateRetainerTiers produces Bronze, Silver, and Gold monthly tiers with volume discounts', () => {
   const tiers = calculateRetainerTiers({ baseHourlyRate: 100, monthlyHours: 20, discountPct: 10 });
@@ -310,5 +311,20 @@ test('FREELANCE_ROLES has 30 unique slugs, increasing tiers, and valid niche tem
     for (const tplSlug of r.relatedTemplateSlugs) {
       assert.ok(nicheSlugs.has(tplSlug), `${r.slug}: missing template slug ${tplSlug}`);
     }
+  }
+});
+
+test('LOCALE_HUBS (5 languages) and LOCALIZED_TOOLS (20 localized pages) have valid paths and ISO currencies', () => {
+  assert.equal(LOCALE_HUBS.length, 5);
+  assert.equal(LOCALIZED_TOOLS.length, 20);
+  const currencyCodes = new Set(CURRENCIES.map((c) => c.code));
+  const paths = new Set(LOCALIZED_TOOLS.map((t) => `${t.lang}/${t.tool}`));
+  assert.equal(paths.size, 20);
+  for (const h of LOCALE_HUBS) {
+    assert.ok(currencyCodes.has(h.defaultCurrency));
+  }
+  for (const t of LOCALIZED_TOOLS) {
+    assert.ok(currencyCodes.has(t.defaultCurrency));
+    assert.ok(['vat', 'hourly', 'quote', 'invoice'].includes(t.kind));
   }
 });

@@ -36,6 +36,10 @@ test('generateOfflineAppHtml outputs valid self-contained HTML with all niches, 
     'tax',
     'pricing-tiers',
     'onboarding',
+    'hourly-salary',
+    'vat-gst',
+    'quote',
+    'timesheet',
   ]) {
     assert.ok(html.includes(`value="${toolId}"`), `Missing offline tool option: ${toolId}`);
   }

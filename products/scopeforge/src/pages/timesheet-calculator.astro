@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CurrencyOptions from '../components/CurrencyOptions.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/timesheet-calculator/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge Free Weekly Timesheet & Overtime Calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Calculate weekly billable hours after unpaid breaks, regular vs. overtime pay across 152 currencies, and export clean CSV logs—zero signup.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How are unpaid breaks deducted in the weekly timesheet calculator?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Enter daily gross shift hours and unpaid break minutes for Monday through Sunday; break minutes are automatically divided by 60 and subtracted from each day before regular vs. overtime thresholds apply.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Free Weekly Timesheet & Overtime Calculator — CSV Export | ScopeForge"
+  description="Track Mon–Sun hours minus unpaid breaks, split regular and overtime pay across 152 currencies, and export client-ready CSV timesheets—zero signup."
+  canonicalPath="/timesheet-calculator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">Free Contractor Time Tool · 152 Currencies</span>
+      <h1 style="max-width: 24ch;">
+        Free <span class="hero-gradient-text">Weekly Timesheet</span> &amp; Overtime Calculator
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Log daily hours and unpaid lunch breaks, calculate overtime pay automatically, and download a clean CSV report ready for client invoicing.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-ts-calc>
+    <div class="calc-grid">
+      <div class="glass-card" style="padding: 1.75rem;">
+        <div class="form-grid-2" style="margin-bottom: 1rem;">
+          <div class="field">
+            <label for="ts-cur">Currency</label>
+            <select id="ts-cur" data-ts="currency">
+              <CurrencyOptions />
+            </select>
+          </div>
+          <div class="field">
+            <label for="ts-rate">Hourly Rate</label>
+            <input id="ts-rate" type="number" min="0" step="5" value="85" data-ts="hourlyRate" class="mono" />
+          </div>
+          <div class="field">
+            <label for="ts-ot-thresh">Overtime After (Hrs / Wk)</label>
+            <input id="ts-ot-thresh" type="number" min="0" max="80" step="1" value="40" data-ts="overtimeThresholdHours" class="mono" />
+          </div>
+          <div class="field">
+            <label for="ts-ot-mult">Overtime Multiplier</label>
+            <input id="ts-ot-mult" type="number" min="1" max="3" step="0.25" value="1.5" data-ts="overtimeMultiplier" class="mono" />
+          </div>
+        </div>
+
+        <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 0.5rem;">
+          Daily Shift Hours &amp; Unpaid Break (Minutes)
+        </div>
+        <div data-ts-days style="display: grid; gap: 0.45rem;"></div>
+      </div>
+
+      <div class="calc-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.65rem;">Total Weekly Billable Payout</span>
+          <div class="mono" style="font-size: clamp(2rem, 4vw, 2.85rem); font-weight: 800; color: var(--emerald-bright);" data-ts-total>$3,230.00</div>
+          <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.35rem 0 1.15rem;">
+            <strong style="color: #fff;" data-ts-hours>38.00 hrs</strong> net billable (<span data-ts-reg-hrs>38</span> reg + <span data-ts-ot-hrs>0</span> overtime hrs).
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 0.85rem;">
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">Regular Pay</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: #ffffff;" data-ts-reg-pay>$3,230.00</div>
+            </div>
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">Overtime Pay</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: var(--gold);" data-ts-ot-pay>$0.00</div>
+            </div>
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">Net Billable Hrs</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: var(--emerald-bright);" data-ts-hours-card>38 hrs</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary btn-sm" data-ts-csv>Download CSV Timesheet</button>
+          <a href={withBase('/invoice-generator/')} class="btn btn-secondary btn-sm">Turn Hours into Invoice →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { calculateTimesheet, formatCurrency, type TimesheetDayInput } from '../lib/freeTools.ts';
+
+  const root = document.querySelector('[data-ts-calc]');
+  if (root) {
+    const days: TimesheetDayInput[] = [
+      { label: 'Mon', hours: 8, breakMinutes: 30 },
+      { label: 'Tue', hours: 8, breakMinutes: 30 },
+      { label: 'Wed', hours: 8.5, breakMinutes: 30 },
+      { label: 'Thu', hours: 8, breakMinutes: 30 },
+      { label: 'Fri', hours: 7.5, breakMinutes: 0 },
+      { label: 'Sat', hours: 0, breakMinutes: 0 },
+      { label: 'Sun', hours: 0, breakMinutes: 0 },
+    ];
+
+    const daysHost = root.querySelector('[data-ts-days]') as HTMLElement;
+    const totalEl = root.querySelector('[data-ts-total]') as HTMLElement;
+    const hoursEl = root.querySelector('[data-ts-hours]') as HTMLElement;
+    const hoursCard = root.querySelector('[data-ts-hours-card]') as HTMLElement;
+    const regHrsEl = root.querySelector('[data-ts-reg-hrs]') as HTMLElement;
+    const otHrsEl = root.querySelector('[data-ts-ot-hrs]') as HTMLElement;
+    const regPayEl = root.querySelector('[data-ts-reg-pay]') as HTMLElement;
+    const otPayEl = root.querySelector('[data-ts-ot-pay]') as HTMLElement;
+
+    daysHost.innerHTML = days
+      .map(
+        (d, i) => `
+        <div style="display:grid;grid-template-columns:46px minmax(0,1fr) minmax(0,1fr);gap:0.45rem;align-items:center;">
+          <span style="font-size:0.82rem;font-weight:700;color:#cbd5e1;">${d.label}</span>
+          <input type="number" min="0" max="24" step="0.25" value="${d.hours}" data-ts-day="${i}" data-ts-col="hours" aria-label="${d.label} hours" class="mono" style="padding:0.42rem 0.55rem;border-radius:7px;border:1px solid var(--border-strong);background:var(--bg-input);color:#fff;font-size:0.82rem;min-width:0;" />
+          <input type="number" min="0" max="240" step="5" value="${d.breakMinutes}" data-ts-day="${i}" data-ts-col="breakMinutes" aria-label="${d.label} break minutes" class="mono" style="padding:0.42rem 0.55rem;border-radius:7px;border:1px solid var(--border-strong);background:var(--bg-input);color:#fff;font-size:0.82rem;min-width:0;" />
+        </div>`,
+      )
+      .join('');
+
+    function readVal(key: string): string {
+      return root!.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-ts="${key}"]`)?.value ?? '';
+    }
+
+    function compute() {
+      return calculateTimesheet({
+        days,
+        hourlyRate: Number(readVal('hourlyRate')) || 0,
+        overtimeThresholdHours: Number(readVal('overtimeThresholdHours')),
+        overtimeMultiplier: Number(readVal('overtimeMultiplier')) || 1.5,
+      });
+    }
+
+    function render() {
+      const cur = readVal('currency') || 'USD';
+      const res = compute();
+      totalEl.textContent = formatCurrency(res.totalPay, cur);
+      hoursEl.textContent = `${res.totalBillableHours} hrs`;
+      hoursCard.textContent = `${res.totalBillableHours} hrs`;
+      regHrsEl.textContent = String(res.totalRegularHours);
+      otHrsEl.textContent = String(res.totalOvertimeHours);
+      regPayEl.textContent = formatCurrency(res.regularPay, cur);
+      otPayEl.textContent = formatCurrency(res.overtimePay, cur);
+    }
+
+    root.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-ts]').forEach((el) => {
+      el.addEventListener('input', render);
+    });
+
+    daysHost.addEventListener('input', (e) => {
+      const target = e.target as HTMLInputElement;
+      const idx = Number(target.dataset.tsDay);
+      const col = target.dataset.tsCol as 'hours' | 'breakMinutes' | undefined;
+      if (Number.isInteger(idx) && col && days[idx]) {
+        days[idx][col] = Number(target.value) || 0;
+        render();
+      }
+    });
+
+    root.querySelector('[data-ts-csv]')?.addEventListener('click', () => {
+      const cur = readVal('currency') || 'USD';
+      const res = compute();
+      const lines = ['Day,Gross Hours,Break (min),Net Hours'];
+      res.dailyNetHours.forEach((d) => lines.push(`${d.label},${d.grossHours},${d.breakMinutes},${d.netHours}`));
+      lines.push(`Total,${res.dailyNetHours.reduce((s, d) => s + d.grossHours, 0)},,${res.totalBillableHours}`);
+      lines.push(`Total Payout (${cur}),,,${res.totalPay}`);
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'scopeforge-weekly-timesheet.csv';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    render();
+  }
+</script>

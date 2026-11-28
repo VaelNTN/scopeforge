@@ -1,0 +1,282 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CurrencyOptions from '../components/CurrencyOptions.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/quote-generator/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge Free Client Quote & Estimate Generator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Create itemized freelance and agency price quotes across 152 global currencies with discount %, tax/VAT %, printable layout, and 1-click Markdown copy.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What is the difference between a quote and a Scope of Work (SOW)?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'A quote summarizes itemized deliverables, unit pricing, discounts, taxes, and quote validity so a buyer can approve budget quickly. Once accepted, pair it with a Scope of Work defining change-order boundaries and milestones.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Free Client Quote & Estimate Generator — 152 Currencies & PDF | ScopeForge"
+  description="Generate itemized client quotes and project estimates with qty, unit pricing, discounts, VAT/sales tax across 152 currencies, printable PDF, and Markdown copy—zero signup."
+  canonicalPath="/quote-generator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">Free Estimating Tool · 152 Currencies</span>
+      <h1 style="max-width: 24ch;">
+        Free <span class="hero-gradient-text">Client Quote</span> &amp; Estimate Generator
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Price itemized project deliverables cleanly with optional volume discounts, tax/VAT, expiry dates, and instant Markdown or print export—zero account needed.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-qt-gen>
+    <div class="builder-grid" style="background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card);">
+      <div class="editor-panel no-print" style="padding: 1.5rem; gap: 0.85rem;">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="qt-studio">Your Studio / Name</label>
+            <input id="qt-studio" type="text" value="Northstar Digital LLC" data-qt-bind="studioName" />
+          </div>
+          <div class="field">
+            <label for="qt-client">Client Company</label>
+            <input id="qt-client" type="text" value="Acme Ventures" data-qt-bind="clientName" />
+          </div>
+          <div class="field">
+            <label for="qt-title">Quote / Project Title</label>
+            <input id="qt-title" type="text" value="Q1 Website Redesign & CRO Sprint" data-qt-bind="projectTitle" />
+          </div>
+          <div class="field">
+            <label for="qt-cur">Currency</label>
+            <select id="qt-cur" data-qt-bind="currency">
+              <CurrencyOptions />
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-4">
+          <div class="field">
+            <label for="qt-disc">Discount (%)</label>
+            <input id="qt-disc" type="number" min="0" max="90" step="1" value="0" data-qt-bind="discountPct" class="mono" />
+          </div>
+          <div class="field">
+            <label for="qt-tax">Tax / VAT (%)</label>
+            <input id="qt-tax" type="number" min="0" max="50" step="0.5" value="0" data-qt-bind="taxPct" class="mono" />
+          </div>
+          <div class="field">
+            <label for="qt-valid">Valid (Days)</label>
+            <input id="qt-valid" type="number" min="1" max="120" step="1" value="14" data-qt-bind="validDays" class="mono" />
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <button type="button" class="btn btn-secondary btn-sm" data-qt-add style="width: 100%;">+ Add Item</button>
+          </div>
+        </div>
+
+        <div>
+          <strong style="display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 0.45rem;">Quote Line Items</strong>
+          <div data-qt-rows style="display: grid; gap: 0.45rem;"></div>
+        </div>
+
+        <div class="field">
+          <label for="qt-notes">Terms &amp; Validity Notes</label>
+          <textarea id="qt-notes" rows="2" data-qt-bind="notes">50% deposit upon quote approval; balance upon delivery. Extra features handled via written Change Order.</textarea>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-qt-copy>Copy Markdown Quote</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-qt-print>Print / Save PDF</button>
+          <a href={withBase('/#builder')} class="btn btn-amber btn-sm">Lock in Full SOW Contract →</a>
+        </div>
+      </div>
+
+      <div class="preview-desk" style="padding: 1.5rem;">
+        <div class="proposal-doc" data-qt-preview style="background: #ffffff; color: #0f172a; border-radius: 10px; padding: 1.5rem;"></div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { buildQuoteMarkdown, calculateQuoteTotals, formatCurrency, type QuoteLineItem } from '../lib/freeTools.ts';
+
+  function esc(val: string): string {
+    return String(val ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+  }
+
+  const root = document.querySelector('[data-qt-gen]');
+  if (root) {
+    const state = {
+      studioName: 'Northstar Digital LLC',
+      clientName: 'Acme Ventures',
+      projectTitle: 'Q1 Website Redesign & CRO Sprint',
+      currency: 'USD',
+      discountPct: 0,
+      taxPct: 0,
+      validDays: 14,
+      notes: '50% deposit upon quote approval; balance upon delivery. Extra features handled via written Change Order.',
+      items: [
+        { title: 'Discovery, Wireframes & UX Architecture', qty: 1, unitPrice: 1400 },
+        { title: 'Responsive Frontend Build & CMS Setup', qty: 1, unitPrice: 2800 },
+        { title: 'QA, Speed Audit & Launch Support (hrs)', qty: 6, unitPrice: 150 },
+      ] as QuoteLineItem[],
+    };
+
+    const rowsHost = root.querySelector('[data-qt-rows]') as HTMLElement;
+    const previewEl = root.querySelector('[data-qt-preview]') as HTMLElement;
+    const copyBtn = root.querySelector('[data-qt-copy]') as HTMLButtonElement;
+
+    function renderRows() {
+      rowsHost.innerHTML = state.items
+        .map(
+          (item, i) => `
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) 62px 92px 32px;gap:0.4rem;align-items:center;">
+            <input type="text" value="${esc(item.title)}" data-qt-row="${i}" data-qt-field="title" style="padding:0.42rem 0.55rem;border-radius:7px;border:1px solid var(--border-strong);background:var(--bg-input);color:#fff;font-size:0.82rem;min-width:0;" />
+            <input type="number" min="0" step="1" value="${item.qty}" data-qt-row="${i}" data-qt-field="qty" class="mono" style="padding:0.42rem 0.4rem;border-radius:7px;border:1px solid var(--border-strong);background:var(--bg-input);color:#fff;font-size:0.82rem;min-width:0;" />
+            <input type="number" min="0" step="10" value="${item.unitPrice}" data-qt-row="${i}" data-qt-field="unitPrice" class="mono" style="padding:0.42rem 0.45rem;border-radius:7px;border:1px solid var(--border-strong);background:var(--bg-input);color:#fff;font-size:0.82rem;min-width:0;" />
+            <button type="button" data-qt-del="${i}" aria-label="Remove item" style="padding:0.35rem;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--ink-muted);cursor:pointer;">×</button>
+          </div>`,
+        )
+        .join('');
+    }
+
+    function renderPreview() {
+      const totals = calculateQuoteTotals({
+        items: state.items,
+        discountPct: state.discountPct,
+        taxPct: state.taxPct,
+      });
+      const cur = state.currency || 'USD';
+      const rowsHtml = state.items
+        .map((it) => {
+          const lineAmt = (Number(it.qty) || 0) * (Number(it.unitPrice) || 0);
+          return `<tr>
+            <td style="padding:0.45rem 0.5rem;border-bottom:1px solid #e2e8f0;">${esc(it.title)}</td>
+            <td style="padding:0.45rem 0.5rem;border-bottom:1px solid #e2e8f0;text-align:right;">${Number(it.qty) || 0}</td>
+            <td style="padding:0.45rem 0.5rem;border-bottom:1px solid #e2e8f0;text-align:right;">${esc(formatCurrency(Number(it.unitPrice) || 0, cur))}</td>
+            <td style="padding:0.45rem 0.5rem;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;">${esc(formatCurrency(lineAmt, cur))}</td>
+          </tr>`;
+        })
+        .join('');
+
+      previewEl.innerHTML = `
+        <div style="border-bottom:3px solid #10b981;padding-bottom:0.85rem;margin-bottom:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#059669;">Project Estimate &amp; Quote</div>
+            <h2 style="margin:0.2rem 0 0;font-size:1.35rem;color:#0f172a;">${esc(state.projectTitle)}</h2>
+          </div>
+          <div style="text-align:right;font-size:0.78rem;color:#475569;">
+            <div><strong>From:</strong> ${esc(state.studioName)}</div>
+            <div><strong>For:</strong> ${esc(state.clientName)}</div>
+            <div><strong>Valid:</strong> ${state.validDays} days</div>
+          </div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:0.82rem;margin-bottom:1rem;">
+          <thead>
+            <tr style="background:#f1f5f9;color:#475569;font-size:0.7rem;text-transform:uppercase;">
+              <th style="padding:0.45rem 0.5rem;text-align:left;">Deliverable</th>
+              <th style="padding:0.45rem 0.5rem;text-align:right;">Qty</th>
+              <th style="padding:0.45rem 0.5rem;text-align:right;">Rate</th>
+              <th style="padding:0.45rem 0.5rem;text-align:right;">Amount</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div style="margin-left:auto;max-width:260px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:0.75rem 0.9rem;font-size:0.84rem;">
+          <div style="display:flex;justify-content:space-between;padding:0.15rem 0;"><span>Subtotal</span><span data-qt-subtotal>${esc(formatCurrency(totals.subtotal, cur))}</span></div>
+          ${totals.discountAmount > 0 ? `<div style="display:flex;justify-content:space-between;padding:0.15rem 0;color:#059669;"><span>Discount (${state.discountPct}%)</span><span>-${esc(formatCurrency(totals.discountAmount, cur))}</span></div>` : ''}
+          ${totals.taxAmount > 0 ? `<div style="display:flex;justify-content:space-between;padding:0.15rem 0;"><span>Tax / VAT (${state.taxPct}%)</span><span>${esc(formatCurrency(totals.taxAmount, cur))}</span></div>` : ''}
+          <div style="display:flex;justify-content:space-between;border-top:2px solid #10b981;margin-top:0.35rem;padding-top:0.4rem;font-weight:800;font-size:1rem;color:#047857;">
+            <span>Total Quote</span>
+            <span data-qt-total>${esc(formatCurrency(totals.grandTotal, cur))}</span>
+          </div>
+        </div>
+        ${state.notes ? `<p style="margin:1rem 0 0;font-size:0.78rem;color:#475569;border-top:1px solid #e2e8f0;padding-top:0.75rem;">${esc(state.notes)}</p>` : ''}
+      `;
+    }
+
+    root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[data-qt-bind]').forEach((el) => {
+      el.addEventListener('input', () => {
+        const key = el.dataset.qtBind!;
+        if (key === 'discountPct' || key === 'taxPct' || key === 'validDays') {
+          (state as any)[key] = Number(el.value) || 0;
+        } else {
+          (state as any)[key] = el.value;
+        }
+        renderPreview();
+      });
+    });
+
+    rowsHost.addEventListener('input', (e) => {
+      const target = e.target as HTMLInputElement;
+      const idx = Number(target.dataset.qtRow);
+      const field = target.dataset.qtField as keyof QuoteLineItem | undefined;
+      if (Number.isInteger(idx) && field && state.items[idx]) {
+        if (field === 'title') state.items[idx].title = target.value;
+        else state.items[idx][field] = Number(target.value) || 0;
+        renderPreview();
+      }
+    });
+
+    rowsHost.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-qt-del]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.qtDel);
+      if (state.items.length > 1) {
+        state.items.splice(idx, 1);
+        renderRows();
+        renderPreview();
+      }
+    });
+
+    root.querySelector('[data-qt-add]')?.addEventListener('click', () => {
+      state.items.push({ title: 'Additional Scope Package', qty: 1, unitPrice: 500 });
+      renderRows();
+      renderPreview();
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      const md = buildQuoteMarkdown(state);
+      try {
+        await navigator.clipboard.writeText(md);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = 'Copied Markdown ✓';
+        setTimeout(() => { copyBtn.textContent = orig; }, 1600);
+      } catch {
+        // Clipboard fallback not needed in HTTPS browser context
+      }
+    });
+
+    root.querySelector('[data-qt-print]')?.addEventListener('click', () => window.print());
+
+    renderRows();
+    renderPreview();
+  }
+</script>

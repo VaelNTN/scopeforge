@@ -26,7 +26,7 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ScopeForge Pro — Offline Desktop Studio (${niches.length} Templates, 16 Tools, ${guides.length} Guides + BYOK AI)</title>
+  <title>ScopeForge Pro — Offline Desktop Studio (${niches.length} Templates, 20 Tools, ${guides.length} Guides + BYOK AI)</title>
   <style>
     :root {
       --bg: #07090e;
@@ -446,7 +446,7 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
 
           <div class="pane" data-pane="tools">
             <div class="field" style="margin-bottom:0.85rem;">
-              <label>Select Any of the 16 Website Calculators &amp; Generators (100% Offline)</label>
+              <label>Select Any of the 20 Website Calculators &amp; Generators (100% Offline)</label>
               <select id="offlineToolSelect">
                 <option value="scope-creep">1. Scope-Creep Cost Calculator</option>
                 <option value="rate">2. Freelance Hourly &amp; Day Rate Calculator</option>
@@ -464,6 +464,10 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
                 <option value="tax">14. 2026 Freelance Quarterly Tax Calculator</option>
                 <option value="pricing-tiers">15. Value-Based 3-Tier Project Pricing Calculator</option>
                 <option value="onboarding">16. Client Onboarding Checklist Generator</option>
+                <option value="hourly-salary">17. Hourly to Salary &amp; W-2 Equivalent Calculator</option>
+                <option value="vat-gst">18. VAT / GST &amp; Sales Tax Calculator</option>
+                <option value="quote">19. Itemized Client Quote &amp; Estimate Generator</option>
+                <option value="timesheet">20. Weekly Timesheet &amp; Overtime Calculator</option>
               </select>
             </div>
             <div id="offlineToolBody"></div>
@@ -1511,6 +1515,134 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
           ['t-ob-c', 't-ob-p', 't-ob-a', 't-ob-d'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
           upd();
           wireCopyPrint(() => lastOutputText);
+        } else if (key === 'hourly-salary') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Hourly Rate (\${esc(state.currency || 'USD')})</label><input id="t-hs-r" type="number" value="85" class="mono" /></div>
+              <div class="field"><label>Work Hrs / Week</label><input id="t-hs-h" type="number" value="40" class="mono" /></div>
+              <div class="field"><label>Billable Weeks / Yr</label><input id="t-hs-w" type="number" value="48" class="mono" /></div>
+              <div class="field"><label>Unbillable Admin (%)</label><input id="t-hs-u" type="number" value="20" class="mono" /></div>
+              <div class="field" style="grid-column:1 / -1;"><label>Freelance Overhead vs. W-2 (%)</label><input id="t-hs-o" type="number" value="15" class="mono" /></div>
+            </div>
+            <div class="tool-result" id="t-hs-out"></div>\`;
+          const upd = () => {
+            const cur = state.currency || 'USD';
+            const r = Math.max(1, Number(document.getElementById('t-hs-r').value) || 75);
+            const h = Math.min(84, Math.max(1, Number(document.getElementById('t-hs-h').value) || 40));
+            const w = Math.min(52, Math.max(1, Number(document.getElementById('t-hs-w').value) || 48));
+            const u = Math.min(80, Math.max(0, Number(document.getElementById('t-hs-u').value) || 0));
+            const o = Math.min(60, Math.max(0, Number(document.getElementById('t-hs-o').value) || 0));
+            const bhw = roundMoney(h * (1 - u / 100));
+            const ann = roundMoney(r * bhw * w);
+            const w2 = roundMoney(ann * (1 - o / 100));
+            document.getElementById('t-hs-out').innerHTML =
+              '<div style="font-size:0.75rem;color:var(--muted);">Projected Annual Gross (' + bhw + ' billable hrs/wk)</div>' +
+              '<div class="mono" style="font-size:1.55rem;font-weight:800;color:var(--emerald-bright);">' + fmtMoney(ann, cur) + '</div>' +
+              '<div style="font-size:0.83rem;margin-top:0.35rem;">8h Day Rate: <strong>' + fmtMoney(r * 8, cur) + '</strong> · Monthly: <strong>' + fmtMoney(roundMoney(ann / 12), cur) + '</strong> · W-2 Eq: <strong style="color:var(--gold);">' + fmtMoney(w2, cur) + '</strong></div>';
+          };
+          ['t-hs-r', 't-hs-h', 't-hs-w', 't-hs-u', 't-hs-o'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+        } else if (key === 'vat-gst') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Amount (\${esc(state.currency || 'USD')})</label><input id="t-vg-a" type="number" value="1000" class="mono" /></div>
+              <div class="field"><label>Tax / VAT Rate (%)</label><input id="t-vg-p" type="number" step="0.1" value="21" class="mono" /></div>
+              <div class="field" style="grid-column:1 / -1;"><label>Mode</label><select id="t-vg-m"><option value="add">Add Tax (Net -> Gross)</option><option value="remove">Remove Tax (Gross -> Net)</option></select></div>
+            </div>
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+              <button type="button" class="btn" data-t-vgp="21">EU 21%</button>
+              <button type="button" class="btn" data-t-vgp="20">UK 20%</button>
+              <button type="button" class="btn" data-t-vgp="10">AU/JP 10%</button>
+              <button type="button" class="btn" data-t-vgp="18">IN 18%</button>
+              <button type="button" class="btn" data-t-vgp="8.25">US 8.25%</button>
+            </div>
+            <div class="tool-result" id="t-vg-out"></div>\`;
+          const upd = () => {
+            const cur = state.currency || 'USD';
+            const a = Math.max(0, roundMoney(Number(document.getElementById('t-vg-a').value) || 0));
+            const p = Math.min(50, Math.max(0, Number(document.getElementById('t-vg-p').value) || 0));
+            const m = document.getElementById('t-vg-m').value;
+            const net = m === 'remove' ? roundMoney(a / (1 + p / 100)) : a;
+            const gross = m === 'remove' ? a : roundMoney(a + a * (p / 100));
+            const tax = roundMoney(gross - net);
+            document.getElementById('t-vg-out').innerHTML =
+              '<div style="font-size:0.75rem;color:var(--muted);">' + (m === 'remove' ? 'Extracted Net (Excl. Tax)' : 'Gross Total (Incl. Tax)') + '</div>' +
+              '<div class="mono" style="font-size:1.55rem;font-weight:800;color:var(--emerald-bright);">' + fmtMoney(m === 'remove' ? net : gross, cur) + '</div>' +
+              '<div style="font-size:0.83rem;margin-top:0.35rem;">Net: <strong>' + fmtMoney(net, cur) + '</strong> · Tax (' + p + '%): <strong style="color:var(--gold);">' + fmtMoney(tax, cur) + '</strong> · Gross: <strong>' + fmtMoney(gross, cur) + '</strong></div>';
+          };
+          ['t-vg-a', 't-vg-p', 't-vg-m'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          offlineToolBody.querySelectorAll('[data-t-vgp]').forEach((b) => {
+            b.addEventListener('click', () => { document.getElementById('t-vg-p').value = b.dataset.tVgp; upd(); });
+          });
+          upd();
+        } else if (key === 'quote') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Client</label><input id="t-qt-c" value="\${esc(state.clientCompany)}" /></div>
+              <div class="field"><label>Project Quote Title</label><input id="t-qt-p" value="\${esc(state.projectTitle)}" /></div>
+              <div class="field"><label>Discount (%)</label><input id="t-qt-d" type="number" value="0" class="mono" /></div>
+              <div class="field"><label>Tax / VAT (%)</label><input id="t-qt-t" type="number" value="0" class="mono" /></div>
+              <div class="field" style="grid-column:1 / -1;"><label>Line Items (Title | Qty | UnitPrice per line)</label><textarea id="t-qt-l" rows="3" class="mono">Discovery &amp; Wireframes | 1 | 1400\nFrontend Build &amp; CMS | 1 | 2800\nQA Sprint (hrs) | 6 | 150</textarea></div>
+            </div>
+            <div class="tool-result">
+              <pre id="t-qt-out" style="white-space:pre-wrap;font-size:0.78rem;margin:0;color:#e2e8f0;"></pre>
+              <button type="button" class="btn btn-amber" style="margin-top:0.65rem;" data-ot-copy>Copy Markdown Quote</button>
+            </div>\`;
+          const upd = () => {
+            const cur = state.currency || 'USD';
+            const disc = Math.min(90, Math.max(0, Number(document.getElementById('t-qt-d').value) || 0));
+            const tax = Math.min(50, Math.max(0, Number(document.getElementById('t-qt-t').value) || 0));
+            const lines = (document.getElementById('t-qt-l').value || '').split('\\n').map((s) => s.trim()).filter(Boolean);
+            let sub = 0;
+            const rows = lines.map((line) => {
+              const parts = line.split('|').map((x) => x.trim());
+              const qty = Math.max(0, Number(parts[1]) || 1);
+              const unit = Math.max(0, Number(parts[2]) || 0);
+              const amt = roundMoney(qty * unit);
+              sub = roundMoney(sub + amt);
+              return '- ' + (parts[0] || 'Item') + ' (' + qty + ' x ' + fmtMoney(unit, cur) + '): ' + fmtMoney(amt, cur);
+            });
+            const dAmt = roundMoney(sub * (disc / 100));
+            const tAmt = roundMoney(Math.max(0, sub - dAmt) * (tax / 100));
+            const grand = roundMoney(Math.max(0, sub - dAmt) + tAmt);
+            lastOutputText = '# PROJECT QUOTE: ' + (document.getElementById('t-qt-p').value || 'Quote').toUpperCase() +
+              '\\nFor: ' + document.getElementById('t-qt-c').value + '\\n\\n' + rows.join('\\n') +
+              '\\n\\nSubtotal: ' + fmtMoney(sub, cur) + (dAmt > 0 ? '\\nDiscount (' + disc + '%): -' + fmtMoney(dAmt, cur) : '') +
+              (tAmt > 0 ? '\\nTax (' + tax + '%): ' + fmtMoney(tAmt, cur) : '') + '\\nTOTAL QUOTE: ' + fmtMoney(grand, cur);
+            document.getElementById('t-qt-out').textContent = lastOutputText;
+          };
+          ['t-qt-c', 't-qt-p', 't-qt-d', 't-qt-t', 't-qt-l'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+          wireCopyPrint(() => lastOutputText);
+        } else if (key === 'timesheet') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Hourly Rate (\${esc(state.currency || 'USD')})</label><input id="t-ts-r" type="number" value="85" class="mono" /></div>
+              <div class="field"><label>Overtime After (Hrs/Wk)</label><input id="t-ts-o" type="number" value="40" class="mono" /></div>
+              <div class="field"><label>Overtime Multiplier</label><input id="t-ts-m" type="number" step="0.25" value="1.5" class="mono" /></div>
+              <div class="field"><label>Unpaid Break / Day (Min)</label><input id="t-ts-b" type="number" step="5" value="30" class="mono" /></div>
+              <div class="field" style="grid-column:1 / -1;"><label>Daily Gross Hours (Mon-Sun comma separated)</label><input id="t-ts-d" value="8,8,8.5,8,7.5,0,0" class="mono" /></div>
+            </div>
+            <div class="tool-result" id="t-ts-out"></div>\`;
+          const upd = () => {
+            const cur = state.currency || 'USD';
+            const r = Math.max(0, Number(document.getElementById('t-ts-r').value) || 0);
+            const otThresh = Math.max(0, Number(document.getElementById('t-ts-o').value) || 40);
+            const mult = Math.max(1, Number(document.getElementById('t-ts-m').value) || 1.5);
+            const brk = Math.max(0, Number(document.getElementById('t-ts-b').value) || 0);
+            const rawHrs = (document.getElementById('t-ts-d').value || '').split(',').map((n) => Math.max(0, Number(n.trim()) || 0));
+            const netTot = roundMoney(rawHrs.reduce((s, h) => s + (h > 0 ? Math.max(0, h - brk / 60) : 0), 0));
+            const regH = roundMoney(Math.min(netTot, otThresh));
+            const otH = roundMoney(Math.max(0, netTot - otThresh));
+            const pay = roundMoney(regH * r + otH * r * mult);
+            lastOutputText = 'DayHours=' + rawHrs.join(',') + ' | NetHrs=' + netTot + ' | Payout=' + fmtMoney(pay, cur);
+            document.getElementById('t-ts-out').innerHTML =
+              '<div style="font-size:0.75rem;color:var(--muted);">Weekly Net Billable Payout (' + netTot + ' hrs)</div>' +
+              '<div class="mono" style="font-size:1.55rem;font-weight:800;color:var(--emerald-bright);">' + fmtMoney(pay, cur) + '</div>' +
+              '<div style="font-size:0.83rem;margin-top:0.35rem;">Regular: <strong>' + regH + 'h</strong> (' + fmtMoney(roundMoney(regH * r), cur) + ') · Overtime: <strong style="color:var(--gold);">' + otH + 'h</strong> (' + fmtMoney(roundMoney(otH * r * mult), cur) + ')</div>';
+          };
+          ['t-ts-r', 't-ts-o', 't-ts-m', 't-ts-b', 't-ts-d'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
         }
       }
 

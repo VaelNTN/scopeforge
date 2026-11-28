@@ -3,14 +3,19 @@ import assert from 'node:assert/strict';
 import {
   buildOnboardingChecklist,
   buildProposalDraft,
+  buildQuoteMarkdown,
   calculateDepositKillFee,
   calculateFreelanceTax,
+  calculateHourlyToSalary,
   calculateLateFee,
   calculateMilestoneSchedule,
   calculateProjectPricing,
   calculateProjectProfitMargin,
   calculateProjectTimeline,
+  calculateQuoteTotals,
   calculateRetainerTiers,
+  calculateTimesheet,
+  calculateVatGst,
   generateContractMarkdown,
   generateNdaMarkdown,
 } from './freeTools.ts';
@@ -198,4 +203,81 @@ test('buildOnboardingChecklist toggles sections cleanly and includes single appr
   assert.match(md, /Commercial & Kickoff Clearance/);
   assert.doesNotMatch(md, /Technical Access & Brand Assets/);
   assert.match(md, /Communication SLA/);
+});
+
+test('calculateHourlyToSalary converts hourly rate into billable gross and W-2 equivalent', () => {
+  const res = calculateHourlyToSalary({
+    hourlyRate: 100,
+    hoursPerWeek: 40,
+    billableWeeksPerYear: 48,
+    unbillablePct: 25,
+    freelanceOverheadPct: 15,
+  });
+  assert.equal(res.dailyRate8h, 800);
+  assert.equal(res.billableHoursPerWeek, 30);
+  assert.equal(res.effectiveBillableHoursPerYear, 1440);
+  assert.equal(res.annualGross, 144000);
+  assert.equal(res.monthlyGross, 12000);
+  assert.equal(res.equivalentW2Salary, 122400);
+});
+
+test('calculateVatGst supports forward add and reverse remove tax extraction', () => {
+  const added = calculateVatGst({ amount: 1000, taxRatePct: 21, mode: 'add' });
+  assert.equal(added.netAmount, 1000);
+  assert.equal(added.taxAmount, 210);
+  assert.equal(added.grossAmount, 1210);
+
+  const removed = calculateVatGst({ amount: 1210, taxRatePct: 21, mode: 'remove' });
+  assert.equal(removed.netAmount, 1000);
+  assert.equal(removed.taxAmount, 210);
+  assert.equal(removed.grossAmount, 1210);
+});
+
+test('calculateQuoteTotals and buildQuoteMarkdown handle discounts, taxes, and JPY zero decimals', () => {
+  const totals = calculateQuoteTotals({
+    items: [
+      { title: 'Architecture', qty: 1, unitPrice: 100000 },
+      { title: 'QA Sprint', qty: 2, unitPrice: 25000 },
+    ],
+    discountPct: 10,
+    taxPct: 10,
+  });
+  assert.equal(totals.subtotal, 150000);
+  assert.equal(totals.discountAmount, 15000);
+  assert.equal(totals.taxableSubtotal, 135000);
+  assert.equal(totals.taxAmount, 13500);
+  assert.equal(totals.grandTotal, 148500);
+
+  const md = buildQuoteMarkdown({
+    studioName: 'Tokyo Craft',
+    clientName: 'Kumo KK',
+    projectTitle: 'API Portal',
+    currency: 'JPY',
+    items: [{ title: 'Architecture', qty: 1, unitPrice: 100000 }],
+    taxPct: 10,
+  });
+  assert.match(md, /¥110,000/);
+  assert.doesNotMatch(md, /¥110,000\.00/);
+});
+
+test('calculateTimesheet deducts unpaid breaks and splits regular vs overtime pay', () => {
+  const res = calculateTimesheet({
+    hourlyRate: 80,
+    overtimeThresholdHours: 40,
+    overtimeMultiplier: 1.5,
+    days: [
+      { label: 'Mon', hours: 9, breakMinutes: 30 },
+      { label: 'Tue', hours: 9, breakMinutes: 30 },
+      { label: 'Wed', hours: 9, breakMinutes: 30 },
+      { label: 'Thu', hours: 9, breakMinutes: 30 },
+      { label: 'Fri', hours: 10, breakMinutes: 0 },
+    ],
+  });
+  // 4*8.5 + 10 = 44h total -> 40 regular, 4 overtime
+  assert.equal(res.totalBillableHours, 44);
+  assert.equal(res.totalRegularHours, 40);
+  assert.equal(res.totalOvertimeHours, 4);
+  assert.equal(res.regularPay, 3200);
+  assert.equal(res.overtimePay, 480);
+  assert.equal(res.totalPay, 3680);
 });

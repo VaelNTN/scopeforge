@@ -565,3 +565,230 @@ export function buildOnboardingChecklist(input: {
 
   return sections.join('\n\n');
 }
+
+export interface HourlyToSalaryInput {
+  hourlyRate: number;
+  hoursPerWeek: number;
+  billableWeeksPerYear: number;
+  unbillablePct: number;
+  freelanceOverheadPct: number;
+}
+
+export interface HourlyToSalaryResult {
+  hourlyRate: number;
+  dailyRate8h: number;
+  billableHoursPerWeek: number;
+  effectiveBillableHoursPerYear: number;
+  weeklyGross: number;
+  monthlyGross: number;
+  annualGross: number;
+  equivalentW2Salary: number;
+}
+
+/** Convert an hourly freelance or consulting rate into daily, weekly, monthly, annual gross, and W-2 equivalent salary. */
+export function calculateHourlyToSalary(input: HourlyToSalaryInput): HourlyToSalaryResult {
+  const hourlyRate = Math.max(1, Number(input.hourlyRate) || 75);
+  const hoursPerWeek = Math.min(84, Math.max(1, Number(input.hoursPerWeek) || 40));
+  const billableWeeksPerYear = Math.min(52, Math.max(1, Number(input.billableWeeksPerYear) || 48));
+  const unbillablePct = Math.min(80, Math.max(0, Number.isFinite(Number(input.unbillablePct)) ? Number(input.unbillablePct) : 20));
+  const freelanceOverheadPct = Math.min(60, Math.max(0, Number.isFinite(Number(input.freelanceOverheadPct)) ? Number(input.freelanceOverheadPct) : 15));
+
+  const billableHoursPerWeek = roundMoney(hoursPerWeek * (1 - unbillablePct / 100));
+  const effectiveBillableHoursPerYear = roundMoney(billableHoursPerWeek * billableWeeksPerYear);
+  const dailyRate8h = roundMoney(hourlyRate * 8);
+  const weeklyGross = roundMoney(hourlyRate * billableHoursPerWeek);
+  const annualGross = roundMoney(hourlyRate * effectiveBillableHoursPerYear);
+  const monthlyGross = roundMoney(annualGross / 12);
+  const equivalentW2Salary = roundMoney(annualGross * (1 - freelanceOverheadPct / 100));
+
+  return {
+    hourlyRate,
+    dailyRate8h,
+    billableHoursPerWeek,
+    effectiveBillableHoursPerYear,
+    weeklyGross,
+    monthlyGross,
+    annualGross,
+    equivalentW2Salary,
+  };
+}
+
+export interface VatGstInput {
+  amount: number;
+  taxRatePct: number;
+  mode: 'add' | 'remove';
+}
+
+export interface VatGstResult {
+  netAmount: number;
+  taxAmount: number;
+  grossAmount: number;
+  taxRatePct: number;
+  mode: 'add' | 'remove';
+}
+
+/** Calculate forward (add) or reverse (remove) VAT, GST, or Sales Tax cleanly. */
+export function calculateVatGst(input: VatGstInput): VatGstResult {
+  const amount = Math.max(0, roundMoney(Number(input.amount) || 0));
+  const taxRatePct = Math.min(50, Math.max(0, Number.isFinite(Number(input.taxRatePct)) ? Number(input.taxRatePct) : 21));
+  const mode = input.mode === 'remove' ? 'remove' : 'add';
+
+  if (mode === 'remove') {
+    const netAmount = roundMoney(amount / (1 + taxRatePct / 100));
+    const taxAmount = roundMoney(amount - netAmount);
+    return { netAmount, taxAmount, grossAmount: amount, taxRatePct, mode };
+  }
+
+  const taxAmount = roundMoney(amount * (taxRatePct / 100));
+  const grossAmount = roundMoney(amount + taxAmount);
+  return { netAmount: amount, taxAmount, grossAmount, taxRatePct, mode };
+}
+
+export interface QuoteLineItem {
+  title: string;
+  qty: number;
+  unitPrice: number;
+}
+
+export interface QuoteTotalsResult {
+  subtotal: number;
+  discountAmount: number;
+  taxableSubtotal: number;
+  taxAmount: number;
+  grandTotal: number;
+}
+
+/** Compute itemized estimate/quote totals after discount and tax/VAT. */
+export function calculateQuoteTotals(input: {
+  items: QuoteLineItem[];
+  discountPct?: number;
+  taxPct?: number;
+}): QuoteTotalsResult {
+  const items = Array.isArray(input.items) ? input.items : [];
+  const subtotal = roundMoney(
+    items.reduce((sum, item) => sum + Math.max(0, Number(item.qty) || 0) * Math.max(0, Number(item.unitPrice) || 0), 0),
+  );
+  const discountPct = Math.min(90, Math.max(0, Number(input.discountPct) || 0));
+  const taxPct = Math.min(50, Math.max(0, Number(input.taxPct) || 0));
+  const discountAmount = roundMoney(subtotal * (discountPct / 100));
+  const taxableSubtotal = roundMoney(Math.max(0, subtotal - discountAmount));
+  const taxAmount = roundMoney(taxableSubtotal * (taxPct / 100));
+  const grandTotal = roundMoney(taxableSubtotal + taxAmount);
+
+  return { subtotal, discountAmount, taxableSubtotal, taxAmount, grandTotal };
+}
+
+/** Format a multi-line client estimate / quote in clean Markdown across any ISO currency. */
+export function buildQuoteMarkdown(input: {
+  studioName: string;
+  clientName: string;
+  projectTitle: string;
+  currency: CurrencyCode;
+  items: QuoteLineItem[];
+  discountPct?: number;
+  taxPct?: number;
+  validDays?: number;
+  notes?: string;
+}): string {
+  const studio = (input.studioName || '').trim() || 'Your Studio LLC';
+  const client = (input.clientName || '').trim() || 'Client Company';
+  const project = (input.projectTitle || '').trim() || 'Project Estimate';
+  const cur = input.currency || 'USD';
+  const validDays = Math.max(1, Math.round(Number(input.validDays) || 14));
+  const items = Array.isArray(input.items) ? input.items : [];
+  const totals = calculateQuoteTotals({ items, discountPct: input.discountPct, taxPct: input.taxPct });
+
+  const lines = items
+    .map((item) => {
+      const qty = Math.max(0, Number(item.qty) || 0);
+      const unit = Math.max(0, Number(item.unitPrice) || 0);
+      const lineTotal = roundMoney(qty * unit);
+      return `| ${(item.title || 'Deliverable').replaceAll('|', '/')} | ${qty} | ${formatCurrency(unit, cur)} | ${formatCurrency(lineTotal, cur)} |`;
+    })
+    .join('\n');
+
+  const summaryRows = [
+    `- **Subtotal:** ${formatCurrency(totals.subtotal, cur)}`,
+    totals.discountAmount > 0 ? `- **Discount (${Number(input.discountPct) || 0}%):** -${formatCurrency(totals.discountAmount, cur)}` : '',
+    totals.taxAmount > 0 ? `- **Tax / VAT (${Number(input.taxPct) || 0}%):** ${formatCurrency(totals.taxAmount, cur)}` : '',
+    `- **Total Quote:** **${formatCurrency(totals.grandTotal, cur)}**`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  return `# PROJECT QUOTE: ${project.toUpperCase()}
+
+**Prepared by:** ${studio}  
+**Prepared for:** ${client}  
+**Quote Validity:** ${validDays} days  
+
+## Line Items
+| Item | Qty | Unit Rate | Amount |
+| --- | ---: | ---: | ---: |
+${lines || `| Scope Package | 1 | ${formatCurrency(0, cur)} | ${formatCurrency(0, cur)} |`}
+
+## Totals
+${summaryRows}
+${(input.notes || '').trim() ? `\n## Notes & Terms\n${input.notes!.trim()}\n` : ''}
+_Generated with ScopeForge — scope-locked estimates without SaaS subscriptions._`;
+}
+
+export interface TimesheetDayInput {
+  label: string;
+  hours: number;
+  breakMinutes: number;
+}
+
+export interface TimesheetDayResult {
+  label: string;
+  grossHours: number;
+  breakMinutes: number;
+  netHours: number;
+}
+
+export interface TimesheetResult {
+  totalRegularHours: number;
+  totalOvertimeHours: number;
+  totalBillableHours: number;
+  regularPay: number;
+  overtimePay: number;
+  totalPay: number;
+  dailyNetHours: TimesheetDayResult[];
+}
+
+/** Calculate weekly billable hours after unpaid breaks, plus regular vs. overtime pay. */
+export function calculateTimesheet(input: {
+  days: TimesheetDayInput[];
+  hourlyRate: number;
+  overtimeThresholdHours?: number;
+  overtimeMultiplier?: number;
+}): TimesheetResult {
+  const days = Array.isArray(input.days) ? input.days : [];
+  const rate = Math.max(0, Number(input.hourlyRate) || 0);
+  const threshold = Math.max(0, Number.isFinite(Number(input.overtimeThresholdHours)) ? Number(input.overtimeThresholdHours) : 40);
+  const multiplier = Math.min(3, Math.max(1, Number(input.overtimeMultiplier) || 1.5));
+
+  const dailyNetHours: TimesheetDayResult[] = days.map((d) => {
+    const grossHours = Math.max(0, Number(d.hours) || 0);
+    const breakMinutes = Math.max(0, Number(d.breakMinutes) || 0);
+    const netHours = roundMoney(Math.max(0, grossHours - breakMinutes / 60));
+    return { label: d.label || 'Day', grossHours, breakMinutes, netHours };
+  });
+
+  const totalBillableHours = roundMoney(dailyNetHours.reduce((sum, d) => sum + d.netHours, 0));
+  const totalRegularHours = roundMoney(Math.min(totalBillableHours, threshold));
+  const totalOvertimeHours = roundMoney(Math.max(0, totalBillableHours - threshold));
+  const regularPay = roundMoney(totalRegularHours * rate);
+  const overtimePay = roundMoney(totalOvertimeHours * rate * multiplier);
+  const totalPay = roundMoney(regularPay + overtimePay);
+
+  return {
+    totalRegularHours,
+    totalOvertimeHours,
+    totalBillableHours,
+    regularPay,
+    overtimePay,
+    totalPay,
+    dailyNetHours,
+  };
+}

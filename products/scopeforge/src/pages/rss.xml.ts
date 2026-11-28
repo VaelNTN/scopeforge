@@ -120,6 +120,30 @@ export function GET(): Response {
       category: 'Free Tools',
     },
     {
+      title: 'Free Hourly to Salary & Day Rate Calculator',
+      link: `${SITE}/hourly-to-salary-calculator/`,
+      description: 'Convert hourly rates across 152 currencies into day rates, monthly/annual gross revenue, and W-2 equivalent salary.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Free VAT / GST & Sales Tax Calculator',
+      link: `${SITE}/vat-gst-calculator/`,
+      description: 'Add or reverse-extract VAT, GST, and sales tax cleanly across 152 currencies with 1-click country presets.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Free Client Quote & Estimate Generator',
+      link: `${SITE}/quote-generator/`,
+      description: 'Create itemized project price quotes with discounts, tax/VAT, printable layout, and Markdown export—zero signup.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Free Weekly Timesheet & Overtime Calculator',
+      link: `${SITE}/timesheet-calculator/`,
+      description: 'Calculate weekly billable hours after unpaid breaks, overtime pay, and export client CSV logs.',
+      category: 'Free Tools',
+    },
+    {
       title: 'Agency Protection Vault (Pushback Scripts & MSA Clauses)',
       link: `${SITE}/vault/`,
       description: 'Copy battle-tested scope pushback scripts, Change Order templates, kill-fee clauses, and overdue invoice reminders.',

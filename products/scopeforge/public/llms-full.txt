@@ -6,7 +6,7 @@ Repository: https://github.com/VaelNTN/scopeforge
 Support: support@scopeforge.app
 Model: Free zero-signup browser studio ($0 forever); ScopeForge Pro ($24 one-time lifetime license via Polar.sh) includes unbranded PDF/Word exports, Interactive Client Portal Packager (SHA-256 e-approval), Tax Bookkeeping Ledger + Bank CSV + Quarterly P&L, 1-Click SOW-to-Invoice, Local Deal Pipeline + $0/Seat Team Sync, Agency Protection Vault, and Standalone Offline Desktop App with OpenRouter BYOK AI.
 
-## Free Tools (16 Interactive Micro-Apps + Protection Vault)
+## Free Tools (20 Interactive Micro-Apps + Protection Vault)
 - https://scopeforge.app/scope-creep-calculator/ — Annual unpaid scope-creep cost estimator
 - https://scopeforge.app/freelance-rate-calculator/ — Sustainable hourly, day & 40h sprint rate calculator
 - https://scopeforge.app/change-order-generator/ — Mid-project written Change Order addendum builder
@@ -23,6 +23,10 @@ Model: Free zero-signup browser studio ($0 forever); ScopeForge Pro ($24 one-tim
 - https://scopeforge.app/freelance-tax-calculator/ — Self-employment tax, income tax & quarterly tax reserve calculator
 - https://scopeforge.app/project-pricing-calculator/ — Hourly cost floor & 3-tier value-based proposal pricing calculator
 - https://scopeforge.app/client-onboarding-checklist/ — Customizable client kickoff & onboarding SOP checklist builder
+- https://scopeforge.app/hourly-to-salary-calculator/ — Hourly rate to daily/monthly/annual gross & W-2 equivalent converter (152 currencies)
+- https://scopeforge.app/vat-gst-calculator/ — Forward & reverse VAT/GST/sales tax calculator with 1-click country presets (152 currencies)
+- https://scopeforge.app/quote-generator/ — Itemized client estimate & quote generator with discount %, tax %, printable view & Markdown copy
+- https://scopeforge.app/timesheet-calculator/ — Weekly billable hours & overtime calculator after unpaid breaks with CSV export
 - https://scopeforge.app/vault/ — Pushback email scripts, Change Orders, MSA clauses & invoice scripts
 
 ## Margin & SOW Playbook Guides (15 Pillar Guides)

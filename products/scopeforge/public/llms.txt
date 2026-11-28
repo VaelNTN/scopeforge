@@ -29,6 +29,10 @@
 - Freelance Quarterly Tax Calculator: https://scopeforge.app/freelance-tax-calculator/
 - Value-Based Project Pricing Calculator: https://scopeforge.app/project-pricing-calculator/
 - Client Onboarding Checklist Generator: https://scopeforge.app/client-onboarding-checklist/
+- Hourly to Salary Calculator: https://scopeforge.app/hourly-to-salary-calculator/
+- VAT / GST & Sales Tax Calculator: https://scopeforge.app/vat-gst-calculator/
+- Client Quote & Estimate Generator: https://scopeforge.app/quote-generator/
+- Weekly Timesheet & Overtime Calculator: https://scopeforge.app/timesheet-calculator/
 - Agency Protection Vault (Pushback Scripts, Change Orders, MSA Clauses): https://scopeforge.app/vault/
 
 ## Category Hubs

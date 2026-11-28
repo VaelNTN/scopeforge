@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CurrencyOptions from '../components/CurrencyOptions.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/vat-gst-calculator/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge Free VAT / GST & Sales Tax Calculator',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Add or remove VAT, GST, or sales tax from any invoice or quote total across 152 global currencies with 1-click country tax rate presets.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How do you remove VAT or GST from a tax-inclusive price?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Divide the gross tax-inclusive amount by (1 + taxRate / 100) to recover the exact net price, then subtract net from gross to isolate the tax portion.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Which tax rate presets are included?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'One-click presets cover EU Standard 21%, UK VAT 20%, Germany MwSt 19%, Australia GST 10%, India GST 18%, Canada GST 5%, Japan JCT 10%, Switzerland MWST 8.1%, and US benchmark Sales Tax 8.25%, plus any custom % rate.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Free VAT, GST & Sales Tax Calculator — Add or Extract Tax | ScopeForge"
+  description="Instantly add or extract VAT, GST, and sales tax in 152 currencies with 1-click EU, UK, DE, AU, IN, CA, JP, CH & US rate presets—zero signup."
+  canonicalPath="/vat-gst-calculator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">Free Tax &amp; Billing Tool · 152 Currencies</span>
+      <h1 style="max-width: 24ch;">
+        Free <span class="hero-gradient-text">VAT / GST</span> &amp; Sales Tax Calculator
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Add tax to a net quote or reverse-extract net revenue and VAT/GST from an inclusive invoice total—with 1-click global rate presets.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-vg-calc>
+    <div class="calc-grid">
+      <div class="glass-card" style="padding: 1.75rem;">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="vg-cur">Currency</label>
+            <select id="vg-cur" data-vg="currency">
+              <CurrencyOptions />
+            </select>
+          </div>
+          <div class="field">
+            <label for="vg-mode">Calculation Mode</label>
+            <select id="vg-mode" data-vg="mode">
+              <option value="add">Add Tax (Net → Gross Inclusive)</option>
+              <option value="remove">Remove Tax (Gross → Net Exclusive)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="vg-amt">Amount</label>
+            <input id="vg-amt" type="number" min="0" step="10" value="1000" data-vg="amount" class="mono" />
+          </div>
+          <div class="field">
+            <label for="vg-rate">VAT / GST / Tax Rate (%)</label>
+            <input id="vg-rate" type="number" min="0" max="50" step="0.1" value="21" data-vg="taxRatePct" class="mono" />
+          </div>
+        </div>
+
+        <div style="margin-top: 1.1rem;">
+          <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 0.5rem;">
+            1-Click Country Tax Presets
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+            <button type="button" class="btn btn-secondary btn-sm" data-vg-preset="21" data-vg-preset-cur="EUR">EU 21%</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-vg-preset="20" data-vg-preset-cur="GBP">UK 20%</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-vg-preset="19" data-vg-preset-cur="EUR">DE 19%</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-vg-preset="10" data-vg-preset-cur="AUD">AU 10%</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-vg-preset="18" data-vg-preset-cur="INR">IN 18%</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-vg-preset="5" data-vg-preset-cur="CAD">CA 5%</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-vg-preset="10" data-vg-preset-cur="JPY">JP 10%</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-vg-preset="8.1" data-vg-preset-cur="CHF">CH 8.1%</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-vg-preset="8.25" data-vg-preset-cur="USD">US 8.25%</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.65rem;" data-vg-badge>Gross Inclusive Total</span>
+          <div class="mono" style="font-size: clamp(2rem, 4vw, 2.85rem); font-weight: 800; color: var(--emerald-bright);" data-vg-gross>$1,210.00</div>
+          <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.35rem 0 1.15rem;">
+            Includes <strong style="color: var(--gold);" data-vg-tax>$210.00</strong> tax at <span data-vg-pct>21%</span> on a net base of <strong style="color: #fff;" data-vg-net>$1,000.00</strong>.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 0.85rem;">
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">Net (Excl. Tax)</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: #ffffff;" data-vg-net-card>$1,000.00</div>
+            </div>
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">VAT / GST Amount</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: var(--gold);" data-vg-tax-card>$210.00</div>
+            </div>
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">Gross (Incl. Tax)</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: var(--emerald-bright);" data-vg-gross-card>$1,210.00</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <a href={withBase('/invoice-generator/')} class="btn btn-primary btn-sm">Generate Invoice with This Tax →</a>
+          <a href={withBase('/download/')} class="btn btn-amber btn-sm">Get Offline Pro Suite ($24)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { calculateVatGst, formatCurrency } from '../lib/freeTools.ts';
+
+  const root = document.querySelector('[data-vg-calc]');
+  if (root) {
+    const inputs = root.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-vg]');
+    const curSel = root.querySelector<HTMLSelectElement>('[data-vg="currency"]')!;
+    const rateInput = root.querySelector<HTMLInputElement>('[data-vg="taxRatePct"]')!;
+    const badgeEl = root.querySelector('[data-vg-badge]') as HTMLElement;
+    const grossEl = root.querySelector('[data-vg-gross]') as HTMLElement;
+    const taxEl = root.querySelector('[data-vg-tax]') as HTMLElement;
+    const pctEl = root.querySelector('[data-vg-pct]') as HTMLElement;
+    const netEl = root.querySelector('[data-vg-net]') as HTMLElement;
+    const netCard = root.querySelector('[data-vg-net-card]') as HTMLElement;
+    const taxCard = root.querySelector('[data-vg-tax-card]') as HTMLElement;
+    const grossCard = root.querySelector('[data-vg-gross-card]') as HTMLElement;
+
+    function readVal(key: string): string {
+      return root!.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-vg="${key}"]`)?.value ?? '';
+    }
+
+    function render() {
+      const cur = readVal('currency') || 'USD';
+      const mode = readVal('mode') === 'remove' ? 'remove' : 'add';
+      const res = calculateVatGst({
+        amount: Number(readVal('amount')) || 0,
+        taxRatePct: Number(readVal('taxRatePct')),
+        mode,
+      });
+      badgeEl.textContent = mode === 'remove' ? 'Extracted Net Total (Excl. Tax)' : 'Gross Inclusive Total';
+      grossEl.textContent = formatCurrency(mode === 'remove' ? res.netAmount : res.grossAmount, cur);
+      netEl.textContent = formatCurrency(res.netAmount, cur);
+      taxEl.textContent = formatCurrency(res.taxAmount, cur);
+      pctEl.textContent = `${res.taxRatePct}%`;
+      netCard.textContent = formatCurrency(res.netAmount, cur);
+      taxCard.textContent = formatCurrency(res.taxAmount, cur);
+      grossCard.textContent = formatCurrency(res.grossAmount, cur);
+    }
+
+    inputs.forEach((el) => el.addEventListener('input', render));
+    root.querySelectorAll<HTMLButtonElement>('[data-vg-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        rateInput.value = btn.dataset.vgPreset || '21';
+        if (btn.dataset.vgPresetCur) curSel.value = btn.dataset.vgPresetCur;
+        render();
+      });
+    });
+    render();
+  }
+</script>

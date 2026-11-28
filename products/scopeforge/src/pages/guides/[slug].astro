@@ -114,7 +114,7 @@ const jsonLd = [
       <strong style="display: block; margin-bottom: 0.6rem;">More ScopeForge Guides</strong>
       <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
         {others.map((o) => (
-          <a href={withBase(`/guides/${o.slug}/`)} class="btn btn-secondary btn-sm">{o.title}</a>
+          <a href={withBase(`/guides/${o.slug}/`)} class="btn btn-secondary btn-sm" style="white-space: normal; text-align: left; max-width: 100%;">{o.title}</a>
         ))}
       </div>
     </div>

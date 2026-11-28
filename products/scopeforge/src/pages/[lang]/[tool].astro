@@ -150,7 +150,7 @@ const jsonLd = [
           <div>
             <span class="badge badge-pro" style="margin-bottom: 0.65rem;" data-lt-v-label>{item.labels.gross}</span>
             <div class="mono" style="font-size: clamp(2rem, 4vw, 2.85rem); font-weight: 800; color: var(--emerald-bright);" data-lt-v-hero>{formatCurrency(initVat.grossAmount, item.defaultCurrency)}</div>
-            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; margin-top: 1.15rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.65rem; margin-top: 1.15rem;">
               <div class="glass-card" style="padding: 0.85rem;">
                 <div style="font-size: 0.72rem; color: var(--ink-muted);">{item.labels.net}</div>
                 <div class="mono" style="font-weight: 700; color: #fff;" data-lt-v-net>{formatCurrency(initVat.netAmount, item.defaultCurrency)}</div>
@@ -202,7 +202,7 @@ const jsonLd = [
           <div>
             <span class="badge badge-pro" style="margin-bottom: 0.65rem;">{item.labels.annualGross}</span>
             <div class="mono" style="font-size: clamp(2rem, 4vw, 2.85rem); font-weight: 800; color: var(--emerald-bright);" data-lt-h-annual>{formatCurrency(initHourly.annualGross, item.defaultCurrency)}</div>
-            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; margin-top: 1.15rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.65rem; margin-top: 1.15rem;">
               <div class="glass-card" style="padding: 0.85rem;">
                 <div style="font-size: 0.72rem; color: var(--ink-muted);">{item.labels.dayRate}</div>
                 <div class="mono" style="font-weight: 700; color: #fff;" data-lt-h-day>{formatCurrency(initHourly.dailyRate8h, item.defaultCurrency)}</div>

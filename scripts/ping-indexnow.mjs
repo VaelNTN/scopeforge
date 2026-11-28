@@ -5,12 +5,23 @@ import { fileURLToPath } from 'node:url';
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sitemapPath = path.join(rootDir, 'products', 'scopeforge', 'dist', 'sitemap-0.xml');
 
-if (!fs.existsSync(sitemapPath)) {
-  console.error(`Sitemap not found at ${sitemapPath}. Run npm run build first.`);
-  process.exit(1);
+let xml = '';
+try {
+  const liveRes = await fetch('https://scopeforge.app/sitemap-0.xml', { signal: AbortSignal.timeout(10000) });
+  if (liveRes.ok) {
+    xml = await liveRes.text();
+  }
+} catch {
+  // Fallback to local build artifact when offline
 }
 
-const xml = fs.readFileSync(sitemapPath, 'utf8');
+if (!xml) {
+  if (!fs.existsSync(sitemapPath)) {
+    console.error(`Live sitemap unavailable and local sitemap not found at ${sitemapPath}.`);
+    process.exit(1);
+  }
+  xml = fs.readFileSync(sitemapPath, 'utf8');
+}
 const urlList = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1].trim());
 
 if (urlList.length === 0) {

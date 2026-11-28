@@ -35,6 +35,9 @@ const llmsTxt = `# ScopeForge
 - Freelance Service Contract Generator: https://scopeforge.app/contract-generator/
 - Mutual & One-Way NDA Generator: https://scopeforge.app/nda-generator/
 - Project Timeline & Milestone Generator: https://scopeforge.app/project-timeline-generator/
+- Project Profit Margin Calculator: https://scopeforge.app/project-profit-margin-calculator/
+- Milestone Payment Schedule Calculator: https://scopeforge.app/milestone-payment-calculator/
+- Deposit & Kill Fee Calculator: https://scopeforge.app/deposit-invoice-calculator/
 - Agency Protection Vault (Pushback Scripts, Change Orders, MSA Clauses): https://scopeforge.app/vault/
 
 ## Category Hubs
@@ -63,7 +66,7 @@ Repository: https://github.com/VaelNTN/scopeforge
 Support: support@scopeforge.app
 Model: Free zero-signup browser studio ($0 forever); ScopeForge Pro ($24 one-time lifetime license via Polar.sh) includes unbranded PDF/Word exports, Client Intake Briefs + Booking Link, 1-Click SOW-to-Invoice + Accountant CSV, Local Deal Pipeline, Agency Protection Vault, and Standalone Offline Desktop App with BYOK AI.
 
-## Free Tools (9 Interactive Micro-Apps + Protection Vault)
+## Free Tools (12 Interactive Micro-Apps + Protection Vault)
 - https://scopeforge.app/scope-creep-calculator/ — Annual unpaid scope-creep cost estimator
 - https://scopeforge.app/freelance-rate-calculator/ — Sustainable hourly, day & 40h sprint rate calculator
 - https://scopeforge.app/change-order-generator/ — Mid-project written Change Order addendum builder
@@ -73,6 +76,9 @@ Model: Free zero-signup browser studio ($0 forever); ScopeForge Pro ($24 one-tim
 - https://scopeforge.app/contract-generator/ — Freelance Service Agreement builder with IP transfer & kill fee
 - https://scopeforge.app/nda-generator/ — Mutual & One-Way Non-Disclosure Agreement builder
 - https://scopeforge.app/project-timeline-generator/ — Business-day milestone roadmap & launch date estimator
+- https://scopeforge.app/project-profit-margin-calculator/ — Net profit margin & effective hourly rate auditor
+- https://scopeforge.app/milestone-payment-calculator/ — 50/50 & 40/30/30 milestone split & trigger calculator
+- https://scopeforge.app/deposit-invoice-calculator/ — Kickoff deposit & termination kill-fee settlement calculator
 - https://scopeforge.app/vault/ — Pushback email scripts, Change Orders, MSA clauses & invoice scripts
 
 ## Margin & SOW Playbook Guides (${GUIDES.length} Pillar Guides)

@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  calculateDepositKillFee,
   calculateLateFee,
+  calculateMilestoneSchedule,
+  calculateProjectProfitMargin,
   calculateProjectTimeline,
   calculateRetainerTiers,
   generateContractMarkdown,
@@ -93,4 +96,39 @@ test('calculateProjectTimeline skips weekends accurately across phases', () => {
   assert.equal(res.phases[1].startDate, '2026-12-03');
   assert.equal(res.phases[1].endDate, '2026-12-08');
   assert.equal(res.estimatedLaunchDate, '2026-12-08');
+});
+
+test('calculateProjectProfitMargin computes cost, net profit, margin %, and health status', () => {
+  const res = calculateProjectProfitMargin({
+    fixedFee: 10000,
+    teamHours: 40,
+    internalHourlyCost: 75,
+    contractorCosts: 1500,
+    softwareOverhead: 500,
+  });
+  assert.equal(res.totalCost, 5000);
+  assert.equal(res.netProfit, 5000);
+  assert.equal(res.marginPct, 50);
+  assert.equal(res.effectiveHourlyRate, 200);
+  assert.equal(res.status, 'healthy');
+});
+
+test('calculateMilestoneSchedule splits totals accurately with final rounding reconciliation', () => {
+  const rows = calculateMilestoneSchedule({ totalFee: 3333.33, preset: '40-30-30' });
+  assert.equal(rows.length, 3);
+  const sum = Number((rows[0].amount + rows[1].amount + rows[2].amount).toFixed(2));
+  assert.equal(sum, 3333.33);
+});
+
+test('calculateDepositKillFee calculates kickoff deposit and cancellation payout protection', () => {
+  const res = calculateDepositKillFee({
+    projectFee: 8000,
+    depositPct: 50,
+    killFeePct: 25,
+    completedPct: 50,
+  });
+  assert.equal(res.depositAmount, 4000);
+  assert.equal(res.remainingBalance, 4000);
+  assert.equal(res.killFeeAmount, 1000);
+  assert.equal(res.terminationPayout, 5000);
 });

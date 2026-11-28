@@ -78,6 +78,24 @@ export function GET(): Response {
       category: 'Free Tools',
     },
     {
+      title: 'Free Project Profit Margin Calculator',
+      link: `${SITE}/project-profit-margin-calculator/`,
+      description: 'Calculate net project profit margin %, delivery cost, and effective hourly rate before sending any fixed-fee proposal.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Free Milestone Payment Schedule Calculator',
+      link: `${SITE}/milestone-payment-calculator/`,
+      description: 'Split any project fee across 50/50, 40/30/30, 30/30/20/20, or 25/25/25/25 billing milestones cleanly.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Free Kickoff Deposit & Kill Fee Calculator',
+      link: `${SITE}/deposit-invoice-calculator/`,
+      description: 'Model upfront kickoff deposits and early-termination kill-fee payouts before signing freelance contracts.',
+      category: 'Free Tools',
+    },
+    {
       title: 'Agency Protection Vault (Pushback Scripts & MSA Clauses)',
       link: `${SITE}/vault/`,
       description: 'Copy battle-tested scope pushback scripts, Change Order templates, kill-fee clauses, and overdue invoice reminders.',
@@ -129,7 +147,7 @@ export function GET(): Response {
     <title>ScopeForge — Scope of Work Templates, Free Freelance Tools &amp; Margin Guides</title>
     <link>${SITE}/</link>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Free zero-signup Scope of Work (SOW) templates across ${NICHES.length} niches, 9 interactive pricing/contract/invoicing tools, ${GUIDES.length} SOW playbooks, and ${COMPETITORS.length} CRM cost comparisons.</description>
+    <description>Free zero-signup Scope of Work (SOW) templates across ${NICHES.length} niches, 12 interactive pricing/contract/margin tools, ${GUIDES.length} SOW playbooks, and ${COMPETITORS.length} CRM cost comparisons.</description>
     <language>en-us</language>
     <lastBuildDate>${PUB_DATE}</lastBuildDate>
 ${itemsXml}

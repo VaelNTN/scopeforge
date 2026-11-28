@@ -396,6 +396,181 @@ export const COMPETITORS: CompetitorProfile[] = [
       { question: 'Are there monthly document limits on ScopeForge?', answer: 'Never—both Free and $24 Pro users can create unlimited SOWs, intake briefs, and invoices.' },
     ],
   },
+  {
+    slug: 'plutio',
+    name: 'Plutio',
+    monthlyPriceLabel: '$19/month',
+    annualCost: '$228/yr',
+    threeYearCost: '$684',
+    seoTitle: 'ScopeForge vs Plutio (2026) — $24 Lifetime vs $19/mo',
+    metaDescription:
+      'Compare ScopeForge ($24 once) against Plutio ($19/mo). Get 125 pre-priced SOW templates, intake briefs, 1-click invoices & offline BYOK AI with zero subscription.',
+    heroHeadline: 'Skip heavy $19/mo Plutio workspaces. Ship Scopes & Invoices for $24 once.',
+    heroSubtitle:
+      'Plutio charges $19–$49/month for all-in-one client portals. ScopeForge gives solo consultants 125 pre-priced SOWs, intake briefs, invoicing, and an offline app for less than 5 weeks of Plutio.',
+    painPoints: [
+      'Hours configuring complex Kanban boards and portal permissions before sending your first quote.',
+      'Paying $228–$588 every year even when you only bill a handful of retainers.',
+      'Starting proposals from blank drag-and-drop blocks with zero realistic niche pricing.',
+    ],
+    comparisonRows: [
+      { feature: '3-Year Software Cost', scopeforge: '$24 once (Free tier $0)', competitor: '$684+ ($19/mo Solo)' },
+      { feature: 'Pre-Priced Industry Scopes', scopeforge: '125 pre-priced templates ready in 1 click', competitor: 'Manual empty proposal builder' },
+      { feature: 'Client Intake + 1-Click Deposit Invoice', scopeforge: 'Included in Pro ($24 once)', competitor: 'Included ($19–$49/mo)' },
+      { feature: 'Free Calculators & Contract/NDA Suite', scopeforge: '12 free tools at $0', competitor: 'Requires paid CRM tier' },
+      { feature: 'Offline Desktop App (BYOK AI)', scopeforge: 'Included in Pro ($24 once)', competitor: 'Cloud-only' },
+    ],
+    whenChooseCompetitor: [
+      'You want a hosted two-way client portal with built-in task boards and wiki spaces.',
+      'Multiple contractors collaborate inside one cloud time-tracking workspace.',
+      'You prefer paying $19+/month for white-labeled custom domain client logins.',
+    ],
+    faqs: [
+      { question: 'Can ScopeForge replace Plutio for solo consultants?', answer: 'Yes—if you need structured SOWs, Client Intake Briefs, 1-Click Invoices, and Deal Tracking without monthly subscriptions.' },
+      { question: 'Does ScopeForge require clients to create a Plutio-style password to view quotes?', answer: 'No—send crisp print-ready PDFs or Word documents directly so clients approve faster.' },
+      { question: 'How fast do I save the $24 cost vs Plutio?', answer: 'In just 5 weeks—everything after Month 2 is pure margin kept.' },
+    ],
+  },
+  {
+    slug: 'harvest',
+    name: 'Harvest',
+    monthlyPriceLabel: '$13.75/month',
+    annualCost: '$165/yr',
+    threeYearCost: '$495',
+    seoTitle: 'ScopeForge vs Harvest (2026) — SOW Pricing + Invoicing For $24 Once',
+    metaDescription:
+      'Compare ScopeForge ($24 once) vs Harvest ($13.75/mo). Harvest tracks hours after kickoff; ScopeForge scopes projects, prevents creep & invoices upfront.',
+    heroHeadline: 'Harvest tracks hours. ScopeForge locks Scope, Deposits & Margins first.',
+    heroSubtitle:
+      'Harvest charges $11–$13.75/seat/month primarily to run timers and send basic invoices—with zero SOW templates, Change Orders, or intake briefs.',
+    painPoints: [
+      'Tracking hours AFTER a vague scope is signed still leaves you eating unapproved revisions.',
+      'Zero Scope of Work templates, milestone payment bars, or Client Intake Briefs.',
+      'Recurring per-seat billing every month forever.',
+    ],
+    comparisonRows: [
+      { feature: '3-Year Software Cost', scopeforge: '$24 once (Free tier $0)', competitor: '$495/seat ($13.75/mo)' },
+      { feature: 'Pre-Project SOW & Exclusions', scopeforge: '125 pre-priced niche templates', competitor: 'None' },
+      { feature: 'Change Order & Contract Suite', scopeforge: 'Built-in + Agency Vault', competitor: 'None' },
+      { feature: '1-Click SOW -> Invoice + CSV', scopeforge: 'Included in Pro ($24 once)', competitor: 'Hours-to-invoice only' },
+      { feature: 'Offline Desktop App (BYOK AI)', scopeforge: 'Included in Pro ($24 once)', competitor: 'Cloud subscription' },
+    ],
+    whenChooseCompetitor: [
+      'Your agency bills strictly time-and-materials by the logged minute across 10+ employees.',
+      'You need native Asana/Jira timer browser extensions.',
+      'You already write contracts and SOWs elsewhere and solely want team timesheets.',
+    ],
+    faqs: [
+      { question: 'Can freelancers switch from hourly timesheets to fixed milestone SOWs?', answer: 'Yes—quoting clear deliverables and milestones with ScopeForge consistently raises effective hourly margins.' },
+      { question: 'Does ScopeForge include a direct Invoice Generator like Harvest?', answer: 'Yes—both the Invoice tab in Pro and our free Invoice Generator build crisp PDFs with Stripe/Wise/IBAN details.' },
+      { question: 'What saves more margin: timing every minute or preventing scope creep?', answer: 'Preventing one 5-hour unbilled favor via an upfront SOW saves more than months of timer micro-management.' },
+    ],
+  },
+  {
+    slug: 'wave',
+    name: 'Wave Pro',
+    monthlyPriceLabel: '$16/month',
+    annualCost: '$192/yr',
+    threeYearCost: '$576',
+    seoTitle: 'ScopeForge vs Wave Accounting Pro (2026) — SOWs + Invoices $24 Once',
+    metaDescription:
+      'Compare ScopeForge ($24 once) vs Wave Pro ($16/mo). Scope projects with 125 niche templates, contracts & intake briefs before sending clean invoices.',
+    heroHeadline: 'Wave handles basic receipts. ScopeForge closes & protects the whole Scope.',
+    heroSubtitle:
+      'Wave moved receipts and auto-reminders behind a $16/month Pro plan—and still offers zero SOW deliverables, scope exclusions, or client onboarding briefs.',
+    painPoints: [
+      'Paying $192/year for accounting features while still writing Scope of Work PDFs manually in Google Docs.',
+      'No built-in revision limits, Change Order builders, or milestone payment splits.',
+      'Platform lock-in and processing spreads on hosted payments.',
+    ],
+    comparisonRows: [
+      { feature: '3-Year Software Cost', scopeforge: '$24 once (Free tier $0)', competitor: '$576 ($16/mo Pro)' },
+      { feature: 'Pre-Priced SOW Studio', scopeforge: '125 templates + 3 paper themes', competitor: 'Estimates only (no SOW clauses)' },
+      { feature: 'Contract, NDA & Change Orders', scopeforge: 'All included free + Vault', competitor: 'None' },
+      { feature: 'Direct Stripe/Wise/IBAN Invoicing', scopeforge: 'Zero middleman markup', competitor: 'Hosted Wave processing fees' },
+      { feature: 'Accountant CSV + Offline App', scopeforge: 'Included in Pro ($24 once)', competitor: 'Cloud subscription' },
+    ],
+    whenChooseCompetitor: [
+      'You need double-entry bank-feed reconciliation and US/CA payroll runs inside one cloud ledger.',
+      'Your bookkeeper exclusively logs into your Wave Cloud workspace.',
+      'You only send simple 1-line receipts with zero project deliverables.',
+    ],
+    faqs: [
+      { question: 'Can I still pay my own bookkeeper cleanly using ScopeForge?', answer: 'Yes—export RFC-4180 Accountant CSV files directly from the Local Deal Pipeline.' },
+      { question: 'Does ScopeForge charge percentage fees on client invoice payments?', answer: 'Zero—paste your own Wise, IBAN, ACH, or Stripe link and keep 100% outside normal rail costs.' },
+      { question: 'Why pair SOWs with deposit invoices instead of generic estimates?', answer: 'Clients pay upfront deposits faster when tied directly to clear deliverables and dates.' },
+    ],
+  },
+  {
+    slug: 'fiverr-workspace',
+    name: 'Fiverr Workspace',
+    monthlyPriceLabel: '$24/month',
+    annualCost: '$288/yr',
+    threeYearCost: '$864',
+    seoTitle: 'ScopeForge vs Fiverr Workspace (AND.CO) — $24 Once vs $24/mo',
+    metaDescription:
+      'Pay $24 ONCE for ScopeForge instead of $24 EVERY MONTH for Fiverr Workspace. Get 125 pre-priced SOWs, Client Intake, 1-Click Invoices & Offline App.',
+    heroHeadline: '$24 ONCE for life—instead of paying Fiverr Workspace $24 every single month.',
+    heroSubtitle:
+      'Fiverr Workspace Unlimited costs $24 every month ($864 over 3 years) just for unlimited clients and custom branding. ScopeForge Pro costs $24 once—and ships 125 niche scopes + Offline BYOK AI.',
+    painPoints: [
+      'Paying $288/year forever after outgrowing the restrictive 1-client free limit on Fiverr Workspace.',
+      'Generic text proposal blocks with zero industry hour/rate benchmarks.',
+      'No standalone offline desktop studio or BYOK AI drafting.',
+    ],
+    comparisonRows: [
+      { feature: 'Price Comparison', scopeforge: '$24 ONE-TIME ($0 monthly)', competitor: '$24 EVERY MONTH ($864 / 3 yrs)' },
+      { feature: 'Active Clients Limit', scopeforge: 'Unlimited clients on Free & Pro', competitor: '1 client max on Free plan' },
+      { feature: 'Pre-Priced SOW Library', scopeforge: '125 niches across 5 verticals', competitor: 'Blank contract/proposal blocks' },
+      { feature: 'White-Label PDF + Word (.doc)', scopeforge: 'Included in Pro ($24 once)', competitor: 'Paid tier ($24/mo)' },
+      { feature: '100% Local Privacy + Offline App', scopeforge: 'Offline desktop app + local JSON', competitor: 'Fiverr cloud platform' },
+    ],
+    whenChooseCompetitor: [
+      'You already manage recurring expenses and time tracking strictly inside the Fiverr ecosystem.',
+      'You only ever work with a single client and want cloud mobile app notifications.',
+      'You need hosted Fiverr e-signature receipts inside their dashboard.',
+    ],
+    faqs: [
+      { question: 'Same $24 number—why is ScopeForge one-time instead of monthly?', answer: 'ScopeForge runs local-first in your browser and desktop app with zero multi-tenant database bloat.' },
+      { question: 'Is there a 1-client limit on the free ScopeForge tier?', answer: 'No—create unlimited proposals and use all 12 free tools with zero account limits.' },
+      { question: 'Can I bring my own OpenAI/Claude/Gemini key in ScopeForge?', answer: 'Yes—Pro includes the Offline Desktop App with native BYOK AI support.' },
+    ],
+  },
+  {
+    slug: 'nusii',
+    name: 'Nusii',
+    monthlyPriceLabel: '$29/month',
+    annualCost: '$348/yr',
+    threeYearCost: '$1,044',
+    seoTitle: 'ScopeForge vs Nusii (2026) — Save $1,020 With $24 Lifetime Scopes',
+    metaDescription:
+      'Looking for a modern Nusii alternative? Compare ScopeForge ($24 once) vs Nusii ($29/mo) with 125 pre-priced SOWs, Client Intake Briefs & 1-Click Invoicing.',
+    heroHeadline: 'Modern agency proposals, Intake & Invoices—for $24 once instead of $29/mo Nusii.',
+    heroSubtitle:
+      'Nusii Freelancer starts at $29/month ($1,044 over 3 years) with strict 5-active-proposal caps. ScopeForge Pro costs $24 once with unlimited local proposals + 125 niche templates.',
+    painPoints: [
+      'Active-proposal caps on Nusii Freelancer ($29/mo for 5 active proposals; $49/mo for 20).',
+      'No built-in invoicing, accountant CSV exports, or freelance rate/margin calculators.',
+      'Staring at blank templates instead of 125 benchmarked scopes.',
+    ],
+    comparisonRows: [
+      { feature: '3-Year Software Cost', scopeforge: '$24 once (Unlimited scopes)', competitor: '$1,044 ($29/mo Freelancer)' },
+      { feature: 'Active Proposal Cap', scopeforge: 'Unlimited forever', competitor: '5 active proposals on entry plan' },
+      { feature: 'Benchmark Niche Scopes', scopeforge: '125 niches with hours & exclusions', competitor: 'Build reusable snippets yourself' },
+      { feature: '1-Click SOW -> Invoice + Intake', scopeforge: 'Included in Pro ($24 once)', competitor: 'Not included (proposals only)' },
+      { feature: 'Offline Desktop Studio + BYOK AI', scopeforge: 'Included in Pro ($24 once)', competitor: 'Cloud-only' },
+    ],
+    whenChooseCompetitor: [
+      'You want hosted web-proposal view tracking notifications ("Client viewed 3 times") on custom CNAME.',
+      'An agency sales team of 4+ reps shares hosted template snippets in cloud.',
+      'You already use external invoicing and accounting suites.',
+    ],
+    faqs: [
+      { question: 'Why pick ScopeForge over Nusii for solo agencies?', answer: 'You save $1,020 over 3 years, face zero 5-proposal caps, and get 125 pre-priced SOWs + invoicing + intake briefs.' },
+      { question: 'Can I switch paper themes like in Nusii?', answer: 'Yes—switch cleanly between Executive, Editorial, and Minimal live paper themes in 1 click.' },
+      { question: 'Do ScopeForge exports stay clean without branding?', answer: 'Yes—ScopeForge Pro ($24 once) removes all watermarks from PDF, Word, Intake, and Invoice exports.' },
+    ],
+  },
 ];
 
 export function getCompetitorBySlug(slug: string): CompetitorProfile | undefined {

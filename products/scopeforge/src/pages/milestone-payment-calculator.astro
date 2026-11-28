@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/milestone-payment-calculator/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge Free Milestone Payment Schedule Calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Split any project fee across 50/50, 40/30/30, 30/30/20/20, or 25/25/25/25 billing milestones with trigger clauses ready to copy into proposals.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+
+<BaseLayout
+  title="Free Milestone Payment Schedule Calculator — 50/50 & 40/30/30 Splits | ScopeForge"
+  description="Calculate exact dollar milestone payments (50/50, 40/30/30, 30/30/20/20, 25/25/25/25) with automatic rounding reconciliation and copy-ready SOW triggers."
+  canonicalPath="/milestone-payment-calculator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">Free Cashflow Tool · Zero Signup</span>
+      <h1 style="max-width: 24ch;">
+        Free <span class="hero-gradient-text">Milestone Payment</span> Calculator
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Never fund a client build out of pocket. Split project fees across battle-tested milestone triggers cleanly down to the cent.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-ms-calc>
+    <div class="glass-card" style="padding: 1.75rem; margin-bottom: 1.5rem;">
+      <div class="form-grid-3">
+        <div class="field">
+          <label for="ms-cur">Currency</label>
+          <select id="ms-cur" data-ms-cur>
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ms-fee">Total Contract Value</label>
+          <input id="ms-fee" type="number" min="0" step="100" value="6500" data-ms-fee class="mono" />
+        </div>
+        <div class="field">
+          <label for="ms-preset">Split Preset</label>
+          <select id="ms-preset" data-ms-preset>
+            <option value="40-30-30" selected>40% / 30% / 30% (Standard Build)</option>
+            <option value="50-50">50% / 50% (Short 2-Week Sprint)</option>
+            <option value="30-30-20-20">30% / 30% / 20% / 20% (Custom Design + Dev)</option>
+            <option value="25-25-25-25">25% × 4 Quarters (Enterprise)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; gap: 0.85rem; margin-bottom: 1.5rem;" data-ms-rows></div>
+
+    <div class="glass-card" style="border-color: var(--emerald-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <strong style="color: var(--emerald-bright);">Turn these milestones into an SOW + 1-Click Deposit Invoice</strong>
+        <p style="font-size: 0.86rem; color: var(--ink-muted); margin: 0.25rem 0 0;">
+          Copy the Markdown payment schedule or load one of 125 pre-priced templates inside ScopeForge Studio.
+        </p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+        <button type="button" class="btn btn-amber btn-sm" data-ms-copy>Copy Markdown Schedule</button>
+        <a href={withBase('/#builder')} class="btn btn-primary btn-sm">Open SOW Studio →</a>
+        <a href={withBase('/invoice-generator/')} class="btn btn-secondary btn-sm">Bill Milestone 1</a>
+      </div>
+    </div>
+    <div class="toast" data-ms-toast>Milestone schedule copied!</div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { formatCurrency } from '../lib/calculator.ts';
+  import { calculateMilestoneSchedule } from '../lib/freeTools.ts';
+  import type { MilestonePreset } from '../lib/freeTools.ts';
+  import type { CurrencyCode } from '../data/types.ts';
+
+  const root = document.querySelector('[data-ms-calc]');
+  if (root) {
+    const curEl = root.querySelector('[data-ms-cur]') as HTMLSelectElement;
+    const feeEl = root.querySelector('[data-ms-fee]') as HTMLInputElement;
+    const presetEl = root.querySelector('[data-ms-preset]') as HTMLSelectElement;
+    const rowsEl = root.querySelector('[data-ms-rows]') as HTMLElement;
+    const copyBtn = root.querySelector('[data-ms-copy]') as HTMLButtonElement;
+    const toastEl = root.querySelector('[data-ms-toast]') as HTMLElement;
+
+    let md = '';
+
+    function render() {
+      const cur = (curEl.value || 'USD') as CurrencyCode;
+      const rows = calculateMilestoneSchedule({
+        totalFee: Number(feeEl.value) || 0,
+        preset: (presetEl.value || '40-30-30') as MilestonePreset,
+      });
+
+      rowsEl.innerHTML = rows
+        .map(
+          (r) => `
+          <div class="glass-card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding: 1.15rem 1.4rem;">
+            <div>
+              <strong style="color: #ffffff; display: block;">${r.label} (${r.pct}%)</strong>
+              <span style="font-size: 0.84rem; color: var(--ink-muted);">${r.trigger}</span>
+            </div>
+            <div class="mono" style="font-size: 1.45rem; font-weight: 800; color: var(--emerald-bright);">
+              ${formatCurrency(r.amount, cur)}
+            </div>
+          </div>`,
+        )
+        .join('');
+
+      md = rows.map((r) => `- **${r.label} (${r.pct}%):** ${formatCurrency(r.amount, cur)} — *${r.trigger}*`).join('\n');
+    }
+
+    [curEl, feeEl, presetEl].forEach((el) => el.addEventListener('input', render));
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(`## Payment Milestone Schedule\n\n${md}`);
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2200);
+      } catch {
+        // Ignore clipboard errors
+      }
+    });
+    render();
+  }
+</script>

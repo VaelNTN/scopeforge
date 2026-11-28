@@ -11,12 +11,12 @@
 - **URL:** `https://scopeforge.app`
 - **Alternatief voor:** HoneyBook, Bonsai, PandaDoc, Better Proposals
 - **Korte beschrijving:**
-  > Free zero-signup Scope of Work & quote builder with 100 industry templates (hours, rates, milestones, and out-of-scope clauses), 9 free interactive tools (Scope-Creep, Rate, Retainer & Late-Fee Calculators, Change Order, Invoice, Contract, NDA & Timeline Generators), and 10 SOW guides. Pro is a $24 one-time lifetime license (less than 1 month of Bonsai) for Client Intake Briefs, 1-Click Invoicing + Accountant CSV, Local Deal Pipeline, Offline Desktop App (BYOK AI), white-label PDF/Word exports, and an Agency Protection Vault—no $39/month lock-in.
+  > Free zero-signup Scope of Work & quote builder with 125 industry templates (hours, rates, milestones, and out-of-scope clauses), 12 free interactive tools (Scope-Creep, Rate, Retainer, Late-Fee, Margin, Milestone & Deposit Calculators; Change Order, Invoice, Contract, NDA & Timeline Generators), and 10 SOW guides. Pro is a $24 one-time lifetime license (less than 1 month of Bonsai) for Client Intake Briefs, 1-Click Invoicing + Accountant CSV, Local Deal Pipeline, Offline Desktop App (BYOK AI), white-label PDF/Word exports, and an Agency Protection Vault—no $39/month lock-in.
 
 ---
 
 ### 2. Hacker News — Show HN
-- **Title:** `Show HN: ScopeForge – Scope of Work, Intake & Invoice Studio for Freelancers (100 Niches)`
+- **Title:** `Show HN: ScopeForge – Scope of Work, Intake & Invoice Studio for Freelancers (125 Niches)`
 - **URL:** `https://scopeforge.app`
 - **Eerste reactie (direct na plaatsen):**
   > Hey HN — I built ScopeForge because freelancers keep getting burned by two things: vague client scopes and $39/month proposal subscriptions just to send 2–3 quotes a month.

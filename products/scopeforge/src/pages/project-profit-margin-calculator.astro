@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/project-profit-margin-calculator/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge Free Agency Project Profit Margin Calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Calculate net agency profit margin %, delivery cost, and effective hourly rate after contractor spend and software overhead—zero signup.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+
+<BaseLayout
+  title="Free Project Profit Margin Calculator — Agency Margin Audit | ScopeForge"
+  description="Audit your fixed-fee project profitability before signing. Factor in team hours, internal cost rate, contractor spend, and software overhead with zero signup."
+  canonicalPath="/project-profit-margin-calculator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">Free Margin Audit Tool · Zero Signup</span>
+      <h1 style="max-width: 24ch;">
+        Free <span class="hero-gradient-text">Project Profit Margin</span> Calculator
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Know whether a fixed-price quote earns 50% healthy agency margin or silently loses money—before you send the proposal.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-pm-calc>
+    <div class="calc-grid">
+      <div class="glass-card" style="padding: 1.75rem;">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="pm-cur">Currency</label>
+            <select id="pm-cur" data-pm="currency">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pm-fee">Quoted Fixed Project Fee</label>
+            <input id="pm-fee" type="number" min="0" step="100" value="8500" data-pm="fixedFee" class="mono" />
+          </div>
+          <div class="field">
+            <label for="pm-hours">Estimated Delivery Hours</label>
+            <input id="pm-hours" type="number" min="1" step="1" value="42" data-pm="teamHours" class="mono" />
+          </div>
+          <div class="field">
+            <label for="pm-cost">Internal Hourly Delivery Cost</label>
+            <input id="pm-cost" type="number" min="0" step="5" value="65" data-pm="internalHourlyCost" class="mono" />
+          </div>
+          <div class="field">
+            <label for="pm-sub">Contractor / Freelancer Costs</label>
+            <input id="pm-sub" type="number" min="0" step="50" value="1200" data-pm="contractorCosts" class="mono" />
+          </div>
+          <div class="field">
+            <label for="pm-soft">Stock / Software Overhead</label>
+            <input id="pm-soft" type="number" min="0" step="25" value="250" data-pm="softwareOverhead" class="mono" />
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+        <div>
+          <span class="badge" data-pm-badge style="margin-bottom: 0.65rem;">Healthy Agency Margin</span>
+          <div class="mono" style="font-size: clamp(2.1rem, 4vw, 3rem); font-weight: 800; color: var(--emerald-bright);" data-pm-pct>50.8%</div>
+          <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0.35rem 0 1.15rem;">
+            Target 40%+ net margin on fixed-fee B2B work to absorb normal client revisions safely.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 0.85rem;">
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">Net Profit</div>
+              <div class="mono" style="font-size: 1.3rem; font-weight: 700; color: #ffffff;" data-pm-profit>$4,320</div>
+            </div>
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">Effective Rate / Hr</div>
+              <div class="mono" style="font-size: 1.3rem; font-weight: 700; color: var(--gold);" data-pm-eff>$167.86/hr</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+          <a href={withBase('/#builder')} class="btn btn-primary btn-sm">Build Protected SOW →</a>
+          <a href={withBase('/templates/')} class="btn btn-secondary btn-sm">125 Niche Templates</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { formatCurrency } from '../lib/calculator.ts';
+  import { calculateProjectProfitMargin } from '../lib/freeTools.ts';
+  import type { CurrencyCode } from '../data/types.ts';
+
+  const root = document.querySelector('[data-pm-calc]');
+  if (root) {
+    const inputs = root.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-pm]');
+    const badgeEl = root.querySelector('[data-pm-badge]') as HTMLElement;
+    const pctEl = root.querySelector('[data-pm-pct]') as HTMLElement;
+    const profitEl = root.querySelector('[data-pm-profit]') as HTMLElement;
+    const effEl = root.querySelector('[data-pm-eff]') as HTMLElement;
+
+    function val(k: string): string {
+      return root!.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-pm="${k}"]`)?.value ?? '';
+    }
+
+    function render() {
+      const cur = (val('currency') || 'USD') as CurrencyCode;
+      const res = calculateProjectProfitMargin({
+        fixedFee: Number(val('fixedFee')) || 0,
+        teamHours: Number(val('teamHours')) || 1,
+        internalHourlyCost: Number(val('internalHourlyCost')) || 0,
+        contractorCosts: Number(val('contractorCosts')) || 0,
+        softwareOverhead: Number(val('softwareOverhead')) || 0,
+      });
+
+      pctEl.textContent = `${res.marginPct.toFixed(1)}%`;
+      profitEl.textContent = formatCurrency(res.netProfit, cur);
+      effEl.textContent = `${formatCurrency(res.effectiveHourlyRate, cur)}/hr`;
+      badgeEl.textContent =
+        res.status === 'healthy'
+          ? 'Healthy Agency Margin (>=35%)'
+          : res.status === 'tight'
+            ? 'Tight Margin (<35%) — Add Buffer'
+            : 'Negative Margin — Raise Quote';
+    }
+
+    inputs.forEach((el) => el.addEventListener('input', render));
+    render();
+  }
+</script>

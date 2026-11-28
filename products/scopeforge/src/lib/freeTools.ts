@@ -262,3 +262,117 @@ export function calculateProjectTimeline(input: TimelineInput): TimelineResult {
     estimatedLaunchDate: out.length ? out[out.length - 1].endDate : formatUtcDate(cursor),
   };
 }
+
+export interface ProfitMarginInput {
+  fixedFee: number;
+  teamHours: number;
+  internalHourlyCost: number;
+  contractorCosts: number;
+  softwareOverhead: number;
+}
+
+export interface ProfitMarginResult {
+  totalCost: number;
+  netProfit: number;
+  marginPct: number;
+  effectiveHourlyRate: number;
+  status: 'healthy' | 'tight' | 'loss';
+}
+
+/** Calculate net project margin, delivery cost, and effective hourly return after contractor & tool overhead. */
+export function calculateProjectProfitMargin(input: ProfitMarginInput): ProfitMarginResult {
+  const fee = Math.max(0, roundMoney(Number(input.fixedFee) || 0));
+  const hours = Math.max(1, Number(input.teamHours) || 1);
+  const internalCost = Math.max(0, Number(input.internalHourlyCost) || 0);
+  const contractors = Math.max(0, Number(input.contractorCosts) || 0);
+  const overhead = Math.max(0, Number(input.softwareOverhead) || 0);
+
+  const totalCost = roundMoney(hours * internalCost + contractors + overhead);
+  const netProfit = roundMoney(fee - totalCost);
+  const marginPct = fee > 0 ? roundMoney((netProfit / fee) * 100) : 0;
+  const effectiveHourlyRate = roundMoney((fee - contractors - overhead) / hours);
+  const status: 'healthy' | 'tight' | 'loss' = netProfit < 0 ? 'loss' : marginPct >= 35 ? 'healthy' : 'tight';
+
+  return { totalCost, netProfit, marginPct, effectiveHourlyRate, status };
+}
+
+export type MilestonePreset = '50-50' | '40-30-30' | '30-30-20-20' | '25-25-25-25';
+
+export interface MilestoneSplitRow {
+  label: string;
+  pct: number;
+  amount: number;
+  trigger: string;
+}
+
+const PRESET_SPLITS: Record<MilestonePreset, Array<{ label: string; pct: number; trigger: string }>> = {
+  '50-50': [
+    { label: 'Milestone 1 — Kickoff Deposit', pct: 50, trigger: 'Upon SOW approval prior to kickoff' },
+    { label: 'Milestone 2 — Final Delivery', pct: 50, trigger: 'Upon final approval before repo/file handover' },
+  ],
+  '40-30-30': [
+    { label: 'Milestone 1 — Kickoff Deposit', pct: 40, trigger: 'Upon SOW signature' },
+    { label: 'Milestone 2 — Midpoint Staging Review', pct: 30, trigger: 'Upon staging prototype delivery' },
+    { label: 'Milestone 3 — Final Launch Balance', pct: 30, trigger: 'Prior to production DNS/asset transfer' },
+  ],
+  '30-30-20-20': [
+    { label: 'Milestone 1 — Strategy Deposit', pct: 30, trigger: 'Upon SOW approval' },
+    { label: 'Milestone 2 — Design Sign-Off', pct: 30, trigger: 'Upon approved visual system' },
+    { label: 'Milestone 3 — Staging QA Build', pct: 20, trigger: 'Upon live staging verification' },
+    { label: 'Milestone 4 — Final Cutover', pct: 20, trigger: 'Prior to live launch transfer' },
+  ],
+  '25-25-25-25': [
+    { label: 'Milestone 1 — Sprint 1 Kickoff', pct: 25, trigger: 'Upon SOW signature' },
+    { label: 'Milestone 2 — Sprint 2 Checkpoint', pct: 25, trigger: 'End of Week 2 milestone' },
+    { label: 'Milestone 3 — Staging UAT', pct: 25, trigger: 'Upon user acceptance build' },
+    { label: 'Milestone 4 — Final Handover', pct: 25, trigger: 'Prior to production go-live' },
+  ],
+};
+
+/** Split a total project fee across standard agency milestone presets, reconciling rounding on the final milestone. */
+export function calculateMilestoneSchedule(input: { totalFee: number; preset: MilestonePreset }): MilestoneSplitRow[] {
+  const totalFee = Math.max(0, roundMoney(Number(input.totalFee) || 0));
+  const defs = PRESET_SPLITS[input.preset] ?? PRESET_SPLITS['40-30-30'];
+  let allocated = 0;
+
+  return defs.map((d, idx) => {
+    const isLast = idx === defs.length - 1;
+    const amount = isLast ? roundMoney(totalFee - allocated) : roundMoney((totalFee * d.pct) / 100);
+    allocated = roundMoney(allocated + amount);
+    return {
+      label: d.label,
+      pct: d.pct,
+      amount,
+      trigger: d.trigger,
+    };
+  });
+}
+
+export interface DepositKillFeeResult {
+  depositAmount: number;
+  remainingBalance: number;
+  killFeeAmount: number;
+  terminationPayout: number;
+}
+
+/** Calculate upfront kickoff deposit, remaining balance, and cancellation kill-fee payout protection. */
+export function calculateDepositKillFee(input: {
+  projectFee: number;
+  depositPct: number;
+  killFeePct: number;
+  completedPct: number;
+}): DepositKillFeeResult {
+  const fee = Math.max(0, roundMoney(Number(input.projectFee) || 0));
+  const depPct = Math.min(100, Math.max(0, Number(input.depositPct) || 0));
+  const killPct = Math.min(100, Math.max(0, Number(input.killFeePct) || 0));
+  const compPct = Math.min(100, Math.max(0, Number(input.completedPct) || 0));
+
+  const depositAmount = roundMoney((fee * depPct) / 100);
+  const remainingBalance = roundMoney(fee - depositAmount);
+  const earnedWork = roundMoney((fee * compPct) / 100);
+  const uncompletedScope = roundMoney(Math.max(0, fee - earnedWork));
+  const killFeeAmount = roundMoney((uncompletedScope * killPct) / 100);
+  const terminationPayout = roundMoney(Math.max(depositAmount, earnedWork + killFeeAmount));
+
+  return { depositAmount, remainingBalance, killFeeAmount, terminationPayout };
+}

@@ -769,6 +769,8 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
+  max-width: 100%;
   background: #0b0f17;
   border-right: 1px solid var(--border);
 }
@@ -865,10 +867,14 @@ p {
 .studio-tab-body {
   padding: 1.15rem;
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .tab-pane {
   display: none;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .tab-pane.active {
@@ -910,6 +916,11 @@ p {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.65rem;
+}
+
+.field {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .field label {
@@ -1535,7 +1546,7 @@ p {
   .benchmark-strip,
   .guide-grid,
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .bento-7,
@@ -1591,7 +1602,7 @@ p {
 
   .form-grid-4,
   .form-grid-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .deliv-cols-head {

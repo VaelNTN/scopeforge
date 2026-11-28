@@ -78,7 +78,7 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
     .btn-primary:hover { background: var(--emerald-bright); }
     .btn-amber { background: rgba(245, 199, 120, 0.15); color: var(--gold); border-color: rgba(245, 199, 120, 0.4); }
     .workspace { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); min-height: calc(100vh - 60px); }
-    .editor { background: #0b0f17; border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; }
+    .editor { background: #0b0f17; border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; min-width: 0; max-width: 100%; }
     .tabs { display: flex; flex-wrap: wrap; gap: 0.28rem; padding: 0.65rem 0.95rem; border-bottom: 1px solid var(--border); }
     .tab {
       border: 1px solid transparent; background: transparent; color: var(--muted); padding: 0.36rem 0.6rem;
@@ -88,13 +88,14 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
     .pipe-kpi { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.65rem; }
     .pipe-card { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.4rem; }
     .tab.active { background: rgba(16, 185, 129, 0.15); color: var(--emerald-bright); border-color: rgba(16, 185, 129, 0.34); }
-    .tab-body { padding: 1.1rem; flex: 1; overflow-y: auto; }
-    .pane { display: none; }
+    .tab-body { padding: 1.1rem; flex: 1; overflow-y: auto; min-width: 0; max-width: 100%; }
+    .pane { display: none; min-width: 0; max-width: 100%; }
     .pane.active { display: block; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+    .field { min-width: 0; max-width: 100%; }
     .field label { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-bottom: 0.25rem; }
-    .field input, .field select, .field textarea { width: 100%; }
+    .field input, .field select, .field textarea { width: 100%; max-width: 100%; min-width: 0; }
     .deliv-row { border: 1px solid var(--border); border-radius: 9px; padding: 0.68rem; margin-bottom: 0.5rem; background: rgba(255,255,255,0.03); }
     .deliv-row.excluded { opacity: 0.45; }
     .deliv-top { display: grid; grid-template-columns: auto minmax(0, 1fr) 68px 74px auto; gap: 0.4rem; align-items: center; }
@@ -149,7 +150,7 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
       padding: 0.65rem 1rem; border-radius: 9px; font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 50;
     }
     .toast.show { opacity: 1; }
-    @media (max-width: 980px) { .workspace { grid-template-columns: 1fr; } .grid-2, .grid-4, .pipe-kpi-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 980px) { .workspace { grid-template-columns: minmax(0, 1fr); } .grid-2, .grid-4, .pipe-kpi-grid { grid-template-columns: minmax(0, 1fr); } }
     @media print {
       @page { size: auto; margin: 14mm; }
       body { background: #ffffff !important; }

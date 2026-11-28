@@ -11,7 +11,7 @@
 - **URL:** `https://scopeforge.app`
 - **Alternatief voor:** HoneyBook, Bonsai, PandaDoc, Better Proposals
 - **Korte beschrijving:**
-  > Free zero-signup Scope of Work & quote builder with 100 industry templates (hours, rates, milestones, and out-of-scope clauses), 6 free interactive tools (Scope-Creep, Rate, Retainer & Late-Fee Calculators, Change Order & Invoice Generators), and 5 SOW guides. Pro is a $24 one-time lifetime license (less than 1 month of Bonsai) for Client Intake Briefs, 1-Click Invoicing + Accountant CSV, Local Deal Pipeline, Offline Desktop App (BYOK AI), white-label PDF/Word exports, and an Agency Protection Vault—no $39/month lock-in.
+  > Free zero-signup Scope of Work & quote builder with 100 industry templates (hours, rates, milestones, and out-of-scope clauses), 9 free interactive tools (Scope-Creep, Rate, Retainer & Late-Fee Calculators, Change Order, Invoice, Contract, NDA & Timeline Generators), and 10 SOW guides. Pro is a $24 one-time lifetime license (less than 1 month of Bonsai) for Client Intake Briefs, 1-Click Invoicing + Accountant CSV, Local Deal Pipeline, Offline Desktop App (BYOK AI), white-label PDF/Word exports, and an Agency Protection Vault—no $39/month lock-in.
 
 ---
 
@@ -23,7 +23,7 @@
   >
   > Everything runs local-first in your browser with zero signup: pick from 100 niche templates (Shopify, Next.js MVPs, AI RAG chatbots, SOC 2, Fractional CFO/CMO, etc.), toggle deliverables, configure milestone splits, and switch between 3 paper themes (`Executive`, `Editorial`, `Minimal`).
   >
-  > Also built 6 free tools with zero signup: Scope-Creep Cost Calculator (`https://scopeforge.app/scope-creep-calculator/`), Freelance Rate Calculator (`https://scopeforge.app/freelance-rate-calculator/`), Scope Change Order Generator (`https://scopeforge.app/change-order-generator/`), Invoice Generator (`https://scopeforge.app/invoice-generator/`), Retainer Calculator (`https://scopeforge.app/retainer-calculator/`), and Late Fee Calculator (`https://scopeforge.app/late-fee-calculator/`). Pro is $24 once via Polar for Client Intake Briefs, 1-Click Invoices + CSV, Local Deal Pipeline, unbranded PDFs/Word exports, and the Offline Desktop App (BYOK AI).
+  > Also built 9 free tools with zero signup: Scope-Creep Cost Calculator (`https://scopeforge.app/scope-creep-calculator/`), Freelance Rate Calculator (`https://scopeforge.app/freelance-rate-calculator/`), Scope Change Order Generator (`https://scopeforge.app/change-order-generator/`), Invoice Generator (`https://scopeforge.app/invoice-generator/`), Retainer Calculator (`https://scopeforge.app/retainer-calculator/`), Late Fee Calculator (`https://scopeforge.app/late-fee-calculator/`), Contract Generator (`https://scopeforge.app/contract-generator/`), NDA Generator (`https://scopeforge.app/nda-generator/`), and Project Timeline Generator (`https://scopeforge.app/project-timeline-generator/`). Pro is $24 once via Polar for Client Intake Briefs, 1-Click Invoices + CSV, Local Deal Pipeline, unbranded PDFs/Word exports, and the Offline Desktop App (BYOK AI).
   >
   > Would love candid feedback on the deliverable defaults and hourly assumptions!
 

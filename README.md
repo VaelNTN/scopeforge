@@ -2,11 +2,11 @@
 
 **Live App:** [https://scopeforge.app](https://scopeforge.app)
 **100+ SOW Templates:** [https://scopeforge.app/templates/](https://scopeforge.app/templates/)
-**Free Interactive Tools:** [Scope-Creep Calculator](https://scopeforge.app/scope-creep-calculator/) | [Rate Calculator](https://scopeforge.app/freelance-rate-calculator/) | [Change Order Generator](https://scopeforge.app/change-order-generator/) | [Invoice Generator](https://scopeforge.app/invoice-generator/) | [Retainer Calculator](https://scopeforge.app/retainer-calculator/) | [Late Fee Calculator](https://scopeforge.app/late-fee-calculator/)
-**Margin & SOW Guides:** [https://scopeforge.app/guides/](https://scopeforge.app/guides/)
+**Free Interactive Tools:** [Scope-Creep Calculator](https://scopeforge.app/scope-creep-calculator/) | [Rate Calculator](https://scopeforge.app/freelance-rate-calculator/) | [Change Order Generator](https://scopeforge.app/change-order-generator/) | [Invoice Generator](https://scopeforge.app/invoice-generator/) | [Retainer Calculator](https://scopeforge.app/retainer-calculator/) | [Late Fee Calculator](https://scopeforge.app/late-fee-calculator/) | [Contract Generator](https://scopeforge.app/contract-generator/) | [NDA Generator](https://scopeforge.app/nda-generator/) | [Project Timeline Generator](https://scopeforge.app/project-timeline-generator/)
+**Category Hubs & Pillar Guides:** [All Categories](https://scopeforge.app/templates/) | [10 Margin & SOW Guides](https://scopeforge.app/guides/)
 **Agency Protection Vault:** [https://scopeforge.app/vault/](https://scopeforge.app/vault/)
 
-ScopeForge is a fast, local-first Scope of Work (SOW), quote calculator, and client proposal studio built for freelancers, consultants, and lean agencies—featuring **100+ pre-priced niche templates**, 6 zero-signup free tools, 5 SOW pillar guides, live milestone schedules, and built-in scope-creep protections without $39/month CRM subscriptions.
+ScopeForge is a fast, local-first Scope of Work (SOW), quote calculator, and client proposal studio built for freelancers, consultants, and lean agencies—featuring **100+ pre-priced niche templates**, 9 zero-signup free tools, 10 SOW pillar guides, 5 category hubs, live milestone schedules, and built-in scope-creep protections without $39/month CRM subscriptions.
 
 ## Highlights
 - **100 Industry-Specific SOW Templates:** Pre-loaded deliverable hours, market rates, milestone payment schedules, and out-of-scope exclusions across Development, Design, Marketing, Media, and Consulting.

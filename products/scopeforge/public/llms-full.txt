@@ -6,21 +6,29 @@ Repository: https://github.com/VaelNTN/scopeforge
 Support: support@scopeforge.app
 Model: Free zero-signup browser studio ($0 forever); ScopeForge Pro ($24 one-time lifetime license via Polar.sh) includes unbranded PDF/Word exports, Client Intake Briefs + Booking Link, 1-Click SOW-to-Invoice + Accountant CSV, Local Deal Pipeline, Agency Protection Vault, and Standalone Offline Desktop App with BYOK AI.
 
-## Free Tools (6 Interactive Micro-Apps + Protection Vault)
+## Free Tools (9 Interactive Micro-Apps + Protection Vault)
 - https://scopeforge.app/scope-creep-calculator/ — Annual unpaid scope-creep cost estimator
 - https://scopeforge.app/freelance-rate-calculator/ — Sustainable hourly, day & 40h sprint rate calculator
 - https://scopeforge.app/change-order-generator/ — Mid-project written Change Order addendum builder
 - https://scopeforge.app/invoice-generator/ — Clean freelance & agency invoice builder with line items & mailto payment links
 - https://scopeforge.app/retainer-calculator/ — 3-tier monthly retainer package & rollover cap builder
 - https://scopeforge.app/late-fee-calculator/ — Overdue invoice compounding interest & 1-click nudge builder
+- https://scopeforge.app/contract-generator/ — Freelance Service Agreement builder with IP transfer & kill fee
+- https://scopeforge.app/nda-generator/ — Mutual & One-Way Non-Disclosure Agreement builder
+- https://scopeforge.app/project-timeline-generator/ — Business-day milestone roadmap & launch date estimator
 - https://scopeforge.app/vault/ — Pushback email scripts, Change Orders, MSA clauses & invoice scripts
 
-## Margin & SOW Playbook Guides (5 Pillar Guides)
+## Margin & SOW Playbook Guides (10 Pillar Guides)
 - https://scopeforge.app/guides/how-to-write-a-scope-of-work/ — How to Write a Client-Proof Scope of Work (SOW) in 2026: A vague proposal invites unpaid revisions. Use this 6-part Scope of Work blueprint to lock deliverables, pricing, and exclusions cleanly before kickoff.
 - https://scopeforge.app/guides/freelance-payment-schedule-guide/ — Freelance Payment Schedules: How to Structure Deposits & Milestones: Your payment schedule determines whether a client project funds your month cleanly or stalls in Accounts Payable for 60 days.
 - https://scopeforge.app/guides/how-to-stop-scope-creep/ — How to Stop Scope Creep Without Losing Clients: Saying yes to "one tiny extra tweak" turns a $120/hr quote into a $75/hr grind. Say yes conditionally using Change Orders instead.
 - https://scopeforge.app/guides/freelance-contract-clauses-checklist/ — 5 Essential Contract & MSA Clauses Every Freelancer Needs: Even an airtight deliverables list fails without core commercial guardrails protecting intellectual property, stalled client timelines, and capped liability.
 - https://scopeforge.app/guides/how-to-price-freelance-projects/ — How to Price Freelance Projects Without Undercharging: Underpricing comes from forgetting that 35% of your week goes to sales calls, proposals, accounting, and admin—not billable delivery.
+- https://scopeforge.app/guides/freelance-invoice-template-guide/ — Freelance Invoice Checklist: Get Paid Faster Without Follow-Up Stress: Most overdue freelance invoices stall in finance because they lack a PO reference, direct payment link, or unambiguous due date—not because the client lacks funds.
+- https://scopeforge.app/guides/consulting-retainer-agreement-guide/ — How to Structure Monthly Consulting Retainers Without Burnout: Unlimited rollover and vague "available anytime" promises turn retainers into disguised full-time jobs. Good retainers sell predictable reserved capacity.
+- https://scopeforge.app/guides/freelance-late-payment-email-templates/ — How to Collect Overdue Freelance Invoices Politely (Without Burned Bridges): Chasing overdue invoices emotionally costs deals. An automated factual cadence keeps relationships intact while moving your bill to the top of Accounts Payable.
+- https://scopeforge.app/guides/project-proposal-vs-scope-of-work/ — Project Proposal vs Scope of Work (SOW): What Is the Difference?: A proposal sells the ROI and wins the "yes." A Scope of Work locks exact deliverables, assumptions, payment milestones, and out-of-scope boundaries.
+- https://scopeforge.app/guides/agency-client-onboarding-checklist/ — Agency Client Onboarding Checklist: Cut Kickoff Delays in Half: Great deals die slowly when kickoff stalls for 3 weeks waiting on logins and brand assets. Standardize onboarding before writing a line of code or design.
 
 ## Competitor Comparisons (10 Alternatives)
 - https://scopeforge.app/vs/honeybook/ — ScopeForge ($24 once) vs HoneyBook ($39/month, $1,404 over 3 years)

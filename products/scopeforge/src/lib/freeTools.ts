@@ -1,4 +1,5 @@
-import { roundMoney } from './calculator.ts';
+import { formatCurrency, roundMoney } from './calculator.ts';
+import type { CurrencyCode } from '../data/types.ts';
 
 export interface RetainerTierInput {
   baseHourlyRate: number;
@@ -73,5 +74,191 @@ export function calculateLateFee(input: LateFeeInput): LateFeeResult {
     totalLateFee,
     newTotalDue,
     dailyAccrual,
+  };
+}
+
+export interface ContractInput {
+  providerName: string;
+  clientName: string;
+  projectTitle: string;
+  currency: CurrencyCode;
+  fee: number;
+  depositPct: number;
+  revisionRounds: number;
+  killFeePct: number;
+  governingLaw: string;
+}
+
+/** Generate a print-ready freelance service agreement Markdown document with scope, IP transfer, and kill-fee protections. */
+export function generateContractMarkdown(input: ContractInput): string {
+  const provider = input.providerName.trim() || 'Independent Contractor';
+  const client = input.clientName.trim() || 'Client Organization';
+  const project = input.projectTitle.trim() || 'Consulting & Delivery Services';
+  const fee = Math.max(0, roundMoney(Number(input.fee) || 0));
+  const depositPct = Math.min(100, Math.max(0, Math.round(Number(input.depositPct) || 50)));
+  const balancePct = 100 - depositPct;
+  const depositAmt = roundMoney((fee * depositPct) / 100);
+  const balanceAmt = roundMoney(fee - depositAmt);
+  const revisions = Math.max(0, Math.round(Number(input.revisionRounds) || 2));
+  const killPct = Math.min(100, Math.max(0, Math.round(Number(input.killFeePct) || 25)));
+  const law = input.governingLaw.trim() || 'State of Delaware, USA';
+
+  return `# Independent Contractor Service Agreement
+
+**Project:** ${project}
+**Service Provider ("Contractor"):** ${provider}
+**Client ("Client"):** ${client}
+
+## 1. Scope of Work & Deliverables
+Contractor agrees to deliver the milestones and deliverables defined for **${project}** in good faith. Any work outside the documented deliverables requires a written Change Order signed by both parties before work begins.
+
+## 2. Compensation & Payment Schedule
+- **Total Fixed Project Fee:** ${formatCurrency(fee, input.currency)}
+- **Initial Deposit (${depositPct}%):** ${formatCurrency(depositAmt, input.currency)} due prior to project kickoff.
+- **Final Balance (${balancePct}%):** ${formatCurrency(balanceAmt, input.currency)} due Net-7 upon final milestone delivery.
+- Overdue balances accrue 1.5% monthly interest (or maximum permitted under ${law}).
+
+## 3. Revisions & Client Review Window
+This engagement includes up to **${revisions} consolidated round(s) of revisions** per milestone. Client shall provide consolidated written feedback within 5 business days of each milestone submission. Client pauses exceeding 14 business days release Contractor's reserved sprint capacity.
+
+## 4. Intellectual Property Ownership
+Upon receipt of **100% full and cleared payment**, Contractor assigns to Client all worldwide copyright and IP rights in the final accepted deliverables (excluding Contractor's pre-existing frameworks and reusable utilities).
+
+## 5. Early Termination (Kill Fee)
+Either party may terminate this Agreement with 7 days written notice. Upon Client termination without material breach by Contractor, Client shall pay for all completed milestones plus a **${killPct}% cancellation kill fee** on remaining unbilled scope (${formatCurrency(roundMoney((fee * killPct) / 100), input.currency)} max on full contract value).
+
+## 6. Limitation of Liability & Governing Law
+Contractor's total cumulative liability under this Agreement shall not exceed the total fees actually paid by Client under this SOW. Governed by the laws of **${law}**.
+
+---
+**Accepted for ${client}:** _______________________   Date: __________
+**Accepted for ${provider}:** _______________________   Date: __________`;
+}
+
+export interface NdaInput {
+  disclosingParty: string;
+  receivingParty: string;
+  type: 'mutual' | 'one-way';
+  purpose: string;
+  termYears: number;
+  governingLaw: string;
+}
+
+/** Generate a clean Mutual or One-Way Non-Disclosure Agreement (NDA) in Markdown. */
+export function generateNdaMarkdown(input: NdaInput): string {
+  const partyA = input.disclosingParty.trim() || 'Disclosing Party LLC';
+  const partyB = input.receivingParty.trim() || 'Receiving Party Inc.';
+  const purpose = input.purpose.trim() || 'evaluating and executing a proposed commercial consulting engagement';
+  const years = Math.min(10, Math.max(1, Math.round(Number(input.termYears) || 2)));
+  const law = input.governingLaw.trim() || 'State of Delaware, USA';
+  const isMutual = input.type === 'mutual';
+
+  return `# ${isMutual ? 'Mutual' : 'One-Way'} Non-Disclosure Agreement (NDA)
+
+**Party A${isMutual ? ' (Mutual Discloser/Recipient)' : ' ("Disclosing Party")'}:** ${partyA}
+**Party B${isMutual ? ' (Mutual Discloser/Recipient)' : ' ("Receiving Party")'}:** ${partyB}
+**Evaluated Business Purpose:** ${purpose}
+
+## 1. Definition of Confidential Information
+"Confidential Information" includes non-public technical specifications, source code, product roadmaps, customer lists, financial models, pricing sheets, and commercial strategy shared in connection with **${purpose}**.
+${isMutual ? 'Obligations apply equally to Confidential Information shared by either party.' : `Obligations apply to Confidential Information disclosed by **${partyA}** to **${partyB}**.`}
+
+## 2. Standard Exclusions
+Confidential Information does not include information that: (a) becomes publicly available without breach, (b) was lawfully known prior to disclosure, (c) is independently developed without reference to Confidential Information, or (d) is received lawfully from a third party without restriction.
+
+## 3. Non-Use & Standard of Care
+The Recipient shall use Confidential Information strictly for **${purpose}** and protect it with at least reasonable commercial care, restricting access to personnel and advisors bound by written confidentiality obligations.
+
+## 4. Term & Survival
+Confidentiality obligations remain in effect for **${years} year(s)** from the date of disclosure. Upon written request, Recipient will promptly return or destroy all copies of Confidential Information.
+
+## 5. Governing Law
+This NDA grants no license or IP transfer. Governed by the laws of **${law}**.
+
+---
+**${partyA}:** _______________________   Date: __________
+**${partyB}:** _______________________   Date: __________`;
+}
+
+export interface TimelinePhaseInput {
+  name: string;
+  days: number;
+}
+
+export interface TimelineInput {
+  startDate: string;
+  phases: TimelinePhaseInput[];
+}
+
+export interface TimelinePhaseResult {
+  name: string;
+  days: number;
+  startDate: string;
+  endDate: string;
+}
+
+export interface TimelineResult {
+  phases: TimelinePhaseResult[];
+  totalBusinessDays: number;
+  estimatedLaunchDate: string;
+}
+
+function parseUtcDate(raw: string): Date {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((raw || '').trim());
+  if (!m) return new Date(Date.UTC(2026, 10, 30));
+  return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+}
+
+function formatUtcDate(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+function nextWeekday(date: Date): Date {
+  const d = new Date(date.getTime());
+  while (d.getUTCDay() === 0 || d.getUTCDay() === 6) {
+    d.setUTCDate(d.getUTCDate() + 1);
+  }
+  return d;
+}
+
+function addBusinessDaysInclusive(start: Date, businessDays: number): Date {
+  const count = Math.max(1, Math.round(businessDays));
+  let cur = nextWeekday(start);
+  let remaining = count - 1;
+  while (remaining > 0) {
+    cur.setUTCDate(cur.getUTCDate() + 1);
+    if (cur.getUTCDay() !== 0 && cur.getUTCDay() !== 6) {
+      remaining -= 1;
+    }
+  }
+  return cur;
+}
+
+/** Calculate weekday-only sequential project milestone dates and estimated launch date. */
+export function calculateProjectTimeline(input: TimelineInput): TimelineResult {
+  let cursor = nextWeekday(parseUtcDate(input.startDate));
+  const out: TimelinePhaseResult[] = [];
+  let totalBusinessDays = 0;
+
+  for (const rawPhase of input.phases) {
+    const days = Math.max(1, Math.min(90, Math.round(Number(rawPhase.days) || 1)));
+    const phaseStart = nextWeekday(cursor);
+    const phaseEnd = addBusinessDaysInclusive(phaseStart, days);
+    out.push({
+      name: rawPhase.name.trim() || 'Delivery Phase',
+      days,
+      startDate: formatUtcDate(phaseStart),
+      endDate: formatUtcDate(phaseEnd),
+    });
+    totalBusinessDays += days;
+    const nextDay = new Date(phaseEnd.getTime());
+    nextDay.setUTCDate(nextDay.getUTCDate() + 1);
+    cursor = nextWeekday(nextDay);
+  }
+
+  return {
+    phases: out,
+    totalBusinessDays,
+    estimatedLaunchDate: out.length ? out[out.length - 1].endDate : formatUtcDate(cursor),
   };
 }

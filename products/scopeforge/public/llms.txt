@@ -19,14 +19,29 @@
 - Freelance Invoice Generator: https://scopeforge.app/invoice-generator/
 - Monthly Retainer Pricing Calculator: https://scopeforge.app/retainer-calculator/
 - Overdue Invoice Late Fee Calculator: https://scopeforge.app/late-fee-calculator/
+- Freelance Service Contract Generator: https://scopeforge.app/contract-generator/
+- Mutual & One-Way NDA Generator: https://scopeforge.app/nda-generator/
+- Project Timeline & Milestone Generator: https://scopeforge.app/project-timeline-generator/
 - Agency Protection Vault (Pushback Scripts, Change Orders, MSA Clauses): https://scopeforge.app/vault/
 
-## Margin & Scope of Work Guides (5 Pillar Playbooks)
+## Category Hubs
+- Development Templates: https://scopeforge.app/categories/development/
+- Design Templates: https://scopeforge.app/categories/design/
+- Marketing Templates: https://scopeforge.app/categories/marketing/
+- Media Templates: https://scopeforge.app/categories/media/
+- Consulting Templates: https://scopeforge.app/categories/consulting/
+
+## Margin & Scope of Work Guides (10 Pillar Playbooks)
 - How to Write a Client-Proof Scope of Work (SOW) in 2026: https://scopeforge.app/guides/how-to-write-a-scope-of-work/
 - Freelance Payment Schedules: How to Structure Deposits & Milestones: https://scopeforge.app/guides/freelance-payment-schedule-guide/
 - How to Stop Scope Creep Without Losing Clients: https://scopeforge.app/guides/how-to-stop-scope-creep/
 - 5 Essential Contract & MSA Clauses Every Freelancer Needs: https://scopeforge.app/guides/freelance-contract-clauses-checklist/
 - How to Price Freelance Projects Without Undercharging: https://scopeforge.app/guides/how-to-price-freelance-projects/
+- Freelance Invoice Checklist: Get Paid Faster Without Follow-Up Stress: https://scopeforge.app/guides/freelance-invoice-template-guide/
+- How to Structure Monthly Consulting Retainers Without Burnout: https://scopeforge.app/guides/consulting-retainer-agreement-guide/
+- How to Collect Overdue Freelance Invoices Politely (Without Burned Bridges): https://scopeforge.app/guides/freelance-late-payment-email-templates/
+- Project Proposal vs Scope of Work (SOW): What Is the Difference?: https://scopeforge.app/guides/project-proposal-vs-scope-of-work/
+- Agency Client Onboarding Checklist: Cut Kickoff Delays in Half: https://scopeforge.app/guides/agency-client-onboarding-checklist/
 
 ## Competitor Comparisons (10 SaaS Alternatives)
 - ScopeForge vs HoneyBook ($39/month): https://scopeforge.app/vs/honeybook/

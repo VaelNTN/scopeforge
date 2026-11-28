@@ -193,6 +193,161 @@ export const GUIDES: PillarGuide[] = [
       { question: 'How much buffer protects fixed-fee estimates?', answer: 'Adding 15–25% buffer covers normal edge cases and staging polish without squeezing your hourly margin.' },
     ],
   },
+  {
+    slug: 'freelance-invoice-template-guide',
+    title: 'Freelance Invoice Checklist: Get Paid Faster Without Follow-Up Stress',
+    seoTitle: 'Freelance Invoice Template Guide — Required Fields & Net Terms',
+    metaDescription:
+      'Every field a freelance invoice needs to clear Accounts Payable fast: PO numbers, milestone references, payment links, and automatic late-fee disclosures.',
+    category: 'Billing & Cashflow',
+    readMinutes: 5,
+    summary:
+      'Most overdue freelance invoices stall in finance because they lack a PO reference, direct payment link, or unambiguous due date—not because the client lacks funds.',
+    sections: [
+      {
+        heading: '1. Match Your Invoice Line Items Directly to SOW Milestones',
+        body: 'Finance approvers compare invoices word-for-word against your approved Scope of Work. Mirror milestone titles ("Milestone 1: 50% Kickoff Deposit") verbatim.',
+      },
+      {
+        heading: '2. Put Clickable Payment Links Directly Under the Total',
+        body: 'Always include both instant card/ACH links (Stripe, Wise) and plain bank transfer instructions (IBAN/SWIFT or ACH routing) so treasury teams never email back asking how to pay.',
+      },
+      {
+        heading: '3. Specify Clear Net Terms & Late-Fee Disclosures Up Front',
+        body: 'Replace vague "Due on Receipt" text with a hard calendar date ("Net-7 — Due Dec 07, 2026") alongside your 1.5%/month overdue policy.',
+      },
+    ],
+    recommendedToolHref: '/invoice-generator/',
+    recommendedToolLabel: 'Open Free Invoice Generator →',
+    faqs: [
+      { question: 'Do freelance invoices legally need a sequential invoice number?', answer: 'Yes—most tax authorities and B2B bookkeeping departments require unique sequential IDs (e.g., INV-2026-001) without gaps.' },
+      { question: 'Should I use Net-7 or Net-30 terms as a freelancer?', answer: 'Use Net-7 for deposits and solo/SMB clients; if enterprise procurement insists on Net-30, collect a larger upfront deposit first.' },
+    ],
+  },
+  {
+    slug: 'consulting-retainer-agreement-guide',
+    title: 'How to Structure Monthly Consulting Retainers Without Burnout',
+    seoTitle: 'Consulting Retainer Agreement Guide — Rollover Caps & 3 Tiers',
+    metaDescription:
+      'Structure profitable Bronze, Silver, and Gold monthly retainers with strict hour-expiration guardrails, priority SLAs, and overage billing rules.',
+    category: 'Recurring Revenue',
+    readMinutes: 6,
+    summary:
+      'Unlimited rollover and vague "available anytime" promises turn retainers into disguised full-time jobs. Good retainers sell predictable reserved capacity.',
+    sections: [
+      {
+        heading: '1. Sell Reserved Monthly Capacity, Not Discounted Bulk Hours',
+        body: 'Offer 3 anchored tiers (Bronze Maintenance, Silver Core Growth, Gold Priority) where higher tiers guarantee faster SLA response times and roadmap ownership.',
+      },
+      {
+        heading: '2. Cap Unused Hour Rollover at 15% Maximum (Use-It-or-Lose-It)',
+        body: 'If clients can bank 4 months of unused hours and demand 80 hours in December, your studio collapses. Expire unused hours monthly or cap rollover at 15% for 30 days.',
+      },
+      {
+        heading: '3. Require Pre-Approval for Overage Hours',
+        body: 'State clearly that requests exceeding reserved tier capacity either push to next month or bill at your standard non-retainer hourly overage rate.',
+      },
+    ],
+    recommendedToolHref: '/retainer-calculator/',
+    recommendedToolLabel: 'Open Monthly Retainer Calculator →',
+    faqs: [
+      { question: 'What retainer discount is standard compared to one-off hourly rates?', answer: 'Offer a 5–15% commitment discount only for minimum 3-to-6 month recurring retainers paid upfront on the 1st of each month.' },
+      { question: 'What happens if a retainer client pauses mid-quarter?', answer: 'Include a 30-day written notice period so your monthly revenue pipeline stays predictable.' },
+    ],
+  },
+  {
+    slug: 'freelance-late-payment-email-templates',
+    title: 'How to Collect Overdue Freelance Invoices Politely (Without Burned Bridges)',
+    seoTitle: 'Overdue Freelance Invoice Guide — Follow-Up Cadence & Late Fees',
+    metaDescription:
+      'A calm, firm 3-stage overdue invoice follow-up cadence (Day +3, Day +14, Day +30) plus when and how to apply contractual late fees.',
+    category: 'Billing & Cashflow',
+    readMinutes: 5,
+    summary:
+      'Chasing overdue invoices emotionally costs deals. An automated factual cadence keeps relationships intact while moving your bill to the top of Accounts Payable.',
+    sections: [
+      {
+        heading: '1. Day +3 Gentle Nudge (Assume Clerical Slip)',
+        body: 'Forward the original PDF + direct payment link with one sentence confirming receipt and asking for their scheduled payment batch date.',
+      },
+      {
+        heading: '2. Day +14 Work-Pause Trigger & Escalation',
+        body: 'Cite the milestone clause calmly: pause active sprint work cleanly until the overdue balance clears so unpaid exposure never grows.',
+      },
+      {
+        heading: '3. Day +30 Updated Invoice With Accrued Late Fee',
+        body: 'Send an updated statement showing original balance, contractual flat fee + prorated monthly interest, and final 7-day settlement deadline.',
+      },
+    ],
+    recommendedToolHref: '/late-fee-calculator/',
+    recommendedToolLabel: 'Open Late Fee Calculator →',
+    faqs: [
+      { question: 'Can I charge a late fee if it was not in the original contract?', answer: 'Contractual late fees are strongest when disclosed in both your signed SOW/Contract and on the original invoice footer before Net terms expire.' },
+      { question: 'When should a freelancer pause ongoing work on an overdue account?', answer: 'Pause calmly at 10–14 days past due unless the client provides a confirmed treasury payment date in writing.' },
+    ],
+  },
+  {
+    slug: 'project-proposal-vs-scope-of-work',
+    title: 'Project Proposal vs Scope of Work (SOW): What Is the Difference?',
+    seoTitle: 'Project Proposal vs Scope of Work — When to Send Which',
+    metaDescription:
+      'Understand when a sales Proposal closes the deal versus when a tight Scope of Work (SOW) locks deliverables, timelines, and legal boundaries.',
+    category: 'Scoping & Margins',
+    readMinutes: 4,
+    summary:
+      'A proposal sells the ROI and wins the "yes." A Scope of Work locks exact deliverables, assumptions, payment milestones, and out-of-scope boundaries.',
+    sections: [
+      {
+        heading: '1. Proposal: Persuasion, ROI & Pricing Options',
+        body: 'Proposals focus on client pain points, strategic approach, timeline summary, and anchored investment options to get verbal buy-in.',
+      },
+      {
+        heading: '2. Scope of Work: Execution Blueprint & Exclusions',
+        body: 'Once the client chooses an option, the SOW lists concrete deliverables, business-day milestones, client dependencies, and explicit exclusions.',
+      },
+      {
+        heading: '3. Merge Both Into One Fast 2-Minute Workflow',
+        body: 'With pre-priced SOW templates, you can present executive polish in minutes while still enforcing rock-solid scope protections.',
+      },
+    ],
+    recommendedToolHref: '/project-timeline-generator/',
+    recommendedToolLabel: 'Open Project Timeline Generator →',
+    faqs: [
+      { question: 'Can one document serve as both Proposal and Scope of Work?', answer: 'Yes—executive SOWs include a short problem summary up top followed by priced deliverables, milestones, exclusions, and signature lines.' },
+      { question: 'Should I attach a Service Agreement or NDA separately?', answer: 'Keep your Master Service Agreement separate or linked via our Contract Generator so recurring project SOWs stay short and scannable.' },
+    ],
+  },
+  {
+    slug: 'agency-client-onboarding-checklist',
+    title: 'Agency Client Onboarding Checklist: Cut Kickoff Delays in Half',
+    seoTitle: 'Agency Client Onboarding Checklist — Deposit, Intake & Kickoff',
+    metaDescription:
+      'Step-by-step client onboarding workflow after SOW sign-off: collect deposit, automate Client Intake Briefs, lock credentials, and confirm weekday milestones.',
+    category: 'Client Operations',
+    readMinutes: 5,
+    summary:
+      'Great deals die slowly when kickoff stalls for 3 weeks waiting on logins and brand assets. Standardize onboarding before writing a line of code or design.',
+    sections: [
+      {
+        heading: '1. Deposit Cleared + Signed SOW Before Calendar Hold',
+        body: 'Never lock sprint weeks on verbal approval alone. Send the kickoff invoice and signed contract together immediately after closing.',
+      },
+      {
+        heading: '2. Send One Consolidated Client Intake Brief',
+        body: 'Collect domain registrar, CMS/repo access, brand guidelines, KPI baselines, and single-approver contact info in one structured kickoff brief.',
+      },
+      {
+        heading: '3. Publish a Business-Day Milestone Calendar on Day 1',
+        body: 'Share exact feedback due dates (skipping weekends) so client review delays transparently shift final launch dates without crunching your team.',
+      },
+    ],
+    recommendedToolHref: '/project-timeline-generator/',
+    recommendedToolLabel: 'Plan Kickoff Timeline →',
+    faqs: [
+      { question: 'How long should client onboarding take after contract sign-off?', answer: 'With a structured Client Intake Brief and deposit invoice generated in advance, kickoff readiness takes under 48 hours.' },
+      { question: 'Who should approve deliverables on the client side?', answer: 'Always name one single Primary Approver in your SOW so five stakeholders cannot introduce conflicting late revisions.' },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): PillarGuide | undefined {

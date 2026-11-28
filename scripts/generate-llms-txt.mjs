@@ -32,7 +32,13 @@ const llmsTxt = `# ScopeForge
 - Freelance Invoice Generator: https://scopeforge.app/invoice-generator/
 - Monthly Retainer Pricing Calculator: https://scopeforge.app/retainer-calculator/
 - Overdue Invoice Late Fee Calculator: https://scopeforge.app/late-fee-calculator/
+- Freelance Service Contract Generator: https://scopeforge.app/contract-generator/
+- Mutual & One-Way NDA Generator: https://scopeforge.app/nda-generator/
+- Project Timeline & Milestone Generator: https://scopeforge.app/project-timeline-generator/
 - Agency Protection Vault (Pushback Scripts, Change Orders, MSA Clauses): https://scopeforge.app/vault/
+
+## Category Hubs
+${categories.map((cat) => `- ${cat} Templates: https://scopeforge.app/categories/${cat.toLowerCase()}/`).join('\n')}
 
 ## Margin & Scope of Work Guides (${GUIDES.length} Pillar Playbooks)
 ${GUIDES.map((g) => `- ${g.title}: https://scopeforge.app/guides/${g.slug}/`).join('\n')}
@@ -57,13 +63,16 @@ Repository: https://github.com/VaelNTN/scopeforge
 Support: support@scopeforge.app
 Model: Free zero-signup browser studio ($0 forever); ScopeForge Pro ($24 one-time lifetime license via Polar.sh) includes unbranded PDF/Word exports, Client Intake Briefs + Booking Link, 1-Click SOW-to-Invoice + Accountant CSV, Local Deal Pipeline, Agency Protection Vault, and Standalone Offline Desktop App with BYOK AI.
 
-## Free Tools (6 Interactive Micro-Apps + Protection Vault)
+## Free Tools (9 Interactive Micro-Apps + Protection Vault)
 - https://scopeforge.app/scope-creep-calculator/ — Annual unpaid scope-creep cost estimator
 - https://scopeforge.app/freelance-rate-calculator/ — Sustainable hourly, day & 40h sprint rate calculator
 - https://scopeforge.app/change-order-generator/ — Mid-project written Change Order addendum builder
 - https://scopeforge.app/invoice-generator/ — Clean freelance & agency invoice builder with line items & mailto payment links
 - https://scopeforge.app/retainer-calculator/ — 3-tier monthly retainer package & rollover cap builder
 - https://scopeforge.app/late-fee-calculator/ — Overdue invoice compounding interest & 1-click nudge builder
+- https://scopeforge.app/contract-generator/ — Freelance Service Agreement builder with IP transfer & kill fee
+- https://scopeforge.app/nda-generator/ — Mutual & One-Way Non-Disclosure Agreement builder
+- https://scopeforge.app/project-timeline-generator/ — Business-day milestone roadmap & launch date estimator
 - https://scopeforge.app/vault/ — Pushback email scripts, Change Orders, MSA clauses & invoice scripts
 
 ## Margin & SOW Playbook Guides (${GUIDES.length} Pillar Guides)

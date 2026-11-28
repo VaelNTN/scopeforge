@@ -48,6 +48,14 @@ const jsonLd = [
         Every niche includes realistic deliverable hours, hourly benchmark rates, milestone splits, and tested scope-creep exclusions.
       </p>
 
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.15rem;">
+        {CATEGORIES.map((cat) => (
+          <a href={withBase(`/categories/${cat.toLowerCase()}/`)} class="btn btn-secondary btn-sm">
+            {cat} ({NICHES.filter((n) => n.category === cat).length})
+          </a>
+        ))}
+      </div>
+
       <div class="search-wrap" style="max-width: 460px;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="8" />
@@ -70,8 +78,12 @@ const jsonLd = [
       return (
         <section class="section-block" data-hub-section style="margin-top: 0; margin-bottom: 2.75rem;">
           <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
-            <h2 class="section-heading" style="margin: 0;">{category}</h2>
-            <span class="mono" style="font-size: 0.84rem; color: var(--emerald-bright);">{items.length} templates</span>
+            <h2 class="section-heading" style="margin: 0;">
+              <a href={withBase(`/categories/${category.toLowerCase()}/`)} style="color: inherit;">{category}</a>
+            </h2>
+            <a href={withBase(`/categories/${category.toLowerCase()}/`)} class="mono" style="font-size: 0.84rem; color: var(--emerald-bright);">
+              {items.length} templates →
+            </a>
           </div>
           <div class="niche-grid">
             {items.map((niche) => <NicheCard niche={niche} />)}

@@ -60,6 +60,24 @@ export function GET(): Response {
       category: 'Free Tools',
     },
     {
+      title: 'Free Freelance Contract & Service Agreement Generator',
+      link: `${SITE}/contract-generator/`,
+      description: 'Generate a plain-English Service Agreement with deposit milestones, revision caps, IP transfer upon full payment, and kill fees.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Free Mutual & One-Way NDA Generator',
+      link: `${SITE}/nda-generator/`,
+      description: 'Create clean Mutual or One-Way Non-Disclosure Agreements for client discovery calls in seconds—zero signup.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Free Project Timeline & Milestone Schedule Generator',
+      link: `${SITE}/project-timeline-generator/`,
+      description: 'Convert delivery phases and business days into visual milestone timelines skipping weekends automatically.',
+      category: 'Free Tools',
+    },
+    {
       title: 'Agency Protection Vault (Pushback Scripts & MSA Clauses)',
       link: `${SITE}/vault/`,
       description: 'Copy battle-tested scope pushback scripts, Change Order templates, kill-fee clauses, and overdue invoice reminders.',
@@ -111,7 +129,7 @@ export function GET(): Response {
     <title>ScopeForge — Scope of Work Templates, Free Freelance Tools &amp; Margin Guides</title>
     <link>${SITE}/</link>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Free zero-signup Scope of Work (SOW) templates across ${NICHES.length} niches, 6 interactive pricing/invoicing calculators, 5 SOW playbooks, and ${COMPETITORS.length} CRM cost comparisons.</description>
+    <description>Free zero-signup Scope of Work (SOW) templates across ${NICHES.length} niches, 9 interactive pricing/contract/invoicing tools, ${GUIDES.length} SOW playbooks, and ${COMPETITORS.length} CRM cost comparisons.</description>
     <language>en-us</language>
     <lastBuildDate>${PUB_DATE}</lastBuildDate>
 ${itemsXml}

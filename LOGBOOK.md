@@ -100,3 +100,18 @@
 - **Interactive Client Portal Packager (`Portal` tab in `offlineAppBuilder.ts`):** Exports standalone zero-login `client-portal-<slug>.html` files bundling the SOW, deposit invoice + direct payment link, fillable onboarding intake questions, and a SHA-256 digital signature approval box + `mailto:` reply packet.
 - **Tax Bookkeeping Ledger + Bank CSV + Quarterly P&L (`Ledger` tab):** Automatically aggregates Paid pipeline deals alongside logged expenses/income and 1-click Bank/Stripe/Wise CSV imports to compute Net Taxable Profit, Estimated Quarterly Tax Reserve, CPA CSV export, and printable P&L PDFs.
 - **Zero-Seat-Fee Team Sync (`Pipeline` tab):** Added Rep/Deal Owner tagging, Rep filter dropdown, and timestamped Smart Merge Team Workspace JSON sync (`$0/seat` via Google Drive/OneDrive/Dropbox). Updated `/compare/`, `/pricing/`, and `/download/` accordingly.
+
+## 2026-11-28 — Wave 5 Distribution Blitz (Open-Source Directories, Awesome-List PRs & IndexNow)
+- **Analytics Snapshot (28 nov 16:18 CET, `sampleInterval = 1`):** Pure external human traffic baseline stands at **10 visitors / 10 pageloads** (`9` US, `1` PL; excluding `BE` QA/owner sessions, `US Unknown` Google-referer bots, and `NL/US Linux Chrome` directory scrapers).
+- **IndexNow Refresh (`v3.9.0`):** Re-submitted all `175` URLs (`node scripts/ping-indexnow.mjs`) -> **`HTTP 200`**.
+- **GitHub Awesome-List PRs Opened (3):**
+  - `https://github.com/Anil-matcha/awesome-open-source-saas-alternatives/pull/551` (3,502 stars — added ScopeForge under `HoneyBook` in `CRM`, validated `213 tools`).
+  - `https://github.com/diegoleme/awesome-open-source-alternatives/pull/114` (516 stars — added ScopeForge under `Business > HoneyBook`, MIT open-core & affiliation disclosed).
+  - `https://github.com/Alex0x47/awesome-indie-hackers-tools/pull/152` (70 stars — added ScopeForge under `Business and Sales`).
+- **Wave 5 Free Directory Sweep (Browser):**
+  - **OpenSourceAlternative.to (`SUBMITTED_FREE`):** Submitted `$0` waitlist listing (`https://opensourcealternative.to/project/scopeforge` -> `"ScopeForge is under review"`).
+  - **OpenAlternative (`openalternative.co/submit`):** Ineligible yet (`HTTP 400: "This repository has fewer than 50 stars"`).
+  - **StartupBase (`https://startupbase.io/login?origin=%2Fsubmit`):** `NEEDS_USER_LOGIN` (Google/LinkedIn/X/Email sign-in required).
+  - **Launching.io (`https://www.launching.io/`):** Redirects to `launchingnext.com` (already submitted by owner in Wave 4).
+  - **SaaSWorthy (`https://www.saasworthy.com/offerings`):** Blocked (requires Phone Number + Google reCAPTCHA / Vendor Portal OTP login).
+  - **Total Free Directory/List Submissions Active or Queued:** **9 Directories** (`LibHunt` live, `StartupStash`, `StartupBuffer`, `Startup88`, `LaunchingNext`, `Uneed`, `SaaSHub`, `AlternativeTo`, `OpenSourceAlternative.to`) + **3 Open GitHub Awesome-List PRs**.

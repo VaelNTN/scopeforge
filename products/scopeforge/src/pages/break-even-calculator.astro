@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CurrencyOptions from '../components/CurrencyOptions.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/break-even-calculator/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge Freelance & Agency Break-Even Calculator',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Calculate exact monthly break-even revenue, minimum billable hours needed after taxes and overhead, and sustainable day rate across 152 currencies.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+
+<BaseLayout
+  title="Free Freelance & Agency Break-Even Calculator — Hours & Rate Floor | ScopeForge"
+  description="Find your exact monthly break-even revenue, required billable hours after tax reserve and overhead, and safe day-rate floor across 152 currencies—zero signup."
+  canonicalPath="/break-even-calculator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">Agency &amp; Solo Break-Even Tool · 152 Currencies</span>
+      <h1 style="max-width: 24ch;">
+        Free <span class="hero-gradient-text">Break-Even</span> &amp; Rate Floor Calculator
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Know the exact billable hours per month required to cover tools, taxes, and your target owner take-home—so you never accept below-cost projects.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-be-calc>
+    <div class="calc-grid">
+      <div class="glass-card" style="padding: 1.75rem;">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="be-cur">Currency (152 ISO)</label>
+            <select id="be-cur" data-be="currency">
+              <CurrencyOptions />
+            </select>
+          </div>
+          <div class="field">
+            <label for="be-over">Monthly Business Overhead</label>
+            <input id="be-over" type="number" min="0" step="100" value="1200" data-be="overhead" class="mono" />
+          </div>
+          <div class="field">
+            <label for="be-net">Target Monthly Take-Home</label>
+            <input id="be-net" type="number" min="0" step="250" value="6500" data-be="targetNet" class="mono" />
+          </div>
+          <div class="field">
+            <label for="be-tax">Income Tax Reserve (%)</label>
+            <input id="be-tax" type="number" min="0" max="60" step="1" value="25" data-be="taxPct" class="mono" />
+          </div>
+          <div class="field">
+            <label for="be-rate">Current Hourly Rate</label>
+            <input id="be-rate" type="number" min="10" step="5" value="110" data-be="rate" class="mono" />
+          </div>
+          <div class="field">
+            <label for="be-hrs">Planned Billable Hours / Mo</label>
+            <input id="be-hrs" type="number" min="10" step="5" value="105" data-be="hours" class="mono" />
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.65rem;" data-be-status>Monthly Break-Even Hours Needed</span>
+          <div class="mono" style="font-size: clamp(2rem, 4vw, 2.85rem); font-weight: 800; color: var(--emerald-bright);" data-be-hours>
+            89.7 hrs/mo
+          </div>
+          <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.35rem 0 1.15rem;">
+            Required pre-tax revenue: <strong style="color: #fff;" data-be-req>$9,866.67</strong> · Safe day rate floor (8h): <strong style="color: var(--gold);" data-be-day>$751.75</strong>.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 0.75rem;">
+            <div class="glass-card" style="padding: 0.9rem;">
+              <div style="font-size: 0.73rem; color: var(--ink-muted);">Pre-Tax Target</div>
+              <div class="mono" style="font-size: 1.08rem; font-weight: 700; color: #ffffff;" data-be-req-card>$9,866.67</div>
+            </div>
+            <div class="glass-card" style="padding: 0.9rem;">
+              <div style="font-size: 0.73rem; color: var(--ink-muted);">Planned Revenue</div>
+              <div class="mono" style="font-size: 1.08rem; font-weight: 700; color: var(--emerald-bright);" data-be-proj>$11,550.00</div>
+            </div>
+            <div class="glass-card" style="padding: 0.9rem;">
+              <div style="font-size: 0.73rem; color: var(--ink-muted);">Monthly Margin</div>
+              <div class="mono" style="font-size: 1.08rem; font-weight: 700; color: var(--gold);" data-be-surplus>+$1,683.33</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary btn-sm" data-lt-copy>Copy Break-Even Plan</button>
+          <a href={withBase('/project-profit-margin-calculator/')} class="btn btn-secondary btn-sm">Project Margin Calculator</a>
+          <a href={withBase('/retainer-calculator/')} class="btn btn-ghost btn-sm">Build Retainer →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { calculateBreakEven, formatCurrency } from '../lib/freeTools.ts';
+
+  const root = document.querySelector('[data-be-calc]');
+  if (root) {
+    const read = (k: string) => root.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-be="${k}"]`)?.value ?? '';
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-lt-copy]');
+    let summary = '';
+
+    function render() {
+      const cur = read('currency') || 'USD';
+      const res = calculateBreakEven({
+        monthlyOverhead: Number(read('overhead')) || 0,
+        monthlyTargetTakeHome: Number(read('targetNet')) || 0,
+        taxReservePct: Number(read('taxPct')) || 0,
+        billableRatePerHour: Number(read('rate')) || 1,
+        billableHoursPerMonth: Number(read('hours')) || 0,
+      });
+
+      const statusEl = root!.querySelector('[data-be-status]') as HTMLElement;
+      statusEl.textContent =
+        res.status === 'profitable'
+          ? 'Break-Even Cleared · Profitable Cushion'
+          : res.status === 'breakeven'
+            ? 'Near Break-Even Threshold'
+            : 'Under Break-Even · Raise Rate or Hours';
+      (root!.querySelector('[data-be-hours]') as HTMLElement).textContent = `${res.breakEvenHoursPerMonth} hrs/mo`;
+      (root!.querySelector('[data-be-req]') as HTMLElement).textContent = formatCurrency(res.requiredPreTaxRevenue, cur);
+      (root!.querySelector('[data-be-day]') as HTMLElement).textContent = formatCurrency(res.breakEvenDailyRate8h, cur);
+      (root!.querySelector('[data-be-req-card]') as HTMLElement).textContent = formatCurrency(res.requiredPreTaxRevenue, cur);
+      (root!.querySelector('[data-be-proj]') as HTMLElement).textContent = formatCurrency(res.projectedRevenue, cur);
+      const surp = root!.querySelector('[data-be-surplus]') as HTMLElement;
+      surp.textContent = `${res.projectedMonthlySurplus >= 0 ? '+' : '-'}${formatCurrency(Math.abs(res.projectedMonthlySurplus), cur)}`;
+
+      summary = `Break-Even: ${res.breakEvenHoursPerMonth} hrs/mo | Target Revenue: ${formatCurrency(res.requiredPreTaxRevenue, cur)} | Planned Revenue: ${formatCurrency(res.projectedRevenue, cur)}`;
+    }
+
+    root.querySelectorAll('[data-be]').forEach((el) => el.addEventListener('input', render));
+    copyBtn?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(summary); } catch {}
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => { copyBtn.textContent = 'Copy Break-Even Plan'; }, 1500);
+    });
+    render();
+  }
+</script>

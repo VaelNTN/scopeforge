@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CurrencyOptions from '../components/CurrencyOptions.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/freelance-day-rate-calculator/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge Freelance Day Rate Calculator',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Convert any freelance consulting day rate across 152 currencies into hourly rate, monthly billing, annual revenue, and salaried W-2 equivalent.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+
+<BaseLayout
+  title="Free Freelance Day Rate Calculator — Annual Revenue & Hourly Equivalent | ScopeForge"
+  description="Convert your freelance or contractor day rate into hourly equivalent, monthly income, annual gross billing, and salaried equivalent across 152 currencies—zero signup."
+  canonicalPath="/freelance-day-rate-calculator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">Day Rate &amp; Contractor Tool · 152 Currencies</span>
+      <h1 style="max-width: 24ch;">
+        Free Freelance <span class="hero-gradient-text">Day Rate</span> Calculator
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        See how your daily contractor rate translates into hourly floor, monthly cashflow, annual gross revenue, and full-time salaried compensation after bench time.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-dr-calc>
+    <div class="calc-grid">
+      <div class="glass-card" style="padding: 1.75rem;">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="dr-cur">Currency (152 ISO)</label>
+            <select id="dr-cur" data-dr="currency">
+              <CurrencyOptions />
+            </select>
+          </div>
+          <div class="field">
+            <label for="dr-rate">Day Rate</label>
+            <input id="dr-rate" type="number" min="50" step="25" value="800" data-dr="dayRate" class="mono" />
+          </div>
+          <div class="field">
+            <label for="dr-hrs">Billable Hours / Day</label>
+            <input id="dr-hrs" type="number" min="1" max="14" value="8" data-dr="hoursPerDay" class="mono" />
+          </div>
+          <div class="field">
+            <label for="dr-days">Working Days / Week</label>
+            <input id="dr-days" type="number" min="1" max="7" value="5" data-dr="daysPerWeek" class="mono" />
+          </div>
+          <div class="field">
+            <label for="dr-wks">Billable Weeks / Year</label>
+            <input id="dr-wks" type="number" min="1" max="52" value="46" data-dr="billableWeeks" class="mono" />
+          </div>
+          <div class="field">
+            <label for="dr-unb">Bench / Admin Buffer (%)</label>
+            <input id="dr-unb" type="number" min="0" max="75" step="5" value="15" data-dr="unbillablePct" class="mono" />
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.65rem;">Projected Annual Gross Billing</span>
+          <div class="mono" style="font-size: clamp(2rem, 4vw, 2.85rem); font-weight: 800; color: var(--emerald-bright);" data-dr-annual>
+            $156,400.00
+          </div>
+          <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.35rem 0 1.15rem;">
+            Hourly floor: <strong style="color: #fff;" data-dr-hourly>$100.00/hr</strong> across <span data-dr-billed-days>195.5</span> net billed days/year.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 0.75rem;">
+            <div class="glass-card" style="padding: 0.9rem;">
+              <div style="font-size: 0.73rem; color: var(--ink-muted);">Hourly Equivalent</div>
+              <div class="mono" style="font-size: 1.1rem; font-weight: 700; color: #ffffff;" data-dr-hourly-card>$100.00</div>
+            </div>
+            <div class="glass-card" style="padding: 0.9rem;">
+              <div style="font-size: 0.73rem; color: var(--ink-muted);">Monthly Avg</div>
+              <div class="mono" style="font-size: 1.1rem; font-weight: 700; color: var(--emerald-bright);" data-dr-month>$13,033.33</div>
+            </div>
+            <div class="glass-card" style="padding: 0.9rem;">
+              <div style="font-size: 0.73rem; color: var(--ink-muted);">W-2 / Perm Eq.</div>
+              <div class="mono" style="font-size: 1.1rem; font-weight: 700; color: var(--gold);" data-dr-w2>$132,940.00</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary btn-sm" data-lt-copy>Copy Day Rate Summary</button>
+          <a href={withBase('/rates/')} class="btn btn-secondary btn-sm">30 Role Rate Benchmarks</a>
+          <a href={withBase('/proposal-generator/')} class="btn btn-ghost btn-sm">Create Proposal →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { calculateHourlyToSalary, formatCurrency } from '../lib/freeTools.ts';
+
+  const root = document.querySelector('[data-dr-calc]');
+  if (root) {
+    const read = (k: string) => root.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-dr="${k}"]`)?.value ?? '';
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-lt-copy]');
+    let summary = '';
+
+    function render() {
+      const cur = read('currency') || 'USD';
+      const dayRate = Number(read('dayRate')) || 0;
+      const hoursPerDay = Math.max(1, Number(read('hoursPerDay')) || 8);
+      const daysPerWeek = Math.max(1, Number(read('daysPerWeek')) || 5);
+      const weeks = Math.max(1, Number(read('billableWeeks')) || 46);
+      const unb = Number(read('unbillablePct')) || 0;
+
+      const hourlyRate = dayRate / hoursPerDay;
+      const res = calculateHourlyToSalary({
+        hourlyRate,
+        hoursPerWeek: hoursPerDay * daysPerWeek,
+        billableWeeksPerYear: weeks,
+        unbillablePct: unb,
+        freelanceOverheadPct: 15,
+      });
+
+      const billedDays = Math.round(((res.effectiveBillableHoursPerYear / hoursPerDay) * 10)) / 10;
+      (root!.querySelector('[data-dr-annual]') as HTMLElement).textContent = formatCurrency(res.annualGross, cur);
+      (root!.querySelector('[data-dr-hourly]') as HTMLElement).textContent = `${formatCurrency(hourlyRate, cur)}/hr`;
+      (root!.querySelector('[data-dr-billed-days]') as HTMLElement).textContent = String(billedDays);
+      (root!.querySelector('[data-dr-hourly-card]') as HTMLElement).textContent = formatCurrency(hourlyRate, cur);
+      (root!.querySelector('[data-dr-month]') as HTMLElement).textContent = formatCurrency(res.monthlyGross, cur);
+      (root!.querySelector('[data-dr-w2]') as HTMLElement).textContent = formatCurrency(res.equivalentW2Salary, cur);
+
+      summary = `Day Rate: ${formatCurrency(dayRate, cur)} (${formatCurrency(hourlyRate, cur)}/hr) -> Monthly: ${formatCurrency(res.monthlyGross, cur)} | Annual: ${formatCurrency(res.annualGross, cur)}`;
+    }
+
+    root.querySelectorAll('[data-dr]').forEach((el) => el.addEventListener('input', render));
+    copyBtn?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(summary); } catch {}
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => { copyBtn.textContent = 'Copy Day Rate Summary'; }, 1500);
+    });
+    render();
+  }
+</script>

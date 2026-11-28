@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TaxPresetCalculator from '../components/TaxPresetCalculator.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/gst-hst-calculator/')}`;
+
+const presets = [
+  { label: 'Ontario HST 13%', rate: 13, currency: 'CAD' },
+  { label: 'Atlantic HST 15%', rate: 15, currency: 'CAD' },
+  { label: 'Federal / AB / BC GST 5%', rate: 5, currency: 'CAD' },
+  { label: 'Quebec GST+QST 14.975%', rate: 14.975, currency: 'CAD' },
+  { label: 'Australia GST 10%', rate: 10, currency: 'AUD' },
+  { label: 'New Zealand GST 15%', rate: 15, currency: 'NZD' },
+  { label: 'Singapore GST 9%', rate: 9, currency: 'SGD' },
+  { label: 'Zero-Rated Export 0%', rate: 0, currency: 'USD' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge Canada GST / HST & Commonwealth GST Calculator',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Add or reverse-extract Canadian GST/HST/QST (5%, 13%, 14.975%, 15%) plus Australia, New Zealand, and Singapore GST in 152 currencies.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How do you extract Ontario 13% HST from a total price?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Switch mode to Reverse Extract and divide the tax-included total by 1.13. Subtract the pre-tax amount from the total to get the exact HST component.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Does this support Quebec GST + QST combined (14.975%)?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes—click the "Quebec GST+QST 14.975%" preset to calculate 5% federal GST + 9.975% QST cleanly in CAD.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Free GST / HST Calculator (Canada, AU, NZ, SG) — Forward & Reverse | ScopeForge"
+  description="Calculate Ontario 13% HST, Federal 5% GST, Atlantic 15% HST, Quebec 14.975%, and Australia/NZ/Singapore GST—add or extract tax in CAD, AUD, NZD & 152 currencies."
+  canonicalPath="/gst-hst-calculator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">Canada GST / HST / QST &amp; APAC GST</span>
+      <h1 style="max-width: 24ch;">
+        Free <span class="hero-gradient-text">GST / HST</span> Tax Calculator
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Add or back out Canadian 5% GST, 13% Ontario HST, 15% Atlantic HST, 14.975% Quebec GST+QST, or Australian/NZ/Singapore GST across 152 ISO currencies.
+      </p>
+    </div>
+  </section>
+
+  <TaxPresetCalculator
+    defaultCurrency="CAD"
+    defaultRate={13}
+    rateLabel="GST / HST Rate (%)"
+    presetsHeading="1-Click Canada & Global GST/HST Presets"
+    presets={presets}
+    crossLinkHref="/sales-tax-calculator/"
+    crossLinkLabel="US Sales Tax Calculator →"
+  />
+</BaseLayout>

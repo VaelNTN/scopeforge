@@ -792,3 +792,47 @@ export function calculateTimesheet(input: {
     dailyNetHours,
   };
 }
+
+export interface BreakEvenInput {
+  monthlyOverhead: number;
+  monthlyTargetTakeHome: number;
+  taxReservePct: number;
+  billableRatePerHour: number;
+  billableHoursPerMonth: number;
+}
+
+export interface BreakEvenResult {
+  requiredPreTaxRevenue: number;
+  breakEvenHoursPerMonth: number;
+  breakEvenDailyRate8h: number;
+  projectedRevenue: number;
+  projectedMonthlySurplus: number;
+  status: 'profitable' | 'breakeven' | 'deficit';
+}
+
+/** Calculate monthly break-even revenue, required billable hours, and projected surplus. */
+export function calculateBreakEven(input: BreakEvenInput): BreakEvenResult {
+  const overhead = Math.max(0, Number(input.monthlyOverhead) || 0);
+  const targetNet = Math.max(0, Number(input.monthlyTargetTakeHome) || 0);
+  const taxPct = Math.min(60, Math.max(0, Number(input.taxReservePct) || 0));
+  const rate = Math.max(1, Number(input.billableRatePerHour) || 1);
+  const hours = Math.max(0, Number(input.billableHoursPerMonth) || 0);
+
+  const retentionFactor = Math.max(0.2, 1 - taxPct / 100);
+  const requiredPreTaxRevenue = roundMoney(overhead + targetNet / retentionFactor);
+  const breakEvenHoursPerMonth = roundMoney(requiredPreTaxRevenue / rate);
+  const breakEvenDailyRate8h = hours > 0 ? roundMoney((requiredPreTaxRevenue / hours) * 8) : roundMoney(rate * 8);
+  const projectedRevenue = roundMoney(rate * hours);
+  const projectedMonthlySurplus = roundMoney(projectedRevenue - requiredPreTaxRevenue);
+  const status: 'profitable' | 'breakeven' | 'deficit' =
+    projectedMonthlySurplus > 250 ? 'profitable' : projectedMonthlySurplus >= -250 ? 'breakeven' : 'deficit';
+
+  return {
+    requiredPreTaxRevenue,
+    breakEvenHoursPerMonth,
+    breakEvenDailyRate8h,
+    projectedRevenue,
+    projectedMonthlySurplus,
+    status,
+  };
+}

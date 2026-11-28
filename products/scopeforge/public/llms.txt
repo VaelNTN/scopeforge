@@ -33,6 +33,10 @@
 - VAT / GST & Sales Tax Calculator: https://scopeforge.app/vat-gst-calculator/
 - Quote & Estimate Generator: https://scopeforge.app/quote-generator/
 - Weekly Timesheet & Overtime Calculator: https://scopeforge.app/timesheet-calculator/
+- US Sales Tax Calculator: https://scopeforge.app/sales-tax-calculator/
+- Canada & Global GST / HST Calculator: https://scopeforge.app/gst-hst-calculator/
+- Freelance Day Rate Calculator: https://scopeforge.app/freelance-day-rate-calculator/
+- Freelance & Agency Break-Even Calculator: https://scopeforge.app/break-even-calculator/
 - Global VAT & GST Calculators (30 Countries): https://scopeforge.app/vat/
 - Freelance Role Rate Benchmarks (30 Roles): https://scopeforge.app/rates/
 - Free Embeddable Calculator Widgets: https://scopeforge.app/embed/

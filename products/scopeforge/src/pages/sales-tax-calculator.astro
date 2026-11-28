@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TaxPresetCalculator from '../components/TaxPresetCalculator.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/sales-tax-calculator/')}`;
+
+const presets = [
+  { label: 'CA Base 7.25%', rate: 7.25, currency: 'USD' },
+  { label: 'TX State 6.25%', rate: 6.25, currency: 'USD' },
+  { label: 'NY State 4.0%', rate: 4.0, currency: 'USD' },
+  { label: 'NYC Combined 8.875%', rate: 8.875, currency: 'USD' },
+  { label: 'FL State 6.0%', rate: 6.0, currency: 'USD' },
+  { label: 'WA State 6.5%', rate: 6.5, currency: 'USD' },
+  { label: 'LA / Avg Combined 9.5%', rate: 9.5, currency: 'USD' },
+  { label: 'Zero / Service Exempt 0%', rate: 0, currency: 'USD' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge US Sales Tax Calculator',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Add state and combined US sales tax or reverse-extract pre-tax subtotal from a final receipt in USD and 152 ISO currencies.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How do you reverse calculate pre-tax price from a sales-tax-inclusive total?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Divide the total charged by (1 + taxRate / 100). For example, at 8.875% NYC sales tax, divide $1,088.75 by 1.08875 to recover $1,000.00 net.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do independent software/design contractors charge sales tax in the US?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Taxability varies by state and deliverable type (custom services vs. pre-written SaaS/digital assets). Always confirm with your state Department of Revenue or CPA.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Free US Sales Tax Calculator — Forward & Reverse Tax Extractor | ScopeForge"
+  description="Calculate US state and local sales tax instantly or back out net price from tax-inclusive totals with California, Texas, New York, Florida & custom % presets."
+  canonicalPath="/sales-tax-calculator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">US State &amp; Combined Sales Tax · Free</span>
+      <h1 style="max-width: 24ch;">
+        Free US <span class="hero-gradient-text">Sales Tax</span> Calculator
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Compute forward sales tax or reverse-extract the pre-tax base from receipts and invoices across state and city combined rates—zero signup.
+      </p>
+    </div>
+  </section>
+
+  <TaxPresetCalculator
+    defaultCurrency="USD"
+    defaultRate={8.25}
+    rateLabel="Sales Tax Rate (%)"
+    presetsHeading="1-Click US State & Combined Rate Presets"
+    presets={presets}
+    crossLinkHref="/gst-hst-calculator/"
+    crossLinkLabel="Canada GST / HST Calculator →"
+  />
+</BaseLayout>

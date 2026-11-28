@@ -4,6 +4,7 @@ import {
   buildOnboardingChecklist,
   buildProposalDraft,
   buildQuoteMarkdown,
+  calculateBreakEven,
   calculateDepositKillFee,
   calculateFreelanceTax,
   calculateHourlyToSalary,
@@ -327,4 +328,20 @@ test('LOCALE_HUBS (17 languages) and LOCALIZED_TOOLS (68 localized pages) have v
     assert.ok(currencyCodes.has(t.defaultCurrency));
     assert.ok(['vat', 'hourly', 'quote', 'invoice'].includes(t.kind));
   }
+});
+
+test('calculateBreakEven computes required revenue, break-even hours, and monthly surplus', () => {
+  const res = calculateBreakEven({
+    monthlyOverhead: 1200,
+    monthlyTargetTakeHome: 6000,
+    taxReservePct: 25,
+    billableRatePerHour: 100,
+    billableHoursPerMonth: 110,
+  });
+  // 1200 + 6000 / 0.75 = 9200 -> 92 hours -> 110*100 = 11000 -> +1800 surplus
+  assert.equal(res.requiredPreTaxRevenue, 9200);
+  assert.equal(res.breakEvenHoursPerMonth, 92);
+  assert.equal(res.projectedRevenue, 11000);
+  assert.equal(res.projectedMonthlySurplus, 1800);
+  assert.equal(res.status, 'profitable');
 });

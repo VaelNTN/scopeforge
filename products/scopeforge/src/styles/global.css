@@ -926,6 +926,8 @@ p {
 .field select,
 .field textarea {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 0.52rem 0.72rem;
   border: 1px solid var(--border-strong);
   border-radius: 8px;

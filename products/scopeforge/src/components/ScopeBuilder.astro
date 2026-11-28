@@ -2,6 +2,7 @@
 import type { NicheTemplate } from '../data/types.ts';
 import { NICHES } from '../data/niches.ts';
 import { withBase } from '../lib/paths.ts';
+import CurrencyOptions from './CurrencyOptions.astro';
 
 interface Props {
   niche: NicheTemplate;
@@ -177,9 +178,7 @@ const pricingHref = withBase('/pricing/');
               <div class="field">
                 <label for="sf-currency">Currency</label>
                 <select id="sf-currency" data-bind="currency">
-                  <option value="USD">USD ($)</option>
-                  <option value="EUR">EUR (€)</option>
-                  <option value="GBP">GBP (£)</option>
+                  <CurrencyOptions />
                 </select>
               </div>
               <div class="field">

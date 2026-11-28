@@ -12,6 +12,7 @@ import {
   generateWordHtml,
   getDefaultIntakeQuestions,
 } from './calculator.ts';
+import { CURRENCIES } from '../data/currencies.ts';
 import type { ProposalState } from './calculator.ts';
 
 function buildFixture(overrides: Partial<ProposalState> = {}): ProposalState {
@@ -162,4 +163,23 @@ test('generateDealsCsv escapes fields per RFC-4180 and buildReminderMailtoUrl en
   assert.ok(mailto.startsWith('mailto:alex%40brightgoods.example?subject='));
   assert.match(mailto, /INV-99/);
   assert.match(mailto, /1%2C980\.00/);
+});
+
+test('CURRENCIES catalog covers 145+ unique ISO codes and formatCurrency handles global & zero-decimal currencies safely', () => {
+  assert.ok(CURRENCIES.length >= 145, `Expected >= 145 currencies, got ${CURRENCIES.length}`);
+  const codes = new Set(CURRENCIES.map((c) => c.code));
+  assert.equal(codes.size, CURRENCIES.length, 'Expected zero duplicate ISO currency codes');
+
+  assert.equal(formatCurrency(1250.5, 'USD'), '$1,250.50');
+  assert.match(formatCurrency(1250.5, 'EUR'), /€/);
+  assert.equal(formatCurrency(1250.5, 'GBP'), '£1,250.50');
+  assert.match(formatCurrency(15000, 'JPY'), /15,000$/);
+  assert.doesNotMatch(formatCurrency(15000, 'JPY'), /\.00$/);
+
+  for (const code of ['INR', 'BRL', 'CAD', 'CHF', 'AED', 'PLN']) {
+    const out = formatCurrency(100, code);
+    assert.ok(out.length > 0 && out.includes('100'), `Expected valid formatted output for ${code}, got ${out}`);
+  }
+
+  assert.equal(formatCurrency(42, 'INVALIDCODE'), 'INVALIDCODE 42.00');
 });

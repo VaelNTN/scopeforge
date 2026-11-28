@@ -56,6 +56,10 @@ test('generateOfflineAppHtml outputs valid self-contained HTML with all niches, 
     assert.ok(html.includes(modelId), `Missing verified OpenRouter preset: ${modelId}`);
   }
 
+  for (const currencyCode of ['CAD', 'AUD', 'CHF', 'JPY', 'INR', 'BRL', 'MXN', 'PLN', 'AED', 'ZAR', 'KRW', 'SGD']) {
+    assert.ok(html.includes(`value="${currencyCode}"`), `Missing global currency option in offline bundle: ${currencyCode}`);
+  }
+
   for (const tab of ['intake', 'invoice', 'portal', 'pipeline', 'ledger', 'tools', 'guides']) {
     assert.ok(html.includes(`data-tab="${tab}"`), `Missing offline tab: ${tab}`);
   }

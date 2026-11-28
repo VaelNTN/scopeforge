@@ -383,7 +383,7 @@ export interface ProposalDraftInput {
   studioName: string;
   clientName: string;
   projectTitle: string;
-  currency: 'USD' | 'EUR' | 'GBP';
+  currency: CurrencyCode;
   fee: number;
   timelineWeeks: number;
   summary: string;

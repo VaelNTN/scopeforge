@@ -1,20 +1,32 @@
 import type { NicheTemplate } from '../data/types.ts';
 import type { PillarGuide } from '../data/guides.ts';
+import { CURRENCIES, OTHER_CURRENCIES, POPULAR_CURRENCIES } from '../data/currencies.ts';
 
 function safeJsonEmbed(data: unknown): string {
   return JSON.stringify(data).replaceAll('</script', '<\\/script');
 }
 
+function escapeOptionHtml(str: string): string {
+  return str.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+}
+
 export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGuide[] = []): string {
   const embeddedNiches = safeJsonEmbed(niches);
   const embeddedGuides = safeJsonEmbed(guides);
+  const zeroDecCodes = CURRENCIES.filter((c) => c.zeroDecimal).map((c) => c.code);
+  const currencyOptionsHtml =
+    '<optgroup label="Popular Currencies">' +
+    POPULAR_CURRENCIES.map((c) => `<option value="${escapeOptionHtml(c.code)}">${escapeOptionHtml(c.code)} (${escapeOptionHtml(c.symbol)}) — ${escapeOptionHtml(c.name)}</option>`).join('') +
+    '</optgroup><optgroup label="All World Currencies (ISO 4217)">' +
+    OTHER_CURRENCIES.map((c) => `<option value="${escapeOptionHtml(c.code)}">${escapeOptionHtml(c.code)} (${escapeOptionHtml(c.symbol)}) — ${escapeOptionHtml(c.name)}</option>`).join('') +
+    '</optgroup>';
 
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ScopeForge Pro — Offline Desktop Studio (${niches.length} Templates, 12 Tools, 10 Guides + BYOK AI)</title>
+  <title>ScopeForge Pro — Offline Desktop Studio (${niches.length} Templates, 16 Tools, ${guides.length} Guides + BYOK AI)</title>
   <style>
     :root {
       --bg: #07090e;
@@ -153,7 +165,7 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
     <div class="brand">
       <span>ScopeForge Pro</span>
       <span class="badge-offline">100% Offline · ${niches.length} Niches</span>
-      <span class="badge-pro">12 Tools + BYOK AI</span>
+      <span class="badge-pro">16 Tools + BYOK AI</span>
     </div>
 
     <div class="controls">
@@ -186,7 +198,7 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
           <button type="button" class="tab" data-tab="portal">Portal</button>
           <button type="button" class="tab" data-tab="pipeline">Pipeline</button>
           <button type="button" class="tab" data-tab="ledger">Ledger</button>
-          <button type="button" class="tab" data-tab="tools">Tools (12)</button>
+          <button type="button" class="tab" data-tab="tools">Tools (16)</button>
           <button type="button" class="tab" data-tab="guides">Guides (${guides.length})</button>
           <button type="button" class="tab" data-tab="presets">Presets</button>
           <button type="button" class="tab" data-tab="vault">Vault</button>
@@ -216,7 +228,7 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
             <div class="grid-4">
               <div class="field">
                 <label>Currency</label>
-                <select data-bind="currency"><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select>
+                <select data-bind="currency" style="max-width:100%;">${currencyOptionsHtml}</select>
               </div>
               <div class="field"><label>Tax %</label><input type="number" min="0" step="0.5" data-bind="taxPercent" class="mono" /></div>
               <div class="field"><label>Rush %</label><input type="number" min="0" step="5" data-bind="rushFeePercent" class="mono" /></div>
@@ -690,9 +702,17 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
 
       function roundMoney(v) { return Math.round((v + Number.EPSILON) * 100) / 100; }
 
+      const ZERO_DEC_CURRENCIES = new Set(${JSON.stringify(zeroDecCodes)});
       function fmtMoney(amount, currency) {
-        const locale = currency === 'EUR' ? 'de-DE' : currency === 'GBP' ? 'en-GB' : 'en-US';
-        return new Intl.NumberFormat(locale, { style: 'currency', currency: currency || 'USD' }).format(amount || 0);
+        const safeAmt = Number.isFinite(Number(amount)) ? Number(amount) : 0;
+        const code = String(currency || 'USD').trim().toUpperCase() || 'USD';
+        const locale = code === 'EUR' ? 'de-DE' : code === 'GBP' ? 'en-GB' : 'en-US';
+        const decimals = ZERO_DEC_CURRENCIES.has(code) ? 0 : 2;
+        try {
+          return new Intl.NumberFormat(locale, { style: 'currency', currency: code, minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(safeAmt);
+        } catch {
+          return code + ' ' + safeAmt.toFixed(decimals);
+        }
       }
 
       function populateNicheSelect(query) {
@@ -1081,8 +1101,8 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
             const gross = roundMoney(inc / (1 - tax / 100) + ov);
             const billHrs = Math.max(100, 48 * 40 * (ut / 100));
             const hr = roundMoney(gross / billHrs);
-            document.getElementById('t-rc-out').textContent = fmtMoney(hr, 'USD') + ' / hr minimum';
-            document.getElementById('t-rc-sub').textContent = 'Day Rate (8h): ' + fmtMoney(hr * 8, 'USD') + ' · 40h Sprint: ' + fmtMoney(hr * 40, 'USD');
+            document.getElementById('t-rc-out').textContent = fmtMoney(hr, state.currency || 'USD') + ' / hr minimum';
+            document.getElementById('t-rc-sub').textContent = 'Day Rate (8h): ' + fmtMoney(hr * 8, state.currency || 'USD') + ' · 40h Sprint: ' + fmtMoney(hr * 40, state.currency || 'USD');
           };
           ['t-rc-inc', 't-rc-ov', 't-rc-tax', 't-rc-ut'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
           upd();
@@ -1106,7 +1126,7 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
             lastOutputText = '# CHANGE ORDER ADDENDUM\\nClient: ' + document.getElementById('t-co-cl').value +
               '\\nReference SOW: ' + document.getElementById('t-co-sow').value +
               '\\nAdded Scope: ' + document.getElementById('t-co-ft').value +
-              ' (' + h + 'h @ ' + fmtMoney(r, 'USD') + '/hr = ' + fmtMoney(h * r, 'USD') + ')' +
+              ' (' + h + 'h @ ' + fmtMoney(r, state.currency || 'USD') + '/hr = ' + fmtMoney(h * r, state.currency || 'USD') + ')' +
               '\\nLaunch Shift: +' + (Number(document.getElementById('t-co-dy').value) || 0) + ' business days';
             document.getElementById('t-co-out').textContent = lastOutputText;
           };
@@ -1151,11 +1171,11 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
             const sub = standaloneInvLines.reduce((s, l) => s + l.qty * l.rate, 0);
             const tax = roundMoney(sub * ((Number(document.getElementById('t-in-tax').value) || 0) / 100));
             const tot = roundMoney(sub + tax);
-            document.getElementById('t-in-tot').textContent = 'Invoice Total: ' + fmtMoney(tot, 'USD');
+            document.getElementById('t-in-tot').textContent = 'Invoice Total: ' + fmtMoney(tot, state.currency || 'USD');
             printHtmlContent = '<!doctype html><html><body style="font-family:sans-serif;max-width:720px;margin:0 auto;padding:30px;"><h1>Invoice #' + esc(document.getElementById('t-in-num').value) + '</h1><p>Bill To: ' + esc(document.getElementById('t-in-cl').value) + '</p><table style="width:100%;border-collapse:collapse;">' +
-              standaloneInvLines.map((l) => '<tr><td style="padding:8px;border-bottom:1px solid #ddd;">' + esc(l.desc) + '</td><td style="text-align:right;padding:8px;border-bottom:1px solid #ddd;">' + fmtMoney(l.qty * l.rate, 'USD') + '</td></tr>').join('') +
-              '</table><h2>Total Due: ' + fmtMoney(tot, 'USD') + '</h2></body></html>';
-            mailtoHref = 'mailto:' + encodeURIComponent(document.getElementById('t-in-em').value) + '?subject=' + encodeURIComponent('Invoice ' + document.getElementById('t-in-num').value) + '&body=' + encodeURIComponent('Hi, please find attached Invoice ' + document.getElementById('t-in-num').value + ' for ' + fmtMoney(tot, 'USD') + '.');
+              standaloneInvLines.map((l) => '<tr><td style="padding:8px;border-bottom:1px solid #ddd;">' + esc(l.desc) + '</td><td style="text-align:right;padding:8px;border-bottom:1px solid #ddd;">' + fmtMoney(l.qty * l.rate, state.currency || 'USD') + '</td></tr>').join('') +
+              '</table><h2>Total Due: ' + fmtMoney(tot, state.currency || 'USD') + '</h2></body></html>';
+            mailtoHref = 'mailto:' + encodeURIComponent(document.getElementById('t-in-em').value) + '?subject=' + encodeURIComponent('Invoice ' + document.getElementById('t-in-num').value) + '&body=' + encodeURIComponent('Hi, please find attached Invoice ' + document.getElementById('t-in-num').value + ' for ' + fmtMoney(tot, state.currency || 'USD') + '.');
           };
           document.getElementById('t-in-add').onclick = () => { standaloneInvLines.push({ desc: 'New Line Item', qty: 1, rate: 150 }); renderIn(); calcIn(); };
           ['t-in-num', 't-in-tax', 't-in-cl', 't-in-em'].forEach((id) => document.getElementById(id).addEventListener('input', calcIn));
@@ -1184,9 +1204,9 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
               return { ...t, eff, mo, yr: roundMoney(mo * 12) };
             });
             document.getElementById('t-rt-out').innerHTML = tiers.map((t) =>
-              '<div style="display:flex;justify-content:space-between;padding:0.35rem 0;border-bottom:1px solid rgba(255,255,255,0.08);"><span><strong>' + t.n + '</strong> (' + t.h + 'h/mo @ ' + fmtMoney(t.eff, 'USD') + ')</span><strong class="mono" style="color:var(--emerald-bright);">' + fmtMoney(t.mo, 'USD') + '/mo</strong></div>'
+              '<div style="display:flex;justify-content:space-between;padding:0.35rem 0;border-bottom:1px solid rgba(255,255,255,0.08);"><span><strong>' + t.n + '</strong> (' + t.h + 'h/mo @ ' + fmtMoney(t.eff, state.currency || 'USD') + ')</span><strong class="mono" style="color:var(--emerald-bright);">' + fmtMoney(t.mo, state.currency || 'USD') + '/mo</strong></div>'
             ).join('');
-            lastOutputText = tiers.map((t) => '- **' + t.n + ':** ' + fmtMoney(t.mo, 'USD') + '/mo (' + t.h + 'h/mo, ' + fmtMoney(t.yr, 'USD') + '/yr)').join('\\n');
+            lastOutputText = tiers.map((t) => '- **' + t.n + ':** ' + fmtMoney(t.mo, state.currency || 'USD') + '/mo (' + t.h + 'h/mo, ' + fmtMoney(t.yr, state.currency || 'USD') + '/yr)').join('\\n');
           };
           ['t-rt-r', 't-rt-h', 't-rt-d'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
           upd();
@@ -1213,8 +1233,8 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
             const flat = days > 0 ? Math.max(0, Number(document.getElementById('t-lf-f').value) || 0) : 0;
             const interest = roundMoney(amt * (pct / 100) * (days / 30));
             const tot = roundMoney(amt + flat + interest);
-            document.getElementById('t-lf-out').textContent = 'Updated Balance: ' + fmtMoney(tot, 'USD') + ' (+' + fmtMoney(flat + interest, 'USD') + ' fee)';
-            lastOutputText = 'Friendly notice: Invoice balance of ' + fmtMoney(amt, 'USD') + ' is ' + days + ' days overdue. Updated balance including late fee is ' + fmtMoney(tot, 'USD') + '.';
+            document.getElementById('t-lf-out').textContent = 'Updated Balance: ' + fmtMoney(tot, state.currency || 'USD') + ' (+' + fmtMoney(flat + interest, state.currency || 'USD') + ' fee)';
+            lastOutputText = 'Friendly notice: Invoice balance of ' + fmtMoney(amt, state.currency || 'USD') + ' is ' + days + ' days overdue. Updated balance including late fee is ' + fmtMoney(tot, state.currency || 'USD') + '.';
             mailtoHref = 'mailto:?subject=' + encodeURIComponent('Overdue Invoice Notice') + '&body=' + encodeURIComponent(lastOutputText);
           };
           ['t-lf-a', 't-lf-d', 't-lf-p', 't-lf-f'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
@@ -1240,7 +1260,7 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
             const c = document.getElementById('t-ct-c').value;
             const f = Number(document.getElementById('t-ct-f').value) || 0;
             const k = Number(document.getElementById('t-ct-k').value) || 25;
-            lastOutputText = '# Service Agreement\\nProvider: ' + p + '\\nClient: ' + c + '\\nTotal Fee: ' + fmtMoney(f, 'USD') + ' (50% deposit, 50% final delivery)\\nIP Transfer: Assigns strictly upon 100% cleared payment.\\nKill Fee: ' + k + '% on unbilled remaining scope upon Client convenience termination.\\n\\nSigned: ________________________ Date: ________';
+            lastOutputText = '# Service Agreement\\nProvider: ' + p + '\\nClient: ' + c + '\\nTotal Fee: ' + fmtMoney(f, state.currency || 'USD') + ' (50% deposit, 50% final delivery)\\nIP Transfer: Assigns strictly upon 100% cleared payment.\\nKill Fee: ' + k + '% on unbilled remaining scope upon Client convenience termination.\\n\\nSigned: ________________________ Date: ________';
             document.getElementById('t-ct-out').textContent = lastOutputText;
             printHtmlContent = '<!doctype html><html><body style="font-family:sans-serif;max-width:720px;margin:0 auto;padding:30px;white-space:pre-wrap;">' + esc(lastOutputText) + '</body></html>';
           };
@@ -1323,8 +1343,8 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
             const extra = Math.max(0, Number(document.getElementById('t-mg-c').value) || 0);
             const profit = roundMoney(fee - (hrs * ic + extra));
             const pct = fee > 0 ? roundMoney((profit / fee) * 100) : 0;
-            document.getElementById('t-mg-out').textContent = pct.toFixed(1) + '% Net Margin (' + fmtMoney(profit, 'USD') + ')';
-            document.getElementById('t-mg-sub').textContent = 'Effective Hourly Return: ' + fmtMoney(roundMoney((fee - extra) / hrs), 'USD') + '/hr';
+            document.getElementById('t-mg-out').textContent = pct.toFixed(1) + '% Net Margin (' + fmtMoney(profit, state.currency || 'USD') + ')';
+            document.getElementById('t-mg-sub').textContent = 'Effective Hourly Return: ' + fmtMoney(roundMoney((fee - extra) / hrs), state.currency || 'USD') + '/hr';
           };
           ['t-mg-f', 't-mg-h', 't-mg-i', 't-mg-c'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
           upd();
@@ -1348,8 +1368,8 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
               alloc = roundMoney(alloc + amt);
               return { label: 'Milestone ' + (i + 1) + ' (' + pct + '%)', amt };
             });
-            document.getElementById('t-ms-out').innerHTML = rows.map((r) => '<div style="display:flex;justify-content:space-between;padding:0.25rem 0;"><span>' + r.label + '</span><strong class="mono">' + fmtMoney(r.amt, 'USD') + '</strong></div>').join('');
-            lastOutputText = rows.map((r) => '- **' + r.label + ':** ' + fmtMoney(r.amt, 'USD')).join('\\n');
+            document.getElementById('t-ms-out').innerHTML = rows.map((r) => '<div style="display:flex;justify-content:space-between;padding:0.25rem 0;"><span>' + r.label + '</span><strong class="mono">' + fmtMoney(r.amt, state.currency || 'USD') + '</strong></div>').join('');
+            lastOutputText = rows.map((r) => '- **' + r.label + ':** ' + fmtMoney(r.amt, state.currency || 'USD')).join('\\n');
           };
           ['t-ms-f', 't-ms-p'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
           upd();
@@ -1373,8 +1393,8 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
             const kpct = Math.min(100, Math.max(0, Number(document.getElementById('t-dk-k').value) || 0));
             const kf = roundMoney((Math.max(0, f - comp) * kpct) / 100);
             const payout = roundMoney(Math.max(dep, comp + kf));
-            document.getElementById('t-dk-out').textContent = 'Settlement Floor: ' + fmtMoney(payout, 'USD');
-            document.getElementById('t-dk-sub').textContent = 'Deposit: ' + fmtMoney(dep, 'USD') + ' · Kill Fee Addition: ' + fmtMoney(kf, 'USD');
+            document.getElementById('t-dk-out').textContent = 'Settlement Floor: ' + fmtMoney(payout, state.currency || 'USD');
+            document.getElementById('t-dk-sub').textContent = 'Deposit: ' + fmtMoney(dep, state.currency || 'USD') + ' · Kill Fee Addition: ' + fmtMoney(kf, state.currency || 'USD');
           };
           ['t-dk-f', 't-dk-d', 't-dk-k', 't-dk-c'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
           upd();
@@ -1406,8 +1426,8 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
             const remAmt = roundMoney(fe - dpAmt);
             lastOutputText = '# PROJECT PROPOSAL: ' + ti.toUpperCase() + '\\nPrepared by: ' + st + ' | For: ' + cl +
               '\\n\\n## 1. Deliverables\\n' + state.deliverables.filter((d) => d.included).map((d, i) => (i + 1) + '. ' + d.title + ' (' + d.hours + 'h)').join('\\n') +
-              '\\n\\n## 2. Timeline & Investment\\n- Duration: ' + wk + ' week(s)\\n- Fixed Fee: ' + fmtMoney(fe, 'USD') +
-              '\\n- Milestone 1 (' + dpPct + '% Deposit): ' + fmtMoney(dpAmt, 'USD') + '\\n- Milestone 2 (' + (100 - dpPct) + '% Final): ' + fmtMoney(remAmt, 'USD');
+              '\\n\\n## 2. Timeline & Investment\\n- Duration: ' + wk + ' week(s)\\n- Fixed Fee: ' + fmtMoney(fe, state.currency || 'USD') +
+              '\\n- Milestone 1 (' + dpPct + '% Deposit): ' + fmtMoney(dpAmt, state.currency || 'USD') + '\\n- Milestone 2 (' + (100 - dpPct) + '% Final): ' + fmtMoney(remAmt, state.currency || 'USD');
             document.getElementById('t-pr-out').textContent = lastOutputText;
             printHtmlContent = '<!doctype html><html><body style="font-family:Segoe UI,sans-serif;max-width:740px;margin:0 auto;padding:32px;white-space:pre-wrap;">' + esc(lastOutputText) + '</body></html>';
           };
@@ -1434,8 +1454,8 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
             const incPct = Math.min(60, Math.max(0, Number(document.getElementById('t-tx-i').value) || 0));
             const incTax = roundMoney(Math.max(0, net - se * 0.5) * (incPct / 100));
             const tot = roundMoney(se + incTax);
-            document.getElementById('t-tx-out').textContent = 'Quarterly Tax Reserve: ' + fmtMoney(roundMoney(tot / 4), 'USD');
-            document.getElementById('t-tx-sub').textContent = 'Net Profit: ' + fmtMoney(net, 'USD') + ' · Total Annual Tax: ' + fmtMoney(tot, 'USD') + ' · Take-Home: ' + fmtMoney(roundMoney(Math.max(0, net - tot)), 'USD');
+            document.getElementById('t-tx-out').textContent = 'Quarterly Tax Reserve: ' + fmtMoney(roundMoney(tot / 4), state.currency || 'USD');
+            document.getElementById('t-tx-sub').textContent = 'Net Profit: ' + fmtMoney(net, state.currency || 'USD') + ' · Total Annual Tax: ' + fmtMoney(tot, state.currency || 'USD') + ' · Take-Home: ' + fmtMoney(roundMoney(Math.max(0, net - tot)), state.currency || 'USD');
           };
           ['t-tx-r', 't-tx-e', 't-tx-m', 't-tx-i'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
           upd();
@@ -1462,9 +1482,9 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
               { n: 'Tier 3 — Executive Turnkey', p: t3 },
             ];
             document.getElementById('t-pt-out').innerHTML = tiers.map((t) =>
-              '<div style="display:flex;justify-content:space-between;padding:0.35rem 0;border-bottom:1px solid rgba(255,255,255,0.08);"><span><strong>' + t.n + '</strong> (' + fmtMoney(roundMoney(t.p / hrs), 'USD') + '/hr)</span><strong class="mono" style="color:var(--emerald-bright);">' + fmtMoney(t.p, 'USD') + '</strong></div>'
+              '<div style="display:flex;justify-content:space-between;padding:0.35rem 0;border-bottom:1px solid rgba(255,255,255,0.08);"><span><strong>' + t.n + '</strong> (' + fmtMoney(roundMoney(t.p / hrs), state.currency || 'USD') + '/hr)</span><strong class="mono" style="color:var(--emerald-bright);">' + fmtMoney(t.p, state.currency || 'USD') + '</strong></div>'
             ).join('');
-            lastOutputText = tiers.map((t) => '- **' + t.n + ':** ' + fmtMoney(t.p, 'USD') + ' (' + fmtMoney(roundMoney(t.p / hrs), 'USD') + '/hr)').join('\\n');
+            lastOutputText = tiers.map((t) => '- **' + t.n + ':** ' + fmtMoney(t.p, state.currency || 'USD') + ' (' + fmtMoney(roundMoney(t.p / hrs), state.currency || 'USD') + '/hr)').join('\\n');
           };
           ['t-pt-h', 't-pt-r', 't-pt-v'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
           upd();
@@ -1526,7 +1546,7 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
           </div>\`).join('') : '<p style="color:var(--muted);font-size:0.84rem;">No saved presets yet.</p>';
       }
 
-      function syncAll() { renderEditors(); renderPaper(); renderPipe(); saveState(); }
+      function syncAll() { renderEditors(); renderPaper(); renderPipe(); renderOfflineTool(); saveState(); }
 
       document.querySelectorAll('.tab').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1553,7 +1573,9 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
         const t = e.target;
         if (t.dataset.bind) {
           state[t.dataset.bind] = t.type === 'number' ? Number(t.value) || 0 : t.value;
-          renderPaper(); saveState();
+          renderPaper();
+          if (t.dataset.bind === 'currency') { renderLedger(); renderOfflineTool(); }
+          saveState();
         } else if (t.dataset.df) {
           const idx = Number(t.closest('[data-di]').dataset.di);
           state.deliverables[idx][t.dataset.df] = t.type === 'checkbox' ? t.checked : t.type === 'number' ? Math.max(0, Number(t.value) || 0) : t.value;

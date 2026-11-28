@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CurrencyOptions from '../components/CurrencyOptions.astro';
 import { withBase } from '../lib/paths.ts';
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
@@ -40,17 +41,23 @@ const jsonLd = [
 
   <div class="container" style="margin-top: 2.5rem;" data-pp-calc>
     <div class="glass-card" style="padding: 1.75rem; margin-bottom: 1.5rem;">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 1rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 1rem;">
+        <div class="field">
+          <label for="pp-cur">Currency</label>
+          <select id="pp-cur" data-pp-cur>
+            <CurrencyOptions />
+          </select>
+        </div>
         <div class="field">
           <label for="pp-hours">Estimated Delivery Hours</label>
           <input id="pp-hours" type="number" min="1" step="5" value="40" data-pp="hours" class="mono" />
         </div>
         <div class="field">
-          <label for="pp-rate">Minimum Hourly Rate ($)</label>
+          <label for="pp-rate">Minimum Hourly Rate</label>
           <input id="pp-rate" type="number" min="10" step="10" value="125" data-pp="rate" class="mono" />
         </div>
         <div class="field">
-          <label for="pp-value">12-Month Client ROI / Value ($)</label>
+          <label for="pp-value">12-Month Client ROI / Value</label>
           <input id="pp-value" type="number" min="0" step="1000" value="45000" data-pp="value" class="mono" />
         </div>
       </div>
@@ -85,6 +92,7 @@ const jsonLd = [
 
   const root = document.querySelector('[data-pp-calc]');
   if (root) {
+    const curEl = root.querySelector<HTMLSelectElement>('[data-pp-cur]');
     const inputs = root.querySelectorAll<HTMLInputElement>('[data-pp]');
     const floorEl = root.querySelector('[data-pp-floor]') as HTMLElement;
     const tiersEl = root.querySelector('[data-pp-tiers]') as HTMLElement;
@@ -97,31 +105,33 @@ const jsonLd = [
     }
 
     function render() {
+      const cur = curEl?.value || 'USD';
       const res = calculateProjectPricing({
         estimatedHours: readNum('hours'),
         baseHourlyRate: readNum('rate'),
         estimatedClientValue: readNum('value'),
       });
-      floorEl.textContent = formatCurrency(res.hourlyFloor, 'USD');
+      floorEl.textContent = formatCurrency(res.hourlyFloor, cur);
       tiersEl.innerHTML = res.tiers
         .map((tier, idx) => {
           const highlight = idx === 1 ? 'border-color: var(--emerald); background: rgba(16, 185, 129, 0.08);' : '';
           return `<div class="glass-card" style="padding: 1.5rem; ${highlight}">
             <div style="font-size: 0.78rem; color: ${idx === 1 ? 'var(--emerald-bright)' : 'var(--gold)'}; font-weight: 700; margin-bottom: 0.4rem;">${tier.name}</div>
-            <div class="mono" style="font-size: 1.9rem; font-weight: 800; color: #fff; margin-bottom: 0.4rem;">${formatCurrency(tier.price, 'USD')}</div>
-            <div style="font-size: 0.82rem; color: var(--ink-muted); margin-bottom: 0.85rem;">Effective: <strong style="color:#fff;">${formatCurrency(tier.effectiveHourly, 'USD')}/hr</strong>${tier.roiMultiple > 0 ? ` · Client ROI: <strong style="color:var(--emerald-bright);">${tier.roiMultiple}×</strong>` : ''}</div>
+            <div class="mono" style="font-size: 1.9rem; font-weight: 800; color: #fff; margin-bottom: 0.4rem;">${formatCurrency(tier.price, cur)}</div>
+            <div style="font-size: 0.82rem; color: var(--ink-muted); margin-bottom: 0.85rem;">Effective: <strong style="color:#fff;">${formatCurrency(tier.effectiveHourly, cur)}/hr</strong>${tier.roiMultiple > 0 ? ` · Client ROI: <strong style="color:var(--emerald-bright);">${tier.roiMultiple}×</strong>` : ''}</div>
             <p style="margin: 0; font-size: 0.86rem; color: var(--ink-secondary);">${tier.positioning}</p>
           </div>`;
         })
         .join('');
 
       latestMd =
-        `## Proposal Investment Options (Hourly Floor: ${formatCurrency(res.hourlyFloor, 'USD')})\n` +
+        `## Proposal Investment Options (Hourly Floor: ${formatCurrency(res.hourlyFloor, cur)})\n` +
         res.tiers
-          .map((t) => `- **${t.name}:** ${formatCurrency(t.price, 'USD')} (${formatCurrency(t.effectiveHourly, 'USD')}/hr) — ${t.positioning}`)
+          .map((t) => `- **${t.name}:** ${formatCurrency(t.price, cur)} (${formatCurrency(t.effectiveHourly, cur)}/hr) — ${t.positioning}`)
           .join('\n');
     }
 
+    curEl?.addEventListener('change', render);
     inputs.forEach((el) => el.addEventListener('input', render));
     copyBtn?.addEventListener('click', async () => {
       try {

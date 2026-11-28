@@ -1,4 +1,5 @@
 import type { CurrencyCode, DeliverableItem, MilestoneItem } from '../data/types.ts';
+import { getCurrencyMeta } from '../data/currencies.ts';
 
 export type DealStage = 'draft' | 'sent' | 'approved' | 'paid';
 
@@ -64,25 +65,26 @@ export interface ProposalTotals {
   milestoneAmounts: MilestoneAmount[];
 }
 
-const CURRENCY_CONFIG: Record<CurrencyCode, { locale: string; symbol: string }> = {
-  USD: { locale: 'en-US', symbol: '$' },
-  EUR: { locale: 'de-DE', symbol: '€' },
-  GBP: { locale: 'en-GB', symbol: '£' },
-};
-
 export function roundMoney(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
-export function formatCurrency(amount: number, currency: CurrencyCode): string {
+export function formatCurrency(amount: number, currency: CurrencyCode = 'USD'): string {
   const safeAmount = Number.isFinite(amount) ? amount : 0;
-  const cfg = CURRENCY_CONFIG[currency] ?? CURRENCY_CONFIG.USD;
-  return new Intl.NumberFormat(cfg.locale, {
-    style: 'currency',
-    currency,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(safeAmount);
+  const code = (currency || 'USD').trim().toUpperCase();
+  const meta = getCurrencyMeta(code);
+  const locale = meta?.locale || 'en-US';
+  const decimals = meta?.zeroDecimal ? 0 : 2;
+  try {
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: code,
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    }).format(safeAmount);
+  } catch {
+    return `${code} ${safeAmount.toFixed(decimals)}`;
+  }
 }
 
 export function calculateTotals(state: ProposalState): ProposalTotals {

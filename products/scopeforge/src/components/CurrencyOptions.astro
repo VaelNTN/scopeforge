@@ -1,0 +1,25 @@
+---
+import { POPULAR_CURRENCIES, OTHER_CURRENCIES } from '../data/currencies.ts';
+
+interface Props {
+  selected?: string;
+}
+
+const { selected = 'USD' } = Astro.props;
+const sel = selected.toUpperCase();
+---
+
+<optgroup label="Popular Currencies">
+  {POPULAR_CURRENCIES.map((c) => (
+    <option value={c.code} selected={c.code === sel}>
+      {c.code} ({c.symbol}) — {c.name}
+    </option>
+  ))}
+</optgroup>
+<optgroup label="All World Currencies (ISO 4217)">
+  {OTHER_CURRENCIES.map((c) => (
+    <option value={c.code} selected={c.code === sel}>
+      {c.code} ({c.symbol}) — {c.name}
+    </option>
+  ))}
+</optgroup>

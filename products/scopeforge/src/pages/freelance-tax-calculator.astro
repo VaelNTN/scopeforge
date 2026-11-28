@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CurrencyOptions from '../components/CurrencyOptions.astro';
 import { withBase } from '../lib/paths.ts';
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
@@ -43,11 +44,17 @@ const jsonLd = [
       <div class="glass-card" style="padding: 1.75rem;">
         <div class="form-grid-2">
           <div class="field">
-            <label for="ft-rev">Annual Gross Revenue ($)</label>
+            <label for="ft-cur">Currency</label>
+            <select id="ft-cur" data-ft="currency">
+              <CurrencyOptions />
+            </select>
+          </div>
+          <div class="field">
+            <label for="ft-rev">Annual Gross Revenue</label>
             <input id="ft-rev" type="number" min="0" step="1000" value="120000" data-ft="annualRevenue" class="mono" />
           </div>
           <div class="field">
-            <label for="ft-exp">Deductible Business Expenses ($)</label>
+            <label for="ft-exp">Deductible Business Expenses</label>
             <input id="ft-exp" type="number" min="0" step="500" value="18000" data-ft="deductibleExpenses" class="mono" />
           </div>
           <div class="field">
@@ -57,7 +64,7 @@ const jsonLd = [
               <option value="custom">International / Flat Effective Rate</option>
             </select>
           </div>
-          <div class="field">
+          <div class="field" style="grid-column: 1 / -1;">
             <label for="ft-inc">Estimated Income Tax Rate (%)</label>
             <input id="ft-inc" type="number" min="0" max="60" step="1" value="18" data-ft="incomeTaxPct" class="mono" />
           </div>
@@ -122,17 +129,18 @@ const jsonLd = [
     }
 
     function render() {
+      const cur = readVal('currency') || 'USD';
       const res = calculateFreelanceTax({
         annualRevenue: Number(readVal('annualRevenue')) || 0,
         deductibleExpenses: Number(readVal('deductibleExpenses')) || 0,
         mode: (readVal('mode') === 'custom' ? 'custom' : 'us-se'),
         incomeTaxPct: Number(readVal('incomeTaxPct')) || 0,
       });
-      qEl.textContent = formatCurrency(res.quarterlyReserve, 'USD');
-      mEl.textContent = `${formatCurrency(res.monthlySetAside, 'USD')}/mo`;
-      netEl.textContent = formatCurrency(res.netProfit, 'USD');
-      totEl.textContent = formatCurrency(res.totalTax, 'USD');
-      homeEl.textContent = formatCurrency(res.takeHomeNet, 'USD');
+      qEl.textContent = formatCurrency(res.quarterlyReserve, cur);
+      mEl.textContent = `${formatCurrency(res.monthlySetAside, cur)}/mo`;
+      netEl.textContent = formatCurrency(res.netProfit, cur);
+      totEl.textContent = formatCurrency(res.totalTax, cur);
+      homeEl.textContent = formatCurrency(res.takeHomeNet, cur);
       pctEl.textContent = `${res.effectiveTotalPct.toFixed(2)}%`;
     }
 

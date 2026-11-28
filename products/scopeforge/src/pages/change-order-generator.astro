@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CurrencyOptions from '../components/CurrencyOptions.astro';
 import { withBase } from '../lib/paths.ts';
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
@@ -99,9 +100,7 @@ const jsonLd = [
           <div class="field">
             <label for="co-currency">Currency</label>
             <select id="co-currency" data-co-bind="currency">
-              <option value="USD">USD ($)</option>
-              <option value="EUR">EUR (€)</option>
-              <option value="GBP">GBP (£)</option>
+              <CurrencyOptions />
             </select>
           </div>
           <div class="field">

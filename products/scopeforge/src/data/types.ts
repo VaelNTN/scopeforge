@@ -1,6 +1,6 @@
 export type NicheCategory = 'Development' | 'Design' | 'Marketing' | 'Media' | 'Consulting';
 
-export type CurrencyCode = 'USD' | 'EUR' | 'GBP';
+export type CurrencyCode = string;
 
 export interface DeliverableItem {
   id: string;

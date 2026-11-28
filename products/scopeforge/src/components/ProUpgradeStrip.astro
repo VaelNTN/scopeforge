@@ -1,5 +1,152 @@
 ---
 import { withBase } from '../lib/paths.ts';
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = 'en' } = Astro.props;
+
+interface StripCopy {
+  badge: string;
+  headline: string;
+  body: string;
+  cta: string;
+  preview: string;
+  activate: string;
+  footnote: string;
+}
+
+const STRIP_COPY: Record<string, StripCopy> = {
+  en: {
+    badge: 'ScopeForge Pro · $24 One-Time vs. $468/yr CRM Subscriptions',
+    headline: 'Own the Complete Freelance & Agency Suite Offline Forever',
+    body: 'Remove Draft watermarks across PDF & Word exports, download the standalone <strong>Offline Desktop App</strong> (150 SOW Templates, 20 Tools, 152 Currencies), ship <strong>Two-Way Client Portals</strong>, sync live Stripe/Bank feeds into your Quarterly Tax Ledger, and run <strong>$0 Free / $5 Budget OpenRouter AI</strong> with zero monthly per-seat fees.',
+    cta: 'Unlock ScopeForge Pro ($24 Once) →',
+    preview: 'See Offline Pro App',
+    activate: 'Already Bought? Activate',
+    footnote: 'One-time payment · Instant license key · Local-first privacy',
+  },
+  nl: {
+    badge: 'ScopeForge Pro · $24 Eenmalig vs. $468/jaar CRM-abo',
+    headline: 'Bezit de Complete Freelance & Agency Suite Offline voor Altijd',
+    body: 'Verwijder Draft-watermerken op PDF & Word, download de <strong>Offline Desktop App</strong> (150 templates, 20 tools, 152 valuta), verstuur <strong>Client Portals</strong> en gebruik OpenRouter AI ($0 gratis / $5 budget) zonder maandelijkse kosten.',
+    cta: 'Ontgrendel ScopeForge Pro ($24 eenmalig) →',
+    preview: 'Bekijk Offline Pro App',
+    activate: 'Al gekocht? Activeer',
+    footnote: 'Eenmalige betaling · Direct licentiecode · 100% lokaal & privé',
+  },
+  es: {
+    badge: 'ScopeForge Pro · $24 Pago Único vs. $468/año SaaS',
+    headline: 'Tu Suite Freelance Completa Offline Para Siempre',
+    body: 'Elimina marcas de agua en PDF y Word, descarga la <strong>App Offline de Escritorio</strong> (150 plantillas, 20 herramientas, 152 monedas), envía <strong>Portales de Cliente</strong> y sincroniza tus impuestos sin cuotas mensuales.',
+    cta: 'Desbloquear Pro ($24 pago único) →',
+    preview: 'Ver App Pro Offline',
+    activate: '¿Ya lo compraste? Activar',
+    footnote: 'Pago único · Licencia instantánea · Privacidad local',
+  },
+  de: {
+    badge: 'ScopeForge Pro · $24 Einmalig statt $468/Jahr CRM-Abo',
+    headline: 'Die Komplette Freelance-Suite Dauerhaft Offline Besitzen',
+    body: 'Entfernen Sie Wasserzeichen in PDF & Word, laden Sie die <strong>Offline Desktop-App</strong> herunter (150 Vorlagen, 20 Tools, 152 Währungen) und nutzen Sie Kundenportale & EÜR-Steuerbuch ohne Monatsgebühr.',
+    cta: 'ScopeForge Pro freischalten ($24 einmalig) →',
+    preview: 'Offline-App ansehen',
+    activate: 'Bereits gekauft? Aktivieren',
+    footnote: 'Einmalzahlung · Sofortiger Lizenzschlüssel · 100% lokal',
+  },
+  fr: {
+    badge: 'ScopeForge Pro · 24 $ à vie vs 468 $/an d’abonnement',
+    headline: 'Possédez la Suite Freelance Complète Hors Ligne à Vie',
+    body: 'Supprimez les filigranes PDF & Word, téléchargez l’<strong>App Bureau Hors Ligne</strong> (150 modèles, 20 outils, 152 devises), créez des <strong>Portails Clients</strong> et automatisez vos devis sans abonnement mensuel.',
+    cta: 'Débloquer ScopeForge Pro (24 $ une fois) →',
+    preview: 'Voir l’App Hors Ligne',
+    activate: 'Déjà acheté ? Activer',
+    footnote: 'Paiement unique · Clé immédiate · Confidentialité locale',
+  },
+  pt: {
+    badge: 'ScopeForge Pro · $24 Pagamento Único vs. $468/ano SaaS',
+    headline: 'Tenha a Suíte Freelance Completa Offline Para Sempre',
+    body: 'Remova marcas d’água de PDF e Word, baixe o <strong>App Desktop Offline</strong> (150 modelos, 20 ferramentas, 152 moedas) e envie <strong>Portais de Cliente</strong> sem mensalidades.',
+    cta: 'Desbloquear Pro ($24 único) →',
+    preview: 'Ver App Offline',
+    activate: 'Já comprou? Ativar',
+    footnote: 'Pagamento único · Licença imediata · Privacidade local',
+  },
+  it: {
+    badge: 'ScopeForge Pro · $24 Una Tantum vs. $468/anno Abbonamenti',
+    headline: 'Ottieni la Suite Freelance Completa Offline per Sempre',
+    body: 'Rimuovi le filigrane da PDF e Word, scarica l’<strong>App Desktop Offline</strong> (150 modelli, 20 strumenti, 152 valute) e gestisci Portali Clienti e registro fiscale senza canoni mensili.',
+    cta: 'Sblocca ScopeForge Pro ($24 una tantum) →',
+    preview: 'Vedi App Offline',
+    activate: 'Già acquistato? Attiva',
+    footnote: 'Pagamento unico · Licenza immediata · Privacy locale',
+  },
+  pl: {
+    badge: 'ScopeForge Pro · $24 Jednorazowo vs. $468/rok CRM',
+    headline: 'Zyskaj Pełny Pakiet Freelancera Offline na Zawsze',
+    body: 'Usuń znaki wodne z PDF i Worda, pobierz <strong>Aplikację Desktop Offline</strong> (150 szablonów, 20 narzędzi, 152 waluty) i korzystaj z Portali Klienta bez miesięcznego abonamentu.',
+    cta: 'Odblokuj Pro ($24 jednorazowo) →',
+    preview: 'Zobacz Aplikację Offline',
+    activate: 'Masz klucz? Aktywuj',
+    footnote: 'Jedna płatność · Natychmiastowa licencja · Pełna prywatność',
+  },
+  ja: {
+    badge: 'ScopeForge Pro · $24 買い切り vs. 年額$468のCRM課金',
+    headline: '150テンプレートと20ツールを完全オフラインで永久所有',
+    body: 'PDF・Wordの透かしを解除し、<strong>オフラインデスクトップ版</strong>（150業種SOW・20ツール・152通貨対応）、顧客ポータル、OpenRouter AI連携を月額0円で利用できます。',
+    cta: 'Pro版を解除する（$24 買い切り）→',
+    preview: 'オフライン版を見る',
+    activate: '購入済みの方はこちら',
+    footnote: '1回限りの買い切り · 即時ライセンス発行 · ローカル完結',
+  },
+  tr: {
+    badge: 'ScopeForge Pro · Tek Seferlik $24 vs. Yıllık $468 Abonelik',
+    headline: 'Tüm Freelance ve Ajans Paketine Sonsuza Dek Çevrimdışı Sahip Olun',
+    body: 'PDF ve Word filigranlarını kaldırın, <strong>Çevrimdışı Masaüstü Uygulamasını</strong> indirin (150 şablon, 20 araç, 152 para birimi) ve aylık ücret ödemeden Müşteri Portalları oluşturun.',
+    cta: 'Pro Sürümü Aç ($24 Tek Sefer) →',
+    preview: 'Çevrimdışı Uygulamayı Gör',
+    activate: 'Lisansın var mı? Etkinleştir',
+    footnote: 'Tek seferlik ödeme · Anında lisans · Yerel gizlilik',
+  },
+  ko: {
+    badge: 'ScopeForge Pro · 일회성 $24 vs. 연 $468 SaaS 구독',
+    headline: '완전한 프리랜서 & 에이전시 스위트를 오프라인으로 영구 소장',
+    body: 'PDF·Word 워터마크를 제거하고 <strong>오프라인 데스크톱 앱</strong>(150개 템플릿, 20개 도구, 152개 통화), 클라이언트 포털, 세무 원장을 월 구독료 없이 사용하세요.',
+    cta: 'ScopeForge Pro 잠금 해제 ($24 일회성) →',
+    preview: '오프라인 앱 보기',
+    activate: '이미 구매하셨나요? 활성화',
+    footnote: '일회성 결제 · 즉시 라이선스 · 로컬 보안',
+  },
+  zh: {
+    badge: 'ScopeForge Pro · 买断 $24 vs. 每年 $468 SaaS 订阅',
+    headline: '永久离线拥有完整自由职业与工作室套件',
+    body: '移除 PDF 与 Word 水印，下载独立<strong>离线桌面应用</strong>（150 个行业模板、20 个工具、152 种货币）、客户门户与 AI 助写，告别按月订阅。',
+    cta: '解锁 ScopeForge Pro ($24 买断) →',
+    preview: '预览离线应用',
+    activate: '已购买？激活密钥',
+    footnote: '一次付费 · 即时获取密钥 · 本地隐私存储',
+  },
+  hi: {
+    badge: 'ScopeForge Pro · एक बार $24 बनाम $468/वर्ष सब्सक्रिप्शन',
+    headline: 'पूरी फ्रीलांस और एजेंसी सूट को हमेशा के लिए ऑफलाइन अपनाएं',
+    body: 'PDF और Word से वॉटरमार्क हटाएं, <strong>ऑफलाइन डेस्कटॉप ऐप</strong> डाउनलोड करें (150 टेम्प्लेट, 20 टूल्स, 152 मुद्राएं) और बिना मासिक शुल्क के क्लाइंट पोर्टल भेजें।',
+    cta: 'ScopeForge Pro अनलॉक करें ($24 एक बार) →',
+    preview: 'ऑफलाइन ऐप देखें',
+    activate: 'पहले से खरीदा है? सक्रिय करें',
+    footnote: 'एकमुश्त भुगतान · तुरंत लाइसेंस · 100% लोकल प्राइवेसी',
+  },
+  ar: {
+    badge: 'ScopeForge Pro · 24$ دفعة واحدة مقابل 468$/سنة اشتراك',
+    headline: 'امتلك حزمة العمل الحر الكاملة دون إنترنت إلى الأبد',
+    body: 'أزل العلامات المائية من PDF وWord، وحمّل <strong>تطبيق سطح المكتب بدون إنترنت</strong> (150 قالبًا، 20 أداة، 152 عملة)، وأرسل بوابات العملاء بدون رسوم شهرية.',
+    cta: 'افتح Pro ($24 مرة واحدة) ←',
+    preview: 'معاينة التطبيق',
+    activate: 'اشتريت مسبقًا؟ تفعيل',
+    footnote: 'دفعة واحدة · مفتاح فوري · خصوصية محلية',
+  },
+};
+
+const copy = STRIP_COPY[lang] || STRIP_COPY.en;
 ---
 
 <section class="container no-print" style="margin-top: 3rem;" data-global-pro-strip>
@@ -9,11 +156,9 @@ import { withBase } from '../lib/paths.ts';
   >
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.25rem;">
       <div style="max-width: 60ch;">
-        <span class="badge badge-pro" style="margin-bottom: 0.55rem;">ScopeForge Pro · $24 One-Time vs. $468/yr CRM Subscriptions</span>
-        <h2 style="font-size: 1.38rem; margin-bottom: 0.45rem;">Own the Complete Freelance &amp; Agency Suite Offline Forever</h2>
-        <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
-          Remove Draft watermarks across PDF &amp; Word exports, download the standalone <strong>Offline Desktop App</strong> (150 SOW Templates, 20 Tools, 152 Currencies), ship <strong>Two-Way Client Portals</strong>, sync live Stripe/Bank feeds into your Quarterly Tax Ledger, and run <strong>$0 Free / $5 Budget OpenRouter AI</strong> with zero monthly per-seat fees.
-        </p>
+        <span class="badge badge-pro" style="margin-bottom: 0.55rem;">{copy.badge}</span>
+        <h2 style="font-size: 1.38rem; margin-bottom: 0.45rem;">{copy.headline}</h2>
+        <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;" set:html={copy.body} />
       </div>
       <div style="display: flex; flex-direction: column; gap: 0.55rem; min-width: min(100%, 250px);">
         <a
@@ -24,14 +169,14 @@ import { withBase } from '../lib/paths.ts';
           rel="noopener noreferrer"
           style="justify-content: center; text-align: center;"
         >
-          Unlock ScopeForge Pro ($24 Once) →
+          {copy.cta}
         </a>
         <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
-          <a href={withBase('/download/')} class="btn btn-secondary btn-sm">See Offline Pro App</a>
-          <a href={withBase('/pricing/#activate')} class="btn btn-ghost btn-sm">Already Bought? Activate</a>
+          <a href={withBase('/download/')} class="btn btn-secondary btn-sm">{copy.preview}</a>
+          <a href={withBase('/pricing/#activate')} class="btn btn-ghost btn-sm">{copy.activate}</a>
         </div>
         <div style="text-align: center; font-size: 0.74rem; color: var(--ink-subtle);">
-          One-time payment · Instant license key · Local-first privacy
+          {copy.footnote}
         </div>
       </div>
     </div>

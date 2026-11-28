@@ -1,16 +1,178 @@
 ---
 import { withBase } from '../lib/paths.ts';
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = 'en' } = Astro.props;
+
+interface ModalCopy {
+  badge: string;
+  headline: string;
+  body: string;
+  cta: string;
+  preview: string;
+  shareLabel: string;
+  shareCopy: string;
+  shareCopied: string;
+}
+
+const MODAL_COPY: Record<string, ModalCopy> = {
+  en: {
+    badge: 'Document Ready · Pro ($24 Once)',
+    headline: 'Want white-label Word <code>.doc</code>, Offline Desktop App &amp; Client Portals?',
+    body: 'Own all 150 SOW templates, 20 calculators, 152 currencies &amp; Stripe/Bank Tax Ledger offline forever—<strong>$24 once</strong> vs. $468/yr SaaS.',
+    cta: 'Unlock Pro ($24 Once) →',
+    preview: 'Preview Offline App',
+    shareLabel: 'Help another freelancer · Share free tool:',
+    shareCopy: 'Copy Link',
+    shareCopied: 'Copied ✓',
+  },
+  nl: {
+    badge: 'Document Klaar · Pro ($24 Eenmalig)',
+    headline: 'Wil je wit-gelabelde Word <code>.doc</code>, Offline Desktop App &amp; Client Portals?',
+    body: 'Bezit 150 SOW-templates, 20 tools en 152 valuta offline voor altijd—<strong>$24 eenmalig</strong> i.p.v. $468/jaar.',
+    cta: 'Ontgrendel Pro ($24 eenmalig) →',
+    preview: 'Bekijk Offline App',
+    shareLabel: 'Deel deze gratis tool:',
+    shareCopy: 'Kopieer link',
+    shareCopied: 'Gekopieerd ✓',
+  },
+  es: {
+    badge: 'Documento Listo · Pro ($24 Pago Único)',
+    headline: '¿Quieres exportar en Word <code>.doc</code> sin marca y usar la App Offline?',
+    body: '150 plantillas, 20 calculadoras y 152 monedas para siempre por <strong>$24 una vez</strong> vs. $468/año.',
+    cta: 'Desbloquear Pro ($24 único) →',
+    preview: 'Ver App Offline',
+    shareLabel: 'Comparte esta herramienta gratis:',
+    shareCopy: 'Copiar enlace',
+    shareCopied: 'Copiado ✓',
+  },
+  de: {
+    badge: 'Dokument Bereit · Pro ($24 Einmalig)',
+    headline: 'Word <code>.doc</code> ohne Wasserzeichen, Offline Desktop-App &amp; Kundenportale?',
+    body: '150 Vorlagen, 20 Rechner und 152 Währungen dauerhaft offline—<strong>$24 einmalig</strong> statt $468/Jahr.',
+    cta: 'Pro freischalten ($24 einmalig) →',
+    preview: 'Offline-App ansehen',
+    shareLabel: 'Kostenloses Tool teilen:',
+    shareCopy: 'Link kopieren',
+    shareCopied: 'Kopiert ✓',
+  },
+  fr: {
+    badge: 'Document Prêt · Pro (24 $ à Vie)',
+    headline: 'Exporter en Word <code>.doc</code> sans marque et télécharger l’App Hors Ligne ?',
+    body: '150 modèles, 20 calculateurs et 152 devises hors ligne à vie—<strong>24 $ une fois</strong> vs 468 $/an.',
+    cta: 'Débloquer Pro (24 $ à vie) →',
+    preview: 'Aperçu Hors Ligne',
+    shareLabel: 'Partager cet outil gratuit :',
+    shareCopy: 'Copier le lien',
+    shareCopied: 'Copié ✓',
+  },
+  pt: {
+    badge: 'Documento Pronto · Pro ($24 Único)',
+    headline: 'Quer Word <code>.doc</code> sem marca d’água e App Desktop Offline?',
+    body: '150 modelos, 20 ferramentas e 152 moedas para sempre—<strong>$24 uma vez</strong> vs. $468/ano.',
+    cta: 'Desbloquear Pro ($24) →',
+    preview: 'Ver App Offline',
+    shareLabel: 'Compartilhar ferramenta:',
+    shareCopy: 'Copiar link',
+    shareCopied: 'Copiado ✓',
+  },
+  it: {
+    badge: 'Documento Pronto · Pro ($24 Una Tantum)',
+    headline: 'Vuoi Word <code>.doc</code> senza marchio e App Desktop Offline?',
+    body: '150 modelli, 20 strumenti e 152 valute offline per sempre—<strong>$24 una volta</strong> vs. $468/anno.',
+    cta: 'Sblocca Pro ($24) →',
+    preview: 'Vedi App Offline',
+    shareLabel: 'Condividi strumento gratuito:',
+    shareCopy: 'Copia link',
+    shareCopied: 'Copiato ✓',
+  },
+  pl: {
+    badge: 'Dokument Gotowy · Pro ($24 Raz)',
+    headline: 'Chcesz eksport Word <code>.doc</code> bez znaku wodnego i Aplikację Offline?',
+    body: '150 szablonów, 20 kalkulatorów i 152 waluty offline na zawsze—<strong>$24 raz</strong> zamiast $468/rok.',
+    cta: 'Odblokuj Pro ($24) →',
+    preview: 'Zobacz Aplikację',
+    shareLabel: 'Udostępnij darmowe narzędzie:',
+    shareCopy: 'Kopiuj link',
+    shareCopied: 'Skopiowano ✓',
+  },
+  ja: {
+    badge: '出力完了 · Pro版 ($24 買い切り)',
+    headline: '透かしなしWord <code>.doc</code>・完全オフライン版・顧客ポータルを解除しますか？',
+    body: '150種テンプレート・20ツール・152通貨対応のオフラインアプリを<strong>$24買い切り</strong>で永久利用。',
+    cta: 'Pro版を解除 ($24買い切り) →',
+    preview: 'オフライン版を見る',
+    shareLabel: '無料ツールをシェア:',
+    shareCopy: 'URLコピー',
+    shareCopied: 'コピー済 ✓',
+  },
+  tr: {
+    badge: 'Belge Hazır · Pro ($24 Tek Sefer)',
+    headline: 'Filigransız Word <code>.doc</code> ve Çevrimdışı Masaüstü Uygulaması İster misiniz?',
+    body: '150 şablon, 20 araç ve 152 para birimi ömür boyu çevrimdışı—<strong>tek sefer $24</strong>.',
+    cta: 'Pro’yu Aç ($24) →',
+    preview: 'Uygulamayı Gör',
+    shareLabel: 'Ücretsiz aracı paylaş:',
+    shareCopy: 'Bağlantıyı kopyala',
+    shareCopied: 'Kopyalandı ✓',
+  },
+  ko: {
+    badge: '문서 준비 완료 · Pro ($24 일회성)',
+    headline: '워터마크 없는 Word <code>.doc</code>와 오프라인 데스크톱 앱을 사용해보시겠어요?',
+    body: '150개 템플릿, 20개 도구, 152개 통화를 평생 소장—월 구독 없이 <strong>$24 일회성</strong>.',
+    cta: 'Pro 잠금 해제 ($24) →',
+    preview: '오프라인 앱 보기',
+    shareLabel: '무료 도구 공유:',
+    shareCopy: '링크 복사',
+    shareCopied: '복사됨 ✓',
+  },
+  zh: {
+    badge: '文档已就绪 · Pro ($24 买断)',
+    headline: '需要无水印 Word <code>.doc</code> 导出与完全离线桌面应用吗？',
+    body: '一次买断拥有 150 个模板、20 个工具与 152 种货币，仅需 <strong>$24 一次性</strong>（告别 $468/年订阅）。',
+    cta: '解锁 Pro ($24 买断) →',
+    preview: '预览离线应用',
+    shareLabel: '分享免费工具：',
+    shareCopy: '复制链接',
+    shareCopied: '已复制 ✓',
+  },
+  hi: {
+    badge: 'दस्तावेज़ तैयार · Pro ($24 एक बार)',
+    headline: 'बिना वॉटरमार्क Word <code>.doc</code> और ऑफलाइन डेस्कटॉप ऐप चाहिए?',
+    body: '150 टेम्प्लेट, 20 टूल्स और 152 मुद्राएं हमेशा के लिए—सिर्फ <strong>$24 एक बार</strong>।',
+    cta: 'Pro अनलॉक करें ($24) →',
+    preview: 'ऑफलाइन ऐप देखें',
+    shareLabel: 'मुफ्त टूल शेयर करें:',
+    shareCopy: 'लिंक कॉपी करें',
+    shareCopied: 'कॉपी हुआ ✓',
+  },
+  ar: {
+    badge: 'المستند جاهز · Pro ($24 دفعة واحدة)',
+    headline: 'هل تريد تصدير Word <code>.doc</code> بدون علامة مائية وتطبيق سطح مكتب بدون إنترنت؟',
+    body: 'امتلك 150 قالبًا و20 أداة و152 عملة مدى الحياة مقابل <strong>24$ مرة واحدة</strong>.',
+    cta: 'افتح Pro ($24) ←',
+    preview: 'معاينة التطبيق',
+    shareLabel: 'شارك هذه الأداة المجانية:',
+    shareCopy: 'نسخ الرابط',
+    shareCopied: 'تم النسخ ✓',
+  },
+};
+
+const copy = MODAL_COPY[lang] || MODAL_COPY.en;
 ---
 
 <div
   class="no-print"
   data-post-export-modal
-  style="display: none; position: fixed; right: 16px; bottom: 16px; z-index: 60; max-width: 370px; width: calc(100vw - 32px); background: rgba(11, 15, 23, 0.97); border: 1.5px solid var(--gold-border); border-radius: 14px; padding: 1.1rem 1.2rem; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72);"
+  style="display: none; position: fixed; right: 16px; bottom: 16px; z-index: 60; max-width: 376px; width: calc(100vw - 32px); background: rgba(11, 15, 23, 0.97); border: 1.5px solid var(--gold-border); border-radius: 14px; padding: 1.1rem 1.2rem; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72);"
   role="dialog"
   aria-label="ScopeForge Pro Upgrade"
 >
   <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.65rem; margin-bottom: 0.5rem;">
-    <span class="badge badge-pro" style="font-size: 0.68rem;">Document Ready · Pro ($24 Once)</span>
+    <span class="badge badge-pro" style="font-size: 0.68rem;">{copy.badge}</span>
     <button
       type="button"
       data-post-export-close
@@ -20,12 +182,8 @@ import { withBase } from '../lib/paths.ts';
       ×
     </button>
   </div>
-  <p style="font-size: 0.86rem; color: #f1f5f9; font-weight: 700; margin: 0 0 0.35rem;">
-    Want white-label Word <code>.doc</code>, Offline Desktop App &amp; Client Portals?
-  </p>
-  <p style="font-size: 0.79rem; color: var(--ink-muted); margin: 0 0 0.85rem;">
-    Own all 150 SOW templates, 20 calculators, 152 currencies &amp; Stripe/Bank Tax Ledger offline forever—<strong>$24 once</strong> vs. $468/yr SaaS.
-  </p>
+  <p style="font-size: 0.86rem; color: #f1f5f9; font-weight: 700; margin: 0 0 0.35rem;" set:html={copy.headline} />
+  <p style="font-size: 0.79rem; color: var(--ink-muted); margin: 0 0 0.8rem;" set:html={copy.body} />
   <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
     <a
       href={withBase('/pricing/')}
@@ -34,9 +192,41 @@ import { withBase } from '../lib/paths.ts';
       target="_blank"
       rel="noopener noreferrer"
     >
-      Unlock Pro ($24 Once) →
+      {copy.cta}
     </a>
-    <a href={withBase('/download/')} class="btn btn-secondary btn-sm">Preview Offline App</a>
+    <a href={withBase('/download/')} class="btn btn-secondary btn-sm">{copy.preview}</a>
+  </div>
+  <div style="margin-top: 0.75rem; padding-top: 0.6rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: wrap;">
+    <span style="font-size: 0.71rem; color: var(--ink-subtle);">{copy.shareLabel}</span>
+    <div style="display: flex; gap: 0.35rem; align-items: center;">
+      <a
+        href="https://twitter.com/intent/tweet?text=Free%20zero-signup%20freelance%20calculators%2C%20invoices%20%26%20150%20SOW%20templates%20%E2%80%94%20ScopeForge&url=https%3A%2F%2Fscopeforge.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-share-x
+        style="font-size: 0.71rem; color: var(--ink-muted); text-decoration: none; border: 1px solid var(--border); padding: 0.16rem 0.45rem; border-radius: 6px;"
+      >
+        X
+      </a>
+      <a
+        href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fscopeforge.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-share-li
+        style="font-size: 0.71rem; color: var(--ink-muted); text-decoration: none; border: 1px solid var(--border); padding: 0.16rem 0.45rem; border-radius: 6px;"
+      >
+        LinkedIn
+      </a>
+      <button
+        type="button"
+        data-share-copy
+        data-label-default={copy.shareCopy}
+        data-label-done={copy.shareCopied}
+        style="font-size: 0.71rem; color: var(--ink-muted); background: transparent; border: 1px solid var(--border); padding: 0.16rem 0.45rem; border-radius: 6px; cursor: pointer;"
+      >
+        {copy.shareCopy}
+      </button>
+    </div>
   </div>
 </div>
 
@@ -47,6 +237,26 @@ import { withBase } from '../lib/paths.ts';
   if (modal) {
     const closeBtn = modal.querySelector<HTMLButtonElement>('[data-post-export-close]');
     const cta = modal.querySelector<HTMLAnchorElement>('[data-post-export-checkout]');
+    const shareX = modal.querySelector<HTMLAnchorElement>('[data-share-x]');
+    const shareLi = modal.querySelector<HTMLAnchorElement>('[data-share-li]');
+    const shareCopyBtn = modal.querySelector<HTMLButtonElement>('[data-share-copy]');
+
+    const pageUrl = encodeURIComponent(window.location.href);
+    if (shareX) {
+      shareX.href = `https://twitter.com/intent/tweet?text=Free%20zero-signup%20freelance%20tool%20on%20ScopeForge&url=${pageUrl}`;
+    }
+    if (shareLi) {
+      shareLi.href = `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
+    }
+    shareCopyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+      } catch {}
+      if (shareCopyBtn) {
+        shareCopyBtn.textContent = shareCopyBtn.getAttribute('data-label-done') || 'Copied ✓';
+      }
+    });
+
     const url = getPolarCheckoutUrl();
     if (cta && url) {
       cta.href = url;

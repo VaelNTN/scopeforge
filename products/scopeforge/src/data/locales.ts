@@ -1,6 +1,20 @@
 import type { CurrencyCode } from './types.ts';
+import { EXTRA_LOCALE_HUBS, EXTRA_LOCALIZED_TOOLS } from './localesExpanded.ts';
 
-export type LocaleCode = 'nl' | 'es' | 'de' | 'fr' | 'pt' | 'it' | 'pl' | 'ja';
+export type LocaleCode =
+  | 'nl'
+  | 'es'
+  | 'de'
+  | 'fr'
+  | 'pt'
+  | 'it'
+  | 'pl'
+  | 'ja'
+  | 'tr'
+  | 'ko'
+  | 'zh'
+  | 'hi'
+  | 'ar';
 export type LocalizedToolKind = 'vat' | 'hourly' | 'quote' | 'invoice';
 
 export interface LocaleHub {
@@ -217,6 +231,7 @@ export const LOCALE_HUBS: LocaleHub[] = [
       'ScopeForge Pro（Polar.shで$24買い切り・月額0円）なら、全機能入りオフラインHTMLアプリ、クライアントポータル、OpenRouter AI連携が使えます。',
     toolsHeading: '日本語ツール一覧',
   },
+  ...EXTRA_LOCALE_HUBS,
 ];
 
 const LABELS = {
@@ -1277,4 +1292,5 @@ export const LOCALIZED_TOOLS: LocalizedTool[] = [
       },
     ],
   },
+  ...EXTRA_LOCALIZED_TOOLS,
 ];

@@ -51,7 +51,7 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}${withBase('/')}` },
-      { '@type': 'ListItem', position: 2, name: 'Templates', item: `${siteOrigin}${withBase('/#templates')}` },
+      { '@type': 'ListItem', position: 2, name: 'Templates', item: `${siteOrigin}${withBase('/templates/')}` },
       { '@type': 'ListItem', position: 3, name: niche.shortName, item: fullPageUrl },
     ],
   },
@@ -69,7 +69,7 @@ const jsonLd = [
       <div style="font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 0.85rem;">
         <a href={withBase('/')} style="color: var(--ink-muted);">Home</a>
         <span style="margin: 0 0.4rem;">/</span>
-        <a href={withBase('/#templates')} style="color: var(--ink-muted);">Templates</a>
+        <a href={withBase('/templates/')} style="color: var(--ink-muted);">Templates</a>
         <span style="margin: 0 0.4rem;">/</span>
         <span style="color: #ffffff; font-weight: 600;">{niche.shortName}</span>
       </div>
@@ -104,6 +104,35 @@ const jsonLd = [
 
   <div class="container" style="margin-top: 2rem;">
     <ScopeBuilder niche={niche} />
+
+    <!-- Peak-Intent Pro Conversion Strip (auto-hidden when Pro is active) -->
+    <div
+      class="glass-card no-print"
+      data-pro-cta-strip
+      style="margin-top: 1.5rem; border: 1.5px solid var(--emerald-border); background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(14, 19, 30, 0.94));"
+    >
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div style="max-width: 60ch;">
+          <span class="badge badge-pro" style="margin-bottom: 0.45rem;">Lifetime License · Less Than 1 Month of Bonsai</span>
+          <h2 style="font-size: 1.35rem; margin-bottom: 0.35rem;">Ready to send this {niche.shortName} quote to your client?</h2>
+          <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
+            Pay $24 once (less than 1 month of Bonsai) for clean unbranded PDF/Word exports, Client Intake Briefs, 1-Click Invoices + Accountant CSV, Local Deal Pipeline, and the Offline Desktop App.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <a
+            href={withBase('/pricing/')}
+            class="btn btn-primary"
+            data-template-polar-checkout
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Unlock Pro ($24 Once) →
+          </a>
+          <a href={withBase('/download/')} class="btn btn-amber">Download Offline App</a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Scope-Creep Protection Guide -->
@@ -159,3 +188,22 @@ const jsonLd = [
     </section>
   )}
 </BaseLayout>
+
+<script>
+  import { getPolarCheckoutUrl, getStoredProState } from '../../lib/polar.ts';
+
+  function syncTemplateProCta() {
+    const strip = document.querySelector('[data-pro-cta-strip]') as HTMLElement | null;
+    const checkoutBtn = document.querySelector('[data-template-polar-checkout]') as HTMLAnchorElement | null;
+    if (strip) {
+      strip.style.display = getStoredProState().active ? 'none' : 'block';
+    }
+    const checkoutUrl = getPolarCheckoutUrl();
+    if (checkoutBtn && checkoutUrl) {
+      checkoutBtn.href = checkoutUrl;
+    }
+  }
+
+  syncTemplateProCta();
+  window.addEventListener('scopeforge:pro-updated', syncTemplateProCta);
+</script>

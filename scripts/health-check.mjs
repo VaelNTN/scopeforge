@@ -1,5 +1,6 @@
 const URLS = [
   'https://scopeforge.app/',
+  'https://scopeforge.app/templates/',
   'https://scopeforge.app/pricing/',
   'https://scopeforge.app/download/',
   'https://scopeforge.app/scope-creep-calculator/',

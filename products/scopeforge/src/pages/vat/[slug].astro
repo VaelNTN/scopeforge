@@ -146,8 +146,9 @@ const jsonLd = [
         </div>
 
         <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-          <a href={withBase('/invoice-generator/')} class="btn btn-primary btn-sm">Build {country.currency} Invoice →</a>
-          <a href={withBase('/quote-generator/')} class="btn btn-secondary btn-sm">Build {country.currency} Quote</a>
+          <button type="button" class="btn btn-primary btn-sm" data-lt-copy>Copy Tax Breakdown</button>
+          <a href={withBase('/invoice-generator/')} class="btn btn-secondary btn-sm">Build {country.currency} Invoice →</a>
+          <a href={withBase('/quote-generator/')} class="btn btn-ghost btn-sm">Build {country.currency} Quote</a>
         </div>
       </div>
     </div>
@@ -235,6 +236,13 @@ const jsonLd = [
         rateInput.value = btn.dataset.vcRate || '0';
         render();
       });
+    });
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-lt-copy]');
+    copyBtn?.addEventListener('click', async () => {
+      const txt = `Net: ${netCard.textContent} | Tax (${pctEl.textContent}): ${taxCard.textContent} | Gross: ${grossCard.textContent}`;
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => { copyBtn.textContent = 'Copy Tax Breakdown'; }, 1500);
     });
     render();
   }

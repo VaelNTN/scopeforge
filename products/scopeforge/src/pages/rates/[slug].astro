@@ -165,8 +165,9 @@ const jsonLd = [
         </div>
 
         <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-          <a href={withBase('/project-pricing-calculator/')} class="btn btn-primary btn-sm">Turn Into 3-Tier Fixed Quote →</a>
-          <a href={withBase('/rates/')} class="btn btn-secondary btn-sm">All 30 Role Benchmarks</a>
+          <button type="button" class="btn btn-primary btn-sm" data-lt-copy>Copy Rate Summary</button>
+          <a href={withBase('/project-pricing-calculator/')} class="btn btn-secondary btn-sm">3-Tier Fixed Quote →</a>
+          <a href={withBase('/rates/')} class="btn btn-ghost btn-sm">All 30 Role Benchmarks</a>
         </div>
       </div>
     </div>
@@ -234,6 +235,13 @@ const jsonLd = [
         rateInput.value = btn.dataset.rrLoad || '100';
         render();
       });
+    });
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-lt-copy]');
+    copyBtn?.addEventListener('click', async () => {
+      const txt = `Day Rate (8h): ${dayEl.textContent} | Monthly Gross: ${monthEl.textContent} | Annual: ${annualEl.textContent} | W-2 Eq: ${w2El.textContent}`;
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => { copyBtn.textContent = 'Copy Rate Summary'; }, 1500);
     });
     render();
   }

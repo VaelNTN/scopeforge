@@ -1,18 +1,20 @@
 import type { NicheTemplate } from '../data/types.ts';
+import type { PillarGuide } from '../data/guides.ts';
 
 function safeJsonEmbed(data: unknown): string {
   return JSON.stringify(data).replaceAll('</script', '<\\/script');
 }
 
-export function generateOfflineAppHtml(niches: NicheTemplate[]): string {
+export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGuide[] = []): string {
   const embeddedNiches = safeJsonEmbed(niches);
+  const embeddedGuides = safeJsonEmbed(guides);
 
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ScopeForge Pro — Offline Desktop Studio (All ${niches.length} Templates + BYOK AI)</title>
+  <title>ScopeForge Pro — Offline Desktop Studio (${niches.length} Templates, 12 Tools, 10 Guides + BYOK AI)</title>
   <style>
     :root {
       --bg: #07090e;
@@ -51,7 +53,7 @@ export function generateOfflineAppHtml(niches: NicheTemplate[]): string {
     .controls { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
     select, input, textarea {
       background: var(--input); color: var(--ink); border: 1px solid var(--border-strong);
-      border-radius: 8px; padding: 0.46rem 0.65rem; font-family: inherit; font-size: 0.85rem;
+      border-radius: 8px; padding: 0.46rem 0.65rem; font-family: inherit; font-size: 0.85rem; max-width: 100%;
     }
     select:focus, input:focus, textarea:focus { outline: none; border-color: var(--emerald); }
     .btn {
@@ -63,12 +65,12 @@ export function generateOfflineAppHtml(niches: NicheTemplate[]): string {
     .btn-primary { background: var(--emerald); color: #031f16; border-color: var(--emerald); font-weight: 700; }
     .btn-primary:hover { background: var(--emerald-bright); }
     .btn-amber { background: rgba(245, 199, 120, 0.15); color: var(--gold); border-color: rgba(245, 199, 120, 0.4); }
-    .workspace { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); min-height: calc(100vh - 60px); }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); min-height: calc(100vh - 60px); }
     .editor { background: #0b0f17; border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; }
     .tabs { display: flex; flex-wrap: wrap; gap: 0.28rem; padding: 0.65rem 0.95rem; border-bottom: 1px solid var(--border); }
     .tab {
-      border: 1px solid transparent; background: transparent; color: var(--muted); padding: 0.36rem 0.64rem;
-      border-radius: 7px; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: inherit;
+      border: 1px solid transparent; background: transparent; color: var(--muted); padding: 0.36rem 0.6rem;
+      border-radius: 7px; font-size: 0.77rem; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: inherit;
     }
     .pipe-kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 0.75rem; }
     .pipe-kpi { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.65rem; }
@@ -126,12 +128,16 @@ export function generateOfflineAppHtml(niches: NicheTemplate[]): string {
     .sig-line { border-bottom: 1px solid #0f172a; height: 26px; margin-bottom: 0.3rem; }
     .vault-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem; margin-bottom: 0.7rem; }
     .vault-card pre { white-space: pre-wrap; font-family: var(--font-mono); font-size: 0.77rem; color: #cbd5e1; margin: 0.5rem 0; }
+    .tool-box { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; padding: 0.95rem; margin-bottom: 0.8rem; }
+    .tool-result { background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 10px; padding: 0.9rem; margin-top: 0.75rem; }
+    .ai-tier-box { background: rgba(245, 199, 120, 0.07); border: 1px solid rgba(245, 199, 120, 0.28); border-radius: 10px; padding: 0.75rem 0.9rem; margin-bottom: 0.85rem; font-size: 0.79rem; color: #e2e8f0; }
+    .guide-sec { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 9px; padding: 0.8rem 0.9rem; margin-bottom: 0.65rem; }
     .toast {
       position: fixed; bottom: 18px; right: 18px; background: #0e1726; color: #ffffff; border: 1px solid var(--emerald);
-      padding: 0.65rem 1rem; border-radius: 9px; font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+      padding: 0.65rem 1rem; border-radius: 9px; font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 50;
     }
     .toast.show { opacity: 1; }
-    @media (max-width: 980px) { .workspace { grid-template-columns: 1fr; } .grid-2, .grid-4 { grid-template-columns: 1fr; } }
+    @media (max-width: 980px) { .workspace { grid-template-columns: 1fr; } .grid-2, .grid-4, .pipe-kpi-grid { grid-template-columns: 1fr; } }
     @media print {
       @page { size: auto; margin: 14mm; }
       body { background: #ffffff !important; }
@@ -146,12 +152,13 @@ export function generateOfflineAppHtml(niches: NicheTemplate[]): string {
   <header class="topbar">
     <div class="brand">
       <span>ScopeForge Pro</span>
-      <span class="badge-offline">100% Offline</span>
-      <span class="badge-pro">BYOK Multi-API</span>
+      <span class="badge-offline">100% Offline · ${niches.length} Niches</span>
+      <span class="badge-pro">12 Tools + BYOK AI</span>
     </div>
 
     <div class="controls">
-      <select id="nicheSelect" title="Switch Template"></select>
+      <input id="nicheFilter" type="search" placeholder="Filter ${niches.length} niches..." style="width:155px;" />
+      <select id="nicheSelect" title="Switch Template" style="max-width:250px;"></select>
       <select id="themeSelect" title="Paper Theme">
         <option value="executive">Theme: Executive</option>
         <option value="editorial">Theme: Editorial</option>
@@ -177,6 +184,8 @@ export function generateOfflineAppHtml(niches: NicheTemplate[]): string {
           <button type="button" class="tab" data-tab="intake">Intake</button>
           <button type="button" class="tab" data-tab="invoice">Invoice</button>
           <button type="button" class="tab" data-tab="pipeline">Pipeline</button>
+          <button type="button" class="tab" data-tab="tools">Tools (12)</button>
+          <button type="button" class="tab" data-tab="guides">Guides (${guides.length})</button>
           <button type="button" class="tab" data-tab="presets">Presets</button>
           <button type="button" class="tab" data-tab="vault">Vault</button>
           <button type="button" class="tab" data-tab="ai">AI (BYOK)</button>
@@ -296,6 +305,35 @@ export function generateOfflineAppHtml(niches: NicheTemplate[]): string {
             <div id="pipelineList"></div>
           </div>
 
+          <div class="pane" data-pane="tools">
+            <div class="field" style="margin-bottom:0.85rem;">
+              <label>Select Any of the 12 Free Website Calculators &amp; Generators (100% Offline)</label>
+              <select id="offlineToolSelect">
+                <option value="scope-creep">1. Scope-Creep Cost Calculator</option>
+                <option value="rate">2. Freelance Hourly &amp; Day Rate Calculator</option>
+                <option value="change-order">3. Scope Change Order Addendum Generator</option>
+                <option value="invoice">4. Standalone Freelance Invoice Generator</option>
+                <option value="retainer">5. Monthly Retainer Calculator (Bronze / Silver / Gold)</option>
+                <option value="late-fee">6. Overdue Invoice Late Fee Calculator</option>
+                <option value="contract">7. Freelance Contract &amp; Service Agreement Generator</option>
+                <option value="nda">8. Mutual &amp; One-Way NDA Generator</option>
+                <option value="timeline">9. Project Timeline Generator (Weekday Roadmap)</option>
+                <option value="margin">10. Project Profit Margin Calculator</option>
+                <option value="milestones">11. Milestone Payment Split Calculator</option>
+                <option value="deposit-kill">12. Deposit &amp; Kill Fee Calculator</option>
+              </select>
+            </div>
+            <div id="offlineToolBody"></div>
+          </div>
+
+          <div class="pane" data-pane="guides">
+            <div class="field" style="margin-bottom:0.85rem;">
+              <label>Read All ${guides.length} SOW, Pricing &amp; Margin Guides (100% Offline)</label>
+              <select id="offlineGuideSelect"></select>
+            </div>
+            <div id="offlineGuideBody"></div>
+          </div>
+
           <div class="pane" data-pane="presets">
             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.85rem;">
               <button type="button" class="btn btn-primary" id="btnSavePreset">Save Current Proposal</button>
@@ -326,36 +364,57 @@ Timeline Shift: +[N] business days</pre>
 3. LIABILITY CAP: Capped at total fees actually paid under this SOW.</pre>
               <button type="button" class="btn" data-copy-el="v3">Copy</button>
             </div>
+            <div class="vault-card">
+              <strong>4. Overdue Invoice Collection Script (Day +14 Pause)</strong>
+              <pre id="v4">Subject: Schedule Hold — Invoice [INV-#] ([Project Title])
+
+Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per our SOW terms, active sprint delivery pauses today until balance settlement confirms so timelines stay protected.</pre>
+              <button type="button" class="btn" data-copy-el="v4">Copy</button>
+            </div>
           </div>
 
           <div class="pane" data-pane="ai">
-            <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
-              <strong>Bring Your Own API Key (100% Private):</strong> Calls go directly from your machine to your chosen AI provider (OpenAI, Claude, Gemini, OpenRouter, local Ollama, or any custom endpoint). Your key stays strictly in your local browser storage.
-            </p>
-            <div class="grid-2" style="margin-bottom:0.75rem;">
+            <div class="ai-tier-box">
+              <strong>FREE ($0) &amp; Ultra-Cheap Paid ($5 Lasts Months) via OpenRouter:</strong>
+              <ul style="margin:0.35rem 0 0;padding-left:1.15rem;color:#cbd5e1;">
+                <li><strong>$0 Free Forever:</strong> Select <code>openrouter/free</code>, <code>google/gemma-4-31b-it:free</code>, or <code>nvidia/nemotron-3-ultra-550b-a55b:free</code> with a free OpenRouter API key — or use <strong>Local Ollama</strong> with zero key offline!</li>
+                <li><strong>Best $5 Budget Paid (Lasts 6–50+ Months!):</strong> <code>qwen/qwen3.7-flash</code> ($0.03/$0.13 per 1M ≈ 32,000 scopes per $5), <code>deepseek/deepseek-v4-flash</code> (~19,800 scopes/$5), <code>google/gemini-2.5-flash-lite</code> (~10,400 scopes/$5), or <code>anthropic/claude-haiku-5.5</code> (~8,600 scopes/$5).</li>
+              </ul>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:0.7rem;">
               <div class="field">
                 <label>AI Provider</label>
                 <select id="aiProvider">
-                  <option value="openai">OpenAI (ChatGPT API)</option>
-                  <option value="anthropic">Anthropic (Claude API)</option>
-                  <option value="gemini">Google Gemini API</option>
-                  <option value="openrouter">OpenRouter (Any Model)</option>
-                  <option value="ollama">Local Ollama (100% Offline, No Key)</option>
+                  <option value="openrouter">OpenRouter (Free $0 + 100s Budget Paid)</option>
+                  <option value="openai">OpenAI (Direct API)</option>
+                  <option value="anthropic">Anthropic (Claude Direct API)</option>
+                  <option value="gemini">Google Gemini API (Free Tier Available)</option>
+                  <option value="ollama">Local Ollama (100% Offline, $0, No Key)</option>
                   <option value="custom">Custom OpenAI-Compatible Endpoint</option>
                 </select>
               </div>
-              <div class="field"><label>Model Name</label><input type="text" id="aiModel" placeholder="gpt-4o-mini" /></div>
-              <div class="field"><label>API Key (Not needed for Ollama)</label><input type="password" id="aiKey" placeholder="sk-... / AIza..." /></div>
-              <div class="field"><label>Endpoint URL</label><input type="text" id="aiEndpoint" /></div>
+              <div class="field">
+                <label>1-Click Model Preset (Free &amp; Budget)</label>
+                <select id="aiModelPreset"></select>
+              </div>
+              <div class="field"><label>Active Model ID (Editable)</label><input type="text" id="aiModel" placeholder="openrouter/free" class="mono" /></div>
+              <div class="field"><label>API Key (Stored Locally Only)</label><input type="password" id="aiKey" placeholder="sk-or-v1-... / AIza... / sk-..." /></div>
             </div>
-            <div class="field" style="margin-bottom:0.75rem;">
+            <div class="field" style="margin-bottom:0.7rem;">
+              <label>Endpoint URL</label>
+              <input type="text" id="aiEndpoint" class="mono" />
+            </div>
+            <div class="field" style="margin-bottom:0.7rem;">
               <label>Paste Client Email or Call Notes</label>
-              <textarea id="aiBrief" rows="4" placeholder="Paste messy client requirements here..."></textarea>
+              <textarea id="aiBrief" rows="4" placeholder="Paste messy client requirements here to auto-generate deliverables, hours & scope exclusions..."></textarea>
             </div>
-            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
               <button type="button" class="btn btn-primary" id="btnRunAi">Generate Deliverables &amp; Exclusions</button>
-              <span id="aiStatus" style="font-size:0.82rem;color:var(--muted);"></span>
+              <button type="button" class="btn btn-amber" id="btnTestAi">Test Key / Model</button>
+              <button type="button" class="btn" id="btnSyncOpenRouter">Sync Live OpenRouter Free/Budget List</button>
             </div>
+            <p id="aiStatus" style="font-size:0.82rem;color:var(--muted);margin:0.6rem 0 0;"></p>
           </div>
         </div>
       </div>
@@ -374,23 +433,64 @@ Timeline Shift: +[N] business days</pre>
   <div class="toast" id="toast"></div>
 
   <script id="sf-offline-niches" type="application/json">${embeddedNiches}</script>
+  <script id="sf-offline-guides" type="application/json">${embeddedGuides}</script>
   <script>
     (function () {
       const NICHES = JSON.parse(document.getElementById('sf-offline-niches').textContent || '[]');
+      const GUIDES = JSON.parse(document.getElementById('sf-offline-guides').textContent || '[]');
       const STORAGE_PREFIX = 'scopeforge_offline_v1_';
       const PRESETS_KEY = 'scopeforge_offline_presets_v1';
       const PIPELINE_KEY = 'scopeforge_offline_pipeline_v1';
       const AI_CFG_KEY = 'scopeforge_offline_ai_cfg_v1';
 
       const PROVIDER_DEFAULTS = {
-        openai: { endpoint: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini' },
-        anthropic: { endpoint: 'https://api.anthropic.com/v1/messages', model: 'claude-sonnet-4-20250514' },
+        openrouter: { endpoint: 'https://openrouter.ai/api/v1/chat/completions', model: 'openrouter/free' },
+        openai: { endpoint: 'https://api.openai.com/v1/chat/completions', model: 'gpt-5-nano' },
+        anthropic: { endpoint: 'https://api.anthropic.com/v1/messages', model: 'claude-haiku-4-5-20251001' },
         gemini: { endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent', model: 'gemini-2.5-flash' },
-        openrouter: { endpoint: 'https://openrouter.ai/api/v1/chat/completions', model: 'anthropic/claude-3.5-sonnet' },
-        ollama: { endpoint: 'http://localhost:11434/v1/chat/completions', model: 'llama3.1' },
+        ollama: { endpoint: 'http://localhost:11434/v1/chat/completions', model: 'llama3.2' },
         custom: { endpoint: 'https://api.example.com/v1/chat/completions', model: 'default-model' },
       };
 
+      const PROVIDER_PRESETS = {
+        openrouter: [
+          { id: 'openrouter/free', label: '[FREE $0] Auto Free Router — picks best live free model' },
+          { id: 'google/gemma-4-31b-it:free', label: '[FREE $0] Google Gemma 4 31B (262K ctx · top quality)' },
+          { id: 'google/gemma-4-26b-a4b-it:free', label: '[FREE $0] Google Gemma 4 26B A4B (262K ctx · fast)' },
+          { id: 'nvidia/nemotron-3-ultra-550b-a55b:free', label: '[FREE $0] NVIDIA Nemotron 3 Ultra 550B (1M ctx)' },
+          { id: 'nvidia/nemotron-3.5-lightning:free', label: '[FREE $0] NVIDIA Nemotron 3.5 Lightning (1M ctx · instant)' },
+          { id: 'qwen/qwen3.7-flash', label: '[BUDGET $5 ≈ 32k scopes] Qwen 3.7 Flash ($0.03/$0.13 per 1M)' },
+          { id: 'deepseek/deepseek-v4-flash', label: '[BUDGET $5 ≈ 19.8k scopes] DeepSeek V4 Flash ($0.09/$0.18 per 1M)' },
+          { id: 'openai/gpt-5-nano', label: '[BUDGET $5 ≈ 11.3k scopes] OpenAI GPT-5 Nano ($0.05/$0.40 per 1M)' },
+          { id: 'google/gemini-2.5-flash-lite', label: '[BUDGET $5 ≈ 10.4k scopes] Gemini 2.5 Flash Lite ($0.10/$0.40 per 1M)' },
+          { id: 'anthropic/claude-haiku-5.5', label: '[BUDGET $5 ≈ 8.6k scopes] Claude Haiku 5.5 ($0.10/$0.50 per 1M)' },
+          { id: 'deepseek/deepseek-v3.2', label: '[BUDGET $5 ≈ 8.5k scopes] DeepSeek V3.2 ($0.26/$0.38 per 1M)' },
+          { id: 'openai/gpt-4o-mini', label: '[BUDGET $5 ≈ 6.9k scopes] OpenAI GPT-4o-mini ($0.15/$0.60 per 1M)' },
+        ],
+        openai: [
+          { id: 'gpt-5-nano', label: 'GPT-5 Nano ($0.05/$0.40 per 1M · ultra cheap)' },
+          { id: 'gpt-4.1-mini', label: 'GPT-4.1 Mini (balanced speed & JSON accuracy)' },
+          { id: 'gpt-4o-mini', label: 'GPT-4o-mini ($0.15/$0.60 per 1M)' },
+        ],
+        anthropic: [
+          { id: 'claude-haiku-4-5-20251001', label: 'Claude Haiku (fast & low cost)' },
+          { id: 'claude-sonnet-4-20250514', label: 'Claude Sonnet 4 (premium writing)' },
+        ],
+        gemini: [
+          { id: 'gemini-2.5-flash-lite', label: 'Gemini 2.5 Flash Lite (Free AI Studio Tier + ultra-cheap)' },
+          { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash (Free AI Studio Tier + best speed)' },
+        ],
+        ollama: [
+          { id: 'llama3.2', label: '[OFFLINE $0] Llama 3.2 (fast local)' },
+          { id: 'qwen2.5:14b', label: '[OFFLINE $0] Qwen 2.5 14B (strong JSON)' },
+          { id: 'gemma3:12b', label: '[OFFLINE $0] Gemma 3 12B' },
+        ],
+        custom: [
+          { id: 'default-model', label: 'Custom OpenAI-Compatible Model ID' },
+        ],
+      };
+
+      const nicheFilter = document.getElementById('nicheFilter');
       const nicheSelect = document.getElementById('nicheSelect');
       const themeSelect = document.getElementById('themeSelect');
       const paperDoc = document.getElementById('paperDoc');
@@ -403,6 +503,10 @@ Timeline Shift: +[N] business days</pre>
       const invAmountLabel = document.getElementById('invAmountLabel');
       const pipelineList = document.getElementById('pipelineList');
       const presetsList = document.getElementById('presetsList');
+      const offlineToolSelect = document.getElementById('offlineToolSelect');
+      const offlineToolBody = document.getElementById('offlineToolBody');
+      const offlineGuideSelect = document.getElementById('offlineGuideSelect');
+      const offlineGuideBody = document.getElementById('offlineGuideBody');
       const toastEl = document.getElementById('toast');
 
       function dlFile(content, mime, name) {
@@ -415,7 +519,7 @@ Timeline Shift: +[N] business days</pre>
 
       function openPrintWin(html) {
         const w = window.open('', '_blank');
-        if (!w) { showToast('Pop-up blocked — allow pop-ups or download .doc instead.'); return; }
+        if (!w) { showToast('Pop-up blocked — allow pop-ups or download .doc / copy Markdown.'); return; }
         w.document.open(); w.document.write(html); w.document.close(); w.focus();
         setTimeout(() => w.print(), 220);
       }
@@ -457,11 +561,28 @@ Timeline Shift: +[N] business days</pre>
         return new Intl.NumberFormat(locale, { style: 'currency', currency: currency || 'USD' }).format(amount || 0);
       }
 
-      NICHES.forEach((n) => {
-        const opt = document.createElement('option');
-        opt.value = n.slug;
-        opt.textContent = n.category + ' — ' + n.name;
-        nicheSelect.appendChild(opt);
+      function populateNicheSelect(query) {
+        const q = (query || '').trim().toLowerCase();
+        const filtered = q
+          ? NICHES.filter((n) => (n.name + ' ' + n.shortName + ' ' + n.category + ' ' + n.slug).toLowerCase().includes(q))
+          : NICHES;
+        const prev = nicheSelect.value;
+        nicheSelect.innerHTML = '';
+        (filtered.length ? filtered : NICHES).forEach((n) => {
+          const opt = document.createElement('option');
+          opt.value = n.slug;
+          opt.textContent = n.category + ' — ' + n.name;
+          nicheSelect.appendChild(opt);
+        });
+        if (prev && [...nicheSelect.options].some((o) => o.value === prev)) nicheSelect.value = prev;
+      }
+      populateNicheSelect('');
+      nicheFilter.addEventListener('input', () => {
+        const prev = nicheSelect.value;
+        populateNicheSelect(nicheFilter.value);
+        if (nicheSelect.value && nicheSelect.value !== prev) {
+          nicheSelect.dispatchEvent(new Event('change'));
+        }
       });
 
       function makeState(niche) {
@@ -676,6 +797,426 @@ Timeline Shift: +[N] business days</pre>
           </div>\`;
       }
 
+      // ================= OFFLINE 12 TOOLS ENGINE =================
+      const standaloneInvLines = [
+        { desc: 'Milestone 1 Deliverables', qty: 15, rate: 120 },
+        { desc: 'Discovery & Architecture', qty: 5, rate: 120 },
+      ];
+      const tlPhases = [
+        { name: 'Discovery & Architecture', days: 4 },
+        { name: 'Design & Interactive Prototype', days: 5 },
+        { name: 'Core Build & QA Launch', days: 8 },
+      ];
+
+      function calcTimelineOffline(startStr, phasesList) {
+        function parseUtc(raw) {
+          const m = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec((raw || '').trim());
+          return m ? new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))) : new Date(Date.UTC(2026, 10, 30));
+        }
+        function nextWd(d) {
+          const c = new Date(d.getTime());
+          while (c.getUTCDay() === 0 || c.getUTCDay() === 6) c.setUTCDate(c.getUTCDate() + 1);
+          return c;
+        }
+        let cursor = nextWd(parseUtc(startStr));
+        let total = 0;
+        const rows = phasesList.map((p) => {
+          const days = Math.max(1, Math.min(90, Math.round(Number(p.days) || 1)));
+          const s = nextWd(cursor);
+          const e = new Date(s.getTime());
+          let rem = days - 1;
+          while (rem > 0) {
+            e.setUTCDate(e.getUTCDate() + 1);
+            if (e.getUTCDay() !== 0 && e.getUTCDay() !== 6) rem -= 1;
+          }
+          total += days;
+          const n = new Date(e.getTime());
+          n.setUTCDate(n.getUTCDate() + 1);
+          cursor = nextWd(n);
+          return { name: p.name || 'Phase', days, startDate: s.toISOString().slice(0, 10), endDate: e.toISOString().slice(0, 10) };
+        });
+        return { rows, total, launch: rows.length ? rows[rows.length - 1].endDate : cursor.toISOString().slice(0, 10) };
+      }
+
+      function renderOfflineTool() {
+        const key = offlineToolSelect.value;
+        let lastOutputText = '';
+        let mailtoHref = '';
+        let printHtmlContent = '';
+
+        function wireCopyPrint(getText, getHtml, getMailto) {
+          const cb = offlineToolBody.querySelector('[data-ot-copy]');
+          if (cb) cb.onclick = async () => { await navigator.clipboard.writeText(getText()); showToast('Copied output!'); };
+          const pb = offlineToolBody.querySelector('[data-ot-print]');
+          if (pb) pb.onclick = () => openPrintWin(getHtml());
+          const mb = offlineToolBody.querySelector('[data-ot-mailto]');
+          if (mb) mb.onclick = () => { window.location.href = getMailto(); };
+        }
+
+        if (key === 'scope-creep') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Hourly Rate ($)</label><input id="t-sc-r" type="number" value="125" class="mono" /></div>
+              <div class="field"><label>Unpaid Favors / Project (hrs)</label><input id="t-sc-h" type="number" value="6" class="mono" /></div>
+              <div class="field"><label>Projects / Year</label><input id="t-sc-p" type="number" value="12" class="mono" /></div>
+              <div class="field"><label>Currency</label><select id="t-sc-c"><option>USD</option><option>EUR</option><option>GBP</option></select></div>
+            </div>
+            <div class="tool-result">
+              <div class="mono" style="font-size:1.55rem;font-weight:800;color:var(--emerald-bright);" id="t-sc-out">$9,000.00 / year lost</div>
+              <div id="t-sc-sub" style="font-size:0.82rem;color:var(--muted);margin-top:0.25rem;"></div>
+            </div>\`;
+          const upd = () => {
+            const r = Math.max(10, Number(document.getElementById('t-sc-r').value) || 0);
+            const h = Math.max(0, Number(document.getElementById('t-sc-h').value) || 0);
+            const p = Math.max(0, Number(document.getElementById('t-sc-p').value) || 0);
+            const c = document.getElementById('t-sc-c').value;
+            const loss = roundMoney(r * h * p);
+            document.getElementById('t-sc-out').textContent = fmtMoney(loss, c) + ' / year leaked';
+            document.getElementById('t-sc-sub').textContent = roundMoney(h * p) + ' unpaid hours/yr (Break-even vs $24 Pro: ' + Math.max(1, Math.round((24 / r) * 60)) + ' mins).';
+          };
+          ['t-sc-r', 't-sc-h', 't-sc-p', 't-sc-c'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+        } else if (key === 'rate') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Target Net Annual Income ($)</label><input id="t-rc-inc" type="number" value="90000" class="mono" /></div>
+              <div class="field"><label>Annual Software/Overhead ($)</label><input id="t-rc-ov" type="number" value="6000" class="mono" /></div>
+              <div class="field"><label>Tax Reserve (%)</label><input id="t-rc-tax" type="number" value="28" class="mono" /></div>
+              <div class="field"><label>Billable Utilization (%)</label><input id="t-rc-ut" type="number" value="60" class="mono" /></div>
+            </div>
+            <div class="tool-result">
+              <div class="mono" style="font-size:1.55rem;font-weight:800;color:var(--emerald-bright);" id="t-rc-out">$117.19 / hr</div>
+              <div id="t-rc-sub" style="font-size:0.82rem;color:var(--muted);margin-top:0.25rem;"></div>
+            </div>\`;
+          const upd = () => {
+            const inc = Math.max(1000, Number(document.getElementById('t-rc-inc').value) || 0);
+            const ov = Math.max(0, Number(document.getElementById('t-rc-ov').value) || 0);
+            const tax = Math.min(60, Math.max(0, Number(document.getElementById('t-rc-tax').value) || 0));
+            const ut = Math.min(95, Math.max(20, Number(document.getElementById('t-rc-ut').value) || 60));
+            const gross = roundMoney(inc / (1 - tax / 100) + ov);
+            const billHrs = Math.max(100, 48 * 40 * (ut / 100));
+            const hr = roundMoney(gross / billHrs);
+            document.getElementById('t-rc-out').textContent = fmtMoney(hr, 'USD') + ' / hr minimum';
+            document.getElementById('t-rc-sub').textContent = 'Day Rate (8h): ' + fmtMoney(hr * 8, 'USD') + ' · 40h Sprint: ' + fmtMoney(hr * 40, 'USD');
+          };
+          ['t-rc-inc', 't-rc-ov', 't-rc-tax', 't-rc-ut'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+        } else if (key === 'change-order') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Client Name</label><input id="t-co-cl" value="Acme Corp" /></div>
+              <div class="field"><label>Original SOW</label><input id="t-co-sow" value="Website Build" /></div>
+              <div class="field"><label>Added Feature</label><input id="t-co-ft" value="Custom Analytics Dashboard" /></div>
+              <div class="field"><label>Extra Hours</label><input id="t-co-hr" type="number" value="10" class="mono" /></div>
+              <div class="field"><label>Rate ($/hr)</label><input id="t-co-rt" type="number" value="130" class="mono" /></div>
+              <div class="field"><label>Timeline Shift (Days)</label><input id="t-co-dy" type="number" value="4" class="mono" /></div>
+            </div>
+            <div class="tool-result">
+              <pre id="t-co-out" style="white-space:pre-wrap;font-size:0.79rem;margin:0;color:#e2e8f0;"></pre>
+              <button type="button" class="btn btn-amber" style="margin-top:0.65rem;" data-ot-copy>Copy Change Order</button>
+            </div>\`;
+          const upd = () => {
+            const h = Number(document.getElementById('t-co-hr').value) || 0;
+            const r = Number(document.getElementById('t-co-rt').value) || 0;
+            lastOutputText = '# CHANGE ORDER ADDENDUM\\nClient: ' + document.getElementById('t-co-cl').value +
+              '\\nReference SOW: ' + document.getElementById('t-co-sow').value +
+              '\\nAdded Scope: ' + document.getElementById('t-co-ft').value +
+              ' (' + h + 'h @ ' + fmtMoney(r, 'USD') + '/hr = ' + fmtMoney(h * r, 'USD') + ')' +
+              '\\nLaunch Shift: +' + (Number(document.getElementById('t-co-dy').value) || 0) + ' business days';
+            document.getElementById('t-co-out').textContent = lastOutputText;
+          };
+          ['t-co-cl', 't-co-sow', 't-co-ft', 't-co-hr', 't-co-rt', 't-co-dy'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+          wireCopyPrint(() => lastOutputText);
+        } else if (key === 'invoice') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Invoice #</label><input id="t-in-num" value="INV-2026-099" class="mono" /></div>
+              <div class="field"><label>Tax %</label><input id="t-in-tax" type="number" value="0" class="mono" /></div>
+              <div class="field"><label>Client Name</label><input id="t-in-cl" value="Acme SaaS LLC" /></div>
+              <div class="field"><label>Client Email</label><input id="t-in-em" value="ap@acme.com" /></div>
+            </div>
+            <div id="t-in-lines" style="margin-bottom:0.6rem;"></div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.7rem;">
+              <button type="button" class="btn" id="t-in-add">+ Add Line</button>
+              <button type="button" class="btn btn-primary" data-ot-print>Print / PDF</button>
+              <button type="button" class="btn btn-amber" data-ot-mailto>Reminder (mailto:)</button>
+            </div>
+            <div class="tool-result mono" id="t-in-tot" style="font-size:1.35rem;font-weight:800;color:var(--emerald-bright);">$0.00</div>\`;
+          const renderIn = () => {
+            document.getElementById('t-in-lines').innerHTML = standaloneInvLines.map((l, i) => \`
+              <div class="ms-row" style="grid-template-columns:minmax(0,1.6fr) 65px 75px auto;">
+                <input value="\${esc(l.desc)}" data-il-f="desc" data-il-i="\${i}" />
+                <input type="number" value="\${l.qty}" data-il-f="qty" data-il-i="\${i}" class="mono" />
+                <input type="number" value="\${l.rate}" data-il-f="rate" data-il-i="\${i}" class="mono" />
+                <button type="button" class="btn" data-il-del="\${i}">✕</button>
+              </div>\`).join('');
+            document.querySelectorAll('[data-il-i]').forEach((el) => {
+              el.oninput = () => {
+                const i = Number(el.dataset.ilI);
+                standaloneInvLines[i][el.dataset.ilF] = el.type === 'number' ? Number(el.value) || 0 : el.value;
+                calcIn();
+              };
+            });
+            document.querySelectorAll('[data-il-del]').forEach((b) => {
+              b.onclick = () => { if (standaloneInvLines.length > 1) { standaloneInvLines.splice(Number(b.dataset.ilDel), 1); renderIn(); calcIn(); } };
+            });
+          };
+          const calcIn = () => {
+            const sub = standaloneInvLines.reduce((s, l) => s + l.qty * l.rate, 0);
+            const tax = roundMoney(sub * ((Number(document.getElementById('t-in-tax').value) || 0) / 100));
+            const tot = roundMoney(sub + tax);
+            document.getElementById('t-in-tot').textContent = 'Invoice Total: ' + fmtMoney(tot, 'USD');
+            printHtmlContent = '<!doctype html><html><body style="font-family:sans-serif;max-width:720px;margin:0 auto;padding:30px;"><h1>Invoice #' + esc(document.getElementById('t-in-num').value) + '</h1><p>Bill To: ' + esc(document.getElementById('t-in-cl').value) + '</p><table style="width:100%;border-collapse:collapse;">' +
+              standaloneInvLines.map((l) => '<tr><td style="padding:8px;border-bottom:1px solid #ddd;">' + esc(l.desc) + '</td><td style="text-align:right;padding:8px;border-bottom:1px solid #ddd;">' + fmtMoney(l.qty * l.rate, 'USD') + '</td></tr>').join('') +
+              '</table><h2>Total Due: ' + fmtMoney(tot, 'USD') + '</h2></body></html>';
+            mailtoHref = 'mailto:' + encodeURIComponent(document.getElementById('t-in-em').value) + '?subject=' + encodeURIComponent('Invoice ' + document.getElementById('t-in-num').value) + '&body=' + encodeURIComponent('Hi, please find attached Invoice ' + document.getElementById('t-in-num').value + ' for ' + fmtMoney(tot, 'USD') + '.');
+          };
+          document.getElementById('t-in-add').onclick = () => { standaloneInvLines.push({ desc: 'New Line Item', qty: 1, rate: 150 }); renderIn(); calcIn(); };
+          ['t-in-num', 't-in-tax', 't-in-cl', 't-in-em'].forEach((id) => document.getElementById(id).addEventListener('input', calcIn));
+          renderIn(); calcIn();
+          wireCopyPrint(null, () => printHtmlContent, () => mailtoHref);
+        } else if (key === 'retainer') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Base Rate ($/hr)</label><input id="t-rt-r" type="number" value="125" class="mono" /></div>
+              <div class="field"><label>Silver Hours / Mo</label><input id="t-rt-h" type="number" value="20" class="mono" /></div>
+              <div class="field"><label>Retainer Discount %</label><input id="t-rt-d" type="number" value="10" class="mono" /></div>
+            </div>
+            <div class="tool-result" id="t-rt-out"></div>
+            <button type="button" class="btn btn-amber" style="margin-top:0.6rem;" data-ot-copy>Copy 3-Tier Markdown</button>\`;
+          const upd = () => {
+            const rate = Math.max(10, Number(document.getElementById('t-rt-r').value) || 100);
+            const hrs = Math.max(4, Number(document.getElementById('t-rt-h').value) || 20);
+            const disc = Math.min(35, Math.max(0, Number(document.getElementById('t-rt-d').value) || 0));
+            const tiers = [
+              { n: 'Bronze (Maintenance)', h: Math.round(hrs * 0.6), d: 0 },
+              { n: 'Silver (Core Growth)', h: hrs, d: disc },
+              { n: 'Gold (Priority Dedicated)', h: Math.round(hrs * 1.5), d: Math.min(35, disc + 5) },
+            ].map((t) => {
+              const eff = roundMoney(rate * (1 - t.d / 100));
+              const mo = roundMoney(t.h * eff);
+              return { ...t, eff, mo, yr: roundMoney(mo * 12) };
+            });
+            document.getElementById('t-rt-out').innerHTML = tiers.map((t) =>
+              '<div style="display:flex;justify-content:space-between;padding:0.35rem 0;border-bottom:1px solid rgba(255,255,255,0.08);"><span><strong>' + t.n + '</strong> (' + t.h + 'h/mo @ ' + fmtMoney(t.eff, 'USD') + ')</span><strong class="mono" style="color:var(--emerald-bright);">' + fmtMoney(t.mo, 'USD') + '/mo</strong></div>'
+            ).join('');
+            lastOutputText = tiers.map((t) => '- **' + t.n + ':** ' + fmtMoney(t.mo, 'USD') + '/mo (' + t.h + 'h/mo, ' + fmtMoney(t.yr, 'USD') + '/yr)').join('\\n');
+          };
+          ['t-rt-r', 't-rt-h', 't-rt-d'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+          wireCopyPrint(() => lastOutputText);
+        } else if (key === 'late-fee') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Overdue Invoice Amount ($)</label><input id="t-lf-a" type="number" value="3500" class="mono" /></div>
+              <div class="field"><label>Days Overdue</label><input id="t-lf-d" type="number" value="21" class="mono" /></div>
+              <div class="field"><label>Monthly Interest %</label><input id="t-lf-p" type="number" step="0.5" value="1.5" class="mono" /></div>
+              <div class="field"><label>Flat Admin Fee ($)</label><input id="t-lf-f" type="number" value="50" class="mono" /></div>
+            </div>
+            <div class="tool-result">
+              <div class="mono" style="font-size:1.5rem;font-weight:800;color:var(--gold);" id="t-lf-out">$3,586.75 Due</div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.6rem;">
+                <button type="button" class="btn btn-amber" data-ot-copy>Copy Reminder</button>
+                <button type="button" class="btn" data-ot-mailto>Open Email App (mailto:)</button>
+              </div>
+            </div>\`;
+          const upd = () => {
+            const amt = Math.max(0, Number(document.getElementById('t-lf-a').value) || 0);
+            const days = Math.max(0, Number(document.getElementById('t-lf-d').value) || 0);
+            const pct = Math.max(0, Number(document.getElementById('t-lf-p').value) || 0);
+            const flat = days > 0 ? Math.max(0, Number(document.getElementById('t-lf-f').value) || 0) : 0;
+            const interest = roundMoney(amt * (pct / 100) * (days / 30));
+            const tot = roundMoney(amt + flat + interest);
+            document.getElementById('t-lf-out').textContent = 'Updated Balance: ' + fmtMoney(tot, 'USD') + ' (+' + fmtMoney(flat + interest, 'USD') + ' fee)';
+            lastOutputText = 'Friendly notice: Invoice balance of ' + fmtMoney(amt, 'USD') + ' is ' + days + ' days overdue. Updated balance including late fee is ' + fmtMoney(tot, 'USD') + '.';
+            mailtoHref = 'mailto:?subject=' + encodeURIComponent('Overdue Invoice Notice') + '&body=' + encodeURIComponent(lastOutputText);
+          };
+          ['t-lf-a', 't-lf-d', 't-lf-p', 't-lf-f'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+          wireCopyPrint(() => lastOutputText, null, () => mailtoHref);
+        } else if (key === 'contract') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Provider</label><input id="t-ct-p" value="\${esc(state.providerName)}" /></div>
+              <div class="field"><label>Client</label><input id="t-ct-c" value="\${esc(state.clientCompany)}" /></div>
+              <div class="field"><label>Fee ($)</label><input id="t-ct-f" type="number" value="\${computeTotals().grandTotal}" class="mono" /></div>
+              <div class="field"><label>Kill Fee %</label><input id="t-ct-k" type="number" value="25" class="mono" /></div>
+            </div>
+            <div class="tool-result">
+              <pre id="t-ct-out" style="white-space:pre-wrap;font-size:0.78rem;margin:0;color:#e2e8f0;max-height:240px;overflow-y:auto;"></pre>
+              <div style="display:flex;gap:0.5rem;margin-top:0.65rem;">
+                <button type="button" class="btn btn-amber" data-ot-copy>Copy Contract</button>
+                <button type="button" class="btn btn-primary" data-ot-print>Print / PDF</button>
+              </div>
+            </div>\`;
+          const upd = () => {
+            const p = document.getElementById('t-ct-p').value;
+            const c = document.getElementById('t-ct-c').value;
+            const f = Number(document.getElementById('t-ct-f').value) || 0;
+            const k = Number(document.getElementById('t-ct-k').value) || 25;
+            lastOutputText = '# Service Agreement\\nProvider: ' + p + '\\nClient: ' + c + '\\nTotal Fee: ' + fmtMoney(f, 'USD') + ' (50% deposit, 50% final delivery)\\nIP Transfer: Assigns strictly upon 100% cleared payment.\\nKill Fee: ' + k + '% on unbilled remaining scope upon Client convenience termination.\\n\\nSigned: ________________________ Date: ________';
+            document.getElementById('t-ct-out').textContent = lastOutputText;
+            printHtmlContent = '<!doctype html><html><body style="font-family:sans-serif;max-width:720px;margin:0 auto;padding:30px;white-space:pre-wrap;">' + esc(lastOutputText) + '</body></html>';
+          };
+          ['t-ct-p', 't-ct-c', 't-ct-f', 't-ct-k'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+          wireCopyPrint(() => lastOutputText, () => printHtmlContent);
+        } else if (key === 'nda') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>NDA Type</label><select id="t-nd-t"><option value="Mutual">Mutual (Two-Way)</option><option value="One-Way">One-Way</option></select></div>
+              <div class="field"><label>Term (Years)</label><input id="t-nd-y" type="number" value="2" class="mono" /></div>
+              <div class="field"><label>Party A</label><input id="t-nd-a" value="\${esc(state.providerName)}" /></div>
+              <div class="field"><label>Party B</label><input id="t-nd-b" value="\${esc(state.clientCompany)}" /></div>
+            </div>
+            <div class="tool-result">
+              <pre id="t-nd-out" style="white-space:pre-wrap;font-size:0.78rem;margin:0;color:#e2e8f0;"></pre>
+              <div style="display:flex;gap:0.5rem;margin-top:0.65rem;">
+                <button type="button" class="btn btn-amber" data-ot-copy>Copy NDA</button>
+                <button type="button" class="btn btn-primary" data-ot-print>Print / PDF</button>
+              </div>
+            </div>\`;
+          const upd = () => {
+            lastOutputText = '# ' + document.getElementById('t-nd-t').value + ' Non-Disclosure Agreement\\nParty A: ' + document.getElementById('t-nd-a').value + '\\nParty B: ' + document.getElementById('t-nd-b').value + '\\nTerm: ' + (Number(document.getElementById('t-nd-y').value) || 2) + ' year(s) from disclosure.\\nPurpose: Evaluating and executing proposed commercial consulting engagement.\\n\\nSigned: ________________________ Date: ________';
+            document.getElementById('t-nd-out').textContent = lastOutputText;
+            printHtmlContent = '<!doctype html><html><body style="font-family:sans-serif;max-width:720px;margin:0 auto;padding:30px;white-space:pre-wrap;">' + esc(lastOutputText) + '</body></html>';
+          };
+          ['t-nd-t', 't-nd-y', 't-nd-a', 't-nd-b'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+          wireCopyPrint(() => lastOutputText, () => printHtmlContent);
+        } else if (key === 'timeline') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box">
+              <div class="field" style="margin-bottom:0.6rem;"><label>Kickoff Start Date</label><input id="t-tl-s" type="date" value="2026-11-30" class="mono" /></div>
+              <div id="t-tl-list"></div>
+            </div>
+            <div class="tool-result">
+              <div class="mono" style="font-weight:800;color:var(--emerald-bright);margin-bottom:0.5rem;" id="t-tl-launch"></div>
+              <div id="t-tl-rows" style="font-size:0.81rem;"></div>
+              <button type="button" class="btn btn-amber" style="margin-top:0.65rem;" data-ot-copy>Copy Markdown Schedule</button>
+            </div>\`;
+          const renderTl = () => {
+            document.getElementById('t-tl-list').innerHTML = tlPhases.map((p, i) => \`
+              <div class="ms-row" style="grid-template-columns:minmax(0,1fr) 72px;">
+                <input value="\${esc(p.name)}" data-tlf="name" data-tli="\${i}" />
+                <input type="number" min="1" value="\${p.days}" data-tlf="days" data-tli="\${i}" class="mono" />
+              </div>\`).join('');
+            document.querySelectorAll('[data-tli]').forEach((el) => {
+              el.oninput = () => {
+                const i = Number(el.dataset.tli);
+                tlPhases[i][el.dataset.tlf] = el.type === 'number' ? Math.max(1, Number(el.value) || 1) : el.value;
+                calcTl();
+              };
+            });
+          };
+          const calcTl = () => {
+            const res = calcTimelineOffline(document.getElementById('t-tl-s').value, tlPhases);
+            document.getElementById('t-tl-launch').textContent = 'Target Launch: ' + res.launch + ' (' + res.total + ' business days, weekends skipped)';
+            document.getElementById('t-tl-rows').innerHTML = res.rows.map((r) => '<div>• <strong>' + esc(r.name) + '</strong>: ' + r.startDate + ' → ' + r.endDate + ' (' + r.days + 'd)</div>').join('');
+            lastOutputText = res.rows.map((r) => '- **' + r.name + '** (' + r.days + 'd): ' + r.startDate + ' -> ' + r.endDate).join('\\n');
+          };
+          document.getElementById('t-tl-s').addEventListener('input', calcTl);
+          renderTl(); calcTl();
+          wireCopyPrint(() => lastOutputText);
+        } else if (key === 'margin') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Quoted Fixed Fee ($)</label><input id="t-mg-f" type="number" value="8500" class="mono" /></div>
+              <div class="field"><label>Estimated Team Hours</label><input id="t-mg-h" type="number" value="40" class="mono" /></div>
+              <div class="field"><label>Internal Hourly Cost ($)</label><input id="t-mg-i" type="number" value="65" class="mono" /></div>
+              <div class="field"><label>Contractors + Software ($)</label><input id="t-mg-c" type="number" value="1450" class="mono" /></div>
+            </div>
+            <div class="tool-result">
+              <div class="mono" style="font-size:1.55rem;font-weight:800;color:var(--emerald-bright);" id="t-mg-out">52.4% Margin</div>
+              <div id="t-mg-sub" style="font-size:0.82rem;color:var(--muted);"></div>
+            </div>\`;
+          const upd = () => {
+            const fee = Math.max(0, Number(document.getElementById('t-mg-f').value) || 0);
+            const hrs = Math.max(1, Number(document.getElementById('t-mg-h').value) || 1);
+            const ic = Math.max(0, Number(document.getElementById('t-mg-i').value) || 0);
+            const extra = Math.max(0, Number(document.getElementById('t-mg-c').value) || 0);
+            const profit = roundMoney(fee - (hrs * ic + extra));
+            const pct = fee > 0 ? roundMoney((profit / fee) * 100) : 0;
+            document.getElementById('t-mg-out').textContent = pct.toFixed(1) + '% Net Margin (' + fmtMoney(profit, 'USD') + ')';
+            document.getElementById('t-mg-sub').textContent = 'Effective Hourly Return: ' + fmtMoney(roundMoney((fee - extra) / hrs), 'USD') + '/hr';
+          };
+          ['t-mg-f', 't-mg-h', 't-mg-i', 't-mg-c'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+        } else if (key === 'milestones') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Total Contract Fee ($)</label><input id="t-ms-f" type="number" value="6500" class="mono" /></div>
+              <div class="field"><label>Split Preset</label>
+                <select id="t-ms-p"><option value="40-30-30">40 / 30 / 30</option><option value="50-50">50 / 50</option><option value="30-30-20-20">30 / 30 / 20 / 20</option><option value="25-25-25-25">25 × 4 Quarters</option></select>
+              </div>
+            </div>
+            <div class="tool-result" id="t-ms-out"></div>
+            <button type="button" class="btn btn-amber" style="margin-top:0.6rem;" data-ot-copy>Copy Schedule</button>\`;
+          const mapP = { '50-50': [50, 50], '40-30-30': [40, 30, 30], '30-30-20-20': [30, 30, 20, 20], '25-25-25-25': [25, 25, 25, 25] };
+          const upd = () => {
+            const fee = Math.max(0, Number(document.getElementById('t-ms-f').value) || 0);
+            const pcts = mapP[document.getElementById('t-ms-p').value] || [40, 30, 30];
+            let alloc = 0;
+            const rows = pcts.map((pct, i) => {
+              const amt = i === pcts.length - 1 ? roundMoney(fee - alloc) : roundMoney((fee * pct) / 100);
+              alloc = roundMoney(alloc + amt);
+              return { label: 'Milestone ' + (i + 1) + ' (' + pct + '%)', amt };
+            });
+            document.getElementById('t-ms-out').innerHTML = rows.map((r) => '<div style="display:flex;justify-content:space-between;padding:0.25rem 0;"><span>' + r.label + '</span><strong class="mono">' + fmtMoney(r.amt, 'USD') + '</strong></div>').join('');
+            lastOutputText = rows.map((r) => '- **' + r.label + ':** ' + fmtMoney(r.amt, 'USD')).join('\\n');
+          };
+          ['t-ms-f', 't-ms-p'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+          wireCopyPrint(() => lastOutputText);
+        } else if (key === 'deposit-kill') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Total Fee ($)</label><input id="t-dk-f" type="number" value="8000" class="mono" /></div>
+              <div class="field"><label>Deposit %</label><input id="t-dk-d" type="number" value="50" class="mono" /></div>
+              <div class="field"><label>Kill Fee %</label><input id="t-dk-k" type="number" value="25" class="mono" /></div>
+              <div class="field"><label>Completion %</label><input id="t-dk-c" type="number" value="40" class="mono" /></div>
+            </div>
+            <div class="tool-result">
+              <div class="mono" style="font-size:1.5rem;font-weight:800;color:var(--gold);" id="t-dk-out">$4,400.00 Floor</div>
+              <div id="t-dk-sub" style="font-size:0.82rem;color:var(--muted);"></div>
+            </div>\`;
+          const upd = () => {
+            const f = Math.max(0, Number(document.getElementById('t-dk-f').value) || 0);
+            const dep = roundMoney((f * (Math.min(100, Math.max(0, Number(document.getElementById('t-dk-d').value) || 0)))) / 100);
+            const comp = roundMoney((f * (Math.min(100, Math.max(0, Number(document.getElementById('t-dk-c').value) || 0)))) / 100);
+            const kpct = Math.min(100, Math.max(0, Number(document.getElementById('t-dk-k').value) || 0));
+            const kf = roundMoney((Math.max(0, f - comp) * kpct) / 100);
+            const payout = roundMoney(Math.max(dep, comp + kf));
+            document.getElementById('t-dk-out').textContent = 'Settlement Floor: ' + fmtMoney(payout, 'USD');
+            document.getElementById('t-dk-sub').textContent = 'Deposit: ' + fmtMoney(dep, 'USD') + ' · Kill Fee Addition: ' + fmtMoney(kf, 'USD');
+          };
+          ['t-dk-f', 't-dk-d', 't-dk-k', 't-dk-c'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+        }
+      }
+
+      offlineToolSelect.addEventListener('change', renderOfflineTool);
+      renderOfflineTool();
+
+      // ================= OFFLINE GUIDES ENGINE =================
+      function populateGuides() {
+        offlineGuideSelect.innerHTML = GUIDES.length
+          ? GUIDES.map((g, i) => '<option value="' + i + '">' + esc(g.title) + ' (' + esc(g.category) + ')</option>').join('')
+          : '<option value="0">All Guides Built-In</option>';
+      }
+      function renderGuide() {
+        const g = GUIDES[Number(offlineGuideSelect.value) || 0];
+        if (!g) { offlineGuideBody.innerHTML = '<p style="color:var(--muted);">No guides bundled.</p>'; return; }
+        offlineGuideBody.innerHTML =
+          '<div class="guide-sec"><span class="badge-offline">' + esc(g.category) + ' · ' + g.readMinutes + ' min read</span><h3 style="margin:0.5rem 0 0.35rem;">' + esc(g.title) + '</h3><p style="font-size:0.82rem;color:var(--muted);margin:0;">' + esc(g.summary) + '</p></div>' +
+          g.sections.map((s) => '<div class="guide-sec"><strong style="display:block;margin-bottom:0.25rem;">' + esc(s.heading) + '</strong><p style="font-size:0.81rem;color:#cbd5e1;margin:0;">' + esc(s.body) + '</p></div>').join('') +
+          '<div class="guide-sec"><strong>FAQs</strong>' + g.faqs.map((f) => '<div style="margin-top:0.45rem;font-size:0.8rem;"><strong>Q: ' + esc(f.question) + '</strong><div style="color:var(--muted);">' + esc(f.answer) + '</div></div>').join('') + '</div>';
+      }
+      populateGuides();
+      offlineGuideSelect.addEventListener('change', renderGuide);
+      renderGuide();
+
       function renderPresets() {
         const list = JSON.parse(localStorage.getItem(PRESETS_KEY) || '[]');
         presetsList.innerHTML = list.length ? list.map((p) => \`
@@ -874,80 +1415,144 @@ Timeline Shift: +[N] business days</pre>
         try { const parsed = JSON.parse(await f.text()); if (Array.isArray(parsed.deliverables)) { state = parsed; syncAll(); showToast('Imported!'); } } catch { showToast('Invalid JSON.'); }
       };
 
-      // BYOK Multi-Provider AI
+      // ================= BYOK MULTI-PROVIDER AI (OPENROUTER FREE + BUDGET $5) =================
       const aiProvider = document.getElementById('aiProvider');
+      const aiModelPreset = document.getElementById('aiModelPreset');
       const aiModel = document.getElementById('aiModel');
       const aiKey = document.getElementById('aiKey');
       const aiEndpoint = document.getElementById('aiEndpoint');
       const aiStatus = document.getElementById('aiStatus');
 
+      function populatePresets() {
+        const list = PROVIDER_PRESETS[aiProvider.value] || PROVIDER_PRESETS.custom;
+        aiModelPreset.innerHTML = list.map((m) => '<option value="' + esc(m.id) + '">' + esc(m.label) + '</option>').join('');
+        if ([...aiModelPreset.options].some((o) => o.value === aiModel.value)) {
+          aiModelPreset.value = aiModel.value;
+        }
+      }
+
       function loadAiCfg() {
         try {
           const saved = JSON.parse(localStorage.getItem(AI_CFG_KEY) || '{}');
           if (saved.provider && PROVIDER_DEFAULTS[saved.provider]) aiProvider.value = saved.provider;
+          else aiProvider.value = 'openrouter';
           const d = PROVIDER_DEFAULTS[aiProvider.value];
           aiModel.value = saved.model || d.model;
           aiEndpoint.value = saved.endpoint || d.endpoint;
           aiKey.value = saved.key || '';
         } catch {
-          const d = PROVIDER_DEFAULTS.openai; aiModel.value = d.model; aiEndpoint.value = d.endpoint;
+          aiProvider.value = 'openrouter';
+          const d = PROVIDER_DEFAULTS.openrouter; aiModel.value = d.model; aiEndpoint.value = d.endpoint;
         }
+        populatePresets();
       }
       function saveAiCfg() {
         localStorage.setItem(AI_CFG_KEY, JSON.stringify({ provider: aiProvider.value, model: aiModel.value, endpoint: aiEndpoint.value, key: aiKey.value }));
       }
       aiProvider.onchange = () => {
         const d = PROVIDER_DEFAULTS[aiProvider.value];
-        aiModel.value = d.model; aiEndpoint.value = d.endpoint; saveAiCfg();
+        aiModel.value = d.model; aiEndpoint.value = d.endpoint;
+        populatePresets(); saveAiCfg();
+      };
+      aiModelPreset.onchange = () => {
+        aiModel.value = aiModelPreset.value; saveAiCfg();
       };
       [aiModel, aiEndpoint, aiKey].forEach((el) => el.addEventListener('input', saveAiCfg));
       loadAiCfg();
 
-      document.getElementById('btnRunAi').onclick = async () => {
+      document.getElementById('btnSyncOpenRouter').onclick = async () => {
+        aiStatus.textContent = 'Fetching live OpenRouter model catalog...';
+        try {
+          const r = await fetch('https://openrouter.ai/api/v1/models');
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const json = await r.json();
+          const all = (json.data || []).filter((m) => m && m.id && !m.id.includes(':batch') && !m.id.startsWith('~'));
+          const freeOnes = all.filter((m) => m.id.endsWith(':free') || m.id === 'openrouter/free');
+          const budgetOnes = all.filter((m) => {
+            const p = Number(m.pricing?.prompt || 0) * 1e6;
+            const c = Number(m.pricing?.completion || 0) * 1e6;
+            return p > 0 && p <= 0.3 && c > 0 && c <= 0.8 && !m.id.endsWith(':free');
+          }).slice(0, 20);
+          PROVIDER_PRESETS.openrouter = [
+            ...freeOnes.map((m) => ({ id: m.id, label: '[FREE $0] ' + (m.name || m.id) })),
+            ...budgetOnes.map((m) => ({
+              id: m.id,
+              label: '[BUDGET $' + (Number(m.pricing.prompt) * 1e6).toFixed(2) + '/$' + (Number(m.pricing.completion) * 1e6).toFixed(2) + ' per 1M] ' + (m.name || m.id),
+            })),
+          ];
+          aiProvider.value = 'openrouter';
+          aiEndpoint.value = PROVIDER_DEFAULTS.openrouter.endpoint;
+          populatePresets();
+          aiStatus.textContent = 'Synced ' + freeOnes.length + ' free ($0) + ' + budgetOnes.length + ' ultra-cheap budget models from OpenRouter!';
+          showToast('Live OpenRouter catalog updated!');
+        } catch (err) {
+          aiStatus.textContent = 'Sync unavailable offline (' + (err.message || String(err)) + '). Using built-in verified presets.';
+        }
+      };
+
+      async function callByok(systemPrompt, userPrompt, maxTok) {
         const provider = aiProvider.value;
         const model = aiModel.value.trim();
         const key = aiKey.value.trim();
         const endpoint = aiEndpoint.value.trim();
+        if (provider !== 'ollama' && !key) throw new Error('Enter your API key first (not needed for Local Ollama).');
+        if (provider === 'anthropic') {
+          const r = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+            body: JSON.stringify({ model, max_tokens: maxTok, system: systemPrompt, messages: [{ role: 'user', content: userPrompt }] }),
+          });
+          const d = await r.json();
+          if (!r.ok) throw new Error(d.error?.message || 'Anthropic API error');
+          return d.content?.[0]?.text || '';
+        } else if (provider === 'gemini') {
+          const url = endpoint.replace('{model}', encodeURIComponent(model)) + '?key=' + encodeURIComponent(key);
+          const r = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: systemPrompt + '\\n\\n' + userPrompt }] }] }),
+          });
+          const d = await r.json();
+          if (!r.ok) throw new Error(d.error?.message || 'Gemini API error');
+          return d.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        } else {
+          const headers = { 'Content-Type': 'application/json' };
+          if (key) headers['Authorization'] = 'Bearer ' + key;
+          if (provider === 'openrouter') {
+            headers['HTTP-Referer'] = 'https://scopeforge.app';
+            headers['X-Title'] = 'ScopeForge Pro Offline';
+          }
+          const r = await fetch(endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ model, max_tokens: maxTok, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }], temperature: 0.2 }),
+          });
+          const d = await r.json();
+          if (!r.ok) throw new Error(d.error?.message || 'API error');
+          return d.choices?.[0]?.message?.content || '';
+        }
+      }
+
+      document.getElementById('btnTestAi').onclick = async () => {
+        aiStatus.textContent = 'Testing ' + aiProvider.value + ' (' + aiModel.value + ')...';
+        try {
+          const reply = await callByok('Reply concisely.', 'Reply with OK only.', 24);
+          aiStatus.textContent = 'Connection verified! Model replied: ' + reply.trim().slice(0, 60);
+          showToast('AI connection verified!');
+        } catch (err) {
+          aiStatus.textContent = 'Test failed: ' + (err.message || String(err));
+        }
+      };
+
+      document.getElementById('btnRunAi').onclick = async () => {
         const brief = document.getElementById('aiBrief').value.trim();
         if (brief.length < 15) { aiStatus.textContent = 'Enter at least 15 characters of client brief.'; return; }
-        if (provider !== 'ollama' && !key) { aiStatus.textContent = 'Enter your API key first.'; return; }
-
         const sysPrompt = 'Turn this client brief into a Scope of Work JSON object ONLY with exact keys: { "deliverables": [{ "title": string, "description": string, "hours": number }], "outOfScope": string[] }. Provide 4-7 concrete deliverables and 3-5 exclusions.';
-        aiStatus.textContent = 'Calling ' + provider + ' directly from your browser...';
+        aiStatus.textContent = 'Calling ' + aiProvider.value + ' (' + aiModel.value + ') directly from your browser...';
         try {
-          let rawText = '';
-          if (provider === 'anthropic') {
-            const r = await fetch(endpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-              body: JSON.stringify({ model, max_tokens: 1024, system: sysPrompt, messages: [{ role: 'user', content: brief }] }),
-            });
-            const d = await r.json();
-            if (!r.ok) throw new Error(d.error?.message || 'Anthropic API error');
-            rawText = d.content?.[0]?.text || '';
-          } else if (provider === 'gemini') {
-            const url = endpoint.replace('{model}', encodeURIComponent(model)) + '?key=' + encodeURIComponent(key);
-            const r = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: sysPrompt + '\\n\\nClient Brief:\\n' + brief }] }] }),
-            });
-            const d = await r.json();
-            if (!r.ok) throw new Error(d.error?.message || 'Gemini API error');
-            rawText = d.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          } else {
-            const headers = { 'Content-Type': 'application/json' };
-            if (key) headers['Authorization'] = 'Bearer ' + key;
-            const r = await fetch(endpoint, {
-              method: 'POST',
-              headers,
-              body: JSON.stringify({ model, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: brief }], temperature: 0.2 }),
-            });
-            const d = await r.json();
-            if (!r.ok) throw new Error(d.error?.message || 'API error');
-            rawText = d.choices?.[0]?.message?.content || '';
-          }
-          const m = rawText.match(/\\{[\\s\\S]*\\}/);
+          const rawText = await callByok(sysPrompt, brief, 1024);
+          const cleaned = rawText.split('\\x60\\x60\\x60').join('').replace(/^json\\s*/i, '');
+          const m = cleaned.match(/\\{[\\s\\S]*\\}/);
           if (!m) throw new Error('Could not parse JSON from model response.');
           const parsed = JSON.parse(m[0]);
           if (Array.isArray(parsed.deliverables) && parsed.deliverables.length) {
@@ -962,7 +1567,7 @@ Timeline Shift: +[N] business days</pre>
           }
           syncAll();
           aiStatus.textContent = 'Done! Deliverables & exclusions updated.';
-          showToast('Scope updated via your ' + provider + ' key!');
+          showToast('Scope updated via ' + aiProvider.value + '!');
         } catch (err) {
           aiStatus.textContent = 'Error: ' + (err.message || String(err));
         }

@@ -2,13 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NICHES } from '../products/scopeforge/src/data/niches.ts';
+import { GUIDES } from '../products/scopeforge/src/data/guides.ts';
 import { generateOfflineAppHtml } from '../products/scopeforge/src/lib/offlineAppBuilder.ts';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(rootDir, 'releases', 'ScopeForge-Pro-Offline');
 fs.mkdirSync(outDir, { recursive: true });
 
-const html = generateOfflineAppHtml(NICHES);
+const html = generateOfflineAppHtml(NICHES, GUIDES);
 fs.writeFileSync(path.join(outDir, 'ScopeForge-Pro-Offline.html'), html, 'utf8');
 
 const winBat = `@echo off

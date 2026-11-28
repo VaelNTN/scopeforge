@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { NICHES } from '../data/niches.ts';
+import { GUIDES } from '../data/guides.ts';
 import { withBase } from '../lib/paths.ts';
 ---
 
 <BaseLayout
-  title={`Download ScopeForge Pro Offline — ${NICHES.length} Templates + BYOK Any-API`}
-  description={`Download the standalone offline ScopeForge Pro desktop studio with all ${NICHES.length} templates, unbranded exports, Agency Vault, and Bring-Your-Own-API-Key (OpenAI, Claude, Gemini, Ollama).`}
+  title={`Download ScopeForge Pro Offline — ${NICHES.length} Templates + 12 Tools + BYOK AI`}
+  description={`Download the standalone offline ScopeForge Pro desktop studio with all ${NICHES.length} templates, all 12 tools, all ${GUIDES.length} guides, Vault, and Bring-Your-Own-API-Key (OpenRouter Free $0 & $5-budget models, OpenAI, Claude, Gemini, Ollama).`}
   canonicalPath="/download/"
 >
   <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
@@ -16,22 +17,23 @@ import { withBase } from '../lib/paths.ts';
         Download <span class="hero-gradient-text">ScopeForge Pro Offline</span> for Your PC &amp; Mac
       </h1>
       <p class="hero-lead" style="margin-bottom: 0;">
-        Run all {NICHES.length} niche templates locally with zero internet, zero tracking, and plug in your own OpenAI, Claude, Gemini, OpenRouter, or local Ollama API key.
+        Every template ({NICHES.length}), all 12 interactive tools, all {GUIDES.length} playbooks, Intake Briefs, 1-Click Invoices, Deal Pipeline &amp; Vault in one local file—plus BYOK AI with verified <strong>$0 Free</strong> &amp; <strong>$5 Budget</strong> OpenRouter models.
       </p>
     </div>
   </section>
 
   <div class="container" style="margin-top: 2.5rem;" data-download-root>
     <script type="application/json" class="sf-all-niches" set:html={JSON.stringify(NICHES)} />
+    <script type="application/json" class="sf-all-guides" set:html={JSON.stringify(GUIDES)} />
 
     <!-- Locked Pro Gate (Default for Free visitors) -->
     <div class="glass-card" data-dl-locked style="border: 1.5px solid var(--gold-border); background: linear-gradient(155deg, rgba(245, 199, 120, 0.1), rgba(14, 19, 30, 0.92)); padding: 1.85rem; margin-bottom: 2rem;">
       <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.5rem;">
         <div style="max-width: 60ch;">
           <span class="badge badge-pro" style="margin-bottom: 0.6rem;">🔒 Pro License Gate ($24 Once)</span>
-          <h2 style="font-size: 1.55rem; margin-bottom: 0.5rem;">Unlock &amp; Download the Standalone Offline App</h2>
+          <h2 style="font-size: 1.55rem; margin-bottom: 0.5rem;">Unlock &amp; Download the Complete Offline Studio</h2>
           <p style="color: var(--ink-muted); margin-bottom: 1rem;">
-            The online web studio stays 100% free. Downloading the standalone offline package (all {NICHES.length} templates, Intake Briefs, 1-Click Invoices + CSV, Local Pipeline, Vault, and BYOK multi-API support) requires a one-time $24 ScopeForge Pro license.
+            The online web studio stays 100% free. Downloading the standalone offline package (all {NICHES.length} templates, all 12 calculators/generators, all {GUIDES.length} guides, Intake Briefs, 1-Click Invoices + CSV, Local Pipeline, Vault, and BYOK Free/Budget AI) requires a one-time $24 ScopeForge Pro license.
           </p>
           <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
             <a
@@ -47,7 +49,7 @@ import { withBase } from '../lib/paths.ts';
           </div>
         </div>
 
-        <div style="min-width: 280px; flex: 1; max-width: 420px; background: rgba(7, 9, 14, 0.7); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem;">
+        <div style="min-width: 260px; flex: 1; max-width: 420px; background: rgba(7, 9, 14, 0.7); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem;">
           <label for="dl-license-input" style="display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 0.45rem;">
             Already bought Pro? Activate License Key
           </label>
@@ -71,28 +73,28 @@ import { withBase } from '../lib/paths.ts';
     <div class="glass-card" data-dl-unlocked style="display: none; border: 1.5px solid var(--emerald-border); background: linear-gradient(155deg, rgba(16, 185, 129, 0.14), rgba(14, 19, 30, 0.94)); padding: 1.85rem; margin-bottom: 2rem;">
       <span class="badge" style="margin-bottom: 0.6rem;">✓ Pro License Verified</span>
       <h2 style="font-size: 1.6rem; margin-bottom: 0.5rem;">Your Offline Desktop App Is Ready</h2>
-      <p style="color: var(--ink-muted); max-width: 62ch; margin-bottom: 1.25rem;">
-        Click below to download the self-contained <strong>ScopeForge-Pro-Offline.html</strong> studio. Double-click it on Windows, macOS, or Linux—works 100% offline with all {NICHES.length} templates and BYOK AI.
+      <p style="color: var(--ink-muted); max-width: 64ch; margin-bottom: 1.25rem;">
+        Click below to download the self-contained <strong>ScopeForge-Pro-Offline.html</strong> studio. Double-click it on Windows, macOS, or Linux—works 100% offline with all {NICHES.length} templates, all 12 tools, all {GUIDES.length} guides, and OpenRouter Free/$5 BYOK AI.
       </p>
       <button type="button" class="btn btn-primary" data-download-offline-btn>
-        Download ScopeForge-Pro-Offline.html ({NICHES.length} Templates) ↓
+        Download ScopeForge-Pro-Offline.html ({NICHES.length} Templates + 12 Tools) ↓
       </button>
     </div>
 
     <!-- Feature Breakdown -->
-    <div class="niche-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+    <div class="niche-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-bottom: 2rem;">
       <div class="glass-card">
-        <span class="badge" style="margin-bottom: 0.55rem;">Zero Dependencies</span>
-        <h3 style="font-size: 1.1rem;">100% Offline Ready</h3>
+        <span class="badge" style="margin-bottom: 0.55rem;">100% Site Parity Offline</span>
+        <h3 style="font-size: 1.1rem;">{NICHES.length} Niches + 12 Tools + {GUIDES.length} Guides</h3>
         <p style="font-size: 0.86rem; color: var(--ink-muted); margin: 0;">
-          All {NICHES.length} niche templates, milestone math, 3 paper themes, Word <code>.doc</code> export, and PDF printing work offline with zero internet.
+          All {NICHES.length} niche templates, all 12 calculators/contract/NDA/invoice generators, all {GUIDES.length} guides, Word <code>.doc</code> export, and PDF printing work offline with zero internet.
         </p>
       </div>
       <div class="glass-card">
-        <span class="badge badge-pro" style="margin-bottom: 0.55rem;">BYOK Multi-API</span>
-        <h3 style="font-size: 1.1rem;">Use Any AI Key You Own</h3>
+        <span class="badge badge-pro" style="margin-bottom: 0.55rem;">OpenRouter $0 &amp; $5 AI</span>
+        <h3 style="font-size: 1.1rem;">Use Free ($0) or $5 Months-Long AI</h3>
         <p style="font-size: 0.86rem; color: var(--ink-muted); margin: 0;">
-          Connect OpenAI, Anthropic Claude, Google Gemini, OpenRouter, local Ollama, or any custom endpoint directly—nothing routes through our servers.
+          Pre-loaded with verified OpenRouter <code>:free</code> ($0) models, Local Ollama ($0), plus ultra-efficient models where $5 buys 8,600–32,000+ client scope drafts.
         </p>
       </div>
       <div class="glass-card">
@@ -103,17 +105,48 @@ import { withBase } from '../lib/paths.ts';
         </p>
       </div>
     </div>
+
+    <!-- OpenRouter Free ($0) & $5 Budget Model Guide -->
+    <div class="glass-card" style="padding: 1.65rem;">
+      <span class="badge" style="margin-bottom: 0.6rem;">Live-Verified OpenRouter Model Guide</span>
+      <h2 style="font-size: 1.35rem; margin-bottom: 0.45rem;">Recommended AI Keys: $0 Free Tier vs. $5 Top-Up Lasting Months</h2>
+      <p style="color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 1.15rem;">
+        Connect any OpenRouter key directly inside the desktop studio&apos;s <strong>AI (BYOK)</strong> tab—zero calls ever touch ScopeForge servers.
+      </p>
+      <div class="niche-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));">
+        <div class="glass-card" style="background: rgba(16, 185, 129, 0.06); border-color: var(--emerald-border);">
+          <strong style="color: var(--emerald-bright); display: block; margin-bottom: 0.45rem;">Option A — $0 Free Models (No Card Needed)</strong>
+          <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.84rem; color: var(--ink-muted); display: grid; gap: 0.35rem;">
+            <li><code>openrouter/free</code> — Auto-selects the fastest available live free model.</li>
+            <li><code>google/gemma-4-31b-it:free</code> — Sharp structured JSON + SOW writing ($0).</li>
+            <li><code>nvidia/nemotron-3-ultra-550b-a55b:free</code> — Deep 1M-context reasoning ($0).</li>
+            <li><strong>Local Ollama</strong> — Run 100% offline with zero key on your own machine.</li>
+          </ul>
+        </div>
+        <div class="glass-card" style="background: rgba(245, 199, 120, 0.06); border-color: var(--gold-border);">
+          <strong style="color: var(--gold); display: block; margin-bottom: 0.45rem;">Option B — Best $5 Paid OpenRouter Models (Months of Daily Use)</strong>
+          <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.84rem; color: var(--ink-muted); display: grid; gap: 0.35rem;">
+            <li><code>qwen/qwen3.7-flash</code> ($0.03/$0.13 per 1M) — <strong>~32,000+ scopes per $5</strong>.</li>
+            <li><code>deepseek/deepseek-v4-flash</code> ($0.09/$0.18 per 1M) — <strong>~19,800 scopes per $5</strong>.</li>
+            <li><code>google/gemini-2.5-flash-lite</code> ($0.10/$0.40 per 1M) — <strong>~10,400 scopes per $5</strong>.</li>
+            <li><code>anthropic/claude-haiku-5.5</code> ($0.10/$0.50 per 1M) — <strong>~8,600 scopes per $5</strong> (elite prose).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
 </BaseLayout>
 
 <script>
   import type { NicheTemplate } from '../data/types.ts';
+  import type { PillarGuide } from '../data/guides.ts';
   import { generateOfflineAppHtml } from '../lib/offlineAppBuilder.ts';
   import { getPolarCheckoutUrl, getStoredProState, validatePolarLicenseKey } from '../lib/polar.ts';
 
   const root = document.querySelector('[data-download-root]');
   if (root) {
     const niches = JSON.parse(root.querySelector('.sf-all-niches')?.textContent || '[]') as NicheTemplate[];
+    const guides = JSON.parse(root.querySelector('.sf-all-guides')?.textContent || '[]') as PillarGuide[];
     const lockedBox = root.querySelector('[data-dl-locked]') as HTMLElement;
     const unlockedBox = root.querySelector('[data-dl-unlocked]') as HTMLElement;
     const checkoutBtn = root.querySelector('[data-dl-checkout]') as HTMLAnchorElement | null;
@@ -151,7 +184,7 @@ import { withBase } from '../lib/paths.ts';
         syncGate();
         return;
       }
-      const html = generateOfflineAppHtml(niches);
+      const html = generateOfflineAppHtml(niches, guides);
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');

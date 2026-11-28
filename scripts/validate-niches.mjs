@@ -3,8 +3,8 @@ import { NICHES } from '../products/scopeforge/src/data/niches.ts';
 const errors = [];
 const slugs = new Set();
 
-if (NICHES.length < 40) {
-  errors.push(`Expected at least 40 niches, found ${NICHES.length}`);
+if (NICHES.length < 60) {
+  errors.push(`Expected at least 60 niches, found ${NICHES.length}`);
 }
 
 for (const niche of NICHES) {

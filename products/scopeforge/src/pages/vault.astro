@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { NICHES } from '../data/niches.ts';
 import { withBase } from '../lib/paths.ts';
 ---
 
@@ -70,7 +71,7 @@ import { withBase } from '../lib/paths.ts';
           <span class="badge badge-pro" style="margin-bottom: 0.45rem;">Modules 02–04 · Pro License Required</span>
           <h2 style="font-size: 1.45rem;">Unlock the Complete Agency Protection Vault ($24 once)</h2>
           <p style="color: var(--ink-muted); margin: 0.35rem 0 0; max-width: 62ch;">
-            Includes the Written Change Order Form, Freelance MSA Essential Clauses, Overdue Invoice Scripts, plus unbranded PDF &amp; Word exports across all 40 templates.
+            Includes the Written Change Order Form, Freelance MSA Essential Clauses, Overdue Invoice Scripts, plus unbranded PDF &amp; Word exports across all {NICHES.length} templates.
           </p>
         </div>
         <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">

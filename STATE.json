@@ -1,9 +1,9 @@
 {
   "project": "ScopeForge",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "phase": "LIVE_GROWTH_ENGINE_ACTIVE",
   "lastUpdated": "2026-11-28",
-  "nicheCount": 40,
+  "nicheCount": 60,
   "monetizationProvider": "Polar.sh",
   "polarConnected": true,
   "priceUsdOneTime": 24,
@@ -18,8 +18,16 @@
   "growthAssets": [
     "/download/",
     "/scope-creep-calculator/",
+    "/freelance-rate-calculator/",
+    "/change-order-generator/",
     "/vault/",
-    "/compare/"
+    "/compare/",
+    "/vs/honeybook/",
+    "/vs/bonsai/",
+    "/vs/pandadoc/",
+    "/vs/proposify/",
+    "/vs/better-proposals/",
+    "/llms.txt"
   ],
   "revenueMonthlyEur": 0,
   "milestones": [
@@ -28,10 +36,11 @@
     { "id": "phase-2", "name": "ScopeForge MVP (40 Niches + Polar + AI Function)", "status": "done" },
     { "id": "phase-3", "name": "Autonomous Custom Domain Live Deployment (scopeforge.app)", "status": "done" },
     { "id": "phase-4", "name": "Connect Polar.sh Payout Details & Start Selling", "status": "done" },
-    { "id": "phase-5", "name": "Growth Engine (Analytics, IndexNow, Calculator, Vault & Offline App)", "status": "done" }
+    { "id": "phase-5", "name": "Growth Engine (Analytics, IndexNow, Calculator, Vault & Offline App)", "status": "done" },
+    { "id": "phase-6", "name": "v3.4 Scaling Sprint (60 Niches, 5 /vs/ Guides, Rate & Change Order Tools, GEO llms.txt)", "status": "done" }
   ],
   "nextAutonomousTasks": [
-    "Expand niche templates from 40 to 50 using the remaining backlog in research/niche-analysis.md",
-    "Track Cloudflare Web Analytics traffic after initial AlternativeTo / Show HN / Reddit launches"
+    "Track Cloudflare Web Analytics conversion & expand niche library from 60 to 75",
+    "Monitor Google Search Console indexation across all 74+ pages and 5 /vs/ competitor clusters"
   ]
 }

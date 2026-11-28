@@ -1,0 +1,141 @@
+# ScopeForge — Complete Template & Tool Directory (60 Niches)
+
+Live URL: https://scopeforge.app/
+Repository: https://github.com/VaelNTN/scopeforge
+Support: support@scopeforge.app
+Model: Free zero-signup browser studio ($0 forever); ScopeForge Pro ($24 one-time lifetime license via Polar.sh) includes unbranded PDF/Word exports, Client Intake Briefs + Booking Link, 1-Click SOW-to-Invoice + Accountant CSV, Local Deal Pipeline, Agency Protection Vault, and Standalone Offline Desktop App with BYOK AI.
+
+## Free Tools
+- https://scopeforge.app/scope-creep-calculator/ — Annual unpaid scope-creep cost estimator
+- https://scopeforge.app/freelance-rate-calculator/ — Sustainable hourly, day & 40h sprint rate calculator
+- https://scopeforge.app/change-order-generator/ — Mid-project written Change Order addendum builder
+- https://scopeforge.app/vault/ — Pushback email scripts, Change Orders, MSA clauses & invoice scripts
+
+## Competitor Comparisons
+- https://scopeforge.app/vs/honeybook/ — ScopeForge ($24 once) vs HoneyBook ($39/month, $1,404 over 3 years)
+- https://scopeforge.app/vs/bonsai/ — ScopeForge ($24 once) vs Bonsai ($29/month, $1,044 over 3 years)
+- https://scopeforge.app/vs/pandadoc/ — ScopeForge ($24 once) vs PandaDoc ($35/month, $1,260 over 3 years)
+- https://scopeforge.app/vs/proposify/ — ScopeForge ($24 once) vs Proposify ($29/month, $1,044 over 3 years)
+- https://scopeforge.app/vs/better-proposals/ — ScopeForge ($24 once) vs Better Proposals ($19–$29/month, $684–$1,044 over 3 years)
+
+## All 60 Pre-Priced Scope of Work Templates
+1. **Shopify Store Setup & Launch** (Development, $2,500 – $8,500, base $110/hr) — https://scopeforge.app/templates/shopify-store-setup/
+   Build a client-ready Shopify store setup Scope of Work in minutes. Includes OS 2.0 theme configuration, product import, payment setup, and scope-creep protections.
+2. **AI Automation & Workflow Implementation** (Development, $2,000 – $7,500, base $135/hr) — https://scopeforge.app/templates/ai-automation-agency/
+   Generate an AI automation Scope of Work and quote. Covers workflow mapping, Make/n8n/API orchestration, LLM prompt guardrails, and token cost exclusions.
+3. **Custom Web Application / Website Build** (Development, $2,400 – $9,000, base $100/hr) — https://scopeforge.app/templates/freelance-web-developer/
+   Create a professional freelance web developer Scope of Work & quote. Covers discovery, responsive frontend, CMS/API integration, QA testing, and change orders.
+4. **Webflow Marketing Website Build** (Development, $3,000 – $10,000, base $115/hr) — https://scopeforge.app/templates/webflow-website-build/
+   Generate a crisp Webflow website Scope of Work. Includes Figma-to-Webflow build, CMS collections, Client-First classes, interactions, and CMS training.
+5. **WordPress Maintenance & Care Plan Retainer** (Development, $350 – $1,200 / mo, base $95/hr) — https://scopeforge.app/templates/wordpress-maintenance-retainer/
+   Create a monthly WordPress maintenance & security retainer SOW. Defines backups, plugin updates, staging checks, uptime monitoring, and dev hour caps.
+6. **Mobile App MVP Development (iOS & Android)** (Development, $6,000 – $22,000, base $125/hr) — https://scopeforge.app/templates/mobile-app-mvp/
+   Build an accurate Mobile App MVP Scope of Work and proposal. Covers React Native/Flutter screens, auth, backend API, TestFlight, and App Store submission.
+7. **Brand Identity & Visual Guidelines Package** (Design, $2,000 – $7,000, base $110/hr) — https://scopeforge.app/templates/brand-identity-design/
+   Create a Brand Identity Design Scope of Work. Covers brand strategy, logo concepts, color & typography system, brand book PDF, and clear revision limits.
+8. **UI/UX Product & SaaS Interface Design** (Design, $3,500 – $12,000, base $120/hr) — https://scopeforge.app/templates/ui-ux-product-design/
+   Build a SaaS UI/UX design Scope of Work & estimate. Covers user flows, wireframes, Figma design system, clickable prototype, and developer handoff.
+9. **Technical & Content SEO Monthly Retainer** (Marketing, $1,200 – $4,000 / mo, base $100/hr) — https://scopeforge.app/templates/seo-monthly-retainer/
+   Draft an airtight SEO monthly retainer Scope of Work. Covers technical audits, keyword strategy, on-page briefs, reporting, and ranking disclaimer clauses.
+10. **Paid Ads Management (Meta / Google Ads)** (Marketing, $1,000 – $3,500 / mo, base $110/hr) — https://scopeforge.app/templates/paid-ads-management/
+   Create a Meta & Google Ads management Scope of Work. Covers pixel tracking, campaign structure, bid optimization, creative limits, and ad spend separation.
+11. **Conversion Landing Page Copywriting** (Marketing, $900 – $3,200, base $95/hr) — https://scopeforge.app/templates/copywriting-landing-page/
+   Build a conversion copywriting Scope of Work & quote. Covers customer research, wireframe copy doc, headline variants, revision rounds, and design exclusions.
+12. **YouTube & Short-Form Video Editing Retainer** (Media, $1,200 – $3,800 / mo, base $75/hr) — https://scopeforge.app/templates/video-editing-retainer/
+   Generate a video editing retainer Scope of Work. Covers long-form YouTube cuts, Shorts/Reels, motion graphics, turnaround SLA, and raw footage rules.
+13. **Podcast Audio & Video Production Retainer** (Media, $800 – $2,500 / mo, base $70/hr) — https://scopeforge.app/templates/podcast-production-retainer/
+   Create a monthly podcast production Scope of Work. Covers 4 episodes, audio mastering, video cut, show notes, clips, and distribution scheduling.
+14. **BI & Data Analytics Dashboard Implementation** (Consulting, $2,200 – $7,500, base $130/hr) — https://scopeforge.app/templates/data-analytics-dashboard/
+   Build a BI & data analytics dashboard Scope of Work. Covers data source connectors, SQL modeling, Looker/Power BI/Metabase views, and data hygiene limits.
+15. **Fractional CFO & Financial Modeling Advisory** (Consulting, $2,500 – $6,500 / mo, base $175/hr) — https://scopeforge.app/templates/fractional-cfo-advisory/
+   Draft a Fractional CFO Scope of Work & advisory retainer. Covers 13-week cash flow, 3-statement model, board deck, and statutory audit exclusions.
+16. **Next.js SaaS MVP Full-Stack Build** (Development, $5,500 – $18,000, base $130/hr) — https://scopeforge.app/templates/nextjs-saas-mvp/
+   Build a Next.js SaaS MVP Scope of Work. Covers auth, PostgreSQL schema, Stripe/Polar billing, core dashboard views, deployment, and post-launch SLA.
+17. **Stripe & Polar Subscription Billing Integration** (Development, $1,500 – $4,800, base $135/hr) — https://scopeforge.app/templates/stripe-billing-integration/
+   Generate a Stripe or Polar billing integration Scope of Work. Covers checkout, idempotent webhooks, proration, customer portal, and tax exclusions.
+18. **Custom Chrome Extension (Manifest V3) Build** (Development, $2,200 – $7,000, base $120/hr) — https://scopeforge.app/templates/chrome-extension-development/
+   Create a Manifest V3 Chrome Extension Scope of Work. Covers popup/sidepanel UI, content scripts, OAuth sync, and Chrome Web Store review limits.
+19. **Core Web Vitals & Website Speed Optimization** (Development, $900 – $2,800, base $115/hr) — https://scopeforge.app/templates/website-speed-optimization/
+   Build a Core Web Vitals & speed optimization Scope of Work. Covers Lighthouse audit, asset compression, script deferral, caching, and hosting exclusions.
+20. **HubSpot CRM & Pipeline Implementation** (Consulting, $2,500 – $8,000, base $135/hr) — https://scopeforge.app/templates/hubspot-crm-implementation/
+   Create a HubSpot CRM implementation Scope of Work. Covers pipeline stages, custom properties, lead routing, data import, and team onboarding.
+21. **Custom Notion Workspace & Team SOP System** (Consulting, $1,400 – $4,500, base $105/hr) — https://scopeforge.app/templates/notion-workspace-build/
+   Build a Notion workspace Scope of Work for ops consultants. Covers database architecture, client/project portals, SOP templates, and team rollout.
+22. **Monthly SMB Bookkeeping & Close Retainer** (Consulting, $450 – $1,600 / mo, base $80/hr) — https://scopeforge.app/templates/bookkeeping-monthly-retainer/
+   Create a monthly bookkeeping retainer Scope of Work. Covers bank feeds, reconciliations, monthly P&L close, transaction caps, and CPA tax exclusions.
+23. **Investor Pitch Deck Design & Visual Storytelling** (Design, $1,800 – $5,500, base $115/hr) — https://scopeforge.app/templates/pitch-deck-design/
+   Generate an investor pitch deck Scope of Work. Covers narrative flow, 15 custom slides, financial chart visuals, Figma/PowerPoint export, and copy limits.
+24. **Shopify CRO Audit & Product Page Redesign** (Design, $2,400 – $6,500, base $120/hr) — https://scopeforge.app/templates/shopify-cro-redesign/
+   Build a Shopify CRO & PDP redesign Scope of Work. Covers UX heuristics, mobile PDP/cart drawer redesign in Figma, Liquid build, and QA.
+25. **Figma SaaS Design System & Component Library** (Design, $3,200 – $9,500, base $125/hr) — https://scopeforge.app/templates/saas-design-system/
+   Draft a Figma SaaS design system Scope of Work. Covers color/type variables, 25+ auto-layout components, light/dark modes, and developer docs.
+26. **Klaviyo Email Marketing Flows Setup** (Marketing, $1,600 – $4,800, base $105/hr) — https://scopeforge.app/templates/email-marketing-klaviyo-flows/
+   Create a Klaviyo email automation Scope of Work. Covers 5 core e-commerce flows, copy & design, signup popup, deliverability DNS, and QA.
+27. **B2B Founder LinkedIn Ghostwriting Retainer** (Marketing, $1,500 – $4,000 / mo, base $110/hr) — https://scopeforge.app/templates/b2b-linkedin-ghostwriting/
+   Build a B2B LinkedIn ghostwriting retainer Scope of Work. Covers monthly interview call, 12–16 posts, carousel copy, comment guidelines, and lead limits.
+28. **E-Commerce & SaaS Conversion Rate (CRO) Audit** (Marketing, $1,200 – $3,800, base $130/hr) — https://scopeforge.app/templates/conversion-rate-audit/
+   Create a CRO audit Scope of Work for SaaS or e-commerce. Covers GA4 funnel analysis, session recordings, 25-point UX teardown, and prioritized roadmap.
+29. **UGC Performance Video Ad Bundle (Paid Social)** (Media, $1,000 – $3,200, base $95/hr) — https://scopeforge.app/templates/ugc-video-ad-bundle/
+   Generate a UGC video ad Scope of Work for creators and agencies. Covers 4 base videos, 3 hook variations each, usage rights, and revision limits.
+30. **60-Second SaaS Motion Graphics Explainer Video** (Media, $2,500 – $7,500, base $115/hr) — https://scopeforge.app/templates/motion-graphics-explainer/
+   Build a 60-second SaaS motion graphics Scope of Work. Covers script, voiceover, storyboard frames, After Effects animation, sound design, and stage gates.
+31. **Custom REST / Webhook API Integration** (Development, $1,800 – $6,500, base $135/hr) — https://scopeforge.app/templates/custom-api-integration/
+   Build a REST or webhook API integration Scope of Work. Covers auth, data mapping, retry queues, rate-limit handling, and vendor outage exclusions.
+32. **Custom Airtable Operations Database & Interfaces** (Consulting, $1,500 – $5,000, base $115/hr) — https://scopeforge.app/templates/airtable-database-setup/
+   Create an Airtable operations database Scope of Work. Covers relational tables, Interfaces, native automations, CSV import, and seat fee exclusions.
+33. **Bubble No-Code SaaS MVP Development** (Development, $3,500 – $12,000, base $105/hr) — https://scopeforge.app/templates/bubble-no-code-mvp/
+   Generate a Bubble.io no-code MVP Scope of Work. Covers database privacy rules, responsive pages, Stripe plugins, workload units, and launch QA.
+34. **WCAG 2.2 AA Accessibility Audit & Remediation** (Development, $1,800 – $5,500, base $125/hr) — https://scopeforge.app/templates/accessibility-wcag-audit/
+   Draft a WCAG 2.2 AA accessibility audit & remediation Scope of Work. Covers screen-reader testing, keyboard nav, contrast fixes, and legal disclaimers.
+35. **Retail & DTC Product Packaging Design** (Design, $2,200 – $6,800, base $115/hr) — https://scopeforge.app/templates/packaging-design-project/
+   Create a product packaging design Scope of Work. Covers dieline layout, primary SKU hero design, 2 SKU variants, print-ready prepress, and regulatory text.
+36. **Social Media Brand Kit & Editable Template System** (Design, $1,200 – $3,600, base $95/hr) — https://scopeforge.app/templates/social-media-brand-kit/
+   Build a social media brand kit Scope of Work. Covers 20 editable Figma/Canva templates, carousel systems, profile assets, and copy exclusions.
+37. **Full-Service YouTube Channel Management Retainer** (Media, $2,500 – $6,500 / mo, base $100/hr) — https://scopeforge.app/templates/youtube-channel-management/
+   Create a YouTube channel management retainer Scope of Work. Covers topic ideation, packaging/titles, 4 long-form edits, thumbnails, and analytics.
+38. **Newsletter Growth & Sponsorship Media Kit Package** (Marketing, $1,200 – $3,500, base $105/hr) — https://scopeforge.app/templates/newsletter-sponsorship-kit/
+   Generate a newsletter growth & sponsorship media kit Scope of Work. Covers Beehiiv/ConvertKit setup, welcome flow, media kit PDF, and ad rate card.
+39. **SOC 2 Type I Readiness & Security Policy Sprint** (Consulting, $4,000 – $12,000, base $165/hr) — https://scopeforge.app/templates/soc2-readiness-consulting/
+   Build a SOC 2 Type I readiness consulting Scope of Work. Covers gap assessment, Vanta/Drata setup, 12 security policies, and CPA audit exclusions.
+40. **Web Application Penetration Test & Vulnerability Report** (Consulting, $3,000 – $9,500, base $165/hr) — https://scopeforge.app/templates/cybersecurity-pentest-scope/
+   Draft a Web App Penetration Test Scope of Work. Covers OWASP Top 10 manual testing, auth/API checks, executive report, 1 re-test, and rules of engagement.
+41. **3D Product Rendering & E-Commerce Visualization** (Design, $1,800 – $6,500, base $115/hr) — https://scopeforge.app/templates/3d-product-rendering/
+   Build a 3D Product Rendering Scope of Work. Covers CAD cleanup, photoreal studio lighting, 4K hero renders, colorway swaps, and revision round caps.
+42. **Modular HTML & Figma Email Template System** (Design, $1,500 – $4,800, base $105/hr) — https://scopeforge.app/templates/email-template-design/
+   Create an Email Template Design Scope of Work. Covers Figma modular blocks, dark-mode responsive HTML, Litmus QA, and Klaviyo/HubSpot upload.
+43. **Framer Marketing Site & CMS Build** (Design, $2,800 – $9,000, base $120/hr) — https://scopeforge.app/templates/framer-website-build/
+   Generate a Framer Website Scope of Work. Includes custom responsive breakpoints, Framer CMS collections, motion polish, technical SEO, and launch.
+44. **Product Launch PR & Media Outreach Campaign** (Marketing, $2,500 – $7,500, base $135/hr) — https://scopeforge.app/templates/pr-launch-campaign/
+   Write a Product Launch PR Scope of Work. Covers media narrative angle, 50-journalist targeted list, press kit, personalized pitches, and interview prep.
+45. **SaaS & E-Commerce Affiliate Program Setup** (Marketing, $1,800 – $5,500, base $115/hr) — https://scopeforge.app/templates/affiliate-program-setup/
+   Draft an Affiliate Program Scope of Work. Covers Rewardful/PartnerStack setup, commission tiers, swipe assets, and first 30 partner outreach.
+46. **GA4, GTM Server-Side & Conversion Tracking Setup** (Marketing, $1,400 – $4,500, base $130/hr) — https://scopeforge.app/templates/ga4-server-side-tracking/
+   Scope a GA4 & Server-Side GTM Tracking project. Includes Stape/Cloud Run container, Meta CAPI, Google Enhanced Conversions, Consent Mode v2, and QA.
+47. **Google Ads Account Overhaul & Launch Setup** (Marketing, $1,200 – $3,800, base $125/hr) — https://scopeforge.app/templates/google-ads-audit-setup/
+   Build a Google Ads Setup Scope of Work. Covers wasted-spend audit, 4 structured search/Shopping campaigns, negative keywords, RSA copy, and tracking.
+48. **Technical SEO Website Migration & Redirect Plan** (Marketing, $2,200 – $7,000, base $140/hr) — https://scopeforge.app/templates/technical-seo-site-migration/
+   Protect rankings during a domain or CMS redesign. Scope URL crawl parity, 301 redirect mapping, staging SEO QA, and post-launch Search Console monitoring.
+49. **YouTube CTR Thumbnail Design Package** (Media, $650 – $2,200/mo, base $85/hr) — https://scopeforge.app/templates/youtube-thumbnail-package/
+   Create a YouTube Thumbnail Design Scope of Work. Covers 8 custom clickable concepts, A/B title-image testing variants, PSD files, and turnaround caps.
+50. **Commercial E-Commerce Product Photography Shoot** (Media, $1,600 – $5,800, base $125/hr) — https://scopeforge.app/templates/product-photography-shoot/
+   Generate a Product Photography Scope of Work. Covers shot list, studio prep, 20 retouched white-background & lifestyle stills, and commercial licensing.
+51. **Luxury Real Estate Property Video & Drone Tour** (Media, $750 – $2,800, base $110/hr) — https://scopeforge.app/templates/real-estate-video-tour/
+   Draft a Real Estate Video Tour Scope of Work. Covers Part 107 aerial drone shots, gimbal walkthrough, 90s landscape film, vertical Reel, and quick turnaround.
+52. **Turnkey Podcast Show Launch & First 4 Episodes** (Media, $1,800 – $5,200, base $100/hr) — https://scopeforge.app/templates/podcast-launch-package/
+   Build a Podcast Launch Scope of Work. Includes show branding, trailer + 4 edited episodes, RSS distribution to Apple & Spotify, and show-notes templates.
+53. **Dedicated Virtual Executive Assistant Retainer** (Consulting, $1,200 – $3,600/mo, base $55/hr) — https://scopeforge.app/templates/virtual-executive-assistant/
+   Create an Executive Assistant Retainer Scope of Work. Defines inbox triage, calendar protection, travel logistics, weekly hour caps, and response SLAs.
+54. **Employee Onboarding Playbook & HR Systems Setup** (Consulting, $2,400 – $7,500, base $135/hr) — https://scopeforge.app/templates/hr-onboarding-system/
+   Scope an Employee Onboarding System build. Covers 30-60-90 day Notion handbook, Rippling/Gusto workflows, IT checklists, and manager playbooks.
+55. **Grant Research, Narrative & Application Proposal** (Consulting, $1,500 – $5,000, base $120/hr) — https://scopeforge.app/templates/grant-writing-proposal/
+   Write a Grant Writing Scope of Work compliant with ethics standards. Covers funder prospect list, LOI, budget narrative, and submission assembly.
+56. **Fractional CMO Growth Strategy & Leadership Retainer** (Consulting, $4,000 – $10,000/mo, base $225/hr) — https://scopeforge.app/templates/fractional-cmo-retainer/
+   Create a Fractional CMO Scope of Work. Defines ICP positioning, quarterly GTM roadmap, agency oversight, CAC/LTV scorecards, and weekly exec cadence.
+57. **Custom AI RAG Knowledge Chatbot Deployment** (Development, $3,500 – $12,000, base $155/hr) — https://scopeforge.app/templates/ai-chatbot-rag-deployment/
+   Build an AI RAG Chatbot Scope of Work. Covers vector DB indexing, citation-grounded prompts, guardrails, CRM handoff webhook, and eval testing.
+58. **Salesforce CRM Migration & Pipeline Implementation** (Development, $4,500 – $15,000, base $160/hr) — https://scopeforge.app/templates/salesforce-crm-migration/
+   Create a Salesforce CRM Migration Scope of Work. Covers field mapping, deduplication of 25k records, Flow automations, and team handover.
+59. **AWS Cloud FinOps Audit & Cost Reduction Sprint** (Development, $2,500 – $8,500, base $175/hr) — https://scopeforge.app/templates/aws-cloud-cost-optimization/
+   Generate an AWS Cost Optimization Scope of Work. Covers billing forensics, EC2/RDS rightsizing, Savings Plans strategy, NAT/S3 cleanup, and budget alerts.
+60. **Shopify Plus Headless / Hydrogen Enterprise Build** (Development, $12,000 – $35,000, base $150/hr) — https://scopeforge.app/templates/shopify-plus-headless-build/
+   Create a Shopify Plus Headless / Hydrogen Scope of Work. Covers Storefront API, Oxygen/Vercel hosting, custom checkout UI extensions, and ERP/3PL QA.

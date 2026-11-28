@@ -1,0 +1,235 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/freelance-rate-calculator/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge Freelance Hourly & Day Rate Calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Free calculator computing profitable freelance hourly, day, and 40h project rates factoring in taxes, business overhead, vacation weeks, and non-billable utilization.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Why should freelancers divide annual income target by billable hours instead of 2,080 hours?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Solo consultants typically spend 30–40% of working weeks on sales, proposals, invoicing, and admin. Dividing by 2,080 full-time hours drastically underprices real billable capacity.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What utilization rate is realistic for independent consultants and agencies?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Most healthy solo practices sustain 55–65% billable utilization across 46–48 working weeks per year once vacation, holidays, sales calls, and bookkeeping are accounted for.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Freelance Hourly & Day Rate Calculator — Free Margin Tool | ScopeForge"
+  description="Calculate your true minimum and recommended freelance hourly rate, day rate, and project quote factoring in tax reserves, overhead, vacation, and billable utilization."
+  canonicalPath="/freelance-rate-calculator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">Free Pricing Diagnostic · Zero Signup</span>
+      <h1 style="max-width: 22ch;">
+        What should you <span class="hero-gradient-text">actually charge</span> per hour?
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Stop dividing your salary goal by 2,080 hours. Factor in taxes, software overhead, time off, and non-billable sales time in 30 seconds.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-rate-calc>
+    <div class="builder-grid" style="background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card);">
+      <div style="padding: 1.75rem; background: #0b0f17; border-right: 1px solid var(--border); display: grid; gap: 1.15rem;">
+        <div class="field">
+          <label for="rc-currency">Currency</label>
+          <select id="rc-currency" data-rc-currency>
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+            <label for="rc-income" style="margin: 0;">Target Take-Home Net Income / Year</label>
+            <span class="mono" style="color: var(--emerald-bright); font-weight: 700;" data-rc-income-label>$90,000</span>
+          </div>
+          <input id="rc-income" type="range" min="30000" max="300000" step="5000" value="90000" data-rc-income />
+        </div>
+
+        <div class="field">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+            <label for="rc-util" style="margin: 0;">Billable Utilization % (Sales/Admin reduces %)</label>
+            <span class="mono" style="color: #ffffff; font-weight: 700;" data-rc-util-label>60%</span>
+          </div>
+          <input id="rc-util" type="range" min="35" max="85" step="5" value="60" data-rc-util />
+        </div>
+
+        <div class="field">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+            <label for="rc-vacation" style="margin: 0;">Vacation &amp; Sick Weeks / Year</label>
+            <span class="mono" style="color: #ffffff; font-weight: 700;" data-rc-vacation-label>4 weeks</span>
+          </div>
+          <input id="rc-vacation" type="range" min="0" max="12" step="1" value="4" data-rc-vacation />
+        </div>
+
+        <div class="field">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+            <label for="rc-overhead" style="margin: 0;">Annual Software, Insurance &amp; Gear Overhead</label>
+            <span class="mono" style="color: var(--gold); font-weight: 700;" data-rc-overhead-label>$6,000</span>
+          </div>
+          <input id="rc-overhead" type="range" min="1000" max="30000" step="500" value="6000" data-rc-overhead />
+        </div>
+
+        <div class="field">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+            <label for="rc-tax" style="margin: 0;">Effective Income + Self-Employment Tax %</label>
+            <span class="mono" style="color: var(--gold); font-weight: 700;" data-rc-tax-label>25%</span>
+          </div>
+          <input id="rc-tax" type="range" min="10" max="50" step="1" value="25" data-rc-tax />
+        </div>
+      </div>
+
+      <div style="padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.65rem;">Recommended Sustainable Rate (+20% Buffer)</span>
+          <div class="mono" style="font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 800; color: var(--emerald-bright); line-height: 1.05;" data-rc-recommended>
+            $132/hr
+          </div>
+          <p style="color: var(--ink-muted); font-size: 0.92rem; margin-top: 0.4rem;" data-rc-meta>
+            Requires $126,000 gross revenue across 1,152 billable hours/year.
+          </p>
+
+          <div class="guide-grid" style="margin-top: 1.25rem;">
+            <div class="glass-card" style="padding: 1rem;">
+              <div class="benchmark-label">Break-Even Minimum Rate</div>
+              <div class="mono" style="font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-top: 0.25rem;" data-rc-min>$110/hr</div>
+              <div style="font-size: 0.78rem; color: var(--ink-muted);">Zero margin below this</div>
+            </div>
+            <div class="glass-card" style="padding: 1rem;">
+              <div class="benchmark-label">Recommended Day Rate (8h)</div>
+              <div class="mono" style="font-size: 1.25rem; font-weight: 700; color: var(--gold); margin-top: 0.25rem;" data-rc-day>$1,056/day</div>
+              <div style="font-size: 0.78rem; color: var(--ink-muted);" data-rc-project>40h Sprint Quote: $5,280</div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="margin-top: 1rem; border-color: var(--emerald-border); background: rgba(16, 185, 129, 0.08);">
+            <strong style="color: var(--emerald-bright); font-size: 0.9rem;">Plug this rate into a real Scope of Work</strong>
+            <p style="font-size: 0.84rem; color: var(--ink-muted); margin: 0.3rem 0 0;">
+              Choose from 60 pre-priced niche SOW templates, protect revisions, and export Intake Briefs + 1-Click Invoices ($24 Pro once).
+            </p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+          <a href={withBase('/#builder')} class="btn btn-primary">Quote With This Rate Free →</a>
+          <a href={withBase('/scope-creep-calculator/')} class="btn btn-secondary">Check Scope-Creep Leak</a>
+          <button type="button" class="btn btn-amber" data-rc-copy>Copy Rate Breakdown</button>
+        </div>
+        <div class="toast" data-rc-toast>Copied rate breakdown!</div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { formatCurrency } from '../lib/calculator.ts';
+  import { calculateFreelanceRates } from '../lib/rateCalculator.ts';
+  import type { CurrencyCode } from '../data/types.ts';
+
+  const root = document.querySelector('[data-rate-calc]');
+  if (root) {
+    const currencyEl = root.querySelector('[data-rc-currency]') as HTMLSelectElement;
+    const incomeEl = root.querySelector('[data-rc-income]') as HTMLInputElement;
+    const utilEl = root.querySelector('[data-rc-util]') as HTMLInputElement;
+    const vacEl = root.querySelector('[data-rc-vacation]') as HTMLInputElement;
+    const overheadEl = root.querySelector('[data-rc-overhead]') as HTMLInputElement;
+    const taxEl = root.querySelector('[data-rc-tax]') as HTMLInputElement;
+
+    const incomeLabel = root.querySelector('[data-rc-income-label]') as HTMLElement;
+    const utilLabel = root.querySelector('[data-rc-util-label]') as HTMLElement;
+    const vacLabel = root.querySelector('[data-rc-vacation-label]') as HTMLElement;
+    const overheadLabel = root.querySelector('[data-rc-overhead-label]') as HTMLElement;
+    const taxLabel = root.querySelector('[data-rc-tax-label]') as HTMLElement;
+
+    const recEl = root.querySelector('[data-rc-recommended]') as HTMLElement;
+    const metaEl = root.querySelector('[data-rc-meta]') as HTMLElement;
+    const minEl = root.querySelector('[data-rc-min]') as HTMLElement;
+    const dayEl = root.querySelector('[data-rc-day]') as HTMLElement;
+    const projEl = root.querySelector('[data-rc-project]') as HTMLElement;
+    const copyBtn = root.querySelector('[data-rc-copy]') as HTMLButtonElement;
+    const toastEl = root.querySelector('[data-rc-toast]') as HTMLElement;
+
+    let summaryText = '';
+
+    const fmtWhole = (v: number, cur: CurrencyCode) => formatCurrency(v, cur).replace(/\.00$/, '');
+
+    function update() {
+      const cur = (currencyEl.value || 'USD') as CurrencyCode;
+      const targetNetIncome = Number(incomeEl.value) || 90000;
+      const utilizationPct = Number(utilEl.value) || 60;
+      const vacationWeeks = Number(vacEl.value) || 4;
+      const annualOverhead = Number(overheadEl.value) || 6000;
+      const taxReservePct = Number(taxEl.value) || 25;
+
+      const res = calculateFreelanceRates({
+        targetNetIncome,
+        utilizationPct,
+        vacationWeeks,
+        annualOverhead,
+        taxReservePct,
+      });
+
+      incomeLabel.textContent = fmtWhole(targetNetIncome, cur);
+      utilLabel.textContent = `${utilizationPct}%`;
+      vacLabel.textContent = `${vacationWeeks} week${vacationWeeks === 1 ? '' : 's'}`;
+      overheadLabel.textContent = fmtWhole(annualOverhead, cur);
+      taxLabel.textContent = `${taxReservePct}%`;
+
+      recEl.textContent = `${fmtWhole(res.recommendedHourlyRate, cur)}/hr`;
+      metaEl.textContent = `Requires ${fmtWhole(res.grossRevenueNeeded, cur)} gross revenue across ${res.billableHoursPerYear.toLocaleString('en-US')} billable hours/year.`;
+      minEl.textContent = `${fmtWhole(res.minHourlyRate, cur)}/hr`;
+      dayEl.textContent = `${fmtWhole(res.dayRate, cur)}/day`;
+      projEl.textContent = `40h Sprint Quote: ${fmtWhole(res.project40hQuote, cur)}`;
+
+      summaryText = `My sustainable freelance rate on ScopeForge: ${fmtWhole(res.recommendedHourlyRate, cur)}/hr (${fmtWhole(res.dayRate, cur)}/day, break-even ${fmtWhole(res.minHourlyRate, cur)}/hr across ${res.billableHoursPerYear} billable hrs/yr). Calculate yours free: https://scopeforge.app/freelance-rate-calculator/`;
+    }
+
+    [currencyEl, incomeEl, utilEl, vacEl, overheadEl, taxEl].forEach((el) => el.addEventListener('input', update));
+
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(summaryText);
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2200);
+      } catch {
+        // Ignore clipboard errors
+      }
+    });
+
+    update();
+  }
+</script>

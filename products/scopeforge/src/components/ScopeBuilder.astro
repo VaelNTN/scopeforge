@@ -1,5 +1,6 @@
 ---
 import type { NicheTemplate } from '../data/types.ts';
+import { NICHES } from '../data/niches.ts';
 import { withBase } from '../lib/paths.ts';
 
 interface Props {
@@ -373,7 +374,7 @@ const pricingHref = withBase('/pricing/');
         <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; font-size: 0.9rem; color: var(--ink-muted); display: grid; gap: 0.55rem;">
           <li style="display: flex; gap: 0.55rem; align-items: center;">
             <span style="color: var(--emerald-bright); font-weight: 800;">✓</span>
-            <span><strong style="color: #ffffff;">Downloadable Offline Desktop App</strong> (40 templates + BYOK any-API AI)</span>
+            <span><strong style="color: #ffffff;">Downloadable Offline Desktop App</strong> ({NICHES.length} templates + BYOK any-API AI)</span>
           </li>
           <li style="display: flex; gap: 0.55rem; align-items: center;">
             <span style="color: var(--emerald-bright); font-weight: 800;">✓</span>

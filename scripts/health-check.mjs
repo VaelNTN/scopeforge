@@ -3,8 +3,13 @@ const URLS = [
   'https://scopeforge.app/pricing/',
   'https://scopeforge.app/download/',
   'https://scopeforge.app/scope-creep-calculator/',
+  'https://scopeforge.app/freelance-rate-calculator/',
+  'https://scopeforge.app/change-order-generator/',
   'https://scopeforge.app/vault/',
   'https://scopeforge.app/compare/',
+  'https://scopeforge.app/vs/honeybook/',
+  'https://scopeforge.app/vs/bonsai/',
+  'https://scopeforge.app/llms.txt',
 ];
 
 let failed = false;

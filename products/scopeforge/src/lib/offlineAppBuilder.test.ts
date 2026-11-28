@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { NICHES } from '../data/niches.ts';
 import { generateOfflineAppHtml } from './offlineAppBuilder.ts';
 
-test('generateOfflineAppHtml outputs valid self-contained HTML with all 40 niches and BYOK providers', () => {
+test('generateOfflineAppHtml outputs valid self-contained HTML with all niches and BYOK providers', () => {
   const html = generateOfflineAppHtml(NICHES);
 
   assert.match(html, /^<!doctype html>/i);

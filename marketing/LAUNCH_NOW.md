@@ -11,19 +11,19 @@
 - **URL:** `https://scopeforge.app`
 - **Alternatief voor:** HoneyBook, Bonsai, PandaDoc, Better Proposals
 - **Korte beschrijving:**
-  > Free zero-signup Scope of Work & quote builder with 40 industry templates (hours, rates, milestones, and out-of-scope clauses). Pro is a $24 one-time lifetime license (less than 1 month of Bonsai) for Client Intake Briefs, 1-Click Invoicing + Accountant CSV, Local Deal Pipeline, Offline Desktop App (BYOK AI), white-label PDF/Word exports, and an Agency Protection Vault—no $39/month lock-in.
+  > Free zero-signup Scope of Work & quote builder with 60 industry templates (hours, rates, milestones, and out-of-scope clauses). Pro is a $24 one-time lifetime license (less than 1 month of Bonsai) for Client Intake Briefs, 1-Click Invoicing + Accountant CSV, Local Deal Pipeline, Offline Desktop App (BYOK AI), white-label PDF/Word exports, and an Agency Protection Vault—no $39/month lock-in.
 
 ---
 
 ### 2. Hacker News — Show HN
-- **Title:** `Show HN: ScopeForge – Scope of Work & Quote Studio for Freelancers (40 Niches)`
+- **Title:** `Show HN: ScopeForge – Scope of Work, Intake & Invoice Studio for Freelancers (60 Niches)`
 - **URL:** `https://scopeforge.app`
 - **Eerste reactie (direct na plaatsen):**
   > Hey HN — I built ScopeForge because freelancers keep getting burned by two things: vague client scopes and $39/month proposal subscriptions just to send 2–3 quotes a month.
   >
-  > Everything runs local-first in your browser with zero signup: pick from 40 niche templates (Shopify, Next.js MVPs, AI automation, SOC 2, Fractional CFO, etc.), toggle deliverables, configure milestone splits, and switch between 3 paper themes (`Executive`, `Editorial`, `Minimal`).
+  > Everything runs local-first in your browser with zero signup: pick from 60 niche templates (Shopify, Next.js MVPs, AI RAG chatbots, SOC 2, Fractional CFO/CMO, etc.), toggle deliverables, configure milestone splits, and switch between 3 paper themes (`Executive`, `Editorial`, `Minimal`).
   >
-  > Also added a free Scope-Creep Cost Calculator (`https://scopeforge.app/scope-creep-calculator/`) and free client pushback email scripts (`https://scopeforge.app/vault/`). Pro is $24 once via Polar for unbranded PDFs/Word exports, Client Intake Briefs, 1-Click SOW-to-Invoice + CSV, Local Deal Pipeline, Offline Desktop App (BYOK AI), and the full vault.
+  > Also built 3 free tools with zero signup: Scope-Creep Cost Calculator (`https://scopeforge.app/scope-creep-calculator/`), Freelance Rate Calculator (`https://scopeforge.app/freelance-rate-calculator/`), and Scope Change Order Generator (`https://scopeforge.app/change-order-generator/`). Pro is $24 once via Polar for Client Intake Briefs, 1-Click Invoices + CSV, Local Deal Pipeline, unbranded PDFs/Word exports, and the Offline Desktop App (BYOK AI).
   >
   > Would love candid feedback on the deliverable defaults and hourly assumptions!
 
@@ -36,9 +36,10 @@
 - **Tekst:**
   > Every time I said "sure, I'll include that small tweak" without a Change Order, I figured it was harmless. When I actually added up 5–6 unpaid hours across ~12 client projects a year, it was almost $10,000 in free work—roughly 2.5 months of unpaid labor.
   >
-  > I built two small free resources you can use with zero signup:
+  > I built three free tools you can use with zero signup:
   > 1. **Scope-Creep Cost Calculator:** https://scopeforge.app/scope-creep-calculator/ (plug in your rate & projects to see what free tweaks cost you yearly)
-  > 2. **40 Niche Scope of Work Templates + Free Pushback Email Scripts:** https://scopeforge.app/ (pre-loaded with deliverable hours, milestone splits, and explicit out-of-scope clauses)
+  > 2. **Freelance Rate & Change Order Tools:** https://scopeforge.app/freelance-rate-calculator/ & https://scopeforge.app/change-order-generator/
+  > 3. **60 Niche Scope of Work Templates + Free Pushback Email Scripts:** https://scopeforge.app/ (pre-loaded with deliverable hours, milestone splits, and explicit out-of-scope clauses)
   >
   > Hope it saves someone from eating another unpaid revision round! Happy to add any missing freelance niches.
 

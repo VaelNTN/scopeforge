@@ -1,0 +1,266 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/change-order-generator/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge Scope Change Order Generator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Free Scope Change Order generator helping freelancers and agencies turn mid-project client requests into signed, billable addenda.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'When should I send a written Scope Change Order?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Send a Change Order the moment a client asks for deliverables, extra pages, integrations, or revision rounds outside the signed Scope of Work—before doing extra work.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How do Change Orders prevent launch delays from turning into unpaid favors?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'A structured Change Order separates added hours, exact extra fee, payment trigger, and shifted business days so the client chooses clearly between paying for scope additions or keeping the original launch date.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Free Scope Change Order Generator — Bill Out-of-Scope Work | ScopeForge"
+  description="Turn mid-project client requests into a clean, print-ready Change Order addendum in 60 seconds. Copy text or print PDF free; export Word (.doc) unbranded with Pro."
+  canonicalPath="/change-order-generator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">Free Scope-Creep Shield · Zero Signup</span>
+      <h1 style="max-width: 23ch;">
+        Turn “one quick extra” into a <span class="hero-gradient-text">signed Change Order</span>
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Never swallow unpaid mid-sprint requests. Fill in added hours and launch impact below, copy or print PDF free, and keep margins intact.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-co-root>
+    <div class="builder-grid" style="background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card);">
+      <div class="editor-panel no-print" style="padding: 1.5rem; gap: 0.85rem;">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="co-num">Change Order #</label>
+            <input id="co-num" type="text" value="CO-01" data-co-bind="coNumber" class="mono" />
+          </div>
+          <div class="field">
+            <label for="co-date">Issue Date</label>
+            <input id="co-date" type="date" data-co-bind="issueDate" />
+          </div>
+          <div class="field">
+            <label for="co-project">Project Title</label>
+            <input id="co-project" type="text" value="Shopify Store Launch" data-co-bind="projectTitle" />
+          </div>
+          <div class="field">
+            <label for="co-studio">Your Studio / Name</label>
+            <input id="co-studio" type="text" value="Your Studio Name" data-co-bind="studioName" />
+          </div>
+          <div class="field">
+            <label for="co-client">Client Contact</label>
+            <input id="co-client" type="text" value="Alex Morgan" data-co-bind="clientName" />
+          </div>
+          <div class="field">
+            <label for="co-company">Client Company</label>
+            <input id="co-company" type="text" value="Bright Goods LLC" data-co-bind="clientCompany" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="co-scope">Added Out-of-Scope Deliverable Description</label>
+          <textarea id="co-scope" rows="3" data-co-bind="addedScope">Add custom Klaviyo back-in-stock popup flow, SMS opt-in banner, and post-purchase loyalty webhook integration outside the original OS 2.0 theme SOW.</textarea>
+        </div>
+
+        <div class="form-grid-4">
+          <div class="field">
+            <label for="co-currency">Currency</label>
+            <select id="co-currency" data-co-bind="currency">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="co-hours">Added Hours</label>
+            <input id="co-hours" type="number" min="0.5" step="0.5" value="8" data-co-bind="hours" class="mono" />
+          </div>
+          <div class="field">
+            <label for="co-rate">Hourly Rate</label>
+            <input id="co-rate" type="number" min="0" step="5" value="125" data-co-bind="rate" class="mono" />
+          </div>
+          <div class="field">
+            <label for="co-days">Timeline (+Days)</label>
+            <input id="co-days" type="number" min="0" step="1" value="3" data-co-bind="shiftDays" class="mono" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="co-terms">Change Order Payment Trigger</label>
+          <input id="co-terms" type="text" value="50% payable upon written Change Order approval, 50% upon sprint delivery." data-co-bind="terms" />
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.35rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-co-copy>Copy Text (Free)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-co-print>Print / PDF</button>
+          <button type="button" class="btn btn-amber btn-sm" data-co-doc>Download Word (.doc) · Pro</button>
+          <a href={withBase('/pricing/')} class="btn btn-ghost btn-sm">Unlock Clean Pro ($24) →</a>
+        </div>
+      </div>
+
+      <div class="preview-desk">
+        <div class="preview-sticky">
+          <div class="preview-desk-label no-print">
+            <span>Live Change Order Addendum</span>
+            <span class="mono" data-co-total-badge>$1,000.00</span>
+          </div>
+          <article class="proposal-doc theme-executive" data-co-doc-el>
+            <div data-co-preview></div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="toast no-print" data-co-toast>Copied Change Order text!</div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { escapeHtml, formatCurrency, roundMoney } from '../lib/calculator.ts';
+  import { getStoredProState } from '../lib/polar.ts';
+  import type { CurrencyCode } from '../data/types.ts';
+
+  const root = document.querySelector('[data-co-root]');
+  if (root) {
+    const docEl = root.querySelector('[data-co-doc-el]') as HTMLElement;
+    const previewEl = root.querySelector('[data-co-preview]') as HTMLElement;
+    const totalBadge = root.querySelector('[data-co-total-badge]') as HTMLElement;
+    const toastEl = root.querySelector('[data-co-toast]') as HTMLElement;
+    const dateInput = root.querySelector('#co-date') as HTMLInputElement;
+    if (dateInput && !dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
+
+    function readState() {
+      const val = (k: string) => (root.querySelector(`[data-co-bind="${k}"]`) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement)?.value || '';
+      const hours = Math.max(0, Number(val('hours')) || 0);
+      const rate = Math.max(0, Number(val('rate')) || 0);
+      const currency = (val('currency') || 'USD') as CurrencyCode;
+      return {
+        coNumber: val('coNumber') || 'CO-01',
+        issueDate: val('issueDate') || new Date().toISOString().slice(0, 10),
+        projectTitle: val('projectTitle') || 'Client Project',
+        studioName: val('studioName') || 'Your Studio Name',
+        clientName: val('clientName') || 'Client Contact',
+        clientCompany: val('clientCompany') || '',
+        addedScope: val('addedScope'),
+        currency,
+        hours,
+        rate,
+        shiftDays: Math.max(0, Number(val('shiftDays')) || 0),
+        terms: val('terms'),
+        amount: roundMoney(hours * rate),
+        isPro: getStoredProState().active,
+      };
+    }
+
+    function render() {
+      const s = readState();
+      const formatted = formatCurrency(s.amount, s.currency);
+      totalBadge.textContent = formatted;
+      docEl.classList.toggle('is-pro', s.isPro);
+
+      previewEl.innerHTML = `
+        <div class="print-draft-ribbon">DRAFT PREVIEW — Unlock clean unbranded client PDF &amp; Agency Vault at scopeforge.app ($24 once)</div>
+        <div class="doc-header">
+          <div class="doc-eyebrow">Scope Change Order Addendum</div>
+          <h2 class="doc-title">${escapeHtml(s.coNumber)} — ${escapeHtml(s.projectTitle)}</h2>
+          <div class="doc-meta-grid">
+            <div><strong>Prepared by:</strong> ${escapeHtml(s.studioName)}</div>
+            <div class="text-right mono"><strong>Date:</strong> ${escapeHtml(s.issueDate)}</div>
+            <div><strong>Client:</strong> ${escapeHtml(s.clientName)}${s.clientCompany ? ` — ${escapeHtml(s.clientCompany)}` : ''}</div>
+            <div class="text-right mono"><strong>Added Fee:</strong> ${escapeHtml(formatted)}</div>
+          </div>
+        </div>
+        <div class="doc-section-title">01. Requested Addition (Outside Original SOW)</div>
+        <p style="font-size:0.86rem;color:#334155;margin-bottom:1rem;">${escapeHtml(s.addedScope)}</p>
+        <div class="doc-section-title">02. Investment &amp; Timeline Impact</div>
+        <div class="doc-totals mono" style="margin-bottom:1rem;">
+          <div class="doc-total-row"><span>Additional Effort</span><span>${s.hours}h @ ${escapeHtml(formatCurrency(s.rate, s.currency))}/hr</span></div>
+          <div class="doc-total-row"><span>Timeline Shift</span><span>+${s.shiftDays} business day(s)</span></div>
+          <div class="doc-total-row doc-total-grand"><span>Change Order Total</span><span>${escapeHtml(formatted)}</span></div>
+        </div>
+        <div class="doc-section-title">03. Authorization &amp; Payment Terms</div>
+        <p style="font-size:0.82rem;color:#475569;margin-bottom:1rem;">${escapeHtml(s.terms)}</p>
+        <div class="doc-signatures">
+          <div><div class="sig-line"></div><strong>${escapeHtml(s.studioName)}</strong><br/><span style="color:#64748b;">Provider</span></div>
+          <div><div class="sig-line"></div><strong>${escapeHtml(s.clientName)}</strong><br/><span style="color:#64748b;">Client Approval &amp; Date</span></div>
+        </div>
+        <div class="doc-watermark">Generated with ScopeForge — scopeforge.app</div>
+      `;
+    }
+
+    root.addEventListener('input', render);
+    root.querySelector('[data-co-print]')?.addEventListener('click', () => window.print());
+    root.querySelector('[data-co-copy]')?.addEventListener('click', async () => {
+      const s = readState();
+      const text = [
+        `# CHANGE ORDER ${s.coNumber} — ${s.projectTitle}`,
+        `Date: ${s.issueDate} | Client: ${s.clientName}${s.clientCompany ? ' — ' + s.clientCompany : ''}`,
+        '',
+        `Added Scope: ${s.addedScope}`,
+        `Investment: ${s.hours}h @ ${formatCurrency(s.rate, s.currency)}/hr = ${formatCurrency(s.amount, s.currency)}`,
+        `Timeline Shift: +${s.shiftDays} business day(s)`,
+        `Payment Terms: ${s.terms}`,
+        '',
+        'Reply "Approved" to authorize work.',
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2200);
+      } catch {
+        // Ignore clipboard errors
+      }
+    });
+
+    root.querySelector('[data-co-doc]')?.addEventListener('click', () => {
+      const s = readState();
+      if (!s.isPro) {
+        window.location.href = '/pricing/';
+        return;
+      }
+      const html = `<!doctype html><html><body style="font-family:Segoe UI,sans-serif;max-width:740px;margin:0 auto;padding:32px;"><h1>Change Order ${escapeHtml(s.coNumber)} — ${escapeHtml(s.projectTitle)}</h1><p><strong>Client:</strong> ${escapeHtml(s.clientName)}</p><p><strong>Added Scope:</strong> ${escapeHtml(s.addedScope)}</p><p><strong>Fee:</strong> ${escapeHtml(formatCurrency(s.amount, s.currency))} (${s.hours}h @ ${escapeHtml(formatCurrency(s.rate, s.currency))}/hr)</p><p><strong>Timeline Shift:</strong> +${s.shiftDays} business day(s)</p><p><strong>Payment Terms:</strong> ${escapeHtml(s.terms)}</p></body></html>`;
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${s.coNumber.toLowerCase()}.doc`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    window.addEventListener('scopeforge:pro-updated', render);
+    render();
+  }
+</script>

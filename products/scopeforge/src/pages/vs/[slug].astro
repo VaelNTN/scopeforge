@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { COMPETITORS } from '../../data/competitors.ts';
+import type { CompetitorProfile } from '../../data/competitors.ts';
+import { NICHES } from '../../data/niches.ts';
+import { withBase } from '../../lib/paths.ts';
+
+export function getStaticPaths() {
+  return COMPETITORS.map((comp) => ({
+    params: { slug: comp.slug },
+    props: { comp },
+  }));
+}
+
+interface Props {
+  comp: CompetitorProfile;
+}
+
+const { comp } = Astro.props;
+const others = COMPETITORS.filter((c) => c.slug !== comp.slug);
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const pagePath = `/vs/${comp.slug}/`;
+const fullUrl = `${siteOrigin}${withBase(pagePath)}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: comp.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}${withBase('/')}` },
+      { '@type': 'ListItem', position: 2, name: 'Compare', item: `${siteOrigin}${withBase('/compare/')}` },
+      { '@type': 'ListItem', position: 3, name: `vs ${comp.name}`, item: fullUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={comp.seoTitle}
+  description={comp.metaDescription}
+  canonicalPath={pagePath}
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <div style="font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 0.85rem;">
+        <a href={withBase('/')} style="color: var(--ink-muted);">Home</a>
+        <span style="margin: 0 0.4rem;">/</span>
+        <a href={withBase('/compare/')} style="color: var(--ink-muted);">Compare</a>
+        <span style="margin: 0 0.4rem;">/</span>
+        <span style="color: #ffffff; font-weight: 600;">vs {comp.name}</span>
+      </div>
+      <span class="badge badge-pro" style="margin-bottom: 0.85rem;">{comp.name} Alternative · {NICHES.length} Niches</span>
+      <h1 style="max-width: 24ch;">{comp.heroHeadline}</h1>
+      <p class="hero-lead" style="margin-bottom: 0;">{comp.heroSubtitle}</p>
+
+      <div class="benchmark-strip">
+        <div class="benchmark-item">
+          <div class="benchmark-label">ScopeForge Pro (3-Yr Cost)</div>
+          <div class="benchmark-value" style="color: var(--emerald-bright);">$24 total</div>
+        </div>
+        <div class="benchmark-item">
+          <div class="benchmark-label">{comp.name} Monthly</div>
+          <div class="benchmark-value">{comp.monthlyPriceLabel}</div>
+        </div>
+        <div class="benchmark-item">
+          <div class="benchmark-label">{comp.name} Annual</div>
+          <div class="benchmark-value">{comp.annualCost}</div>
+        </div>
+        <div class="benchmark-item">
+          <div class="benchmark-label">{comp.name} 3-Year Cost</div>
+          <div class="benchmark-value" style="color: #fca5a5;">{comp.threeYearCost}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;">
+    <div class="glass-card" style="margin-bottom: 2rem;">
+      <h2 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Why freelancers leave {comp.name}</h2>
+      <ul style="padding-left: 1.2rem; margin: 0; color: var(--ink-muted); display: grid; gap: 0.5rem;">
+        {comp.painPoints.map((pt) => <li>{pt}</li>)}
+      </ul>
+    </div>
+
+    <div class="compare-table-wrap" style="margin-bottom: 2.5rem;">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th class="col-sf">ScopeForge</th>
+            <th>{comp.name}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {comp.comparisonRows.map((row) => (
+            <tr>
+              <td><strong>{row.feature}</strong></td>
+              <td class="col-sf">{row.scopeforge}</td>
+              <td>{row.competitor}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="guide-grid" style="margin-bottom: 2.5rem;">
+      <div class="glass-card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.65rem; color: var(--emerald-bright);">Choose ScopeForge if you…</h2>
+        <ul style="padding-left: 1.2rem; color: var(--ink-muted); margin: 0; display: grid; gap: 0.5rem;">
+          <li>Want {NICHES.length} pre-priced Scope of Work templates, Intake Briefs, 1-Click Invoices &amp; Deal Pipeline for $24 once.</li>
+          <li>Prefer instant zero-signup editing, local privacy, and a downloadable Offline Desktop App.</li>
+          <li>Refuse to keep paying {comp.annualCost} just to send proposals and invoices.</li>
+        </ul>
+      </div>
+      <div class="glass-card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.65rem;">Choose {comp.name} if you…</h2>
+        <ul style="padding-left: 1.2rem; color: var(--ink-muted); margin: 0; display: grid; gap: 0.5rem;">
+          {comp.whenChooseCompetitor.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <section style="margin-bottom: 2.5rem;">
+      <h2 class="section-heading" style="margin-bottom: 1rem;">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        {comp.faqs.map((faq, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem;">
+      <a href={withBase('/#builder')} class="btn btn-primary">Try Free Scope Studio →</a>
+      <a href={withBase('/pricing/')} class="btn btn-amber">Unlock Pro ($24 Once)</a>
+      <a href={withBase('/download/')} class="btn btn-secondary">Offline Desktop App</a>
+    </div>
+
+    <div class="glass-card">
+      <strong style="display: block; margin-bottom: 0.65rem;">More Competitor Deep-Dives</strong>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+        <a href={withBase('/compare/')} class="btn btn-ghost btn-sm">All Comparisons</a>
+        {others.map((o) => (
+          <a href={withBase(`/vs/${o.slug}/`)} class="btn btn-secondary btn-sm">ScopeForge vs {o.name}</a>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

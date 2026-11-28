@@ -163,9 +163,20 @@ const faqSchema = {
       </div>
     </div>
 
-    <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+    <div style="display: flex; gap: 0.85rem; flex-wrap: wrap; margin-bottom: 2rem;">
       <a href={withBase('/#builder')} class="btn btn-primary">Try the Free Studio Now →</a>
       <a href={withBase('/pricing/')} class="btn btn-secondary">Unlock Pro ($24 Once)</a>
+    </div>
+
+    <div class="glass-card">
+      <strong style="display: block; margin-bottom: 0.65rem;">Competitor Deep-Dive Comparisons</strong>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+        <a href={withBase('/vs/honeybook/')} class="btn btn-secondary btn-sm">ScopeForge vs HoneyBook</a>
+        <a href={withBase('/vs/bonsai/')} class="btn btn-secondary btn-sm">ScopeForge vs Bonsai</a>
+        <a href={withBase('/vs/pandadoc/')} class="btn btn-secondary btn-sm">ScopeForge vs PandaDoc</a>
+        <a href={withBase('/vs/proposify/')} class="btn btn-secondary btn-sm">ScopeForge vs Proposify</a>
+        <a href={withBase('/vs/better-proposals/')} class="btn btn-secondary btn-sm">ScopeForge vs Better Proposals</a>
+      </div>
     </div>
   </div>
 </BaseLayout>

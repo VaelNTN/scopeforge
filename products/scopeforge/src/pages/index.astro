@@ -237,7 +237,7 @@ const appSchema = {
           <input
             type="search"
             class="search-input"
-            placeholder="Search 40 templates (Shopify, SOC 2, AI)..."
+            placeholder={`Search ${NICHES.length} templates (Shopify, SOC 2, AI)...`}
             aria-label="Search Scope of Work templates"
             data-template-search
           />
@@ -256,14 +256,40 @@ const appSchema = {
       <div class="guide-grid">
         <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
           <div>
-            <span class="badge" style="margin-bottom: 0.55rem;">Free Interactive Diagnostic</span>
+            <span class="badge" style="margin-bottom: 0.55rem;">Free Margin Diagnostic</span>
             <h2 style="font-size: 1.3rem;">Scope-Creep Cost Calculator</h2>
             <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
-              Plug in your hourly rate and project count to see exactly how many thousands of dollars you give away every year in unpaid favors.
+              Plug in your hourly rate and project count to see how many thousands of dollars you give away every year in unpaid favors.
             </p>
           </div>
           <div>
             <a href={withBase('/scope-creep-calculator/')} class="btn btn-secondary btn-sm">Calculate Your Leak →</a>
+          </div>
+        </div>
+
+        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
+          <div>
+            <span class="badge" style="margin-bottom: 0.55rem;">Free Pricing Diagnostic</span>
+            <h2 style="font-size: 1.3rem;">Freelance Rate Calculator</h2>
+            <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
+              Compute your true sustainable hourly, day, and 40h sprint rate factoring in taxes, software overhead, vacation, and utilization.
+            </p>
+          </div>
+          <div>
+            <a href={withBase('/freelance-rate-calculator/')} class="btn btn-secondary btn-sm">Calculate Your Rate →</a>
+          </div>
+        </div>
+
+        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
+          <div>
+            <span class="badge" style="margin-bottom: 0.55rem;">Free Scope Addendum Builder</span>
+            <h2 style="font-size: 1.3rem;">Change Order Generator</h2>
+            <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
+              Turn mid-project client requests into a signed, billable addendum with extra hours, fee total, and shifted launch days.
+            </p>
+          </div>
+          <div>
+            <a href={withBase('/change-order-generator/')} class="btn btn-secondary btn-sm">Build Change Order →</a>
           </div>
         </div>
 
@@ -272,7 +298,7 @@ const appSchema = {
             <span class="badge badge-pro" style="margin-bottom: 0.55rem;">3 Free Scripts + Pro Vault</span>
             <h2 style="font-size: 1.3rem;">Agency Protection Vault</h2>
             <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
-              Copy our 3 free client pushback email scripts immediately—or unlock the Written Change Order Form, MSA Clauses &amp; Overdue Invoice Pack with Pro.
+              Copy 3 free client pushback email scripts immediately—or unlock MSA Clauses &amp; Overdue Invoice Scripts with Pro ($24 once).
             </p>
           </div>
           <div>

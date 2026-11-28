@@ -1,6 +1,7 @@
 import type { NicheCategory, NicheTemplate } from './types.ts';
 import { NICHES_EXPANDED } from './nichesExpanded.ts';
 import { NICHES_EXPANDED_2 } from './nichesExpanded2.ts';
+import { NICHES_EXPANDED_3 } from './nichesExpanded3.ts';
 
 export const CATEGORIES: NicheCategory[] = [
   'Development',
@@ -2755,6 +2756,7 @@ export const NICHES: NicheTemplate[] = [
   },
   ...NICHES_EXPANDED,
   ...NICHES_EXPANDED_2,
+  ...NICHES_EXPANDED_3,
 ];
 
 export function getNicheBySlug(slug: string): NicheTemplate | undefined {

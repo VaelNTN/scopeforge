@@ -376,3 +376,190 @@ export function calculateDepositKillFee(input: {
 
   return { depositAmount, remainingBalance, killFeeAmount, terminationPayout };
 }
+
+export interface ProposalDraftInput {
+  studioName: string;
+  clientName: string;
+  projectTitle: string;
+  currency: 'USD' | 'EUR' | 'GBP';
+  fee: number;
+  timelineWeeks: number;
+  summary: string;
+  deliverablesText: string;
+  depositPct: number;
+}
+
+/** Generate a structured B2B executive project proposal with scope, timeline, investment, and kickoff steps. */
+export function buildProposalDraft(input: ProposalDraftInput): string {
+  const cur = input.currency || 'USD';
+  const fee = Math.max(0, roundMoney(Number(input.fee) || 0));
+  const depPct = Math.min(100, Math.max(10, Number(input.depositPct) || 50));
+  const depAmt = roundMoney((fee * depPct) / 100);
+  const remAmt = roundMoney(fee - depAmt);
+  const weeks = Math.max(1, Math.round(Number(input.timelineWeeks) || 4));
+  const studio = (input.studioName || '').trim() || 'Your Studio LLC';
+  const client = (input.clientName || '').trim() || 'Client Company';
+  const project = (input.projectTitle || '').trim() || 'Digital Delivery Engagement';
+  const summary =
+    (input.summary || '').trim() ||
+    `Deliver a measurable upgrade for ${client} within ${weeks} weeks using fixed milestones and zero scope ambiguity.`;
+  const items = (input.deliverablesText || '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const bulletList = items.length
+    ? items.map((line, i) => `${i + 1}. ${line.replace(/^[-*\d.)\s]+/, '')}`).join('\n')
+    : '1. Discovery & Technical Architecture\n2. Core Implementation & QA Pass\n3. Production Launch & Handover Walkthrough';
+
+  return `# PROJECT PROPOSAL: ${project.toUpperCase()}
+Prepared by: ${studio}
+Prepared for: ${client}
+
+## 1. Executive Summary
+${summary}
+
+## 2. Included Deliverables & Scope
+${bulletList}
+
+*Out-of-Scope Protection:* Any additions outside the numbered deliverables above are quoted and approved via a written Change Order before execution.
+
+## 3. Delivery Timeline
+- Estimated Duration: **${weeks} week(s)** from kickoff deposit & asset handoff
+- Review Cadence: Weekly async Loom updates + 2 included revision rounds
+
+## 4. Investment & Payment Schedule
+- Total Fixed Investment: **${formatCurrency(fee, cur)}**
+- Milestone 1 (${depPct}% Kickoff Deposit): **${formatCurrency(depAmt, cur)}** due upon acceptance
+- Milestone 2 (${100 - depPct}% Final Delivery): **${formatCurrency(remAmt, cur)}** prior to production handover
+
+## 5. Next Steps to Lock Dates
+1. Reply "Approved" or sign attached Scope of Work.
+2. Clear the ${depPct}% kickoff invoice (${formatCurrency(depAmt, cur)}).
+3. Complete the 5-minute Client Onboarding Brief to reserve sprint capacity.`;
+}
+
+export interface FreelanceTaxInput {
+  annualRevenue: number;
+  deductibleExpenses: number;
+  mode: 'us-se' | 'custom';
+  incomeTaxPct: number;
+}
+
+export interface FreelanceTaxResult {
+  netProfit: number;
+  seTax: number;
+  incomeTax: number;
+  totalTax: number;
+  quarterlyReserve: number;
+  monthlySetAside: number;
+  takeHomeNet: number;
+  effectiveTotalPct: number;
+}
+
+/** Compute self-employment tax, estimated income tax, quarterly reserve, and net take-home pay for freelancers. */
+export function calculateFreelanceTax(input: FreelanceTaxInput): FreelanceTaxResult {
+  const revenue = Math.max(0, roundMoney(Number(input.annualRevenue) || 0));
+  const expenses = Math.max(0, Math.min(revenue, roundMoney(Number(input.deductibleExpenses) || 0)));
+  const netProfit = roundMoney(revenue - expenses);
+  const incRate = Math.min(60, Math.max(0, Number(input.incomeTaxPct) || 0));
+
+  // US Self-Employment tax applies 15.3% to 92.35% of net business earnings; half is deductible before federal income tax.
+  const seTax = input.mode === 'us-se' ? roundMoney(netProfit * 0.9235 * 0.153) : 0;
+  const taxableBase = Math.max(0, roundMoney(netProfit - seTax * 0.5));
+  const incomeTax = roundMoney((taxableBase * incRate) / 100);
+  const totalTax = roundMoney(seTax + incomeTax);
+  const quarterlyReserve = roundMoney(totalTax / 4);
+  const monthlySetAside = roundMoney(totalTax / 12);
+  const takeHomeNet = roundMoney(Math.max(0, netProfit - totalTax));
+  const effectiveTotalPct = netProfit > 0 ? roundMoney((totalTax / netProfit) * 100) : 0;
+
+  return { netProfit, seTax, incomeTax, totalTax, quarterlyReserve, monthlySetAside, takeHomeNet, effectiveTotalPct };
+}
+
+export interface ProjectPricingTier {
+  name: string;
+  price: number;
+  effectiveHourly: number;
+  roiMultiple: number;
+  positioning: string;
+}
+
+export interface ProjectPricingResult {
+  hourlyFloor: number;
+  tiers: ProjectPricingTier[];
+}
+
+/** Calculate an hourly cost floor plus 3 value-anchored proposal tiers (Essential, Recommended, Executive Partner). */
+export function calculateProjectPricing(input: {
+  estimatedHours: number;
+  baseHourlyRate: number;
+  estimatedClientValue: number;
+}): ProjectPricingResult {
+  const hours = Math.max(1, Number(input.estimatedHours) || 1);
+  const rate = Math.max(10, Number(input.baseHourlyRate) || 100);
+  const clientValue = Math.max(0, roundMoney(Number(input.estimatedClientValue) || 0));
+  const hourlyFloor = roundMoney(hours * rate);
+
+  const essential = roundMoney(Math.max(hourlyFloor * 1.1, clientValue * 0.1));
+  const recommended = roundMoney(Math.max(essential * 1.35, clientValue * 0.18));
+  const executive = roundMoney(Math.max(recommended * 1.45, clientValue * 0.28));
+
+  const defs = [
+    { name: 'Tier 1 — Essential Scope', price: essential, positioning: 'Core deliverables, standard async support, 2 revision rounds.' },
+    { name: 'Tier 2 — Growth Partner (Recommended)', price: recommended, positioning: 'Core scope + optimization pass + QA checklist + priority turnarounds.' },
+    { name: 'Tier 3 — Executive Turnkey', price: executive, positioning: 'Done-for-you priority launch, executive review calls, 30-day warranty.' },
+  ];
+
+  return {
+    hourlyFloor,
+    tiers: defs.map((d) => ({
+      ...d,
+      effectiveHourly: roundMoney(d.price / hours),
+      roiMultiple: d.price > 0 && clientValue > 0 ? roundMoney(clientValue / d.price) : 0,
+    })),
+  };
+}
+
+/** Generate a structured Client Onboarding & Kickoff Checklist in Markdown format. */
+export function buildOnboardingChecklist(input: {
+  clientName: string;
+  projectTitle: string;
+  kickoffDate: string;
+  approverName: string;
+  includeBilling?: boolean;
+  includeAccess?: boolean;
+  includeComm?: boolean;
+}): string {
+  const client = (input.clientName || '').trim() || 'Client Company';
+  const project = (input.projectTitle || '').trim() || 'Website & Growth Sprint';
+  const kickoff = (input.kickoffDate || '').trim() || 'Next Monday';
+  const approver = (input.approverName || '').trim() || 'Primary Stakeholder';
+
+  const sections: string[] = [
+    `# CLIENT ONBOARDING CHECKLIST: ${project.toUpperCase()}`,
+    `Client: ${client} · Target Kickoff: ${kickoff} · Single Primary Approver: ${approver}`,
+  ];
+
+  if (input.includeBilling !== false) {
+    sections.push(`## 1. Commercial & Kickoff Clearance
+- [ ] Signed Scope of Work (SOW) & Service Agreement archived
+- [ ] Kickoff deposit invoice cleared before sprint calendar lock
+- [ ] Single Primary Approver confirmed (${approver})`);
+  }
+
+  if (input.includeAccess !== false) {
+    sections.push(`## 2. Technical Access & Brand Assets
+- [ ] Shared credentials delivered securely (DNS, CMS, Git repo, Analytics)
+- [ ] Brand guidelines, logos (SVG/PNG), and approved copy folder shared
+- [ ] Staging environment URL & test account verified`);
+  }
+
+  if (input.includeComm !== false) {
+    sections.push(`## 3. Communication SLA & Milestone Rhythm
+- [ ] Shared workspace / weekly Loom update day locked
+- [ ] Client feedback SLA set to 2 business days per milestone
+- [ ] Change Order process acknowledged for out-of-scope requests`);
+  }
+
+  return sections.join('\n\n');
+}

@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/project-pricing-calculator/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge Free Value-Based Project Pricing Calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Price fixed-fee client engagements using 3 value-anchored proposal tiers above your hourly floor—zero signup.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+
+<BaseLayout
+  title="Free Value-Based Project Pricing Calculator — 3 Proposal Tiers | ScopeForge"
+  description="Turn estimated hours and client ROI into 3 anchored proposal packages (Essential, Growth Partner, Executive Turnkey) without underpricing—zero signup."
+  canonicalPath="/project-pricing-calculator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">Free Pricing Strategy Tool · Zero Signup</span>
+      <h1 style="max-width: 24ch;">
+        Free <span class="hero-gradient-text">Value-Based Project Pricing</span> Calculator
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Never send a single take-it-or-leave-it number. Protect your hourly floor and anchor every client proposal with 3 strategic tiers.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-pp-calc>
+    <div class="glass-card" style="padding: 1.75rem; margin-bottom: 1.5rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 1rem;">
+        <div class="field">
+          <label for="pp-hours">Estimated Delivery Hours</label>
+          <input id="pp-hours" type="number" min="1" step="5" value="40" data-pp="hours" class="mono" />
+        </div>
+        <div class="field">
+          <label for="pp-rate">Minimum Hourly Rate ($)</label>
+          <input id="pp-rate" type="number" min="10" step="10" value="125" data-pp="rate" class="mono" />
+        </div>
+        <div class="field">
+          <label for="pp-value">12-Month Client ROI / Value ($)</label>
+          <input id="pp-value" type="number" min="0" step="1000" value="45000" data-pp="value" class="mono" />
+        </div>
+      </div>
+      <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+        <span style="color: var(--ink-muted); font-size: 0.9rem;">
+          Minimum Cost Floor (Hours × Rate): <strong class="mono" style="color: #fff;" data-pp-floor>$5,000.00</strong>
+        </span>
+        <button type="button" class="btn btn-amber btn-sm" data-pp-copy>Copy 3-Tier Summary (Markdown)</button>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem;" data-pp-tiers></div>
+
+    <div class="glass-card" style="margin-top: 1.5rem; border-color: var(--gold-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <strong style="color: var(--gold);">Ready to plug your winning tier into a signed Scope of Work?</strong>
+        <p style="font-size: 0.86rem; color: var(--ink-muted); margin: 0.25rem 0 0;">
+          Customize deliverables, milestones, and Change Order protection across 150 B2B templates.
+        </p>
+      </div>
+      <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+        <a href={withBase('/proposal-generator/')} class="btn btn-secondary btn-sm">Draft Proposal →</a>
+        <a href={withBase('/templates/')} class="btn btn-amber btn-sm">Browse 150 SOWs</a>
+      </div>
+    </div>
+    <div class="toast" data-pp-toast>3-Tier pricing copied to clipboard!</div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { calculateProjectPricing, formatCurrency } from '../lib/freeTools.ts';
+
+  const root = document.querySelector('[data-pp-calc]');
+  if (root) {
+    const inputs = root.querySelectorAll<HTMLInputElement>('[data-pp]');
+    const floorEl = root.querySelector('[data-pp-floor]') as HTMLElement;
+    const tiersEl = root.querySelector('[data-pp-tiers]') as HTMLElement;
+    const copyBtn = root.querySelector('[data-pp-copy]') as HTMLButtonElement;
+    const toastEl = root.querySelector('[data-pp-toast]') as HTMLElement;
+    let latestMd = '';
+
+    function readNum(key: string): number {
+      return Number(root!.querySelector<HTMLInputElement>(`[data-pp="${key}"]`)?.value ?? 0) || 0;
+    }
+
+    function render() {
+      const res = calculateProjectPricing({
+        estimatedHours: readNum('hours'),
+        baseHourlyRate: readNum('rate'),
+        estimatedClientValue: readNum('value'),
+      });
+      floorEl.textContent = formatCurrency(res.hourlyFloor, 'USD');
+      tiersEl.innerHTML = res.tiers
+        .map((tier, idx) => {
+          const highlight = idx === 1 ? 'border-color: var(--emerald); background: rgba(16, 185, 129, 0.08);' : '';
+          return `<div class="glass-card" style="padding: 1.5rem; ${highlight}">
+            <div style="font-size: 0.78rem; color: ${idx === 1 ? 'var(--emerald-bright)' : 'var(--gold)'}; font-weight: 700; margin-bottom: 0.4rem;">${tier.name}</div>
+            <div class="mono" style="font-size: 1.9rem; font-weight: 800; color: #fff; margin-bottom: 0.4rem;">${formatCurrency(tier.price, 'USD')}</div>
+            <div style="font-size: 0.82rem; color: var(--ink-muted); margin-bottom: 0.85rem;">Effective: <strong style="color:#fff;">${formatCurrency(tier.effectiveHourly, 'USD')}/hr</strong>${tier.roiMultiple > 0 ? ` · Client ROI: <strong style="color:var(--emerald-bright);">${tier.roiMultiple}×</strong>` : ''}</div>
+            <p style="margin: 0; font-size: 0.86rem; color: var(--ink-secondary);">${tier.positioning}</p>
+          </div>`;
+        })
+        .join('');
+
+      latestMd =
+        `## Proposal Investment Options (Hourly Floor: ${formatCurrency(res.hourlyFloor, 'USD')})\n` +
+        res.tiers
+          .map((t) => `- **${t.name}:** ${formatCurrency(t.price, 'USD')} (${formatCurrency(t.effectiveHourly, 'USD')}/hr) — ${t.positioning}`)
+          .join('\n');
+    }
+
+    inputs.forEach((el) => el.addEventListener('input', render));
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(latestMd);
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2200);
+      } catch {
+        // Ignore clipboard permissions
+      }
+    });
+    render();
+  }
+</script>

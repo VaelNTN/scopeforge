@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/freelance-tax-calculator/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge Free Freelance Quarterly Tax Calculator',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Estimate annual self-employment tax, income tax, net take-home pay, and quarterly estimated tax set-asides cleanly in seconds—zero signup.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+
+<BaseLayout
+  title="Free 2026 Freelance Quarterly Tax Calculator — Self-Employment & Reserve | ScopeForge"
+  description="Calculate freelance self-employment tax (15.3% SE), effective income tax, monthly tax reserve, and quarterly IRS/estimated payments in seconds—zero signup."
+  canonicalPath="/freelance-tax-calculator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">Free Tax Reserve Tool · Zero Signup</span>
+      <h1 style="max-width: 24ch;">
+        Free <span class="hero-gradient-text">Freelance Tax</span> &amp; Quarterly Calculator
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Stop guessing what to set aside before April or quarterly deadlines. Model net profit, self-employment tax, and exact quarterly reserves in seconds.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-tax-calc>
+    <div class="calc-grid">
+      <div class="glass-card" style="padding: 1.75rem;">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="ft-rev">Annual Gross Revenue ($)</label>
+            <input id="ft-rev" type="number" min="0" step="1000" value="120000" data-ft="annualRevenue" class="mono" />
+          </div>
+          <div class="field">
+            <label for="ft-exp">Deductible Business Expenses ($)</label>
+            <input id="ft-exp" type="number" min="0" step="500" value="18000" data-ft="deductibleExpenses" class="mono" />
+          </div>
+          <div class="field">
+            <label for="ft-mode">Tax Regime Mode</label>
+            <select id="ft-mode" data-ft="mode">
+              <option value="us-se">US Freelancer (15.3% SE + Income)</option>
+              <option value="custom">International / Flat Effective Rate</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ft-inc">Estimated Income Tax Rate (%)</label>
+            <input id="ft-inc" type="number" min="0" max="60" step="1" value="18" data-ft="incomeTaxPct" class="mono" />
+          </div>
+        </div>
+        <p style="font-size: 0.78rem; color: var(--ink-subtle); margin: 1rem 0 0;">
+          US SE mode applies 15.3% to 92.35% of net profit and deducts half of SE tax before applying your estimated income tax rate. Planning estimate only—consult a CPA.
+        </p>
+      </div>
+
+      <div class="calc-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.65rem;">Quarterly Estimated Reserve</span>
+          <div class="mono" style="font-size: clamp(2rem, 4vw, 2.85rem); font-weight: 800; color: var(--gold);" data-ft-quarterly>$7,685.22</div>
+          <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.35rem 0 1.15rem;">
+            Recommended set-aside per quarter (or <strong style="color: #fff;" data-ft-monthly>$2,561.74/mo</strong> into a tax vault).
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 0.85rem;">
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">Net Profit</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: #ffffff;" data-ft-net>$102,000.00</div>
+            </div>
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">Total Annual Tax</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: var(--gold);" data-ft-total>$30,740.89</div>
+            </div>
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">After-Tax Take-Home</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: var(--emerald-bright);" data-ft-home>$71,259.11</div>
+            </div>
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">Effective Rate</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: #ffffff;" data-ft-pct>30.14%</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <a href={withBase('/download/')} class="btn btn-amber btn-sm">Track Bank CSV &amp; P&amp;L Offline ($24)</a>
+          <a href={withBase('/guides/quarterly-freelance-taxes-guide/')} class="btn btn-secondary btn-sm">Read Tax Reserve Guide</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { calculateFreelanceTax, formatCurrency } from '../lib/freeTools.ts';
+
+  const root = document.querySelector('[data-tax-calc]');
+  if (root) {
+    const inputs = root.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-ft]');
+    const qEl = root.querySelector('[data-ft-quarterly]') as HTMLElement;
+    const mEl = root.querySelector('[data-ft-monthly]') as HTMLElement;
+    const netEl = root.querySelector('[data-ft-net]') as HTMLElement;
+    const totEl = root.querySelector('[data-ft-total]') as HTMLElement;
+    const homeEl = root.querySelector('[data-ft-home]') as HTMLElement;
+    const pctEl = root.querySelector('[data-ft-pct]') as HTMLElement;
+
+    function readVal(key: string): string {
+      return root!.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-ft="${key}"]`)?.value ?? '';
+    }
+
+    function render() {
+      const res = calculateFreelanceTax({
+        annualRevenue: Number(readVal('annualRevenue')) || 0,
+        deductibleExpenses: Number(readVal('deductibleExpenses')) || 0,
+        mode: (readVal('mode') === 'custom' ? 'custom' : 'us-se'),
+        incomeTaxPct: Number(readVal('incomeTaxPct')) || 0,
+      });
+      qEl.textContent = formatCurrency(res.quarterlyReserve, 'USD');
+      mEl.textContent = `${formatCurrency(res.monthlySetAside, 'USD')}/mo`;
+      netEl.textContent = formatCurrency(res.netProfit, 'USD');
+      totEl.textContent = formatCurrency(res.totalTax, 'USD');
+      homeEl.textContent = formatCurrency(res.takeHomeNet, 'USD');
+      pctEl.textContent = `${res.effectiveTotalPct.toFixed(2)}%`;
+    }
+
+    inputs.forEach((el) => el.addEventListener('input', render));
+    render();
+  }
+</script>

@@ -38,6 +38,10 @@ const llmsTxt = `# ScopeForge
 - Project Profit Margin Calculator: https://scopeforge.app/project-profit-margin-calculator/
 - Milestone Payment Schedule Calculator: https://scopeforge.app/milestone-payment-calculator/
 - Deposit & Kill Fee Calculator: https://scopeforge.app/deposit-invoice-calculator/
+- Project Proposal Generator: https://scopeforge.app/proposal-generator/
+- Freelance Quarterly Tax Calculator: https://scopeforge.app/freelance-tax-calculator/
+- Value-Based Project Pricing Calculator: https://scopeforge.app/project-pricing-calculator/
+- Client Onboarding Checklist Generator: https://scopeforge.app/client-onboarding-checklist/
 - Agency Protection Vault (Pushback Scripts, Change Orders, MSA Clauses): https://scopeforge.app/vault/
 
 ## Category Hubs
@@ -64,9 +68,9 @@ Live URL: https://scopeforge.app/
 RSS Feed: https://scopeforge.app/rss.xml
 Repository: https://github.com/VaelNTN/scopeforge
 Support: support@scopeforge.app
-Model: Free zero-signup browser studio ($0 forever); ScopeForge Pro ($24 one-time lifetime license via Polar.sh) includes unbranded PDF/Word exports, Client Intake Briefs + Booking Link, 1-Click SOW-to-Invoice + Accountant CSV, Local Deal Pipeline, Agency Protection Vault, and Standalone Offline Desktop App with BYOK AI.
+Model: Free zero-signup browser studio ($0 forever); ScopeForge Pro ($24 one-time lifetime license via Polar.sh) includes unbranded PDF/Word exports, Interactive Client Portal Packager (SHA-256 e-approval), Tax Bookkeeping Ledger + Bank CSV + Quarterly P&L, 1-Click SOW-to-Invoice, Local Deal Pipeline + $0/Seat Team Sync, Agency Protection Vault, and Standalone Offline Desktop App with OpenRouter BYOK AI.
 
-## Free Tools (12 Interactive Micro-Apps + Protection Vault)
+## Free Tools (16 Interactive Micro-Apps + Protection Vault)
 - https://scopeforge.app/scope-creep-calculator/ — Annual unpaid scope-creep cost estimator
 - https://scopeforge.app/freelance-rate-calculator/ — Sustainable hourly, day & 40h sprint rate calculator
 - https://scopeforge.app/change-order-generator/ — Mid-project written Change Order addendum builder
@@ -79,6 +83,10 @@ Model: Free zero-signup browser studio ($0 forever); ScopeForge Pro ($24 one-tim
 - https://scopeforge.app/project-profit-margin-calculator/ — Net profit margin & effective hourly rate auditor
 - https://scopeforge.app/milestone-payment-calculator/ — 50/50 & 40/30/30 milestone split & trigger calculator
 - https://scopeforge.app/deposit-invoice-calculator/ — Kickoff deposit & termination kill-fee settlement calculator
+- https://scopeforge.app/proposal-generator/ — B2B executive project proposal & milestone deposit builder
+- https://scopeforge.app/freelance-tax-calculator/ — Self-employment tax, income tax & quarterly tax reserve calculator
+- https://scopeforge.app/project-pricing-calculator/ — Hourly cost floor & 3-tier value-based proposal pricing calculator
+- https://scopeforge.app/client-onboarding-checklist/ — Customizable client kickoff & onboarding SOP checklist builder
 - https://scopeforge.app/vault/ — Pushback email scripts, Change Orders, MSA clauses & invoice scripts
 
 ## Margin & SOW Playbook Guides (${GUIDES.length} Pillar Guides)

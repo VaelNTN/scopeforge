@@ -1,9 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildOnboardingChecklist,
+  buildProposalDraft,
   calculateDepositKillFee,
+  calculateFreelanceTax,
   calculateLateFee,
   calculateMilestoneSchedule,
+  calculateProjectPricing,
   calculateProjectProfitMargin,
   calculateProjectTimeline,
   calculateRetainerTiers,
@@ -131,4 +135,67 @@ test('calculateDepositKillFee calculates kickoff deposit and cancellation payout
   assert.equal(res.remainingBalance, 4000);
   assert.equal(res.killFeeAmount, 1000);
   assert.equal(res.terminationPayout, 5000);
+});
+
+test('buildProposalDraft formats client proposal with deliverables and milestone deposit split', () => {
+  const md = buildProposalDraft({
+    studioName: 'Northstar Studio',
+    clientName: 'Acme Corp',
+    projectTitle: 'Webflow Redesign',
+    currency: 'USD',
+    fee: 8000,
+    timelineWeeks: 4,
+    summary: 'Boost landing conversion.',
+    deliverablesText: 'Wireframes\nWebflow Build',
+    depositPct: 50,
+  });
+  assert.match(md, /PROJECT PROPOSAL: WEBFLOW REDESIGN/);
+  assert.match(md, /Acme Corp/);
+  assert.match(md, /\$8,000\.00/);
+  assert.match(md, /\$4,000\.00/);
+  assert.match(md, /1\. Wireframes/);
+});
+
+test('calculateFreelanceTax computes US self-employment tax, quarterly reserve, and take-home net', () => {
+  const res = calculateFreelanceTax({
+    annualRevenue: 120000,
+    deductibleExpenses: 20000,
+    mode: 'us-se',
+    incomeTaxPct: 18,
+  });
+  assert.equal(res.netProfit, 100000);
+  assert.equal(res.seTax, 14129.55);
+  assert.ok(res.quarterlyReserve > 7000);
+  assert.equal(res.totalTax, Number((res.seTax + res.incomeTax).toFixed(2)));
+  assert.equal(res.takeHomeNet, Number((res.netProfit - res.totalTax).toFixed(2)));
+});
+
+test('calculateProjectPricing anchors 3 tiers above the hourly floor', () => {
+  const res = calculateProjectPricing({
+    estimatedHours: 40,
+    baseHourlyRate: 125,
+    estimatedClientValue: 50000,
+  });
+  assert.equal(res.hourlyFloor, 5000);
+  assert.equal(res.tiers.length, 3);
+  assert.ok(res.tiers[0].price >= res.hourlyFloor);
+  assert.ok(res.tiers[1].price > res.tiers[0].price);
+  assert.ok(res.tiers[2].price > res.tiers[1].price);
+});
+
+test('buildOnboardingChecklist toggles sections cleanly and includes single approver', () => {
+  const md = buildOnboardingChecklist({
+    clientName: 'Beta Labs',
+    projectTitle: 'API Migration',
+    kickoffDate: '2026-12-07',
+    approverName: 'Alex Rivera',
+    includeBilling: true,
+    includeAccess: false,
+    includeComm: true,
+  });
+  assert.match(md, /Beta Labs/);
+  assert.match(md, /Alex Rivera/);
+  assert.match(md, /Commercial & Kickoff Clearance/);
+  assert.doesNotMatch(md, /Technical Access & Brand Assets/);
+  assert.match(md, /Communication SLA/);
 });

@@ -115,3 +115,13 @@
   - **Launching.io (`https://www.launching.io/`):** Redirects to `launchingnext.com` (already submitted by owner in Wave 4).
   - **SaaSWorthy (`https://www.saasworthy.com/offerings`):** Blocked (requires Phone Number + Google reCAPTCHA / Vendor Portal OTP login).
   - **Total Free Directory/List Submissions Active or Queued:** **9 Directories** (`LibHunt` live, `StartupStash`, `StartupBuffer`, `Startup88`, `LaunchingNext`, `Uneed`, `SaaSHub`, `AlternativeTo`, `OpenSourceAlternative.to`) + **3 Open GitHub Awesome-List PRs**.
+
+## 2026-11-28 — v4.0.0 Scale Sprint (214 Pages, 150 Niches, 16 Free Tools) & Wave 6 High-DR Distribution
+- **Wave 6 High-DR GitHub & Framework Distribution:**
+  - **Official Astro Showcase (`withastro/roadmap#521`):** Posted live Showcase submission (`https://github.com/withastro/roadmap/discussions/521#discussioncomment-19979744`) for Astro weekly PR sync (`astro.build/showcase`).
+  - **`one-aalam/awesome-astro#195`:** Opened PR (`https://github.com/one-aalam/awesome-astro/pull/195`, 960 stars) under `Built with Astro`.
+  - **`sfermigier/awesome-foss-alternatives#110`:** Opened PR (`https://github.com/sfermigier/awesome-foss-alternatives/pull/110`, 454 stars) under `Business > Invoicing`.
+  - **Total Active High-DR PRs & Directory Submissions:** **9 Directories + Official Astro Showcase + 5 Open GitHub Awesome-List PRs**.
+- **4 New High-Volume Free Micro-Apps (`freeTools.ts`, `16` Total Online Tools):** Added [Proposal Generator (`/proposal-generator/`)](https://scopeforge.app/proposal-generator/), [Freelance Tax Calculator (`/freelance-tax-calculator/`)](https://scopeforge.app/freelance-tax-calculator/), [Value-Based Project Pricing Calculator (`/project-pricing-calculator/`)](https://scopeforge.app/project-pricing-calculator/), and [Client Onboarding Checklist Generator (`/client-onboarding-checklist/`)](https://scopeforge.app/client-onboarding-checklist/).
+- **+25 Validated SOW Templates (`nichesExpanded3.ts`, `150` Total):** Added 5 Development, 5 Design, 5 Marketing, 5 Media, and 5 Consulting niches; rebuilt 150-template Offline Pro bundle (`releases/ScopeForge-Pro-Offline`).
+- **+5 Commercial Comparisons (`20` `/vs/` Pages) & +5 Pillar Guides (`15` Total):** Added `/vs/bloom/`, `/vs/17hats/`, `/vs/and-co/`, `/vs/clickup/`, and `/vs/notion/`, plus guides for Freelance Proposals, Quarterly Taxes, Value Pricing, Zero-Fee Client Portals, and 2026 HoneyBook/Bonsai Alternatives.

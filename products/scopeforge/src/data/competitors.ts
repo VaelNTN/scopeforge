@@ -571,6 +571,181 @@ export const COMPETITORS: CompetitorProfile[] = [
       { question: 'Do ScopeForge exports stay clean without branding?', answer: 'Yes—ScopeForge Pro ($24 once) removes all watermarks from PDF, Word, Intake, and Invoice exports.' },
     ],
   },
+  {
+    slug: 'bloom',
+    name: 'Bloom',
+    monthlyPriceLabel: '$33/month',
+    annualCost: '$396/yr',
+    threeYearCost: '$1,188',
+    seoTitle: 'ScopeForge vs Bloom (2026) — $24 Once vs $396/yr CRM',
+    metaDescription:
+      'Compare ScopeForge ($24 once) vs Bloom ($33/mo): interactive client portals, SOW templates, invoicing, and local tax ledger with zero monthly lock-in.',
+    heroHeadline: 'Replace $33/month Bloom studio CRM lock-in with a $24 lifetime workspace.',
+    heroSubtitle:
+      'Bloom charges $396/year for creative CRM proposals, contracts, and client portals. ScopeForge gives you 150 priced scopes, invoices, SHA-256 Client Portals, and Tax Ledger locally for $24 once.',
+    painPoints: [
+      'Paying $396/year even between photography or creative client bookings.',
+      'Rewriting scope deliverables and legal exclusions manually inside blank Bloom blocks.',
+      'Vendor lock-in holding client invoice history inside a monthly cloud portal.',
+    ],
+    comparisonRows: [
+      { feature: '3-Year Total Cost', scopeforge: '$24 once (Lifetime Offline Pro)', competitor: '$1,188 ($33/mo Starter)' },
+      { feature: 'Client Portal & Approvals', scopeforge: 'Branded zero-login Portal HTML + SHA-256 ($0/mo)', competitor: 'Hosted cloud portal (requires active billing)' },
+      { feature: 'Pre-Priced B2B Scopes', scopeforge: '150 niche templates across 5 categories', competitor: 'Generic blank form templates' },
+      { feature: 'Tax Bookkeeping & CSV', scopeforge: 'Built-in Tax Ledger + Bank CSV import ($24 once)', competitor: 'Basic revenue totals only' },
+      { feature: 'BYOK AI Polishing', scopeforge: 'OpenRouter $0 free models + OpenAI/Claude/Ollama', competitor: 'Limited or no local BYOK' },
+    ],
+    whenChooseCompetitor: [
+      'You need integrated photo gallery proofing + calendar scheduling inside one hosted subscription.',
+      'You prefer paying $396/year for hosted client messaging notifications.',
+      'You do not mind building deliverable scopes from blank templates.',
+    ],
+    faqs: [
+      { question: 'How does ScopeForge save creative studios $1,164+ vs Bloom?', answer: 'ScopeForge replaces recurring $33/month software fees with a single $24 one-time Offline Pro license.' },
+      { question: 'Do clients still get a branded portal link/packet?', answer: 'Yes—Pro includes the Interactive Client Portal Packager creating zero-login branded HTML portals with SHA-256 e-approval.' },
+      { question: 'Is ScopeForge usable completely free online?', answer: 'Yes—all 150 niche templates and 16 client/finance tools work free online with zero signup.' },
+    ],
+  },
+  {
+    slug: '17hats',
+    name: '17hats',
+    monthlyPriceLabel: '$55/month',
+    annualCost: '$660/yr',
+    threeYearCost: '$1,980',
+    seoTitle: 'ScopeForge vs 17hats (2026) — $24 Once vs $660/yr',
+    metaDescription:
+      'Compare ScopeForge ($24 once) vs 17hats ($55/mo). Skip steep multi-brand subscription tiers and ship SOWs, invoices, and tax ledgers offline.',
+    heroHeadline: 'Skip $55/month 17hats bloat. Run Scopes, Invoices & Tax Ledgers for $24 once.',
+    heroSubtitle:
+      '17hats Standard reaches $55/month ($1,980 over 3 years). ScopeForge gives solo studios priced proposals, contracts, portals, and CSV bookkeeping locally forever.',
+    painPoints: [
+      'Spending nearly $2,000 over 3 years just to send quotes, contracts, and invoices.',
+      'Heavy multi-tab cloud setup delaying simple 5-minute client proposals.',
+      'Lack of industry-benchmarked deliverables, hours, and scope-creep shields.',
+    ],
+    comparisonRows: [
+      { feature: '3-Year Software Spend', scopeforge: '$24 once (Save $1,956)', competitor: '$1,980 ($55/mo Standard)' },
+      { feature: 'Niche Scope Templates', scopeforge: '150 priced B2B/creative scopes', competitor: 'Blank DIY templates' },
+      { feature: 'Tax Ledger & P&L PDF', scopeforge: 'Bank/Stripe CSV import + Quarterly Tax Reserve', competitor: 'Basic bookkeeping exports' },
+      { feature: 'Offline Data Ownership', scopeforge: '100% local HTML5 bundle (zero server)', competitor: 'Cloud subscription only' },
+      { feature: 'Team Sync Cost', scopeforge: '$0/seat Smart Workspace JSON Merge', competitor: 'Per-account upgrades required' },
+    ],
+    whenChooseCompetitor: [
+      'You run complex automated multi-step email drip workflows triggered by cloud lead forms.',
+      'You rely on built-in cloud Zoom scheduler + Stripe auto-recurring retainers.',
+      'You prefer paying monthly SaaS fees for cloud storage.',
+    ],
+    faqs: [
+      { question: 'Why switch from 17hats to ScopeForge?', answer: 'Solo consultants rarely use 80% of complex workflow trees yet pay $55/month; ScopeForge handles scopes, portals, invoicing, and tax tracking for $24 once.' },
+      { question: 'Can ScopeForge generate Service Contracts and NDAs too?', answer: 'Yes—both free online Contract and NDA generators work with zero signup alongside the Offline Pro suite.' },
+      { question: 'Does ScopeForge keep my client pricing private?', answer: 'Everything runs locally in your browser or desktop app without external database storage.' },
+    ],
+  },
+  {
+    slug: 'and-co',
+    name: 'AND.CO (Fiverr Workspace)',
+    monthlyPriceLabel: '$24/month',
+    annualCost: '$288/yr',
+    threeYearCost: '$864',
+    seoTitle: 'ScopeForge vs AND.CO (2026) — $24 Once vs $288/yr',
+    metaDescription:
+      'Looking for an AND.CO alternative after Fiverr Workspace pricing changes? Compare ScopeForge ($24 once) with 150 priced SOWs, Client Portals & Tax Ledger.',
+    heroHeadline: 'Own AND.CO-grade proposals & invoicing permanently for the cost of 1 single month.',
+    heroSubtitle:
+      'Stop paying $24 every single month for AND.CO / Fiverr Workspace. ScopeForge costs $24 once and includes 150 pre-priced SOWs, SHA-256 client portals, and local bookkeeping.',
+    painPoints: [
+      'Free tier limitations capping active clients and removing white-label branding.',
+      'Paying $288/year forever to rent proposal & invoice PDF templates.',
+      'Zero industry hour benchmarks when scoping new B2B technical or marketing retainers.',
+    ],
+    comparisonRows: [
+      { feature: 'Lifetime vs Monthly Price', scopeforge: '$24 ONE-TIME total', competitor: '$24 EVERY month ($864 / 3 yrs)' },
+      { feature: 'Active Client Limit', scopeforge: 'Unlimited clients & portals forever', competitor: '1 client limit on free plan' },
+      { feature: 'Tax Expense & CSV Import', scopeforge: 'Included in Offline Pro ($24 once)', competitor: 'Paid Unlimited plan required' },
+      { feature: 'Benchmarked Scopes', scopeforge: '150 templates + out-of-scope shields', competitor: 'Blank contract/proposal blocks' },
+      { feature: 'White-Label PDF/Word', scopeforge: 'Clean unbranded DOC & PDF exports', competitor: 'Requires paid subscription' },
+    ],
+    whenChooseCompetitor: [
+      'You want an integrated desktop stopwatch timer synced directly to your Fiverr Workspace account.',
+      'You need native ACH bank payouts inside Fiverr cloud.',
+      'You prefer hosted recurring SaaS over local software ownership.',
+    ],
+    faqs: [
+      { question: 'Is ScopeForge literally the cost of one single month of AND.CO?', answer: 'Yes—one $24 payment unlocks the complete Offline Pro Desktop App permanently with zero recurring charges.' },
+      { question: 'Does ScopeForge remove its watermark for Pro users?', answer: 'Yes—every Word, PDF, Invoice, Intake, and Client Portal export becomes 100% white-label.' },
+      { question: 'Can I still track paid vs sent deals cleanly?', answer: 'Yes—the Local Deal Pipeline tracks Draft -> Sent -> Approved -> Paid deals and syncs straight into the Tax Ledger.' },
+    ],
+  },
+  {
+    slug: 'clickup',
+    name: 'ClickUp (for Client Scopes & Portals)',
+    monthlyPriceLabel: '$12/seat/mo',
+    annualCost: '$144/seat/yr',
+    threeYearCost: '$432+/seat',
+    seoTitle: 'ScopeForge vs ClickUp for Client Proposals & Portals (2026)',
+    metaDescription:
+      'Use ClickUp for internal tasks, not messy client quoting. Compare ScopeForge ($24 once) for priced SOWs, client portals, invoices, and $0/seat team sync.',
+    heroHeadline: 'Keep ClickUp for internal tickets. Ship crisp Scopes, Invoices & Client Portals in ScopeForge.',
+    heroSubtitle:
+      'Forcing prospects into cluttered ClickUp Docs hurts conversion rates. ScopeForge gives clients executive SOWs, standalone SHA-256 portals, and milestone invoices for $24 once.',
+    painPoints: [
+      'Paying per-seat fees ($12–$19/seat/mo) just to collaborate on proposals and client handoffs.',
+      'ClickUp Docs lack hour calculators, deposit splits, invoice exports, and tax reserve math.',
+      'Giving external clients guest logins inside noisy internal project boards.',
+    ],
+    comparisonRows: [
+      { feature: 'Per-Seat Cost (5-Person Team)', scopeforge: '$24 flat ($0/seat team sync)', competitor: '$720–$1,140/yr recurring' },
+      { feature: 'External Client Login Friction', scopeforge: 'Zero-login branded HTML Client Portal', competitor: 'Requires ClickUp guest account signup' },
+      { feature: 'Quote & Deposit Math', scopeforge: '150 priced templates + 16 calculators', competitor: 'Manual tables or external tools' },
+      { feature: '1-Click SOW -> Invoice', scopeforge: 'Included natively ($24 once)', competitor: 'Not supported natively' },
+      { feature: 'Quarterly Tax Ledger + CSV', scopeforge: 'Built into Offline Pro ($24 once)', competitor: 'Not supported' },
+    ],
+    whenChooseCompetitor: [
+      'You need real-time sprint kanban boards, Gantt timelines, and internal engineering ticket workflows.',
+      'Your internal team collaborates synchronously inside hosted cloud tasks daily.',
+      'You already bill clients through separate proposal/accounting platforms.',
+    ],
+    faqs: [
+      { question: 'Should agencies replace ClickUp completely with ScopeForge?', answer: 'Keep ClickUp or Linear for internal dev sprints—use ScopeForge upfront to scope, price, close, portal, and invoice clients professionally.' },
+      { question: 'How does $0/seat Team Sync work without ClickUp seats?', answer: 'Pro users assign Rep Owners per deal and merge scopeforge-team-workspace.json files cleanly over Drive or Dropbox with zero per-user fees.' },
+      { question: 'Can clients approve work without creating a ClickUp login?', answer: 'Yes—ScopeForge exports standalone HTML portals clients open immediately in any browser with cryptographic SHA-256 verification.' },
+    ],
+  },
+  {
+    slug: 'notion',
+    name: 'Notion (for Client Scopes & Finance)',
+    monthlyPriceLabel: '$12/seat/mo',
+    annualCost: '$144/seat/yr',
+    threeYearCost: '$432+/seat',
+    seoTitle: 'ScopeForge vs Notion Templates for Proposals & Invoicing (2026)',
+    metaDescription:
+      'Stop hacking clunky Notion tables for SOW pricing and invoices. Compare ScopeForge ($24 once) with 150 priced scopes, PDF/Word exports & Tax Ledger.',
+    heroHeadline: 'Beyond DIY Notion docs: dedicated SOW Pricing, White-Label PDF/Word & Tax Ledgers.',
+    heroSubtitle:
+      'Notion pages break typography on PDF print and require clumsy formulas for milestone invoices. ScopeForge delivers executive print styling, Word DOCs, and CPA-ready ledgers for $24 once.',
+    painPoints: [
+      'Awkward page breaks and cramped Notion PDF exports before big client pitches.',
+      'Zero built-in Change Order, Late Fee, Contract, or Quarterly Tax P&L generators.',
+      'Clients needing Notion access or struggling with dense wiki links on mobile.',
+    ],
+    comparisonRows: [
+      { feature: '3-Year Cost (2-Seat Agency)', scopeforge: '$24 once total ($0/seat sync)', competitor: '$864 ($12/seat/mo Plus)' },
+      { feature: 'Executive PDF & Word DOC', scopeforge: 'Clean 3-theme paper layouts + editable .DOC', competitor: 'Basic Markdown / uneven PDF print' },
+      { feature: 'Pre-Priced B2B Scopes', scopeforge: '150 validated scopes with hours & exclusions', competitor: 'DIY database formulas' },
+      { feature: 'Built-In Invoicing & Tax Ledger', scopeforge: '1-Click SOW->Invoice + Bank CSV + P&L', competitor: 'Third-party Zapier/Notion hacks required' },
+      { feature: 'Works 100% Air-Gapped', scopeforge: 'Single 550KB+ local HTML5 app (no cloud)', competitor: 'Cloud-dependent sync' },
+    ],
+    whenChooseCompetitor: [
+      'You want an internal company knowledge wiki for SOPs, meeting notes, and async docs.',
+      'Your whole staff already lives inside Notion AI workspace hubs.',
+      'You rarely export formal Word contracts or tax P&L reports.',
+    ],
+    faqs: [
+      { question: 'Why is ScopeForge better than buying a $49 Notion freelance template?', answer: 'You still pay Notion monthly seats and get ugly PDF exports; ScopeForge builds real priced proposals, Word DOCs, invoices, and Bank CSV tax ledgers offline for $24 once.' },
+      { question: 'Can I paste ScopeForge outputs into Notion if a client insists?', answer: 'Yes—every generator copies crisp clean Markdown ready to drop into Notion, Slack, or Gmail in 1 click.' },
+      { question: 'Does ScopeForge include Notion workspace setup scoping too?', answer: 'Yes—use our dedicated Notion Workspace Build SOW template when selling Notion builds to clients.' },
+    ],
+  },
 ];
 
 export function getCompetitorBySlug(slug: string): CompetitorProfile | undefined {

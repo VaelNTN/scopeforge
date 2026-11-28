@@ -348,6 +348,145 @@ export const GUIDES: PillarGuide[] = [
       { question: 'Who should approve deliverables on the client side?', answer: 'Always name one single Primary Approver in your SOW so five stakeholders cannot introduce conflicting late revisions.' },
     ],
   },
+  {
+    slug: 'freelance-proposal-template-guide',
+    title: 'How to Write a High-Converting Freelance Project Proposal (2026 Blueprint)',
+    seoTitle: 'Freelance Proposal Template & Closing Guide (2026)',
+    metaDescription:
+      'Turn discovery calls into signed deposits faster. Use this 5-section freelance proposal framework with tiered options, scope boundaries, and clear next steps.',
+    category: 'Scoping & Proposals',
+    readMinutes: 6,
+    summary:
+      'Winning proposals focus 80% on client business ROI and risk reduction—not lengthy agency bio slides. Follow this crisp 5-part blueprint to close faster.',
+    sections: [
+      {
+        heading: '1. Lead with the Client Business Objective, Not Your Resume',
+        body: 'Restate their bottleneck, target KPI, and desired launch deadline in three executive sentences so stakeholders immediately feel understood.',
+      },
+      {
+        heading: '2. Pair Scope Deliverables with Clear Out-of-Scope Protections',
+        body: 'Spell out exact included items and reference a simple written Change Order policy so legal and procurement teams sign with zero hesitation.',
+      },
+      {
+        heading: '3. Give a 1-Click Deposit & Onboarding Next Step',
+        body: 'Eliminate "let me know what you think" ambiguity by stating exact kickoff invoice timing and a 5-minute onboarding link.',
+      },
+    ],
+    recommendedToolHref: '/proposal-generator/',
+    recommendedToolLabel: 'Open Free Proposal Generator →',
+    faqs: [
+      { question: 'How long should a B2B freelance proposal be?', answer: 'Two crisp pages beats a 20-page slide deck—executives decide fast when scope, timeline, investment, and kickoff terms fit cleanly.' },
+      { question: 'When should I attach a formal SOW?', answer: 'Attach your itemized deliverables Scope of Work immediately alongside the proposal once the client picks their budget option.' },
+    ],
+  },
+  {
+    slug: 'quarterly-freelance-taxes-guide',
+    title: 'Freelance Quarterly Taxes & Profit Ledger Guide (Never Overpay or Scramble)',
+    seoTitle: 'Quarterly Freelance Taxes & Tax Reserve Guide (2026)',
+    metaDescription:
+      'Understand self-employment tax, deductible business expenses, Bank CSV bookkeeping, and exact monthly tax vault transfers for solo consultants.',
+    category: 'Finance & Pricing',
+    readMinutes: 5,
+    summary:
+      'Waiting until April turns profitable years into cash-flow shocks. Track deductible expenses monthly and transfer exact quarterly tax reserves automatically.',
+    sections: [
+      {
+        heading: '1. Separate Self-Employment Tax vs. Net Income Tax',
+        body: 'Solo consultants owe both employer and employee payroll portions (15.3% US SE tax on 92.35% of net profit) before federal and state income brackets apply.',
+      },
+      {
+        heading: '2. Import Bank & Stripe CSVs Monthly Instead of Year-End Shoeboxes',
+        body: 'Reconciling software seats, contractor payouts, and travel deductions once a month lowers taxable profit cleanly and keeps your CPA bill minimal.',
+      },
+    ],
+    recommendedToolHref: '/freelance-tax-calculator/',
+    recommendedToolLabel: 'Calculate Quarterly Tax Reserve →',
+    faqs: [
+      { question: 'What percentage should freelancers move into a tax savings account?', answer: 'Generally 25%–32% of net profit (revenue minus deductible business expenses), depending on state/country brackets.' },
+      { question: 'Can ScopeForge Offline Pro track my invoices and expenses together?', answer: 'Yes—ScopeForge Pro ($24 once) includes a Tax Bookkeeping Ledger importing Bank/Stripe CSVs and outputting Quarterly P&L PDFs.' },
+    ],
+  },
+  {
+    slug: 'value-based-pricing-for-agencies',
+    title: 'Value-Based Project Pricing: 3-Tier Anchoring Without Hourly Pushback',
+    seoTitle: 'Value-Based Project Pricing & 3-Tier Anchoring Guide',
+    metaDescription:
+      'Escape hourly billing ceilings. Learn how to keep an internal hourly cost floor while presenting 3 ROI-anchored tiers that boost average deal value by 35%+.',
+    category: 'Finance & Pricing',
+    readMinutes: 6,
+    summary:
+      'Quoting one flat number triggers price haggling. Anchoring three distinct scope options lets clients self-select value instead of cutting your hourly rate.',
+    sections: [
+      {
+        heading: '1. Always Protect an Internal Cost & Hour Floor First',
+        body: 'Calculate true delivery hours plus contractor overhead before ever naming a client price so even Tier 1 protects healthy 50%+ delivery margins.',
+      },
+      {
+        heading: '2. Anchor Tiers Around Speed, Polish & Risk Reversal',
+        body: 'Tier 1 covers core execution, Tier 2 adds QA/optimization (the natural buyer target), and Tier 3 offers priority sprint speed + post-launch warranty.',
+      },
+    ],
+    recommendedToolHref: '/project-pricing-calculator/',
+    recommendedToolLabel: 'Model 3-Tier Project Pricing →',
+    faqs: [
+      { question: 'Why does offering 3 tiers raise proposal conversion rates?', answer: 'Decision psychology shifts from "Yes or No to hiring you" to "Which package matches our quarter goal best?"' },
+      { question: 'Should I show clients my internal estimated hours?', answer: 'Keep internal hour baselines inside your SOW pricing model; clients buy business outcomes and fixed milestones.' },
+    ],
+  },
+  {
+    slug: 'client-portal-without-monthly-fees',
+    title: 'How to Ship Branded Client Portals & E-Approvals With Zero SaaS Fees',
+    seoTitle: 'Zero-Fee Client Portal & SHA-256 E-Sign Guide (2026)',
+    metaDescription:
+      'Stop paying $39/month for HoneyBook or Dubsado portals clients hate logging into. Package standalone HTML portals with SHA-256 verification and invoice links.',
+    category: 'Client Operations',
+    readMinutes: 5,
+    summary:
+      'Busy executives ignore forgotten portal passwords. Standalone interactive HTML client packets give instant SOW review, payment buttons, intake, and SHA-256 sign-off.',
+    sections: [
+      {
+        heading: '1. Zero-Login Packets Beat Password-Gated Vendor Dashboards',
+        body: 'Sending one clean branded portal file (or Drive link) eliminates client login support friction and accelerates proposal approval turnaround.',
+      },
+      {
+        heading: '2. Cryptographic SHA-256 Fingerprints Prove Approval Integrity',
+        body: 'ScopeForge Offline Pro generates a unique SHA-256 signature fingerprint tied to the exact deliverables and timestamp when your client confirms approval.',
+      },
+    ],
+    recommendedToolHref: '/client-onboarding-checklist/',
+    recommendedToolLabel: 'Build Client Onboarding Checklist →',
+    faqs: [
+      { question: 'Do clients need any app installed to open a ScopeForge Client Portal?', answer: 'No—exported client-portal-<slug>.html files open natively in Safari, Chrome, Edge, or mobile browsers anywhere.' },
+      { question: 'Can I embed my Stripe Payment Link or PayPal checkout inside?', answer: 'Yes—add any checkout URL inside Pro Portal settings alongside your itemized deposit invoice.' },
+    ],
+  },
+  {
+    slug: 'honeybook-bonsai-alternatives-2026',
+    title: 'Best HoneyBook & Bonsai Alternatives Without $39/Month Lock-In (2026)',
+    seoTitle: 'Best HoneyBook & Bonsai Alternatives (2026 Zero-Subscription)',
+    metaDescription:
+      'Compare 2026 HoneyBook, Bonsai, and Dubsado alternatives for freelancers and lean agencies: pricing math, client portals, tax ledgers, and local-first tools.',
+    category: 'Client Operations',
+    readMinutes: 7,
+    summary:
+      'Solo consultants pay $1,400+ over 3 years renting HoneyBook or Bonsai for a handful of quotes a month. Here is an honest breakdown of modern lean alternatives.',
+    sections: [
+      {
+        heading: '1. Why Most Solo Operators Overpay for Enterprise Cloud CRM Suites',
+        body: 'Heavy SaaS subscriptions price in multi-seat pipeline hosting, recurring email blasts, and merchant upsells most lean freelancers never touch.',
+      },
+      {
+        heading: '2. Local-First Ownership: $24 Once vs. $468/Year Forever',
+        body: 'With ScopeForge Pro ($24 once), you still get 150 priced templates, Client Portals with SHA-256 approvals, 1-click invoicing, Tax Ledger + Bank CSVs, and $0/seat team sync.',
+      },
+    ],
+    recommendedToolHref: '/compare/',
+    recommendedToolLabel: 'Compare Full SaaS Breakdown →',
+    faqs: [
+      { question: 'When should a team still pick HoneyBook or HubSpot over ScopeForge?', answer: 'Choose cloud SaaS only if 10+ simultaneous sales reps need live database locking or automated direct Plaid bank API feeds.' },
+      { question: 'Can I import historical leads or merge team files without paying per seat?', answer: 'Yes—ScopeForge Offline Pro includes smart JSON workspace merge so collaborators sync deals for $0/seat.' },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): PillarGuide | undefined {

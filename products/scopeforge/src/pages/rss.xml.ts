@@ -96,6 +96,30 @@ export function GET(): Response {
       category: 'Free Tools',
     },
     {
+      title: 'Free Project Proposal Generator',
+      link: `${SITE}/proposal-generator/`,
+      description: 'Generate structured B2B client proposals with executive summary, deliverables, timeline, and deposit terms—zero signup.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Free 2026 Freelance Quarterly Tax Calculator',
+      link: `${SITE}/freelance-tax-calculator/`,
+      description: 'Estimate self-employment tax, income tax, net take-home pay, and quarterly IRS/estimated tax reserves in seconds.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Free Value-Based Project Pricing Calculator',
+      link: `${SITE}/project-pricing-calculator/`,
+      description: 'Anchor every fixed-fee proposal with 3 strategic tiers above your hourly floor and ROI multiples.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Free Client Onboarding Checklist Generator',
+      link: `${SITE}/client-onboarding-checklist/`,
+      description: 'Build customized client kickoff checklists covering deposit clearance, credentials handoff, and approval SLAs.',
+      category: 'Free Tools',
+    },
+    {
       title: 'Agency Protection Vault (Pushback Scripts & MSA Clauses)',
       link: `${SITE}/vault/`,
       description: 'Copy battle-tested scope pushback scripts, Change Order templates, kill-fee clauses, and overdue invoice reminders.',
@@ -147,7 +171,7 @@ export function GET(): Response {
     <title>ScopeForge — Scope of Work Templates, Free Freelance Tools &amp; Margin Guides</title>
     <link>${SITE}/</link>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Free zero-signup Scope of Work (SOW) templates across ${NICHES.length} niches, 12 interactive pricing/contract/margin tools, ${GUIDES.length} SOW playbooks, and ${COMPETITORS.length} CRM cost comparisons.</description>
+    <description>Free zero-signup Scope of Work (SOW) templates across ${NICHES.length} niches, 16 interactive pricing/contract/tax/margin tools, ${GUIDES.length} SOW playbooks, and ${COMPETITORS.length} CRM cost comparisons.</description>
     <language>en-us</language>
     <lastBuildDate>${PUB_DATE}</lastBuildDate>
 ${itemsXml}

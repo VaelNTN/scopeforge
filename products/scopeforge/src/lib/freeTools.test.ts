@@ -314,12 +314,12 @@ test('FREELANCE_ROLES has 30 unique slugs, increasing tiers, and valid niche tem
   }
 });
 
-test('LOCALE_HUBS (13 languages) and LOCALIZED_TOOLS (52 localized pages) have valid paths and ISO currencies', () => {
-  assert.equal(LOCALE_HUBS.length, 13);
-  assert.equal(LOCALIZED_TOOLS.length, 52);
+test('LOCALE_HUBS (17 languages) and LOCALIZED_TOOLS (68 localized pages) have valid paths and ISO currencies', () => {
+  assert.equal(LOCALE_HUBS.length, 17);
+  assert.equal(LOCALIZED_TOOLS.length, 68);
   const currencyCodes = new Set(CURRENCIES.map((c) => c.code));
   const paths = new Set(LOCALIZED_TOOLS.map((t) => `${t.lang}/${t.tool}`));
-  assert.equal(paths.size, 52);
+  assert.equal(paths.size, 68);
   for (const h of LOCALE_HUBS) {
     assert.ok(currencyCodes.has(h.defaultCurrency));
   }

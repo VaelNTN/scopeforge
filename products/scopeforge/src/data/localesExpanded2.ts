@@ -1,0 +1,613 @@
+import type { LocaleHub, LocalizedTool } from './locales.ts';
+
+export const EXTRA_LOCALE_HUBS_2: LocaleHub[] = [
+  {
+    lang: 'ru',
+    languageName: 'Русский',
+    flagLabel: 'RU / KZ',
+    title: 'Бесплатный Калькулятор НДС (20%), Ставки Фрилансера, Сметы и Счета | ScopeForge',
+    metaDescription:
+      'Бесплатные инструменты без регистрации для фрилансеров и агентств: расчёт НДС 20%/12%, калькулятор почасовой ставки и годового дохода, генератор смет и счетов (152 валюты).',
+    badge: 'Русский · Без Регистрации',
+    heroTitle: 'Бесплатные Инструменты для Фрилансеров без Подписок',
+    heroSubtitle:
+      'Мгновенно выделяйте или начисляйте НДС (20% / 12% КЗ / 10%), рассчитывайте годовой доход по ставке в час и создавайте сметы и счета в PDF без аккаунта.',
+    ctaPrimary: 'Открыть SOW Студию (150 шаблонов) →',
+    ctaPro: 'Скачать Pro Офлайн ($24 навсегда)',
+    defaultCurrency: 'USD',
+    proPitchTitle: 'Нужны все 150 шаблонов и 20 инструментов офлайн навсегда?',
+    proPitchBody:
+      'В ScopeForge Pro ($24 разово через Polar.sh) вы получаете автономное десктоп-приложение (HTML5), клиентские порталы, учёт налогов и OpenRouter AI ($0/$5).',
+    toolsHeading: 'Калькуляторы и Генераторы на Русском',
+  },
+  {
+    lang: 'id',
+    languageName: 'Bahasa Indonesia',
+    flagLabel: 'ID',
+    title: 'Kalkulator PPN (11% / 12%), Tarif Freelance, Penawaran & Invoice Gratis | ScopeForge',
+    metaDescription:
+      'Alat gratis tanpa login untuk freelancer dan agensi di Indonesia: kalkulator PPN 11%/12%, hitung tarif per jam ke gaji tahunan, buat penawaran & invoice PDF dalam IDR dan 152 mata uang.',
+    badge: 'Bahasa Indonesia · Tanpa Daftar',
+    heroTitle: 'Alat Freelance & Agensi Gratis Tanpa Biaya Bulanan',
+    heroSubtitle:
+      'Hitung DPP & PPN 11%/12% secara otomatis, konversi tarif per jam menjadi omzet tahunan, serta buat penawaran dan invoice siap cetak PDF dalam IDR maupun USD.',
+    ctaPrimary: 'Buka Studio SOW (150 Template) →',
+    ctaPro: 'Dapatkan Pro Offline ($24 sekali bayar)',
+    defaultCurrency: 'IDR',
+    proPitchTitle: 'Ingin semua 150 template & 20 alat tersedia offline selamanya?',
+    proPitchBody:
+      'ScopeForge Pro ($24 sekali bayar di Polar.sh) menghadirkan aplikasi desktop offline lengkap dengan Client Portal, Pembukuan Pajak & OpenRouter AI.',
+    toolsHeading: 'Kalkulator & Generator Bahasa Indonesia',
+  },
+  {
+    lang: 'vi',
+    languageName: 'Tiếng Việt',
+    flagLabel: 'VN',
+    title: 'Công Cụ Tính Thuế VAT (8% / 10%), Giá Giờ Freelance, Báo Giá & Hóa Đơn | ScopeForge',
+    metaDescription:
+      'Bộ công cụ miễn phí không cần đăng nhập cho freelancer & agency Việt Nam: tính VAT 8%/10% trước/sau thuế, quy đổi lương theo giờ, tạo báo giá & hóa đơn PDF bằng VND và 152 tiền tệ.',
+    badge: 'Tiếng Việt · Miễn Phí 100%',
+    heroTitle: 'Công Cụ Freelance Miễn Phí Không Cần Tài Khoản',
+    heroSubtitle:
+      'Tính nhanh thuế GTGT 8% hoặc 10%, ước tính thu nhập năm từ giá theo giờ và xuất báo giá, hóa đơn PDF chuyên nghiệp bằng VND hoặc USD ngay trên trình duyệt.',
+    ctaPrimary: 'Mở Studio SOW (150 Mẫu) →',
+    ctaPro: 'Mua Pro Offline ($24 trọn đời)',
+    defaultCurrency: 'VND',
+    proPitchTitle: 'Sở hữu trọn bộ 150 mẫu hợp đồng & 20 công cụ offline vĩnh viễn?',
+    proPitchBody:
+      'ScopeForge Pro ($24 một lần qua Polar.sh) mở khóa ứng dụng desktop offline, Client Portal, Sổ thuế và AI OpenRouter không tốn phí hàng tháng.',
+    toolsHeading: 'Công Cụ Tính Toán & Tạo Tài Liệu',
+  },
+  {
+    lang: 'uk',
+    languageName: 'Українська',
+    flagLabel: 'UA',
+    title: 'Безкоштовний Калькулятор ПДВ (20%), Погодинної Ставки, Кошторисів та Інвойсів | ScopeForge',
+    metaDescription:
+      'Безкоштовні інструменти без реєстрації для фрілансерів та агенцій: розрахунок ПДВ 20%, конвертер ставки в дохід, генератор кошторисів і PDF-інвойсів у UAH, USD та EUR.',
+    badge: 'Українська · Без Реєстрації',
+    heroTitle: 'Безкоштовні Інструменти для Фрілансерів без Щомісячних Оплат',
+    heroSubtitle:
+      'Миттєво нараховуйте або виділяйте ПДВ 20%, рахуйте річний дохід та створюйте кошториси й інвойси в PDF прямо в браузері (152 валюти).',
+    ctaPrimary: 'Відкрити SOW Студію (150 шаблонів) →',
+    ctaPro: 'Придбати Pro Офлайн ($24 одноразово)',
+    defaultCurrency: 'UAH',
+    proPitchTitle: 'Потрібні всі 150 шаблонів і 20 інструментів офлайн назавжди?',
+    proPitchBody:
+      'ScopeForge Pro ($24 одноразово на Polar.sh) відкриває автономну десктоп-версію, Клієнтські Портали, податковий облік та OpenRouter AI.',
+    toolsHeading: 'Калькулятори та Генератори Українською',
+  },
+];
+
+const EXTRA_LABELS_2 = {
+  ru: {
+    currency: 'Валюта (152 ISO)',
+    amount: 'Сумма',
+    taxRate: 'Ставка НДС (%)',
+    modeAdd: 'Начислить НДС (Без НДС → С НДС)',
+    modeRemove: 'Выделить НДС (С НДС → Без НДС)',
+    net: 'Сумма без НДС',
+    tax: 'Сумма НДС',
+    gross: 'Итого с НДС',
+    hourlyRate: 'Ставка в час',
+    hoursPerWeek: 'Часов в неделю',
+    billableWeeks: 'Оплачиваемых недель в году',
+    unbillablePct: 'Неоплачиваемое время (админ %)',
+    dayRate: 'Ставка за день (8ч)',
+    monthlyGross: 'Доход в месяц (ср.)',
+    annualGross: 'Годовой оборот',
+    w2Eq: 'Эквивалент оклада в штате',
+    projectTitle: 'Название проекта',
+    clientName: 'Клиент / Компания',
+    studioName: 'Ваша студия / Имя',
+    itemsLabel: 'Позиции (Описание | Кол-во | Цена)',
+    subtotal: 'Подытог',
+    total: 'Итого к оплате',
+    copyBtn: 'Копировать Markdown',
+    printBtn: 'Печать / Сохранить PDF',
+    copiedLabel: 'Скопировано ✓',
+    proCta: 'Открыть Pro Офлайн ($24 разово) →',
+  },
+  id: {
+    currency: 'Mata Uang (152 ISO)',
+    amount: 'Nominal',
+    taxRate: 'Tarif PPN (%)',
+    modeAdd: 'Tambah PPN (DPP → Total)',
+    modeRemove: 'Ekstrak PPN (Total → DPP)',
+    net: 'Nilai Sebelum PPN (DPP)',
+    tax: 'Jumlah PPN',
+    gross: 'Total Termasuk PPN',
+    hourlyRate: 'Tarif per Jam',
+    hoursPerWeek: 'Jam Kerja / Minggu',
+    billableWeeks: 'Minggu Tertagih / Tahun',
+    unbillablePct: 'Waktu Non-Tagihan (%)',
+    dayRate: 'Tarif Harian (8 jam)',
+    monthlyGross: 'Rata-rata Bulanan',
+    annualGross: 'Pendapatan Kotor Tahunan',
+    w2Eq: 'Setara Gaji Karyawan',
+    projectTitle: 'Judul Proyek',
+    clientName: 'Klien / Perusahaan',
+    studioName: 'Nama Studio / Anda',
+    itemsLabel: 'Rincian (Deskripsi | Jml | Harga)',
+    subtotal: 'Subtotal',
+    total: 'Total Tagihan',
+    copyBtn: 'Salin Markdown',
+    printBtn: 'Cetak / Simpan PDF',
+    copiedLabel: 'Tersalin ✓',
+    proCta: 'Buka Aplikasi Pro Offline ($24) →',
+  },
+  vi: {
+    currency: 'Tiền tệ (152 ISO)',
+    amount: 'Số tiền',
+    taxRate: 'Thuế suất VAT (%)',
+    modeAdd: 'Cộng thêm VAT (Trước thuế → Sau thuế)',
+    modeRemove: 'Tách VAT (Sau thuế → Trước thuế)',
+    net: 'Giá trị trước thuế',
+    tax: 'Tiền thuế VAT',
+    gross: 'Tổng thanh toán (gồm VAT)',
+    hourlyRate: 'Đơn giá theo giờ',
+    hoursPerWeek: 'Số giờ / Tuần',
+    billableWeeks: 'Số tuần tính phí / Năm',
+    unbillablePct: 'Thời gian không tính phí (%)',
+    dayRate: 'Giá ngày (8 giờ)',
+    monthlyGross: 'Thu nhập trung bình / Tháng',
+    annualGross: 'Tổng doanh thu năm',
+    w2Eq: 'Tương đương lương nhân viên',
+    projectTitle: 'Tên dự án',
+    clientName: 'Khách hàng / Công ty',
+    studioName: 'Tên Studio / Của bạn',
+    itemsLabel: 'Hạng mục (Mô tả | SL | Đơn giá)',
+    subtotal: 'Tạm tính',
+    total: 'Tổng cộng',
+    copyBtn: 'Sao chép Markdown',
+    printBtn: 'In / Lưu PDF',
+    copiedLabel: 'Đã chép ✓',
+    proCta: 'Mở khóa Pro Offline ($24 trọn đời) →',
+  },
+  uk: {
+    currency: 'Валюта (152 ISO)',
+    amount: 'Сума',
+    taxRate: 'Ставка ПДВ (%)',
+    modeAdd: 'Нарахувати ПДВ (Без ПДВ → З ПДВ)',
+    modeRemove: 'Виділити ПДВ (З ПДВ → Без ПДВ)',
+    net: 'Сума без ПДВ',
+    tax: 'Сума ПДВ',
+    gross: 'Разом з ПДВ',
+    hourlyRate: 'Ставка за годину',
+    hoursPerWeek: 'Годин на тиждень',
+    billableWeeks: 'Оплачуваних тижнів на рік',
+    unbillablePct: 'Неоплачуваний час (%)',
+    dayRate: 'Денна ставка (8 год)',
+    monthlyGross: 'Дохід на місяць (сер.)',
+    annualGross: 'Річний дохід',
+    w2Eq: 'Еквівалент зарплати в штаті',
+    projectTitle: 'Назва проєкту',
+    clientName: 'Клієнт / Компанія',
+    studioName: 'Ваша студія / Ім’я',
+    itemsLabel: 'Позиції (Опис | Кількість | Ціна)',
+    subtotal: 'Проміжний підсумок',
+    total: 'Разом до сплати',
+    copyBtn: 'Копіювати Markdown',
+    printBtn: 'Друк / Зберегти PDF',
+    copiedLabel: 'Скопійовано ✓',
+    proCta: 'Відкрити Pro Офлайн ($24) →',
+  },
+};
+
+export const EXTRA_LOCALIZED_TOOLS_2: LocalizedTool[] = [
+  // ================= RU =================
+  {
+    lang: 'ru',
+    tool: 'nds-kalkulyator',
+    kind: 'vat',
+    title: 'Калькулятор НДС Онлайн Бесплатно (20%, 12%, 10%, 5%) | ScopeForge',
+    metaDescription:
+      'Быстро выделите НДС 20% (РФ), 12% (Казахстан) или 10% из суммы либо начислите налог сверху без регистрации.',
+    badge: 'RU / KZ · Калькулятор НДС',
+    h1: 'Калькулятор НДС Онлайн (Выделить и Начислить)',
+    lead: 'Рассчитайте точную сумму с НДС или без НДС (20%, 12% для Казахстана, 10% или 0%).',
+    defaultCurrency: 'USD',
+    defaultTaxRate: 20,
+    taxPresets: [
+      { label: 'Стандарт 20%', rate: 20, currency: 'USD' },
+      { label: 'Казахстан 12%', rate: 12, currency: 'KZT' },
+      { label: 'Льготный 10%', rate: 10, currency: 'USD' },
+      { label: 'Экспорт 0%', rate: 0, currency: 'USD' },
+    ],
+    labels: EXTRA_LABELS_2.ru,
+    faqs: [
+      {
+        question: 'Как выделить НДС 20% из общей суммы?',
+        answer: 'Разделите сумму с НДС на 1,20 чтобы получить базу без налога, а разница составит точную сумму НДС.',
+      },
+      {
+        question: 'Подходит ли инструмент для расчёта НДС 12% в тенге (KZT)?',
+        answer: 'Да—нажмите «Казахстан 12%» чтобы автоматически переключиться на KZT и ставку 12%.',
+      },
+    ],
+  },
+  {
+    lang: 'ru',
+    tool: 'pochasovaya-stavka',
+    kind: 'hourly',
+    title: 'Калькулятор Почасовой Ставки и Годового Дохода Фрилансера | ScopeForge',
+    metaDescription:
+      'Переведите почасовую ставку фрилансера в дневную, месячную и годовую выручку в 152 валютах.',
+    badge: 'Ставка Фрилансера · 152 Валюты',
+    h1: 'Калькулятор Ставки в Час и Годового Дохода',
+    lead: 'Учтите время на продажи и администрирование чтобы увидеть реальную выручку в USD, EUR или KZT.',
+    defaultCurrency: 'USD',
+    defaultHourlyRate: 45,
+    labels: EXTRA_LABELS_2.ru,
+    faqs: [
+      {
+        question: 'Сколько часов берётся за рабочий день?',
+        answer: 'Стандартный 8-часовой рабочий день (например, $45/ч = $360/день).',
+      },
+      {
+        question: 'Какие валюты поддерживаются?',
+        answer: 'Все 152 мировые валюты ISO 4217 включая USD, EUR, KZT, RUB и GEL.',
+      },
+    ],
+  },
+  {
+    lang: 'ru',
+    tool: 'generator-smet',
+    kind: 'quote',
+    title: 'Бесплатный Генератор Смет и Коммерческих Предложений (PDF) | ScopeForge',
+    metaDescription:
+      'Создайте детализированную смету с позициями, НДС и экспортом в PDF или Markdown без регистрации.',
+    badge: 'Сметы и КП · Без Регистрации',
+    h1: 'Бесплатный Генератор Смет для Клиентов',
+    lead: 'Заполните этапы работ, ставку налога и распечатайте аккуратное коммерческое предложение в PDF.',
+    defaultCurrency: 'USD',
+    defaultTaxRate: 20,
+    labels: EXTRA_LABELS_2.ru,
+    faqs: [
+      {
+        question: 'Передаются ли данные на сторонние серверы?',
+        answer: 'Нет—вся генерация работает локально внутри вашего браузера.',
+      },
+      {
+        question: 'Что даёт Pro ($24 разово)?',
+        answer: 'Офлайн десктоп-версию с 150 шаблонами SOW, 20 инструментами, порталами клиентов и OpenRouter AI.',
+      },
+    ],
+  },
+  {
+    lang: 'ru',
+    tool: 'generator-schetov',
+    kind: 'invoice',
+    title: 'Бесплатный Генератор Инвойсов и Счетов в PDF | ScopeForge',
+    metaDescription:
+      'Быстро сформируйте инвойс для зарубежного или локального клиента в PDF без подписок.',
+    badge: 'Инвойсы PDF · Бесплатно',
+    h1: 'Бесплатный Генератор Счетов и Инвойсов',
+    lead: 'Укажите услуги, реквизиты и ставку налога для мгновенной печати счёта в PDF.',
+    defaultCurrency: 'USD',
+    defaultTaxRate: 0,
+    labels: EXTRA_LABELS_2.ru,
+    faqs: [
+      {
+        question: 'Можно ли выставить инвойс в долларах или евро без НДС (0%)?',
+        answer: 'Да—просто оставьте ставку 0% и выберите USD или EUR.',
+      },
+      {
+        question: 'Есть ли лимит на количество счетов?',
+        answer: 'Ограничений нет—все 20 онлайн-инструментов полностью бесплатны.',
+      },
+    ],
+  },
+
+  // ================= ID =================
+  {
+    lang: 'id',
+    tool: 'kalkulator-ppn',
+    kind: 'vat',
+    title: 'Kalkulator PPN 11% & 12% Gratis — Tambah & Ekstrak DPP | ScopeForge',
+    metaDescription:
+      'Hitung DPP dan PPN 11% atau 12% secara otomatis dalam Rupiah (IDR) atau 152 mata uang tanpa login.',
+    badge: 'Indonesia · Kalkulator PPN',
+    h1: 'Kalkulator PPN Gratis (11% & 12%)',
+    lead: 'Tambahkan PPN 11%/12% ke nilai DPP atau pisahkan DPP dari total tagihan secara instan.',
+    defaultCurrency: 'IDR',
+    defaultTaxRate: 11,
+    taxPresets: [
+      { label: 'PPN 11%', rate: 11, currency: 'IDR' },
+      { label: 'PPN 12%', rate: 12, currency: 'IDR' },
+      { label: 'PPh 23 2%', rate: 2, currency: 'IDR' },
+      { label: 'Ekspor Jasa 0%', rate: 0, currency: 'USD' },
+    ],
+    labels: EXTRA_LABELS_2.id,
+    faqs: [
+      {
+        question: 'Bagaimana cara menghitung DPP dari harga termasuk PPN 11%?',
+        answer: 'Bagikan harga total dengan 1,11 untuk mendapatkan DPP yang tepat.',
+      },
+      {
+        question: 'Apakah format Rupiah (IDR) didukung penuh?',
+        answer: 'Ya—langsung menampilkan format IDR serta 151 mata uang lainnya.',
+      },
+    ],
+  },
+  {
+    lang: 'id',
+    tool: 'tarif-freelance',
+    kind: 'hourly',
+    title: 'Kalkulator Tarif Freelance per Jam ke Gaji Tahunan | ScopeForge',
+    metaDescription:
+      'Konversi tarif freelance per jam menjadi tarif harian, bulanan, dan estimasi omzet tahunan dalam IDR atau USD.',
+    badge: 'Tarif Freelance · 152 Mata Uang',
+    h1: 'Kalkulator Tarif per Jam → Omzet Tahunan',
+    lead: 'Perhitungkan jam non-tagihan seperti admin dan pencarian klien agar tarif proyek Anda sehat.',
+    defaultCurrency: 'IDR',
+    defaultHourlyRate: 250000,
+    labels: EXTRA_LABELS_2.id,
+    faqs: [
+      {
+        question: 'Berapa jam kerja per hari yang dihitung?',
+        answer: 'Standar 8 jam kerja produktif per hari.',
+      },
+      {
+        question: 'Bisakah menghitung proyek luar negeri dalam USD?',
+        answer: 'Ya—pilih USD atau mata uang lainnya dari menu mata uang.',
+      },
+    ],
+  },
+  {
+    lang: 'id',
+    tool: 'buat-penawaran',
+    kind: 'quote',
+    title: 'Buat Surat Penawaran Harga (Quotation) PDF Gratis | ScopeForge',
+    metaDescription:
+      'Buat surat penawaran proyek profesional lengkap dengan PPN 11% dan ekspor PDF tanpa mendaftar.',
+    badge: 'Quotation PDF · Tanpa Login',
+    h1: 'Pembuat Penawaran Harga Klien Gratis',
+    lead: 'Tambahkan item pekerjaan, PPN, dan cetak penawaran siap kirim ke klien.',
+    defaultCurrency: 'IDR',
+    defaultTaxRate: 11,
+    labels: EXTRA_LABELS_2.id,
+    faqs: [
+      {
+        question: 'Apakah data klien saya aman?',
+        answer: 'Sepenuhnya aman—semua berjalan lokal di browser Anda tanpa disimpan ke server.',
+      },
+      {
+        question: 'Apa keunggulan versi Pro ($24 sekali bayar)?',
+        answer: 'Aplikasi Desktop Offline berisi 150 template SOW, 20 alat, Portal Klien, dan AI OpenRouter.',
+      },
+    ],
+  },
+  {
+    lang: 'id',
+    tool: 'buat-invoice',
+    kind: 'invoice',
+    title: 'Pembuat Invoice Gratis (PDF & PPN 11%) Tanpa Daftar | ScopeForge',
+    metaDescription:
+      'Buat invoice tagihan klien dalam format PDF rapi dengan hitungan pajak otomatis tanpa biaya bulanan.',
+    badge: 'Invoice Generator · Gratis',
+    h1: 'Pembuat Invoice PDF Gratis Tanpa Langganan',
+    lead: 'Isi rincian proyek dan cetak invoice profesional dalam hitungan detik.',
+    defaultCurrency: 'IDR',
+    defaultTaxRate: 11,
+    labels: EXTRA_LABELS_2.id,
+    faqs: [
+      {
+        question: 'Bisakah mengatur pajak menjadi 0% untuk klien luar negeri?',
+        answer: 'Ya—ubah angka pajak menjadi 0 dan ganti mata uang ke USD atau AUD.',
+      },
+      {
+        question: 'Apakah ada watermark atau batasan?',
+        answer: 'Alat online 100% gratis dipakai kapan saja tanpa login.',
+      },
+    ],
+  },
+
+  // ================= VI =================
+  {
+    lang: 'vi',
+    tool: 'tinh-thue-vat',
+    kind: 'vat',
+    title: 'Công Cụ Tính Thuế VAT 8% & 10% Online Miễn Phí | ScopeForge',
+    metaDescription:
+      'Tính giá trước thuế và tổng tiền sau thuế VAT 8% hoặc 10% bằng VND và 152 tiền tệ không cần đăng ký.',
+    badge: 'Việt Nam · Tính Thuế VAT',
+    h1: 'Tính Thuế VAT / GTGT (8% · 10% · 5%)',
+    lead: 'Cộng nhanh thuế VAT hoặc tách ngược tiền hàng chưa thuế từ hóa đơn tổng trong 1 giây.',
+    defaultCurrency: 'VND',
+    defaultTaxRate: 8,
+    taxPresets: [
+      { label: 'VAT Giảm 8%', rate: 8, currency: 'VND' },
+      { label: 'VAT Chuẩn 10%', rate: 10, currency: 'VND' },
+      { label: 'VAT 5%', rate: 5, currency: 'VND' },
+      { label: 'Xuất khẩu 0%', rate: 0, currency: 'USD' },
+    ],
+    labels: EXTRA_LABELS_2.vi,
+    faqs: [
+      {
+        question: 'Làm sao tách ngược giá trước thuế từ tổng tiền đã gồm VAT 8%?',
+        answer: 'Lấy tổng thanh toán chia cho 1,08 để ra đúng doanh thu chưa thuế.',
+      },
+      {
+        question: 'Công cụ có xử lý đúng tiền VND không có số thập phân không?',
+        answer: 'Có—định dạng VND tự động làm tròn chuẩn không có phần lẻ thập phân.',
+      },
+    ],
+  },
+  {
+    lang: 'vi',
+    tool: 'tinh-gia-gio',
+    kind: 'hourly',
+    title: 'Tính Giá Giờ Freelance & Thu Nhập Theo Năm | ScopeForge',
+    metaDescription:
+      'Quy đổi đơn giá giờ làm việc freelance sang giá ngày, tháng và năm bằng VND hoặc USD.',
+    badge: 'Giá Freelance · 152 Tiền Tệ',
+    h1: 'Tính Giá Giờ → Doanh Thu Freelance Hàng Năm',
+    lead: 'Trừ thời gian tìm khách hàng và quản trị để định giá dự án chính xác hơn.',
+    defaultCurrency: 'VND',
+    defaultHourlyRate: 400000,
+    labels: EXTRA_LABELS_2.vi,
+    faqs: [
+      {
+        question: 'Giá ngày được tính trên bao nhiêu giờ?',
+        answer: 'Mặc định 8 giờ làm việc tiêu chuẩn mỗi ngày.',
+      },
+      {
+        question: 'Có hỗ trợ tính giá bằng USD cho khách nước ngoài không?',
+        answer: 'Có—chọn USD hoặc 151 loại tiền tệ khác ngay trong danh sách.',
+      },
+    ],
+  },
+  {
+    lang: 'vi',
+    tool: 'tao-bao-gia',
+    kind: 'quote',
+    title: 'Tạo Báo Giá Dự Án Miễn Phí (PDF & Markdown) | ScopeForge',
+    metaDescription:
+      'Tạo báo giá theo từng hạng mục có tính VAT 8%/10% và xuất PDF ngay trên trình duyệt.',
+    badge: 'Tạo Báo Giá · Không Đăng Nhập',
+    h1: 'Công Cụ Tạo Báo Giá Khách Hàng Miễn Phí',
+    lead: 'Nhập danh sách công việc, thuế suất và xuất file báo giá PDF chuyên nghiệp trong vài giây.',
+    defaultCurrency: 'VND',
+    defaultTaxRate: 8,
+    labels: EXTRA_LABELS_2.vi,
+    faqs: [
+      {
+        question: 'Dữ liệu báo giá có bị gửi lên máy chủ không?',
+        answer: 'Không—mọi tính toán đều chạy hoàn toàn trên máy của bạn.',
+      },
+      {
+        question: 'Bản Pro Offline ($24 một lần) bao gồm gì?',
+        answer: 'Ứng dụng chạy offline chứa 150 mẫu hợp đồng SOW, 20 công cụ, Client Portal và OpenRouter AI.',
+      },
+    ],
+  },
+  {
+    lang: 'vi',
+    tool: 'tao-hoa-don',
+    kind: 'invoice',
+    title: 'Tạo Hóa Đơn Invoice PDF Miễn Phí Không Cần Tài Khoản | ScopeForge',
+    metaDescription:
+      'Thiết kế nhanh invoice gửi khách hàng quốc tế hoặc nội địa với 152 đơn vị tiền tệ.',
+    badge: 'Tạo Invoice · Miễn Phí',
+    h1: 'Tạo Hóa Đơn Invoice PDF Miễn Phí',
+    lead: 'Điền thông tin dịch vụ, chọn VND hoặc USD và lưu PDF gửi khách ngay.',
+    defaultCurrency: 'VND',
+    defaultTaxRate: 8,
+    labels: EXTRA_LABELS_2.vi,
+    faqs: [
+      {
+        question: 'Có tạo được invoice 0% thuế bằng USD không?',
+        answer: 'Có—đổi thuế suất thành 0 và chọn tiền tệ USD.',
+      },
+      {
+        question: 'Có mất phí hàng tháng không?',
+        answer: 'Không—bộ 20 công cụ online miễn phí 100%, không giới hạn lượt tải.',
+      },
+    ],
+  },
+
+  // ================= UK =================
+  {
+    lang: 'uk',
+    tool: 'kalkulyator-pdv',
+    kind: 'vat',
+    title: 'Калькулятор ПДВ Онлайн Безкоштовно (20%, 7%, 0%) | ScopeForge',
+    metaDescription:
+      'Нарахуйте або виділіть 20% чи 7% ПДВ у гривні (UAH), USD чи EUR без реєстрації.',
+    badge: 'Україна · Калькулятор ПДВ',
+    h1: 'Калькулятор ПДВ Онлайн (20% · 7%)',
+    lead: 'Швидко розрахуйте суму з ПДВ або виділіть чисту базу без податку за одну секунду.',
+    defaultCurrency: 'UAH',
+    defaultTaxRate: 20,
+    taxPresets: [
+      { label: 'Стандарт 20%', rate: 20, currency: 'UAH' },
+      { label: 'Пільговий 7%', rate: 7, currency: 'UAH' },
+      { label: 'Єдиний податок 5%', rate: 5, currency: 'UAH' },
+      { label: 'Експорт 0%', rate: 0, currency: 'USD' },
+    ],
+    labels: EXTRA_LABELS_2.uk,
+    faqs: [
+      {
+        question: 'Як виділити 20% ПДВ із загальної суми?',
+        answer: 'Поділіть суму з ПДВ на 1,20, щоб миттєво отримати суму без ПДВ.',
+      },
+      {
+        question: 'Чи можна рахувати 5% для ФОП 3 групи?',
+        answer: 'Так—натисніть кнопку «Єдиний податок 5%» для швидкого розрахунку.',
+      },
+    ],
+  },
+  {
+    lang: 'uk',
+    tool: 'pogodynna-stavka',
+    kind: 'hourly',
+    title: 'Калькулятор Погодинної Ставки та Доходу Фрілансера | ScopeForge',
+    metaDescription:
+      'Конвертуйте погодинну ставку в денний, місячний та річний дохід у 152 валютах.',
+    badge: 'Ставка Фрілансера · 152 Валюти',
+    h1: 'Калькулятор Погодинної Ставки → Річний Дохід',
+    lead: 'Врахуйте неоплачувані години на пошук клієнтів і плануйте дохід у UAH, USD або EUR.',
+    defaultCurrency: 'UAH',
+    defaultHourlyRate: 1600,
+    labels: EXTRA_LABELS_2.uk,
+    faqs: [
+      {
+        question: 'Скільки годин закладено в денну ставку?',
+        answer: 'Стандартні 8 оплачуваних годин на день.',
+      },
+      {
+        question: 'Чи підтримуються долари США та євро?',
+        answer: 'Так—усі 152 валюти світу включені в список.',
+      },
+    ],
+  },
+  {
+    lang: 'uk',
+    tool: 'generator-koshtorysu',
+    kind: 'quote',
+    title: 'Безкоштовний Генератор Кошторисів та Пропозицій (PDF) | ScopeForge',
+    metaDescription:
+      'Створіть детальний кошторис для клієнта з автоматичним підрахунком податку та експортом у PDF.',
+    badge: 'Кошториси PDF · Без Логіну',
+    h1: 'Безкоштовний Генератор Кошторисів',
+    lead: 'Додайте етапи проєкту, ставку податку та збережіть охайну пропозицію у PDF.',
+    defaultCurrency: 'UAH',
+    defaultTaxRate: 20,
+    labels: EXTRA_LABELS_2.uk,
+    faqs: [
+      {
+        question: 'Чи зберігаються мої дані на сервері?',
+        answer: 'Ні—усі розрахунки відбуваються локально у вашому браузері.',
+      },
+      {
+        question: 'Що включає Pro ($24 одноразово)?',
+        answer: 'Автономний офлайн-додаток зі 150 шаблонами SOW, 20 інструментами, Клієнтськими Порталами та OpenRouter AI.',
+      },
+    ],
+  },
+  {
+    lang: 'uk',
+    tool: 'generator-invojsu',
+    kind: 'invoice',
+    title: 'Безкоштовний Генератор Інвойсів та Рахунків (PDF) | ScopeForge',
+    metaDescription:
+      'Швидко сформуйте PDF-інвойс для українських чи іноземних клієнтів без підписок.',
+    badge: 'Генератор Інвойсів · Безкоштовно',
+    h1: 'Безкоштовний Генератор Інвойсів PDF',
+    lead: 'Вкажіть перелік послуг, оберіть UAH, USD чи EUR та завантажте PDF-рахунок.',
+    defaultCurrency: 'UAH',
+    defaultTaxRate: 0,
+    labels: EXTRA_LABELS_2.uk,
+    faqs: [
+      {
+        question: 'Чи підходить для валютних інвойсів ФОП (0% ПДВ)?',
+        answer: 'Так—оберіть USD або EUR і залиште ставку 0%.',
+      },
+      {
+        question: 'Чи є ліміти на експорт?',
+        answer: 'Жодних обмежень—усі 20 онлайн-інструментів повністю безкоштовні.',
+      },
+    ],
+  },
+];

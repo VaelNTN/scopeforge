@@ -163,3 +163,7 @@
 - **Wave 10 High-Star GitHub PR:** Opened PR #1285 on `lukasz-madon/awesome-remote-job` (51,311 stars) under `Law & Finance`.
 - **Wave 10 Free Directory Sweep:** Audited 5 directories — `PeerPush` (`peerpush.com/submit`), `TinyLaunch` (`tinylaunch.com/submit`), and `SaaS AI Tools` (`saasaitools.com/submit/`) flagged as `NEEDS_USER_LOGIN`; `Siteefy` (`siteefy.com/submit-tool`), `Submitator` (`submitator.com`), and `Toolify` (`toolify.ai/submit`) are `PAID_ONLY`/points-gated.
 - **v4.7.1 Mobile RTL Polish:** Added `overflow-x: clip` in `global.css` and `repeat(auto-fit, minmax(110px, 1fr))` in `[lang]/[tool].astro` eliminating the `7px` mobile (`390x844`) horizontal overflow on `/ar/*` and `/tr/*`.
+
+## 2026-11-28 — v4.8.0 RU/ID/VI/UK Expansion (369 Pages) & Embed Backlink Flywheel
+- **+4 High-Population Languages (`localesExpanded2.ts` -> `369` Pages Live):** Added native **Русский (`ru` — Russia & Kazakhstan)**, **Bahasa Indonesia (`id`)**, **Tiếng Việt (`vi`)**, and **Українська (`uk`)** calculator hubs & localized VAT/NDS/PPN/PDV, Hourly-to-Salary, Quote, and Invoice tools (`17` language hubs + `68` localized tools = `85` localized pages), plus full `ProUpgradeStrip` and `ProPostExportModal` translations across all `18` languages (`en` + `17` localized).
+- **Site-Wide Backlink Flywheel (`ProUpgradeStrip.astro`):** Added direct `Embed Widget ↗` button to every Pro conversion strip (`/embed/`) across all `369` pages so blogs, Notion docs, and freelance communities embed live interactive calculators with attribution links back to `scopeforge.app`.

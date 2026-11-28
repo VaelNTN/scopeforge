@@ -144,6 +144,42 @@ const STRIP_COPY: Record<string, StripCopy> = {
     activate: 'اشتريت مسبقًا؟ تفعيل',
     footnote: 'دفعة واحدة · مفتاح فوري · خصوصية محلية',
   },
+  ru: {
+    badge: 'ScopeForge Pro · $24 Разово вместо $468/год за SaaS',
+    headline: 'Получите Полный Офлайн-Набор для Фрилансера Навсегда',
+    body: 'Уберите водяные знаки с PDF и Word, скачайте автономное <strong>Десктоп-приложение</strong> (150 шаблонов, 20 инструментов, 152 валюты) и клиентские порталы без ежемесячных подписок.',
+    cta: 'Открыть ScopeForge Pro ($24 разово) →',
+    preview: 'Офлайн-приложение',
+    activate: 'Уже купили? Активировать',
+    footnote: 'Разовый платёж · Мгновенный ключ · Приватность локально',
+  },
+  id: {
+    badge: 'ScopeForge Pro · $24 Sekali Bayar vs. $468/thn Langganan',
+    headline: 'Miliki Paket Lengkap Freelance & Agensi Offline Selamanya',
+    body: 'Hapus watermark PDF & Word, unduh <strong>Aplikasi Desktop Offline</strong> (150 template SOW, 20 alat, 152 mata uang), dan kirim Portal Klien tanpa biaya bulanan.',
+    cta: 'Buka ScopeForge Pro ($24 sekali) →',
+    preview: 'Lihat Aplikasi Offline',
+    activate: 'Sudah beli? Aktivasi',
+    footnote: 'Sekali bayar · Lisensi instan · Privasi lokal',
+  },
+  vi: {
+    badge: 'ScopeForge Pro · $24 Trọn Đời vs. $468/năm Thuê Bao',
+    headline: 'Sở Hữu Trọn Bộ Công Cụ Freelance & Agency Offline Mãi Mãi',
+    body: 'Xóa watermark PDF & Word, tải <strong>Ứng Dụng Desktop Offline</strong> (150 mẫu, 20 công cụ, 152 tiền tệ) và gửi Client Portal không mất phí hàng tháng.',
+    cta: 'Mở khóa ScopeForge Pro ($24) →',
+    preview: 'Xem Bản Offline',
+    activate: 'Đã mua? Kích hoạt',
+    footnote: 'Thanh toán 1 lần · Cấp key tức thì · Bảo mật cục bộ',
+  },
+  uk: {
+    badge: 'ScopeForge Pro · $24 Одноразово замість $468/рік за CRM',
+    headline: 'Отримайте Повний Офлайн-Пакет Фрілансера Назавжди',
+    body: 'Приберіть водяні знаки у PDF та Word, завантажте <strong>Офлайн Десктоп-Додаток</strong> (150 шаблонів, 20 інструментів, 152 валюти) без щомісячних підписок.',
+    cta: 'Відкрити ScopeForge Pro ($24) →',
+    preview: 'Офлайн-версія',
+    activate: 'Вже купили? Активувати',
+    footnote: 'Разовий платіж · Миттєвий ключ · Локальна приватність',
+  },
 };
 
 const copy = STRIP_COPY[lang] || STRIP_COPY.en;
@@ -174,6 +210,7 @@ const copy = STRIP_COPY[lang] || STRIP_COPY.en;
         <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
           <a href={withBase('/download/')} class="btn btn-secondary btn-sm">{copy.preview}</a>
           <a href={withBase('/pricing/#activate')} class="btn btn-ghost btn-sm">{copy.activate}</a>
+          <a href={withBase('/embed/')} class="btn btn-ghost btn-sm">Embed Widget ↗</a>
         </div>
         <div style="text-align: center; font-size: 0.74rem; color: var(--ink-subtle);">
           {copy.footnote}

@@ -1,5 +1,6 @@
 import type { CurrencyCode } from './types.ts';
 import { EXTRA_LOCALE_HUBS, EXTRA_LOCALIZED_TOOLS } from './localesExpanded.ts';
+import { EXTRA_LOCALE_HUBS_2, EXTRA_LOCALIZED_TOOLS_2 } from './localesExpanded2.ts';
 
 export type LocaleCode =
   | 'nl'
@@ -14,7 +15,11 @@ export type LocaleCode =
   | 'ko'
   | 'zh'
   | 'hi'
-  | 'ar';
+  | 'ar'
+  | 'ru'
+  | 'id'
+  | 'vi'
+  | 'uk';
 export type LocalizedToolKind = 'vat' | 'hourly' | 'quote' | 'invoice';
 
 export interface LocaleHub {
@@ -232,6 +237,7 @@ export const LOCALE_HUBS: LocaleHub[] = [
     toolsHeading: '日本語ツール一覧',
   },
   ...EXTRA_LOCALE_HUBS,
+  ...EXTRA_LOCALE_HUBS_2,
 ];
 
 const LABELS = {
@@ -1293,4 +1299,5 @@ export const LOCALIZED_TOOLS: LocalizedTool[] = [
     ],
   },
   ...EXTRA_LOCALIZED_TOOLS,
+  ...EXTRA_LOCALIZED_TOOLS_2,
 ];

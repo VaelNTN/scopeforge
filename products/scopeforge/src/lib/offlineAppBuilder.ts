@@ -291,21 +291,21 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
 
           <div class="pane" data-pane="portal">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
-              <strong>Interactive Client Portal Packager ($0 Hosting)</strong>
+              <strong>Interactive Client Portal + Two-Way Chat ($0 Hosting)</strong>
               <span class="badge-offline">Zero Client Login</span>
             </div>
             <p style="font-size:0.8rem;color:var(--muted);margin:0 0 0.75rem;">
-              Package this Scope of Work, Deposit Invoice, Client Intake Form &amp; Digital E-Approval Signature Box into a standalone branded HTML file you can email or drop into Google Drive/Dropbox—no client password or monthly portal fee.
+              Package deliverables, Deposit Invoice + Pay link, Intake Form, SHA-256 E-Approval &amp; Two-Way Client Message Thread into one standalone portal—or publish a live URL via free GitHub Pages API.
             </p>
             <div class="field" style="margin-bottom:0.65rem;">
               <label>Welcome Message to Client</label>
-              <textarea rows="2" id="portalWelcome">Review deliverables and milestone schedule below, complete the kickoff questions, and sign to lock your sprint window.</textarea>
+              <textarea rows="2" id="portalWelcome">Review deliverables and milestone schedule below, complete the kickoff questions, message us inside the portal thread, and sign to lock your sprint window.</textarea>
             </div>
-            <div class="field" style="margin-bottom:0.65rem;">
-              <label>Direct Deposit Payment Link (Stripe, Wise, PayPal — Optional)</label>
-              <input type="url" id="portalPayUrl" placeholder="https://buy.stripe.com/..." />
+            <div class="grid-2" style="margin-bottom:0.65rem;">
+              <div class="field"><label>Direct Deposit Payment Link (Stripe, Wise, PayPal — Optional)</label><input type="url" id="portalPayUrl" placeholder="https://buy.stripe.com/..." /></div>
+              <div class="field"><label>Two-Way Chat Webhook / Supabase / ntfy URL (Optional)</label><input type="url" id="portalChatWebhook" placeholder="https://your-webhook-or-ntfy.sh/topic" /></div>
             </div>
-            <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:0.85rem;font-size:0.82rem;">
+            <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:0.75rem;font-size:0.82rem;">
               <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;">
                 <input type="checkbox" id="portalIncIntake" checked /> Include Fillable Intake Questions
               </label>
@@ -313,16 +313,27 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
                 <input type="checkbox" id="portalIncInvoice" checked /> Include Deposit Invoice + Pay Link
               </label>
             </div>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;">
               <button type="button" class="btn btn-primary" id="btnExportPortal">Download Interactive Client Portal (.html)</button>
               <button type="button" class="btn btn-amber" id="btnPreviewPortal">Preview Client Portal</button>
             </div>
-            <p id="portalPreviewNote" style="font-size:0.78rem;color:var(--muted);margin:0.65rem 0 0;"></p>
+            <div class="tool-box" style="padding:0.75rem;margin-bottom:0.5rem;">
+              <strong style="display:block;font-size:0.82rem;margin-bottom:0.45rem;">1-Click Live Portal Hosting (BYOK GitHub Pages — $0/mo)</strong>
+              <div class="grid-2" style="margin-bottom:0.55rem;">
+                <div class="field"><label>GitHub Pages Repo (owner/repo)</label><input type="text" id="portalGhRepo" placeholder="username/client-portals" /></div>
+                <div class="field"><label>GitHub PAT (contents:write)</label><input type="password" id="portalGhToken" placeholder="ghp_... or github_pat_..." /></div>
+              </div>
+              <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="btn" id="btnPublishPortalGh">Publish Live Portal URL (GitHub Pages)</button>
+                <span id="portalLiveLink" style="font-size:0.78rem;color:var(--emerald-bright);"></span>
+              </div>
+            </div>
+            <p id="portalPreviewNote" style="font-size:0.78rem;color:var(--muted);margin:0.4rem 0 0;"></p>
           </div>
 
           <div class="pane" data-pane="pipeline">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
-              <strong>Deal Pipeline &amp; Zero-Seat Team Sync</strong>
+              <strong>Deal Pipeline, Locking &amp; Live Team Sync ($0/Seat)</strong>
               <button type="button" class="btn btn-primary" id="btnAddDeal">+ Track Current Quote</button>
             </div>
             <div class="grid-2" style="margin-bottom:0.65rem;">
@@ -333,6 +344,19 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
               <div class="pipe-kpi"><div style="font-size:0.65rem;color:var(--muted);">OPEN</div><strong id="pipeOpen">$0.00</strong></div>
               <div class="pipe-kpi"><div style="font-size:0.65rem;color:var(--muted);">PAID</div><strong id="pipePaid" style="color:var(--emerald-bright);">$0.00</strong></div>
               <div class="pipe-kpi"><div style="font-size:0.65rem;color:var(--muted);">DEALS</div><strong id="pipeCount">0</strong></div>
+            </div>
+            <div class="tool-box" style="padding:0.75rem;margin-bottom:0.75rem;">
+              <strong style="display:block;font-size:0.82rem;margin-bottom:0.45rem;">10+ Rep Live Cloud Sync &amp; Deal Locking (BYOK Supabase / REST)</strong>
+              <div class="grid-2" style="margin-bottom:0.55rem;">
+                <div class="field"><label>Team Sync Endpoint URL</label><input type="url" id="teamSyncUrl" placeholder="https://project.supabase.co/rest/v1/scopeforge_sync" /></div>
+                <div class="field"><label>Bearer / API Key (Stored Locally)</label><input type="password" id="teamSyncKey" placeholder="eyJ... or custom secret" /></div>
+              </div>
+              <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="btnCloudPush">Push Workspace + Locks</button>
+                <button type="button" class="btn btn-amber" id="btnCloudPull">Pull &amp; Smart Merge</button>
+                <label style="font-size:0.78rem;display:flex;align-items:center;gap:0.35rem;cursor:pointer;"><input type="checkbox" id="teamSyncAuto" /> Live Auto-Sync (15s)</label>
+              </div>
+              <div id="teamSyncStatus" style="font-size:0.76rem;color:var(--muted);margin-top:0.4rem;"></div>
             </div>
             <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.75rem;">
               <button type="button" class="btn" id="btnExportCsv">Export Accountant CSV</button>
@@ -346,7 +370,7 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
 
           <div class="pane" data-pane="ledger">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;flex-wrap:wrap;gap:0.5rem;">
-              <strong>Local Tax Ledger &amp; Quarterly P&amp;L</strong>
+              <strong>Local Tax Ledger, Live Bank API &amp; Quarterly P&amp;L</strong>
               <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.78rem;">
                 <span style="color:var(--muted);">Est. Tax %</span>
                 <input type="number" id="ledgerTaxRate" value="25" min="0" max="60" style="width:62px;padding:0.3rem 0.45rem;" class="mono" />
@@ -357,6 +381,23 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
               <div class="pipe-kpi"><div style="font-size:0.65rem;color:var(--muted);">DEDUCTIBLE EXPENSES</div><strong id="ledExp" style="color:var(--danger);">$0.00</strong></div>
               <div class="pipe-kpi"><div style="font-size:0.65rem;color:var(--muted);">NET TAXABLE PROFIT</div><strong id="ledProfit">$0.00</strong></div>
               <div class="pipe-kpi"><div style="font-size:0.65rem;color:var(--muted);">EST. TAX RESERVE</div><strong id="ledTax" style="color:var(--gold);">$0.00</strong></div>
+            </div>
+            <div class="tool-box" style="padding:0.75rem;margin-bottom:0.65rem;">
+              <strong style="display:block;font-size:0.82rem;margin-bottom:0.45rem;">Automated Live Stripe / Plaid / Bank API Feed Sync (BYOK)</strong>
+              <div class="grid-2" style="margin-bottom:0.55rem;">
+                <div class="field"><label>Feed Provider</label>
+                  <select id="bankFeedProvider">
+                    <option value="stripe">Stripe Live/Test Balance Transactions API</option>
+                    <option value="custom">Plaid / GoCardless / Wise / n8n JSON Feed</option>
+                  </select>
+                </div>
+                <div class="field"><label>Restricted Key / Bearer Token</label><input type="password" id="bankFeedToken" placeholder="rk_live_... or Bearer token" /></div>
+              </div>
+              <div class="field" style="margin-bottom:0.55rem;"><label>Feed Endpoint URL</label><input type="url" id="bankFeedUrl" value="https://api.stripe.com/v1/balance_transactions?limit=50" /></div>
+              <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-amber" id="btnSyncBankFeed">Sync Live Bank / Stripe Feed</button>
+                <span id="bankFeedStatus" style="font-size:0.76rem;color:var(--muted);"></span>
+              </div>
             </div>
             <div class="tool-box" style="padding:0.75rem;">
               <div class="grid-2" style="margin-bottom:0.55rem;">
@@ -392,7 +433,7 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
 
           <div class="pane" data-pane="tools">
             <div class="field" style="margin-bottom:0.85rem;">
-              <label>Select Any of the 12 Free Website Calculators &amp; Generators (100% Offline)</label>
+              <label>Select Any of the 16 Website Calculators &amp; Generators (100% Offline)</label>
               <select id="offlineToolSelect">
                 <option value="scope-creep">1. Scope-Creep Cost Calculator</option>
                 <option value="rate">2. Freelance Hourly &amp; Day Rate Calculator</option>
@@ -406,6 +447,10 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
                 <option value="margin">10. Project Profit Margin Calculator</option>
                 <option value="milestones">11. Milestone Payment Split Calculator</option>
                 <option value="deposit-kill">12. Deposit &amp; Kill Fee Calculator</option>
+                <option value="proposal">13. Project Proposal Generator</option>
+                <option value="tax">14. 2026 Freelance Quarterly Tax Calculator</option>
+                <option value="pricing-tiers">15. Value-Based 3-Tier Project Pricing Calculator</option>
+                <option value="onboarding">16. Client Onboarding Checklist Generator</option>
               </select>
             </div>
             <div id="offlineToolBody"></div>
@@ -527,6 +572,9 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
       const PRESETS_KEY = 'scopeforge_offline_presets_v1';
       const PIPELINE_KEY = 'scopeforge_offline_pipeline_v1';
       const LEDGER_KEY = 'scopeforge_offline_ledger_v1';
+      const TEAM_SYNC_CFG_KEY = 'scopeforge_team_sync_cfg_v1';
+      const BANK_FEED_CFG_KEY = 'scopeforge_bank_feed_cfg_v1';
+      const PORTAL_CFG_KEY = 'scopeforge_portal_cfg_v1';
       const AI_CFG_KEY = 'scopeforge_offline_ai_cfg_v1';
 
       const PROVIDER_DEFAULTS = {
@@ -815,10 +863,11 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
         pipelineList.innerHTML = list.length ? list.map((d) => \`
           <div class="pipe-card">
             <div style="min-width:0;flex:1 1 150px;">
-              <strong style="display:block;font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">\${esc(d.projectTitle)}</strong>
+              <strong style="display:block;font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">\${esc(d.projectTitle)} \${d.lockedBy ? '<span class="badge-offline" style="margin-left:0.35rem;color:var(--gold);">Locked by ' + esc(d.lockedBy) + '</span>' : ''}</strong>
               <span style="font-size:0.75rem;color:var(--muted);">\${esc(d.clientCompany || d.clientName)} · Rep: <strong>\${esc(d.owner || 'Owner')}</strong> · <span class="mono" style="color:var(--emerald-bright);">\${esc(fmtMoney(d.amount, d.currency))}</span></span>
             </div>
             <div style="display:flex;gap:0.35rem;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn" data-dlock="\${esc(d.id)}">\${d.lockedBy ? 'Unlock' : 'Lock'}</button>
               <select data-ds="\${esc(d.id)}" style="padding:0.25rem 0.4rem;font-size:0.75rem;">
                 <option value="draft" \${d.stage === 'draft' ? 'selected' : ''}>Draft</option>
                 <option value="sent" \${d.stage === 'sent' ? 'selected' : ''}>Sent</option>
@@ -1329,6 +1378,118 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
           };
           ['t-dk-f', 't-dk-d', 't-dk-k', 't-dk-c'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
           upd();
+        } else if (key === 'proposal') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Studio / Provider</label><input id="t-pr-st" value="\${esc(state.providerName)}" /></div>
+              <div class="field"><label>Client Company</label><input id="t-pr-cl" value="\${esc(state.clientCompany)}" /></div>
+              <div class="field"><label>Proposal Title</label><input id="t-pr-ti" value="\${esc(state.projectTitle)}" /></div>
+              <div class="field"><label>Total Fixed Fee ($)</label><input id="t-pr-fe" type="number" value="\${computeTotals().grandTotal}" class="mono" /></div>
+              <div class="field"><label>Kickoff Deposit %</label><input id="t-pr-dp" type="number" value="50" min="10" max="100" class="mono" /></div>
+              <div class="field"><label>Timeline (Weeks)</label><input id="t-pr-wk" type="number" value="4" min="1" max="52" class="mono" /></div>
+            </div>
+            <div class="tool-result">
+              <pre id="t-pr-out" style="white-space:pre-wrap;font-size:0.78rem;margin:0;color:#e2e8f0;max-height:240px;overflow-y:auto;"></pre>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.65rem;">
+                <button type="button" class="btn btn-amber" data-ot-copy>Copy Markdown Proposal</button>
+                <button type="button" class="btn btn-primary" data-ot-print>Print / PDF</button>
+              </div>
+            </div>\`;
+          const upd = () => {
+            const st = document.getElementById('t-pr-st').value || 'Studio';
+            const cl = document.getElementById('t-pr-cl').value || 'Client';
+            const ti = document.getElementById('t-pr-ti').value || 'Project Proposal';
+            const fe = Math.max(0, Number(document.getElementById('t-pr-fe').value) || 0);
+            const dpPct = Math.min(100, Math.max(10, Number(document.getElementById('t-pr-dp').value) || 50));
+            const wk = Math.max(1, Number(document.getElementById('t-pr-wk').value) || 4);
+            const dpAmt = roundMoney((fe * dpPct) / 100);
+            const remAmt = roundMoney(fe - dpAmt);
+            lastOutputText = '# PROJECT PROPOSAL: ' + ti.toUpperCase() + '\\nPrepared by: ' + st + ' | For: ' + cl +
+              '\\n\\n## 1. Deliverables\\n' + state.deliverables.filter((d) => d.included).map((d, i) => (i + 1) + '. ' + d.title + ' (' + d.hours + 'h)').join('\\n') +
+              '\\n\\n## 2. Timeline & Investment\\n- Duration: ' + wk + ' week(s)\\n- Fixed Fee: ' + fmtMoney(fe, 'USD') +
+              '\\n- Milestone 1 (' + dpPct + '% Deposit): ' + fmtMoney(dpAmt, 'USD') + '\\n- Milestone 2 (' + (100 - dpPct) + '% Final): ' + fmtMoney(remAmt, 'USD');
+            document.getElementById('t-pr-out').textContent = lastOutputText;
+            printHtmlContent = '<!doctype html><html><body style="font-family:Segoe UI,sans-serif;max-width:740px;margin:0 auto;padding:32px;white-space:pre-wrap;">' + esc(lastOutputText) + '</body></html>';
+          };
+          ['t-pr-st', 't-pr-cl', 't-pr-ti', 't-pr-fe', 't-pr-dp', 't-pr-wk'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+          wireCopyPrint(() => lastOutputText, () => printHtmlContent);
+        } else if (key === 'tax') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Annual Gross Revenue ($)</label><input id="t-tx-r" type="number" value="120000" class="mono" /></div>
+              <div class="field"><label>Deductible Expenses ($)</label><input id="t-tx-e" type="number" value="18000" class="mono" /></div>
+              <div class="field"><label>Mode</label><select id="t-tx-m"><option value="us-se">US Freelancer (15.3% SE + Income)</option><option value="custom">Flat Effective Rate</option></select></div>
+              <div class="field"><label>Est. Income Tax %</label><input id="t-tx-i" type="number" value="18" min="0" max="60" class="mono" /></div>
+            </div>
+            <div class="tool-result">
+              <div class="mono" style="font-size:1.5rem;font-weight:800;color:var(--gold);" id="t-tx-out">$7,868.76 / quarter</div>
+              <div id="t-tx-sub" style="font-size:0.82rem;color:var(--muted);"></div>
+            </div>\`;
+          const upd = () => {
+            const rev = Math.max(0, Number(document.getElementById('t-tx-r').value) || 0);
+            const exp = Math.min(rev, Math.max(0, Number(document.getElementById('t-tx-e').value) || 0));
+            const net = roundMoney(rev - exp);
+            const se = document.getElementById('t-tx-m').value === 'us-se' ? roundMoney(net * 0.9235 * 0.153) : 0;
+            const incPct = Math.min(60, Math.max(0, Number(document.getElementById('t-tx-i').value) || 0));
+            const incTax = roundMoney(Math.max(0, net - se * 0.5) * (incPct / 100));
+            const tot = roundMoney(se + incTax);
+            document.getElementById('t-tx-out').textContent = 'Quarterly Tax Reserve: ' + fmtMoney(roundMoney(tot / 4), 'USD');
+            document.getElementById('t-tx-sub').textContent = 'Net Profit: ' + fmtMoney(net, 'USD') + ' · Total Annual Tax: ' + fmtMoney(tot, 'USD') + ' · Take-Home: ' + fmtMoney(roundMoney(Math.max(0, net - tot)), 'USD');
+          };
+          ['t-tx-r', 't-tx-e', 't-tx-m', 't-tx-i'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+        } else if (key === 'pricing-tiers') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Estimated Hours</label><input id="t-pt-h" type="number" value="40" min="1" class="mono" /></div>
+              <div class="field"><label>Hourly Floor ($)</label><input id="t-pt-r" type="number" value="125" min="10" class="mono" /></div>
+              <div class="field"><label>Estimated Client ROI Value ($)</label><input id="t-pt-v" type="number" value="45000" min="0" class="mono" /></div>
+            </div>
+            <div class="tool-result" id="t-pt-out"></div>
+            <button type="button" class="btn btn-amber" style="margin-top:0.6rem;" data-ot-copy>Copy 3-Tier Proposal Pricing</button>\`;
+          const upd = () => {
+            const hrs = Math.max(1, Number(document.getElementById('t-pt-h').value) || 1);
+            const rate = Math.max(10, Number(document.getElementById('t-pt-r').value) || 100);
+            const val = Math.max(0, Number(document.getElementById('t-pt-v').value) || 0);
+            const fl = roundMoney(hrs * rate);
+            const t1 = roundMoney(Math.max(fl * 1.1, val * 0.1));
+            const t2 = roundMoney(Math.max(t1 * 1.35, val * 0.18));
+            const t3 = roundMoney(Math.max(t2 * 1.45, val * 0.28));
+            const tiers = [
+              { n: 'Tier 1 — Essential', p: t1 },
+              { n: 'Tier 2 — Growth Partner', p: t2 },
+              { n: 'Tier 3 — Executive Turnkey', p: t3 },
+            ];
+            document.getElementById('t-pt-out').innerHTML = tiers.map((t) =>
+              '<div style="display:flex;justify-content:space-between;padding:0.35rem 0;border-bottom:1px solid rgba(255,255,255,0.08);"><span><strong>' + t.n + '</strong> (' + fmtMoney(roundMoney(t.p / hrs), 'USD') + '/hr)</span><strong class="mono" style="color:var(--emerald-bright);">' + fmtMoney(t.p, 'USD') + '</strong></div>'
+            ).join('');
+            lastOutputText = tiers.map((t) => '- **' + t.n + ':** ' + fmtMoney(t.p, 'USD') + ' (' + fmtMoney(roundMoney(t.p / hrs), 'USD') + '/hr)').join('\\n');
+          };
+          ['t-pt-h', 't-pt-r', 't-pt-v'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+          wireCopyPrint(() => lastOutputText);
+        } else if (key === 'onboarding') {
+          offlineToolBody.innerHTML = \`
+            <div class="tool-box grid-2">
+              <div class="field"><label>Client</label><input id="t-ob-c" value="\${esc(state.clientCompany)}" /></div>
+              <div class="field"><label>Project</label><input id="t-ob-p" value="\${esc(state.projectTitle)}" /></div>
+              <div class="field"><label>Approver</label><input id="t-ob-a" value="\${esc(state.clientName)}" /></div>
+              <div class="field"><label>Kickoff Date</label><input id="t-ob-d" type="date" value="\${esc(state.issueDate)}" class="mono" /></div>
+            </div>
+            <div class="tool-result">
+              <pre id="t-ob-out" style="white-space:pre-wrap;font-size:0.78rem;margin:0;color:#e2e8f0;"></pre>
+              <button type="button" class="btn btn-amber" style="margin-top:0.65rem;" data-ot-copy>Copy Onboarding Checklist</button>
+            </div>\`;
+          const upd = () => {
+            lastOutputText = '# CLIENT ONBOARDING CHECKLIST: ' + (document.getElementById('t-ob-p').value || 'Sprint').toUpperCase() +
+              '\\nClient: ' + document.getElementById('t-ob-c').value + ' · Kickoff: ' + document.getElementById('t-ob-d').value + ' · Approver: ' + document.getElementById('t-ob-a').value +
+              '\\n\\n- [ ] Signed SOW & Service Agreement archived\\n- [ ] Kickoff deposit cleared\\n- [ ] DNS / CMS / Git credentials shared\\n- [ ] Brand assets & approved copy delivered\\n- [ ] Weekly async update rhythm + 2-day client SLA locked';
+            document.getElementById('t-ob-out').textContent = lastOutputText;
+          };
+          ['t-ob-c', 't-ob-p', 't-ob-a', 't-ob-d'].forEach((id) => document.getElementById(id).addEventListener('input', upd));
+          upd();
+          wireCopyPrint(() => lastOutputText);
         }
       }
 
@@ -1446,6 +1607,21 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
         } else if (b.dataset.dd) {
           savePipe(getPipe().filter((d) => d.id !== b.dataset.dd));
           renderPipe();
+        } else if (b.dataset.dlock) {
+          const me = (dealOwnerInput.value || 'Owner').trim();
+          const list = getPipe();
+          const d = list.find((x) => x.id === b.dataset.dlock);
+          if (d) {
+            if (d.lockedBy && d.lockedBy !== me) {
+              if (!window.confirm('Locked by ' + d.lockedBy + '. Override lock to ' + me + '?')) return;
+              d.lockedBy = me;
+            } else {
+              d.lockedBy = d.lockedBy ? '' : me;
+            }
+            d.updatedAt = new Date().toISOString();
+            savePipe(list); renderPipe();
+            showToast(d.lockedBy ? 'Deal locked by ' + d.lockedBy : 'Deal unlocked.');
+          }
         } else if (b.dataset.ledDel) {
           saveLedger(getLedger().filter((x) => x.id !== b.dataset.ledDel));
           renderLedger();
@@ -1523,9 +1699,31 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
         list.unshift({ id: 'd-' + Date.now(), owner, projectTitle: state.projectTitle, clientName: state.clientName, clientCompany: state.clientCompany, clientEmail: state.clientEmail || '', currency: state.currency, amount: computeTotals().grandTotal, stage: 'draft', invoiceNumber: state.invoiceNumber || 'INV-2026-001', updatedAt: new Date().toISOString(), state: JSON.parse(JSON.stringify(state)) });
         savePipe(list); renderPipe(); showToast('Deal added under Rep: ' + owner);
       };
+      function mergeById(existing, incoming) {
+        const map = new Map(existing.map((item) => [item.id, item]));
+        let added = 0, updated = 0;
+        for (const item of (incoming || [])) {
+          if (!item || !item.id) continue;
+          const prev = map.get(item.id);
+          if (!prev) { map.set(item.id, item); added++; }
+          else if ((item.updatedAt || '') > (prev.updatedAt || '')) { map.set(item.id, item); updated++; }
+        }
+        return { merged: [...map.values()], added, updated };
+      }
+      function applyMergedWorkspace(inc) {
+        const mPipe = mergeById(getPipe(), inc.pipeline);
+        const mPre = mergeById(JSON.parse(localStorage.getItem(PRESETS_KEY) || '[]'), inc.presets);
+        const mLed = mergeById(getLedger(), inc.ledger);
+        savePipe(mPipe.merged);
+        localStorage.setItem(PRESETS_KEY, JSON.stringify(mPre.merged));
+        saveLedger(mLed.merged);
+        renderPipe(); renderPresets(); renderLedger();
+        return { dealsAdded: mPipe.added, dealsUpdated: mPipe.updated, ledgerAdded: mLed.added };
+      }
+
       document.getElementById('btnExportTeamSync').onclick = () => {
         const bundle = {
-          version: '3.9',
+          version: '4.1',
           exportedAt: new Date().toISOString(),
           pipeline: getPipe(),
           presets: JSON.parse(localStorage.getItem(PRESETS_KEY) || '[]'),
@@ -1538,26 +1736,145 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
         const f = e.target.files[0]; if (!f) return;
         try {
           const inc = JSON.parse(await f.text());
-          function mergeById(existing, incoming) {
-            const map = new Map(existing.map((item) => [item.id, item]));
-            let added = 0, updated = 0;
-            for (const item of (incoming || [])) {
-              if (!item || !item.id) continue;
-              const prev = map.get(item.id);
-              if (!prev) { map.set(item.id, item); added++; }
-              else if ((item.updatedAt || '') > (prev.updatedAt || '')) { map.set(item.id, item); updated++; }
-            }
-            return { merged: [...map.values()], added, updated };
-          }
-          const mPipe = mergeById(getPipe(), inc.pipeline);
-          const mPre = mergeById(JSON.parse(localStorage.getItem(PRESETS_KEY) || '[]'), inc.presets);
-          const mLed = mergeById(getLedger(), inc.ledger);
-          savePipe(mPipe.merged);
-          localStorage.setItem(PRESETS_KEY, JSON.stringify(mPre.merged));
-          saveLedger(mLed.merged);
-          renderPipe(); renderPresets(); renderLedger();
-          showToast('Merged Team Sync: +' + mPipe.added + ' deals, +' + mLed.added + ' ledger entries!');
+          const stats = applyMergedWorkspace(inc);
+          showToast('Merged Team Sync: +' + stats.dealsAdded + ' deals, +' + stats.ledgerAdded + ' ledger entries!');
         } catch { showToast('Invalid Team Workspace JSON.'); }
+      };
+
+      const teamSyncUrlEl = document.getElementById('teamSyncUrl');
+      const teamSyncKeyEl = document.getElementById('teamSyncKey');
+      const teamSyncAutoEl = document.getElementById('teamSyncAuto');
+      const teamSyncStatusEl = document.getElementById('teamSyncStatus');
+      try {
+        const tsCfg = JSON.parse(localStorage.getItem(TEAM_SYNC_CFG_KEY) || '{}');
+        if (tsCfg.url && teamSyncUrlEl) teamSyncUrlEl.value = tsCfg.url;
+        if (tsCfg.key && teamSyncKeyEl) teamSyncKeyEl.value = tsCfg.key;
+      } catch {}
+      function saveTeamSyncCfg() {
+        localStorage.setItem(TEAM_SYNC_CFG_KEY, JSON.stringify({ url: (teamSyncUrlEl?.value || '').trim(), key: (teamSyncKeyEl?.value || '').trim() }));
+      }
+      teamSyncUrlEl?.addEventListener('input', saveTeamSyncCfg);
+      teamSyncKeyEl?.addEventListener('input', saveTeamSyncCfg);
+
+      async function cloudSyncPush() {
+        const url = safeUrl(teamSyncUrlEl?.value || '');
+        if (!url) { if (teamSyncStatusEl) teamSyncStatusEl.textContent = 'Enter a valid Supabase/REST JSON sync URL first.'; return; }
+        const key = (teamSyncKeyEl?.value || '').trim();
+        const headers = { 'Content-Type': 'application/json' };
+        if (key) { headers['Authorization'] = 'Bearer ' + key; headers['apikey'] = key; headers['Prefer'] = 'resolution=merge-duplicates,return=minimal'; }
+        const payload = { id: 'workspace', version: '4.1', updatedAt: new Date().toISOString(), pipeline: getPipe(), presets: JSON.parse(localStorage.getItem(PRESETS_KEY) || '[]'), ledger: getLedger() };
+        if (teamSyncStatusEl) teamSyncStatusEl.textContent = 'Pushing workspace & deal locks...';
+        try {
+          const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(payload) });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          if (teamSyncStatusEl) teamSyncStatusEl.textContent = 'Pushed ' + payload.pipeline.length + ' deals & locks at ' + new Date().toLocaleTimeString();
+          showToast('Cloud workspace synced!');
+        } catch (err) {
+          if (teamSyncStatusEl) teamSyncStatusEl.textContent = 'Push failed: ' + (err.message || String(err));
+        }
+      }
+      async function cloudSyncPull() {
+        const url = safeUrl(teamSyncUrlEl?.value || '');
+        if (!url) { if (teamSyncStatusEl) teamSyncStatusEl.textContent = 'Enter a valid Supabase/REST JSON sync URL first.'; return; }
+        const key = (teamSyncKeyEl?.value || '').trim();
+        const headers = {};
+        if (key) { headers['Authorization'] = 'Bearer ' + key; headers['apikey'] = key; }
+        if (teamSyncStatusEl) teamSyncStatusEl.textContent = 'Pulling & smart-merging team updates...';
+        try {
+          const r = await fetch(url, { headers });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const json = await r.json();
+          const bundle = Array.isArray(json) ? (json[0] || {}) : (json.record || json);
+          const stats = applyMergedWorkspace(bundle);
+          if (teamSyncStatusEl) teamSyncStatusEl.textContent = 'Pulled & merged (+' + stats.dealsAdded + ' new, ' + stats.dealsUpdated + ' updated) at ' + new Date().toLocaleTimeString();
+        } catch (err) {
+          if (teamSyncStatusEl) teamSyncStatusEl.textContent = 'Pull failed: ' + (err.message || String(err));
+        }
+      }
+      document.getElementById('btnCloudPush').onclick = cloudSyncPush;
+      document.getElementById('btnCloudPull').onclick = cloudSyncPull;
+      let syncTimer = null;
+      teamSyncAutoEl?.addEventListener('change', () => {
+        if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
+        if (teamSyncAutoEl.checked) {
+          cloudSyncPull();
+          syncTimer = setInterval(cloudSyncPull, 15000);
+          if (teamSyncStatusEl) teamSyncStatusEl.textContent = '15s Live Auto-Sync enabled.';
+        } else if (teamSyncStatusEl) {
+          teamSyncStatusEl.textContent = 'Live Auto-Sync paused.';
+        }
+      });
+
+      const bankProviderEl = document.getElementById('bankFeedProvider');
+      const bankUrlEl = document.getElementById('bankFeedUrl');
+      const bankTokenEl = document.getElementById('bankFeedToken');
+      const bankStatusEl = document.getElementById('bankFeedStatus');
+      try {
+        const bCfg = JSON.parse(localStorage.getItem(BANK_FEED_CFG_KEY) || '{}');
+        if (bCfg.provider && bankProviderEl) bankProviderEl.value = bCfg.provider;
+        if (bCfg.url && bankUrlEl) bankUrlEl.value = bCfg.url;
+        if (bCfg.token && bankTokenEl) bankTokenEl.value = bCfg.token;
+      } catch {}
+      function saveBankCfg() {
+        localStorage.setItem(BANK_FEED_CFG_KEY, JSON.stringify({ provider: bankProviderEl?.value || 'stripe', url: (bankUrlEl?.value || '').trim(), token: (bankTokenEl?.value || '').trim() }));
+      }
+      bankProviderEl?.addEventListener('change', () => {
+        if (bankProviderEl.value === 'stripe' && bankUrlEl) bankUrlEl.value = 'https://api.stripe.com/v1/balance_transactions?limit=50';
+        else if (bankProviderEl.value === 'custom' && bankUrlEl && bankUrlEl.value.includes('api.stripe.com')) bankUrlEl.value = '';
+        saveBankCfg();
+      });
+      bankUrlEl?.addEventListener('input', saveBankCfg);
+      bankTokenEl?.addEventListener('input', saveBankCfg);
+
+      document.getElementById('btnSyncBankFeed').onclick = async () => {
+        const provider = bankProviderEl?.value || 'stripe';
+        const url = safeUrl(bankUrlEl?.value || '');
+        const token = (bankTokenEl?.value || '').trim();
+        if (!url) { if (bankStatusEl) bankStatusEl.textContent = 'Enter a valid Stripe / Plaid / Bank JSON endpoint URL.'; return; }
+        if (bankStatusEl) bankStatusEl.textContent = 'Syncing live ' + provider + ' transactions...';
+        try {
+          const headers = {};
+          if (token) headers['Authorization'] = 'Bearer ' + token;
+          const r = await fetch(url, { headers });
+          const json = await r.json();
+          if (!r.ok) throw new Error(json?.error?.message || ('HTTP ' + r.status));
+          const existing = getLedger();
+          const seen = new Set(existing.map((x) => x.extId).filter(Boolean));
+          let added = 0;
+          if (provider === 'stripe') {
+            for (const tx of (json.data || [])) {
+              const extId = 'stripe_' + tx.id;
+              if (!seen.has(extId)) {
+                const amt = roundMoney(Math.abs((Number(tx.amount) || 0) / 100));
+                if (amt > 0) {
+                  existing.unshift({ id: extId, extId, date: new Date((tx.created || Date.now() / 1000) * 1000).toISOString().slice(0, 10), type: Number(tx.amount) >= 0 ? 'income' : 'expense', category: Number(tx.amount) >= 0 ? 'Client Payment' : 'Software', vendor: tx.description || ('Stripe ' + (tx.type || 'charge')), amount: amt, deductible: true, updatedAt: new Date().toISOString() });
+                  seen.add(extId); added++;
+                }
+              }
+              const feeId = 'stripe_fee_' + tx.id;
+              const feeAmt = roundMoney(Math.abs((Number(tx.fee) || 0) / 100));
+              if (feeAmt > 0 && !seen.has(feeId)) {
+                existing.unshift({ id: feeId, extId: feeId, date: new Date((tx.created || Date.now() / 1000) * 1000).toISOString().slice(0, 10), type: 'expense', category: 'Software', vendor: 'Stripe Processing Fee (' + tx.id + ')', amount: feeAmt, deductible: true, updatedAt: new Date().toISOString() });
+                seen.add(feeId); added++;
+              }
+            }
+          } else {
+            const rows = Array.isArray(json) ? json : (json.transactions || json.data || []);
+            rows.forEach((tx, idx) => {
+              const rawAmt = Number(tx.amount || 0);
+              if (!Number.isFinite(rawAmt) || rawAmt === 0) return;
+              const extId = String(tx.transaction_id || tx.id || ('feed_' + idx + '_' + (tx.date || '')));
+              if (seen.has(extId)) return;
+              existing.unshift({ id: extId, extId, date: String(tx.date || tx.created_at || new Date().toISOString()).slice(0, 10), type: rawAmt > 0 ? 'income' : 'expense', category: tx.category || (rawAmt > 0 ? 'Client Payment' : 'Software'), vendor: tx.merchant_name || tx.name || tx.description || 'Bank Feed Entry', amount: roundMoney(Math.abs(rawAmt)), deductible: true, updatedAt: new Date().toISOString() });
+              seen.add(extId); added++;
+            });
+          }
+          saveLedger(existing); renderLedger();
+          if (bankStatusEl) bankStatusEl.textContent = 'Synced +' + added + ' new live transactions!';
+          showToast('Live Bank / Stripe feed synced (+' + added + ')!');
+        } catch (err) {
+          if (bankStatusEl) bankStatusEl.textContent = 'Sync error: ' + (err.message || String(err));
+        }
       };
 
       document.getElementById('btnAddLedger').onclick = () => {
@@ -1630,20 +1947,56 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
         openPrintWin(html);
       };
 
+      const portalWebhookEl = document.getElementById('portalChatWebhook');
+      const portalGhRepoEl = document.getElementById('portalGhRepo');
+      const portalGhTokenEl = document.getElementById('portalGhToken');
+      const portalLiveLinkEl = document.getElementById('portalLiveLink');
+      try {
+        const pCfg = JSON.parse(localStorage.getItem(PORTAL_CFG_KEY) || '{}');
+        if (pCfg.webhook && portalWebhookEl) portalWebhookEl.value = pCfg.webhook;
+        if (pCfg.ghRepo && portalGhRepoEl) portalGhRepoEl.value = pCfg.ghRepo;
+        if (pCfg.ghToken && portalGhTokenEl) portalGhTokenEl.value = pCfg.ghToken;
+      } catch {}
+      function savePortalCfg() {
+        localStorage.setItem(PORTAL_CFG_KEY, JSON.stringify({ webhook: (portalWebhookEl?.value || '').trim(), ghRepo: (portalGhRepoEl?.value || '').trim(), ghToken: (portalGhTokenEl?.value || '').trim() }));
+      }
+      portalWebhookEl?.addEventListener('input', savePortalCfg);
+      portalGhRepoEl?.addEventListener('input', savePortalCfg);
+      portalGhTokenEl?.addEventListener('input', savePortalCfg);
+
       function buildClientPortalHtml() {
         const t = computeTotals();
         const ac = state.brandAccentColor || '#10b981';
         const bk = safeUrl(state.bookingUrl);
         const pay = safeUrl(document.getElementById('portalPayUrl')?.value || '');
+        const chatWebhook = safeUrl(portalWebhookEl?.value || '');
         const welcome = (document.getElementById('portalWelcome')?.value || '').trim();
         const incIntake = document.getElementById('portalIncIntake')?.checked;
         const incInv = document.getElementById('portalIncInvoice')?.checked;
         const inc = state.deliverables.filter((d) => d.included);
         const sel = getInvSel();
         const qs = incIntake ? (state.intakeQuestions || []).filter(Boolean) : [];
-        const qsHtml = qs.length ? '<div class="card"><h2>Client Onboarding Intake</h2>' + qs.map((q, i) => '<label style="display:block;margin-bottom:10px;font-size:13px;"><strong>' + (i + 1) + '. ' + esc(q) + '</strong><input type="text" class="pq" data-q="' + esc(q) + '" placeholder="Type answer..." style="width:100%;margin-top:4px;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" /></label>').join('') + '</div>' : '';
+        const qsHtml = qs.length ? '<div class="card"><h2>Client Onboarding Intake</h2>' + qs.map((q, i) => '<label style="display:block;margin-bottom:10px;font-size:13px;"><strong>' + (i + 1) + '. ' + esc(q) + '</strong><input type="text" class="pq" data-q="' + esc(q) + '" placeholder="Type answer..." style="width:100%;margin-top:4px;padding:8px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;" /></label>').join('') + '</div>' : '';
         const invHtml = incInv ? '<div class="card"><h2>Deposit Invoice (' + esc(state.invoiceNumber || 'INV-2026-001') + ')</h2><p><strong>Amount Due: ' + esc(fmtMoney(sel.amount, state.currency)) + '</strong></p><p style="font-size:13px;color:#475569;">' + esc(state.paymentDetails || state.paymentTerms) + '</p>' + (pay ? '<p><a href="' + esc(pay) + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:' + esc(ac) + ';color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;">Pay Deposit Now -></a></p>' : '') + '</div>' : '';
+        const chatCard = '<div class="card"><h2>Two-Way Client Message &amp; Revision Thread</h2>' +
+          '<div id="cChatList" style="max-height:200px;overflow-y:auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-bottom:10px;font-size:13px;"><div style="color:#64748b;">Welcome! Post questions, revision feedback, or asset links below.</div></div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+          '<input id="cChatAuthor" value="' + esc(state.clientName) + '" placeholder="Your Name" style="width:160px;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" />' +
+          '<input id="cChatText" placeholder="Ask a question or paste a feedback note..." style="flex:1;min-width:180px;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" />' +
+          '<button type="button" id="btnSendChat" style="background:' + esc(ac) + ';color:#fff;border:none;padding:8px 16px;border-radius:6px;font-weight:700;cursor:pointer;">Send Message</button></div>' +
+          '<div id="cChatStatus" style="font-size:12px;color:#475569;"></div></div>';
+        const chatStorageKey = 'sf_portal_chat_' + (state.nicheSlug || 'scope');
         const clientScript = '<' + 'script>' +
+          'var CHAT_KEY=' + JSON.stringify(chatStorageKey) + ',CHAT_HOOK=' + JSON.stringify(chatWebhook) + ';' +
+          'function loadChat(){try{return JSON.parse(localStorage.getItem(CHAT_KEY)||"[]");}catch(e){return [];}}' +
+          'function drawChat(){var l=document.getElementById("cChatList"),arr=loadChat();if(!arr.length)return;l.innerHTML=arr.map(function(m){return "<div style=\\"margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #e2e8f0;\\"><strong>"+m.author+"</strong> <span style=\\"color:#64748b;font-size:11px;\\">"+m.at+"</span><div>"+m.text+"</div></div>";}).join("");}' +
+          'drawChat();' +
+          'document.getElementById("btnSendChat").onclick=async function(){' +
+          'var a=(document.getElementById("cChatAuthor").value||"Client").trim(),txt=(document.getElementById("cChatText").value||"").trim(),st=document.getElementById("cChatStatus");' +
+          'if(!txt)return;var msg={author:a,text:txt,at:new Date().toLocaleTimeString(),project:' + JSON.stringify(state.projectTitle) + '};' +
+          'var arr=loadChat();arr.push(msg);localStorage.setItem(CHAT_KEY,JSON.stringify(arr));document.getElementById("cChatText").value="";drawChat();' +
+          'if(CHAT_HOOK){try{st.textContent="Sending to studio...";var res=await fetch(CHAT_HOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(msg)});st.textContent=res.ok?"Delivered live to studio webhook!":"Saved locally (webhook HTTP "+res.status+").";}catch(e){st.textContent="Saved locally cleanly.";}}else{st.innerHTML="Saved in thread · <a href=\\"mailto:' + encodeURIComponent(state.providerEmail || '') + '?subject="+encodeURIComponent("Portal Message: ' + (state.projectTitle || '').replaceAll('"', '') + '")+"&body="+encodeURIComponent(a+": "+txt)+"\\">Notify studio by email -></a>";}' +
+          '};' +
           'async function sfHash(txt){if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt));return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,24);}return "CERT-"+Math.abs(txt.length*7919);}' +
           'document.getElementById("btnApprovePortal").onclick=async function(){' +
           'var nm=document.getElementById("cSigName").value.trim(),rl=document.getElementById("cSigTitle").value.trim(),ok=document.getElementById("cSigAgree").checked,msg=document.getElementById("cMsg").value.trim();' +
@@ -1670,7 +2023,7 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
           (bk ? '<p style="margin:12px 0 0;"><a href="' + esc(bk) + '" target="_blank" style="color:#6ee7b7;font-weight:700;">Book Kickoff Call -></a></p>' : '') + '</div>' +
           '<div class="card"><h2>Deliverables (' + esc(fmtMoney(t.grandTotal, state.currency)) + ' Total)</h2><table><thead><tr><th>Deliverable</th><th class="tr">Hours</th><th class="tr">Total</th></tr></thead><tbody>' +
           inc.map((d) => '<tr><td><strong>' + esc(d.title) + '</strong><div style="font-size:12px;color:#64748b;">' + esc(d.description) + '</div></td><td class="tr">' + d.hours + 'h</td><td class="tr"><strong>' + esc(fmtMoney(d.hours * d.rate, state.currency)) + '</strong></td></tr>').join('') +
-          '</tbody></table></div>' + invHtml + qsHtml +
+          '</tbody></table></div>' + invHtml + qsHtml + chatCard +
           '<div class="card"><h2>Digital Scope Approval &amp; Sign-Off</h2>' +
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">' +
           '<input id="cSigName" placeholder="Your Full Legal Name" style="padding:9px;border:1px solid #cbd5e1;border-radius:6px;" />' +
@@ -1694,6 +2047,35 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
         const w = window.open('', '_blank');
         if (!w) { showToast('Pop-up blocked — use Download Interactive Client Portal (.html).'); return; }
         w.document.open(); w.document.write(html); w.document.close();
+      };
+      document.getElementById('btnPublishPortalGh').onclick = async () => {
+        const repo = (portalGhRepoEl?.value || '').trim();
+        const token = (portalGhTokenEl?.value || '').trim();
+        if (!repo.includes('/') || !token) {
+          if (portalLiveLinkEl) portalLiveLinkEl.textContent = 'Enter GitHub owner/repo and PAT token first.';
+          return;
+        }
+        const html = buildClientPortalHtml();
+        const fname = 'client-portal-' + (state.projectTitle || 'scope').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.html';
+        const apiUrl = 'https://api.github.com/repos/' + repo + '/contents/portals/' + fname;
+        if (portalLiveLinkEl) portalLiveLinkEl.textContent = 'Publishing live portal to GitHub Pages...';
+        try {
+          let sha;
+          const chk = await fetch(apiUrl, { headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' } });
+          if (chk.ok) { const j = await chk.json(); sha = j.sha; }
+          const res = await fetch(apiUrl, {
+            method: 'PUT',
+            headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', Accept: 'application/vnd.github+json' },
+            body: JSON.stringify({ message: 'Publish portal ' + fname, content: btoa(unescape(encodeURIComponent(html))), ...(sha ? { sha } : {}) }),
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const parts = repo.split('/');
+          const liveUrl = 'https://' + parts[0] + '.github.io/' + parts[1] + '/portals/' + fname;
+          if (portalLiveLinkEl) portalLiveLinkEl.innerHTML = 'Live URL: <a href="' + esc(liveUrl) + '" target="_blank" style="color:var(--emerald-bright);">' + esc(liveUrl) + '</a>';
+          showToast('Live client portal published!');
+        } catch (err) {
+          if (portalLiveLinkEl) portalLiveLinkEl.textContent = 'Publish error: ' + (err.message || String(err));
+        }
       };
       document.getElementById('btnExportCsv').onclick = () => {
         const list = getPipe(); if (!list.length) { showToast('Track at least one deal first.'); return; }

@@ -32,6 +32,10 @@ test('generateOfflineAppHtml outputs valid self-contained HTML with all niches, 
     'margin',
     'milestones',
     'deposit-kill',
+    'proposal',
+    'tax',
+    'pricing-tiers',
+    'onboarding',
   ]) {
     assert.ok(html.includes(`value="${toolId}"`), `Missing offline tool option: ${toolId}`);
   }
@@ -58,6 +62,19 @@ test('generateOfflineAppHtml outputs valid self-contained HTML with all niches, 
   for (const ctrl of [
     'btnExportPortal',
     'btnPreviewPortal',
+    'portalChatWebhook',
+    'portalGhRepo',
+    'portalGhToken',
+    'btnPublishPortalGh',
+    'teamSyncUrl',
+    'teamSyncKey',
+    'teamSyncAuto',
+    'btnCloudPush',
+    'btnCloudPull',
+    'bankFeedProvider',
+    'bankFeedUrl',
+    'bankFeedToken',
+    'btnSyncBankFeed',
     'btnAddLedger',
     'importBankCsv',
     'btnExportLedgerCsv',
@@ -67,7 +84,7 @@ test('generateOfflineAppHtml outputs valid self-contained HTML with all niches, 
     'pipeRepFilter',
     'dealOwnerInput',
   ]) {
-    assert.ok(html.includes(ctrl), `Missing v3.9 enterprise control: ${ctrl}`);
+    assert.ok(html.includes(ctrl), `Missing v4.1 enterprise control: ${ctrl}`);
   }
   assert.ok(html.includes('btnSyncOpenRouter'), 'Missing live OpenRouter sync button');
   assert.ok(html.includes('btnTestAi'), 'Missing BYOK connection test button');

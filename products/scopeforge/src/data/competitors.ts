@@ -34,10 +34,10 @@ export const COMPETITORS: CompetitorProfile[] = [
     threeYearCost: '$1,404',
     seoTitle: 'ScopeForge vs HoneyBook (2026) — $24 Once vs $468/yr',
     metaDescription:
-      'Looking for a HoneyBook alternative without $39/month lock-in? Compare ScopeForge ($24 once) with 60 niche SOW templates, intake briefs, and 1-click invoicing.',
+      'Looking for a HoneyBook alternative without $39/month lock-in? Compare ScopeForge ($24 once) with 100 niche SOW templates, intake briefs, and 1-click invoicing.',
     heroHeadline: 'Ditch $39/month HoneyBook lock-in. Ship Scopes & Invoices for $24 once.',
     heroSubtitle:
-      'HoneyBook charges $468/year for full clientflow CRM suites. ScopeForge gives you 60 pre-priced SOW templates, intake briefs, 1-click invoicing, and a local deal pipeline for less than one month of HoneyBook.',
+      'HoneyBook charges $468/year for full clientflow CRM suites. ScopeForge gives you 100 pre-priced SOW templates, intake briefs, 1-click invoicing, and a local deal pipeline for less than one month of HoneyBook.',
     painPoints: [
       'Paying $468/year even during slow months or when you only quote 2–4 clients a month.',
       'Forcing prospects into gated HoneyBook portals before they can review deliverables or pricing.',
@@ -46,7 +46,7 @@ export const COMPETITORS: CompetitorProfile[] = [
     comparisonRows: [
       { feature: '3-Year Software Cost', scopeforge: '$24 once (Free tier $0)', competitor: '$1,404 ($39/mo Starter/Essentials)' },
       { feature: 'Account / Login Required', scopeforge: 'Zero signup required', competitor: 'Mandatory account & credit card trial' },
-      { feature: 'Pre-Priced Niche SOW Templates', scopeforge: '60+ industry templates with hours & rates', competitor: 'Generic blank layout templates' },
+      { feature: 'Pre-Priced Niche SOW Templates', scopeforge: '100+ industry templates with hours & rates', competitor: 'Generic blank layout templates' },
       { feature: 'Client Intake Brief + Booking Link', scopeforge: 'Included in Pro ($24 once)', competitor: 'Included ($39/mo)' },
       { feature: '1-Click SOW -> Invoice + CSV', scopeforge: 'Included in Pro ($24 once)', competitor: 'Included + payment processing' },
       { feature: '100% Offline Desktop Studio + BYOK AI', scopeforge: 'Included in Pro ($24 once)', competitor: 'Cloud-only web app' },
@@ -71,10 +71,10 @@ export const COMPETITORS: CompetitorProfile[] = [
     threeYearCost: '$1,044',
     seoTitle: 'ScopeForge vs Bonsai (2026) — Save $1,020 Over 3 Years',
     metaDescription:
-      'Compare ScopeForge ($24 once) against Bonsai ($29/mo). Get 60 pre-priced SOW templates, intake briefs, 1-click invoices, and offline BYOK AI with zero lock-in.',
+      'Compare ScopeForge ($24 once) against Bonsai ($29/mo). Get 100 pre-priced SOW templates, intake briefs, 1-click invoices, and offline BYOK AI with zero lock-in.',
     heroHeadline: 'Less than ONE month of Bonsai. Lifetime Scopes, Intake & Invoices.',
     heroSubtitle:
-      'Bonsai Starter runs $348/year ($1,044 over 3 years). ScopeForge Pro costs $24 once—cheaper than a single month of Bonsai—and equips you with 60 pre-priced templates and offline tools.',
+      'Bonsai Starter runs $348/year ($1,044 over 3 years). ScopeForge Pro costs $24 once—cheaper than a single month of Bonsai—and equips you with 100 pre-priced templates and offline tools.',
     painPoints: [
       'Paying $29/month ($348/yr) for basic proposal PDFs, contract clauses, and invoice templates.',
       'Onboarding delays and upsells for branding removal or extra client seats.',
@@ -83,7 +83,7 @@ export const COMPETITORS: CompetitorProfile[] = [
     comparisonRows: [
       { feature: '3-Year Software Cost', scopeforge: '$24 once (Free tier $0)', competitor: '$1,044 ($29/mo plan)' },
       { feature: 'Pricing Math', scopeforge: 'Pays back in 14 mins of prevented scope creep', competitor: '$29 charged every single month' },
-      { feature: 'Pre-Loaded Niche Benchmarks', scopeforge: '60 templates with realistic hours & exclusions', competitor: 'Static fill-in-the-blank templates' },
+      { feature: 'Pre-Loaded Niche Benchmarks', scopeforge: '100 templates with realistic hours & exclusions', competitor: 'Static fill-in-the-blank templates' },
       { feature: 'Client Intake + Kickoff Booking', scopeforge: 'Included in Pro ($24 once)', competitor: 'Included ($29/mo)' },
       { feature: '1-Click SOW -> Invoice + Accountant CSV', scopeforge: 'Included in Pro ($24 once)', competitor: 'Included ($29/mo)' },
       { feature: 'Local Deal Pipeline & Offline App', scopeforge: 'Included in Pro ($24 once)', competitor: 'Cloud subscription required' },
@@ -97,7 +97,7 @@ export const COMPETITORS: CompetitorProfile[] = [
       { question: 'How much do freelancers save switching from Bonsai to ScopeForge?', answer: 'Over three years, Bonsai costs $1,044 while ScopeForge Pro costs $24 once—saving $1,020 while keeping full SOW, intake, invoice, and pipeline tools.' },
       { question: 'Does ScopeForge include freelance contract protection clauses like Bonsai?', answer: 'Yes—every template includes revision limits and out-of-scope shields, plus the Agency Protection Vault adds Change Orders and essential MSA clauses (IP transfer, kill fee, liability cap).' },
       { question: 'Can I import/export my deal pipeline for my bookkeeper?', answer: 'Yes—ScopeForge exports RFC-4180 CSV spreadsheets and JSON backups directly from the browser or offline app.' },
-      { question: 'Is the online ScopeForge studio really free with no signup?', answer: 'Yes—all 60 niche SOW templates, milestone calculators, and Markdown/Draft PDF exports work immediately at $0.' },
+      { question: 'Is the online ScopeForge studio really free with no signup?', answer: 'Yes—all 100 niche SOW templates, milestone calculators, and Markdown/Draft PDF exports work immediately at $0.' },
     ],
   },
   {
@@ -119,7 +119,7 @@ export const COMPETITORS: CompetitorProfile[] = [
     ],
     comparisonRows: [
       { feature: '3-Year Software Cost', scopeforge: '$24 once (Free tier $0)', competitor: '$1,260 ($35/mo Essentials)' },
-      { feature: 'Niche Scope & Rate Templates', scopeforge: '60 pre-priced SOWs ready out of the box', competitor: 'Generic blank sales doc templates' },
+      { feature: 'Niche Scope & Rate Templates', scopeforge: '100 pre-priced SOWs ready out of the box', competitor: 'Generic blank sales doc templates' },
       { feature: 'Visual Milestone Payment Bar', scopeforge: 'Automatic split math & rounding reconciliation', competitor: 'Manual text tables' },
       { feature: 'Word (.doc) + Clean Print PDF', scopeforge: 'Both included in Pro ($24 once)', competitor: 'PDF / enterprise add-ons' },
       { feature: 'Data Privacy & Offline Mode', scopeforge: '100% browser-local + Offline Desktop App', competitor: 'Vendor cloud servers only' },
@@ -131,7 +131,7 @@ export const COMPETITORS: CompetitorProfile[] = [
       'You need complex approval workflows across multi-department sales hierarchies.',
     ],
     faqs: [
-      { question: 'Why pick ScopeForge over PandaDoc for freelance and agency proposals?', answer: 'ScopeForge pre-loads realistic deliverable hours, rates, milestone splits, and scope-creep exclusions for 60 niches—cutting proposal creation from 30 minutes to under 2 minutes.' },
+      { question: 'Why pick ScopeForge over PandaDoc for freelance and agency proposals?', answer: 'ScopeForge pre-loads realistic deliverable hours, rates, milestone splits, and scope-creep exclusions for 100 niches—cutting proposal creation from 30 minutes to under 2 minutes.' },
       { question: 'Does ScopeForge charge per user seat?', answer: 'No—your $24 lifetime Pro license covers offline desktop use and unbranded exports with zero per-seat monthly fees.' },
       { question: 'Can clients review deliverables and pay deposit invoices cleanly?', answer: 'Yes—export your executive PDF/Word Scope of Work alongside a 1-click deposit invoice with your Stripe/Wise/IBAN payment link.' },
       { question: 'Does PandaDoc include an offline app or BYOK AI?', answer: 'No—PandaDoc requires cloud login and charges extra for enterprise add-ons, whereas ScopeForge Offline works anywhere with your own AI API key.' },
@@ -145,7 +145,7 @@ export const COMPETITORS: CompetitorProfile[] = [
     threeYearCost: '$1,044',
     seoTitle: 'ScopeForge vs Proposify (2026) — $24 Once vs $348/yr',
     metaDescription:
-      'Looking for a lean Proposify alternative? Compare ScopeForge ($24 once) vs Proposify ($29/mo) with 60 niche SOW templates, intake briefs, and 1-click invoicing.',
+      'Looking for a lean Proposify alternative? Compare ScopeForge ($24 once) vs Proposify ($29/mo) with 100 niche SOW templates, intake briefs, and 1-click invoicing.',
     heroHeadline: 'Skip heavy $29/mo Proposify bloat. Quote, onboard & invoice in one lean studio.',
     heroSubtitle:
       'Proposify charges $348+/year for sales proposal designers geared toward large teams. ScopeForge gives lean agencies boardroom-grade proposals, intake questionnaires, and invoices for $24 once.',
@@ -157,7 +157,7 @@ export const COMPETITORS: CompetitorProfile[] = [
     comparisonRows: [
       { feature: '3-Year Software Cost', scopeforge: '$24 once (Free tier $0)', competitor: '$1,044 ($29/mo Basic)' },
       { feature: 'Paper Themes', scopeforge: '3 live themes (Executive, Editorial, Minimal)', competitor: 'Manual page layout builder' },
-      { feature: 'Pre-Priced Deliverable Catalog', scopeforge: '60 niche templates ready to toggle', competitor: 'Build your own library' },
+      { feature: 'Pre-Priced Deliverable Catalog', scopeforge: '100 niche templates ready to toggle', competitor: 'Build your own library' },
       { feature: '1-Click SOW -> Invoice + CSV', scopeforge: 'Included in Pro ($24 once)', competitor: 'External billing integrations' },
       { feature: 'Client Intake + Deal Pipeline', scopeforge: 'Built-in zero-server modules', competitor: 'Limited on entry tier' },
       { feature: 'Offline Desktop App (BYOK AI)', scopeforge: 'Included in Pro ($24 once)', competitor: 'Cloud-only' },
@@ -168,10 +168,10 @@ export const COMPETITORS: CompetitorProfile[] = [
       'Multiple designers collaborate simultaneously in cloud layout approvals.',
     ],
     faqs: [
-      { question: 'How fast can I build an executive proposal in ScopeForge vs Proposify?', answer: 'Pick one of 60 niche templates, toggle deliverables, enter client name, and print a styled Executive, Editorial, or Minimal PDF in under 2 minutes.' },
+      { question: 'How fast can I build an executive proposal in ScopeForge vs Proposify?', answer: 'Pick one of 100 niche templates, toggle deliverables, enter client name, and print a styled Executive, Editorial, or Minimal PDF in under 2 minutes.' },
       { question: 'Can I upload my agency logo and brand accent color?', answer: 'Yes—both the web studio and Offline Desktop App support custom brand accent colors and studio logos.' },
       { question: 'Does ScopeForge also generate client invoices after proposal sign-off?', answer: 'Yes—the Invoice tab turns either the full SOW or any single milestone deposit into a clean PDF or Word invoice in one click.' },
-      { question: 'What happens if I work on flights or offline?', answer: 'Pro includes the standalone Offline Desktop App so all 60 templates and tools work with zero internet.' },
+      { question: 'What happens if I work on flights or offline?', answer: 'Pro includes the standalone Offline Desktop App so all 100 templates and tools work with zero internet.' },
     ],
   },
   {
@@ -182,7 +182,7 @@ export const COMPETITORS: CompetitorProfile[] = [
     threeYearCost: '$684–$1,044',
     seoTitle: 'ScopeForge vs Better Proposals (2026) — $24 Lifetime vs $29/mo',
     metaDescription:
-      'Compare ScopeForge ($24 one-time) against Better Proposals ($19–$29/mo). Get 60 niche SOWs, Client Intake, 1-Click Invoices, and Deal Pipeline with zero monthly fee.',
+      'Compare ScopeForge ($24 one-time) against Better Proposals ($19–$29/mo). Get 100 niche SOWs, Client Intake, 1-Click Invoices, and Deal Pipeline with zero monthly fee.',
     heroHeadline: 'Why pay $19–$29 every month forever when $24 once owns it for life?',
     heroSubtitle:
       'Better Proposals starts at $19/mo with strict monthly document limits (10 docs on Starter) and $29/mo for Premium. ScopeForge Pro gives unlimited local documents, intake briefs, and invoices for $24 once.',
@@ -209,6 +209,191 @@ export const COMPETITORS: CompetitorProfile[] = [
       { question: 'How does ScopeForge prevent scope creep better than generic proposal templates?', answer: 'Every single template ships with niche-specific hours, milestone payment splits, revision round caps, and battle-tested out-of-scope exclusions.' },
       { question: 'Can I still include my Stripe payment link and Calendly booking link?', answer: 'Yes—enter your Cal.com/Calendly URL in Basics and your Stripe/Wise/IBAN details in Invoice to include them cleanly on exported documents.' },
       { question: 'Is $24 really a one-time payment?', answer: 'Yes—processed securely via Polar.sh with zero recurring subscription.' },
+    ],
+  },
+  {
+    slug: 'qwilr',
+    name: 'Qwilr',
+    monthlyPriceLabel: '$35/month',
+    annualCost: '$420/yr',
+    threeYearCost: '$1,260',
+    seoTitle: 'ScopeForge vs Qwilr (2026) — $24 Once vs $420/yr',
+    metaDescription:
+      'Compare ScopeForge ($24 once) against Qwilr ($35/mo). Ship interactive Scope of Work quotes, intake briefs, and 1-click invoices without $420/yr per-seat lock-in.',
+    heroHeadline: 'Ditch $35/month Qwilr subscriptions. Keep your proposal margins.',
+    heroSubtitle:
+      'Qwilr Business starts at $35/user/month ($420/yr). ScopeForge equips freelancers and boutique agencies with 100 pre-priced SOWs, Client Intake Briefs, 1-Click Invoices, and an Offline App for $24 once.',
+    painPoints: [
+      'Paying $420/year per seat for interactive proposal web pages.',
+      'No built-in niche hours, deliverable scoping math, or milestone split bar.',
+      'Requiring cloud vendor servers instead of local-first privacy and offline desktop usage.',
+    ],
+    comparisonRows: [
+      { feature: '3-Year Software Cost', scopeforge: '$24 once (Free tier $0)', competitor: '$1,260 ($35/mo Business)' },
+      { feature: 'Pre-Priced Niche SOWs', scopeforge: '100 industry templates ready in 2 min', competitor: 'Generic blank sales blocks' },
+      { feature: 'Paper & PDF Output', scopeforge: '3 Executive Themes + Word (.doc) + Print PDF', competitor: 'Web links & PDF export' },
+      { feature: '1-Click SOW -> Invoice + CSV', scopeforge: 'Included in Pro ($24 once)', competitor: 'External accounting setup' },
+      { feature: 'Client Intake + Deal Pipeline', scopeforge: 'Included zero-server modules', competitor: 'Limited on entry tier' },
+      { feature: 'Offline Desktop App (BYOK AI)', scopeforge: 'Included in Pro ($24 once)', competitor: 'Cloud-only' },
+    ],
+    whenChooseCompetitor: [
+      'Your enterprise sales reps require Salesforce bi-directional CRM pricing syncing.',
+      'You want live page-view heatmap telemetry per slide for outbound sales teams.',
+      'You already budget $420+/user/year for revenue-ops proposal web pages.',
+    ],
+    faqs: [
+      { question: 'How much can lean agencies save leaving Qwilr for ScopeForge?', answer: 'Switching from $35/month ($1,260 over 3 years) to ScopeForge Pro ($24 once) saves over $1,230 per seat.' },
+      { question: 'Does ScopeForge calculate milestone splits automatically like interactive Qwilr blocks?', answer: 'Yes—milestone percentages reconcile cleanly to the cent alongside rush fees, tax %, and scope-creep shields.' },
+      { question: 'Can I still send clean white-label client quotes?', answer: 'Yes—Pro exports unbranded A4/Letter PDFs and editable Microsoft Word (.doc) files with your studio logo.' },
+      { question: 'Does ScopeForge also handle invoicing after approval?', answer: 'Yes—convert any quote or single deposit milestone into a formatted Invoice in one click.' },
+    ],
+  },
+  {
+    slug: 'dubsado',
+    name: 'Dubsado',
+    monthlyPriceLabel: '$20–$40/month',
+    annualCost: '$240–$480/yr',
+    threeYearCost: '$720–$1,440',
+    seoTitle: 'ScopeForge vs Dubsado (2026) — Fast Scopes Without CRM Setup',
+    metaDescription:
+      'Skip weeks of Dubsado workflow setup. Compare ScopeForge ($24 once) with 100 niche SOWs, Client Intake Briefs, 1-Click Invoices & Deal Pipeline in 2 minutes.',
+    heroHeadline: 'Zero 20-hour Dubsado setup. Ship quotes, intake & invoices in 2 minutes.',
+    heroSubtitle:
+      'Dubsado Premier runs $40/month ($1,440 over 3 years) and often takes weeks of workflow configuring. ScopeForge works instantly in your browser and offline desktop app for $24 once.',
+    painPoints: [
+      'Weeks of steep workflow-builder configuration before sending a single client quote.',
+      '$20–$40/month recurring charges draining creative & consulting solo margins.',
+      'Blank forms with zero pre-researched freelance hours, market rates, or scope-creep clauses.',
+    ],
+    comparisonRows: [
+      { feature: '3-Year Software Cost', scopeforge: '$24 once (Free tier $0)', competitor: '$720–$1,440 ($20–$40/mo)' },
+      { feature: 'Time to Send First Quote + Brief', scopeforge: 'Under 2 minutes (100 templates)', competitor: 'Hours/days of workflow setup' },
+      { feature: 'Client Intake Questionnaire + Booking Link', scopeforge: 'Included in Pro ($24 once)', competitor: 'Included ($40/mo Premier)' },
+      { feature: '1-Click SOW -> Invoice + CSV Export', scopeforge: 'Included in Pro ($24 once)', competitor: 'Included ($20–$40/mo)' },
+      { feature: 'Niche Scope-Creep Clauses & Change Orders', scopeforge: 'Built-in per niche + Free generator', competitor: 'DIY write your own' },
+      { feature: 'Offline Desktop App (BYOK AI)', scopeforge: 'Included in Pro ($24 once)', competitor: 'Cloud-only' },
+    ],
+    whenChooseCompetitor: [
+      'You run a photography/event business relying on complex automated multi-month drip emails and hosted client portals.',
+      'You want an embedded native calendar scheduler hosted inside Dubsado workflows.',
+      'You are willing to invest 10–20 hours configuring automated trigger trees.',
+    ],
+    faqs: [
+      { question: 'Do I still get Client Intake Briefs and Invoices without paying $40/mo for Dubsado?', answer: 'Yes—ScopeForge includes editable Client Intake Questionnaires (with your Cal.com/Calendly booking link) and 1-Click SOW-to-Invoice generation.' },
+      { question: 'Why is ScopeForge faster for B2B freelancers than Dubsado?', answer: 'All 100 freelance & agency niches come pre-built with realistic hours, market rates, milestones, and out-of-scope exclusions.' },
+      { question: 'Can I track open proposals and paid invoices cleanly?', answer: 'Yes—the local Deal Pipeline tracks Draft, Sent, Approved, and Paid deals and exports accountant-ready CSVs.' },
+      { question: 'Does my booking link work inside exported proposals?', answer: 'Yes—paste any Calendly/Cal.com URL in Basics to embed a clickable kickoff scheduling link on proposals and intake briefs.' },
+    ],
+  },
+  {
+    slug: 'freshbooks',
+    name: 'FreshBooks',
+    monthlyPriceLabel: '$21–$38/month',
+    annualCost: '$252–$456/yr',
+    threeYearCost: '$756–$1,368',
+    seoTitle: 'ScopeForge vs FreshBooks (2026) — Proposals, Scopes & Invoices',
+    metaDescription:
+      'Compare ScopeForge ($24 once) vs FreshBooks ($21–$38/mo) for SOWs, quotes, client onboarding briefs, 1-click invoicing & accountant CSV exports.',
+    heroHeadline: 'Pay $24 once instead of $252–$456/yr just to scope projects & invoice.',
+    heroSubtitle:
+      'FreshBooks Plus locks proposal features behind $38/month plans. If your accountant handles taxes and you just need scopes, estimates, and crisp invoices, ScopeForge saves $1,000+.',
+    painPoints: [
+      'Paying $38/month ($456/yr) just to unlock proposals and multi-client retainers.',
+      'Invoice-first tools lack ironclad out-of-scope exclusions and Change Order generators.',
+      'Rising annual SaaS tiers per added team seat or billable client cap.',
+    ],
+    comparisonRows: [
+      { feature: '3-Year Software Cost', scopeforge: '$24 once (Free tier $0)', competitor: '$756–$1,368 ($21–$38/mo)' },
+      { feature: 'Detailed Deliverable Scope of Work', scopeforge: '100 pre-priced templates + exclusions', competitor: 'Basic estimate line items (Plus tier)' },
+      { feature: 'Milestone Deposit Billing & Invoices', scopeforge: '1-Click full or milestone invoice', competitor: 'Included ($21–$38/mo)' },
+      { feature: 'Accountant-Ready CSV & Reminders', scopeforge: 'Included in Pro ($24 once)', competitor: 'Included ($21–$38/mo)' },
+      { feature: 'Active Client Cap', scopeforge: 'Unlimited local clients', competitor: 'Capped on Lite (5) & Plus (50)' },
+      { feature: 'Scope Change Order Generator & Vault', scopeforge: 'Included + Free web tool', competitor: 'Not included' },
+    ],
+    whenChooseCompetitor: [
+      'You want double-entry bank-feed reconciliation, receipt OCR, and mileage tracking built into your invoicing app.',
+      'You accept direct ACH/credit card checkouts processed inside FreshBooks Payments.',
+      'Your CPA logs directly into FreshBooks for quarterly tax prep.',
+    ],
+    faqs: [
+      { question: 'Does FreshBooks cap how many clients you can bill on lower plans?', answer: 'Yes—FreshBooks caps active billable clients on Lite and Plus tiers, whereas ScopeForge has unlimited local quotes, invoices, and pipeline deals.' },
+      { question: 'Can my accountant still import numbers from ScopeForge?', answer: 'Yes—one click in Pipeline exports an RFC-4180 CSV spreadsheet compatible with Excel, QuickBooks, and Xero.' },
+      { question: 'How do clients pay invoices exported from ScopeForge?', answer: 'Include your Stripe Payment Link, Wise details, ACH routing, or IBAN directly on every PDF/Word invoice.' },
+      { question: 'Are there any monthly fees at all with ScopeForge Pro?', answer: 'Zero recurring fees—pay $24 once and own the browser unlock and Offline Desktop App forever.' },
+    ],
+  },
+  {
+    slug: 'moxie',
+    name: 'Moxie',
+    monthlyPriceLabel: '$25/month',
+    annualCost: '$300/yr',
+    threeYearCost: '$900',
+    seoTitle: 'ScopeForge vs Moxie (2026) — $24 Lifetime vs $300/yr',
+    metaDescription:
+      'Looking at Moxie ($25/mo) for freelance proposals & invoicing? Compare ScopeForge ($24 once) with 100 niche templates, intake briefs, pipeline & offline desktop app.',
+    heroHeadline: 'Own your proposal & invoice stack for $24 once instead of $300/yr on Moxie.',
+    heroSubtitle:
+      'Moxie Pro charges $25/month ($900 over 3 years) across cloud workspaces. ScopeForge gives you 100 pre-priced SOWs, Client Intake Briefs, 1-Click Invoices, and an Offline App for less than 1 month of Moxie.',
+    painPoints: [
+      'Another $300/year recurring SaaS subscription just to quote, onboard, and invoice solo clients.',
+      'Templates still require manually researching hours, market rates, and scope-creep exclusions.',
+      'Vendor lock-in: stop paying monthly and lose access to your hosted workflow hub.',
+    ],
+    comparisonRows: [
+      { feature: '3-Year Software Cost', scopeforge: '$24 once (Free tier $0)', competitor: '$900 ($25/mo Pro)' },
+      { feature: 'Pre-Researched Freelance Hours & Rates', scopeforge: '100 industry-benchmarked niches', competitor: 'Generic blank starter docs' },
+      { feature: 'Intake Briefs + 1-Click Invoices', scopeforge: 'Included in Pro ($24 once)', competitor: 'Included ($25/mo)' },
+      { feature: 'Deal Pipeline (Draft -> Paid) + CSV', scopeforge: 'Included local zero-server board', competitor: 'Cloud CRM ($25/mo)' },
+      { feature: 'Standalone Offline App + BYOK AI', scopeforge: 'Included (OpenAI, Claude, Gemini, Ollama)', competitor: 'Cloud subscription' },
+      { feature: 'Zero-Signup Free Trial Forever', scopeforge: 'Unlimited free web builder', competitor: '14-day trial' },
+    ],
+    whenChooseCompetitor: [
+      'You want an integrated mobile timer, hosted client chat portal, and recurring Stripe auto-charge.',
+      'You collaborate daily inside a hosted cloud project Kanban board with subcontractors.',
+      'You prefer paying $25/mo for all-in-one cloud convenience.',
+    ],
+    faqs: [
+      { question: 'Why choose ScopeForge ($24 once) over Moxie ($25/mo)?', answer: 'One single $24 purchase costs less than your first month of Moxie and covers 100 pre-priced SOW templates, intake briefs, invoices, deal tracking, and an offline app forever.' },
+      { question: 'Does ScopeForge charge extra if I plug in AI brief polishing?', answer: 'No—the Offline Desktop App lets you bring your own OpenAI, Anthropic, Gemini, or local Ollama key directly with zero markup.' },
+      { question: 'Are contracts and scope-creep clauses included?', answer: 'Yes—every niche ships with tailored exclusions plus Change Orders and essential MSA clauses inside the Agency Protection Vault.' },
+      { question: 'Can I test every template before paying $24?', answer: 'Yes—all 100 templates and calculators work free right in your browser with zero signup.' },
+    ],
+  },
+  {
+    slug: 'docusign',
+    name: 'DocuSign',
+    monthlyPriceLabel: '$15–$45/month',
+    annualCost: '$180–$540/yr',
+    threeYearCost: '$540–$1,620',
+    seoTitle: 'ScopeForge vs DocuSign (2026) — Scopes Built Before Signing',
+    metaDescription:
+      'DocuSign only stamps static PDFs—you still have to write and price the SOW. Compare ScopeForge ($24 once) with 100 pre-priced scopes, quotes & invoices.',
+    heroHeadline: 'DocuSign stamps blank PDFs. ScopeForge writes & prices the Scope first.',
+    heroSubtitle:
+      'DocuSign Standard ($25–$45/mo per user) enforces envelope caps and still leaves you staring at a blank Word doc. ScopeForge generates boardroom-grade SOWs, Change Orders & Invoices in 2 minutes for $24 once.',
+    painPoints: [
+      'DocuSign never writes deliverables, calculates milestone deposits, or lists niche scope exclusions.',
+      'Envelope caps on Personal/Standard plans ($15–$45/mo) plus steep overage fees.',
+      'Having to switch between spreadsheets, Google Docs, and invoicing software before every envelope.',
+    ],
+    comparisonRows: [
+      { feature: '3-Year Software Cost', scopeforge: '$24 once (Unlimited scopes)', competitor: '$540–$1,620 ($15–$45/mo)' },
+      { feature: 'Structured Deliverables & Milestone Math', scopeforge: '100 pre-priced templates built-in', competitor: 'None (upload finished PDFs only)' },
+      { feature: 'Client Intake + 1-Click Deposit Invoice', scopeforge: 'Included in Pro ($24 once)', competitor: 'Not included' },
+      { feature: 'Editable Word (.doc) + Clean Print PDF', scopeforge: 'Both included with signature lines', competitor: 'Static PDF stamping' },
+      { feature: 'Monthly Document / Envelope Caps', scopeforge: 'Unlimited forever', competitor: 'Strict monthly envelope limits' },
+      { feature: 'Local Privacy + Offline Desktop App', scopeforge: '100% private local app', competitor: 'Cloud envelope archive' },
+    ],
+    whenChooseCompetitor: [
+      'Enterprise procurement mandates cryptographic DocuSign audit certificates for regulated contracts.',
+      'You route high-volume NDAs across legal counsel teams with automated signer reminders.',
+      'You already author pricing docs separately and solely need hosted legally auditable signatures.',
+    ],
+    faqs: [
+      { question: 'Can ScopeForge replace drafting contracts in Word before sending via eSign?', answer: 'Yes—ScopeForge builds the complete structured SOW, milestone table, and acceptance signature block in 2 minutes, ready to sign on PDF or send.' },
+      { question: 'Does DocuSign include freelance pricing calculators or scope exclusions?', answer: 'No—DocuSign only collects signatures on documents you manually write elsewhere.' },
+      { question: 'What signature blocks do ScopeForge PDFs include?', answer: 'Every Proposal, Word (.doc), and Change Order exports clean Provider & Client acceptance signature and date lines.' },
+      { question: 'Are there monthly document limits on ScopeForge?', answer: 'Never—both Free and $24 Pro users can create unlimited SOWs, intake briefs, and invoices.' },
     ],
   },
 ];

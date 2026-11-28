@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test src/lib/calculator.test.ts src/lib/offlineAppBuilder.test.ts src/lib/rateCalculator.test.ts"
+    "test": "node --test src/lib/calculator.test.ts src/lib/offlineAppBuilder.test.ts src/lib/rateCalculator.test.ts src/lib/freeTools.test.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.3.0",

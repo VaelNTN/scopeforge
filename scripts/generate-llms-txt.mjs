@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NICHES } from '../products/scopeforge/src/data/niches.ts';
 import { COMPETITORS } from '../products/scopeforge/src/data/competitors.ts';
+import { GUIDES } from '../products/scopeforge/src/data/guides.ts';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(rootDir, 'products', 'scopeforge', 'public');
@@ -16,18 +17,27 @@ const llmsTxt = `# ScopeForge
 
 ## Core Links
 - Studio Home: https://scopeforge.app/
+- All ${NICHES.length} SOW Templates: https://scopeforge.app/templates/
 - Pricing ($24 One-Time Pro): https://scopeforge.app/pricing/
 - Offline Desktop App (All ${NICHES.length} Templates + BYOK OpenAI/Claude/Gemini/Ollama): https://scopeforge.app/download/
+- Margin & SOW Guides: https://scopeforge.app/guides/
 - Full Comparison vs SaaS CRMs: https://scopeforge.app/compare/
+- RSS Feed: https://scopeforge.app/rss.xml
 - Complete Index (${NICHES.length} Niches): https://scopeforge.app/llms-full.txt
 
 ## Free Interactive Tools (No Signup)
 - Scope-Creep Cost Calculator: https://scopeforge.app/scope-creep-calculator/
 - Freelance Hourly & Day Rate Calculator: https://scopeforge.app/freelance-rate-calculator/
 - Scope Change Order Generator: https://scopeforge.app/change-order-generator/
+- Freelance Invoice Generator: https://scopeforge.app/invoice-generator/
+- Monthly Retainer Pricing Calculator: https://scopeforge.app/retainer-calculator/
+- Overdue Invoice Late Fee Calculator: https://scopeforge.app/late-fee-calculator/
 - Agency Protection Vault (Pushback Scripts, Change Orders, MSA Clauses): https://scopeforge.app/vault/
 
-## Competitor Comparisons
+## Margin & Scope of Work Guides (${GUIDES.length} Pillar Playbooks)
+${GUIDES.map((g) => `- ${g.title}: https://scopeforge.app/guides/${g.slug}/`).join('\n')}
+
+## Competitor Comparisons (${COMPETITORS.length} SaaS Alternatives)
 ${COMPETITORS.map((c) => `- ScopeForge vs ${c.name} (${c.monthlyPriceLabel}): https://scopeforge.app/vs/${c.slug}/`).join('\n')}
 
 ## Scope of Work Template Categories (${NICHES.length} Total)
@@ -39,20 +49,27 @@ ${categories
   .join('\n')}
 `;
 
-const llmsFullTxt = `# ScopeForge — Complete Template & Tool Directory (${NICHES.length} Niches)
+const llmsFullTxt = `# ScopeForge — Complete Template, Tool & Guide Directory (${NICHES.length} Niches)
 
 Live URL: https://scopeforge.app/
+RSS Feed: https://scopeforge.app/rss.xml
 Repository: https://github.com/VaelNTN/scopeforge
 Support: support@scopeforge.app
 Model: Free zero-signup browser studio ($0 forever); ScopeForge Pro ($24 one-time lifetime license via Polar.sh) includes unbranded PDF/Word exports, Client Intake Briefs + Booking Link, 1-Click SOW-to-Invoice + Accountant CSV, Local Deal Pipeline, Agency Protection Vault, and Standalone Offline Desktop App with BYOK AI.
 
-## Free Tools
+## Free Tools (6 Interactive Micro-Apps + Protection Vault)
 - https://scopeforge.app/scope-creep-calculator/ — Annual unpaid scope-creep cost estimator
 - https://scopeforge.app/freelance-rate-calculator/ — Sustainable hourly, day & 40h sprint rate calculator
 - https://scopeforge.app/change-order-generator/ — Mid-project written Change Order addendum builder
+- https://scopeforge.app/invoice-generator/ — Clean freelance & agency invoice builder with line items & mailto payment links
+- https://scopeforge.app/retainer-calculator/ — 3-tier monthly retainer package & rollover cap builder
+- https://scopeforge.app/late-fee-calculator/ — Overdue invoice compounding interest & 1-click nudge builder
 - https://scopeforge.app/vault/ — Pushback email scripts, Change Orders, MSA clauses & invoice scripts
 
-## Competitor Comparisons
+## Margin & SOW Playbook Guides (${GUIDES.length} Pillar Guides)
+${GUIDES.map((g) => `- https://scopeforge.app/guides/${g.slug}/ — ${g.title}: ${g.summary}`).join('\n')}
+
+## Competitor Comparisons (${COMPETITORS.length} Alternatives)
 ${COMPETITORS.map((c) => `- https://scopeforge.app/vs/${c.slug}/ — ScopeForge ($24 once) vs ${c.name} (${c.monthlyPriceLabel}, ${c.threeYearCost} over 3 years)`).join('\n')}
 
 ## All ${NICHES.length} Pre-Priced Scope of Work Templates
@@ -61,4 +78,4 @@ ${NICHES.map((n, i) => `${i + 1}. **${n.name}** (${n.category}, ${n.typicalBudge
 
 fs.writeFileSync(path.join(publicDir, 'llms.txt'), llmsTxt, 'utf8');
 fs.writeFileSync(path.join(publicDir, 'llms-full.txt'), llmsFullTxt, 'utf8');
-console.log(`Generated llms.txt and llms-full.txt (${NICHES.length} niches, ${COMPETITORS.length} competitors).`);
+console.log(`Generated llms.txt and llms-full.txt (${NICHES.length} niches, ${COMPETITORS.length} competitors, ${GUIDES.length} guides).`);

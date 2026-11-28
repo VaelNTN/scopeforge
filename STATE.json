@@ -1,9 +1,9 @@
 {
   "project": "ScopeForge",
-  "version": "3.4.1",
+  "version": "3.5.0",
   "phase": "LIVE_GROWTH_ENGINE_ACTIVE",
   "lastUpdated": "2026-11-28",
-  "nicheCount": 60,
+  "nicheCount": 100,
   "monetizationProvider": "Polar.sh",
   "polarConnected": true,
   "priceUsdOneTime": 24,
@@ -16,10 +16,20 @@
   "repoUrl": "https://github.com/VaelNTN/scopeforge",
   "liveUrl": "https://scopeforge.app/",
   "growthAssets": [
+    "/templates/",
     "/download/",
     "/scope-creep-calculator/",
     "/freelance-rate-calculator/",
     "/change-order-generator/",
+    "/invoice-generator/",
+    "/retainer-calculator/",
+    "/late-fee-calculator/",
+    "/guides/",
+    "/guides/how-to-write-a-scope-of-work/",
+    "/guides/freelance-payment-schedule-guide/",
+    "/guides/how-to-stop-scope-creep/",
+    "/guides/freelance-contract-clauses-checklist/",
+    "/guides/how-to-price-freelance-projects/",
     "/vault/",
     "/compare/",
     "/vs/honeybook/",
@@ -27,7 +37,14 @@
     "/vs/pandadoc/",
     "/vs/proposify/",
     "/vs/better-proposals/",
-    "/llms.txt"
+    "/vs/qwilr/",
+    "/vs/dubsado/",
+    "/vs/freshbooks/",
+    "/vs/moxie/",
+    "/vs/docusign/",
+    "/llms.txt",
+    "/llms-full.txt",
+    "/rss.xml"
   ],
   "revenueMonthlyEur": 0,
   "milestones": [
@@ -37,10 +54,12 @@
     { "id": "phase-3", "name": "Autonomous Custom Domain Live Deployment (scopeforge.app)", "status": "done" },
     { "id": "phase-4", "name": "Connect Polar.sh Payout Details & Start Selling", "status": "done" },
     { "id": "phase-5", "name": "Growth Engine (Analytics, IndexNow, Calculator, Vault & Offline App)", "status": "done" },
-    { "id": "phase-6", "name": "v3.4 Scaling Sprint (60 Niches, 5 /vs/ Guides, Rate & Change Order Tools, GEO llms.txt)", "status": "done" }
+    { "id": "phase-6", "name": "v3.4 Scaling Sprint (60 Niches, 5 /vs/ Guides, Rate & Change Order Tools, GEO llms.txt)", "status": "done" },
+    { "id": "phase-7", "name": "v3.5 Massive Free-Traffic Sprint (100 Niches, 10 /vs/ Pages, 6 Free Tools, 5 Pillar Guides, RSS & Directory Wave 2)", "status": "done" }
   ],
   "nextAutonomousTasks": [
-    "Track Cloudflare Web Analytics conversion & expand niche library from 60 to 75",
-    "Monitor Google Search Console indexation across all 74+ pages and 5 /vs/ competitor clusters"
+    "Track pure external human Cloudflare Web Analytics visitors (excluding BE, Unknown bots, and Linux scrapers) and top converting landing pages",
+    "Monitor Google Search Console & IndexNow indexation across all 126+ pages (100 niches, 6 free tools, 5 guides, 10 /vs/ comparisons, /rss.xml)",
+    "Track approvals across submitted free SaaS/AI directories (LibHunt, SaaSHub, AlternativeTo, Uneed, Wave 2 directories) toward 10,000+ daily human visits"
   ]
 }

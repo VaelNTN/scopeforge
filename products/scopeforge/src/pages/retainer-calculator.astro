@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/retainer-calculator/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge Freelance & Agency Retainer Pricing Calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Build 3-tier Bronze, Silver, and Gold monthly retainer packages from your hourly rate, target hours, and volume discount—plus annual contract totals.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Why offer 3 retainer tiers (Bronze, Silver, Gold) instead of one flat fee?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Offering three structured tiers anchors clients away from yes-or-no pricing and shifts the conversation to which capacity tier fits their quarterly roadmap.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Should unused monthly retainer hours roll over indefinitely?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No—unused reserved capacity should expire at month-end or cap at a strict 10–15% 30-day carry-over so your calendar stays protected.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Monthly Retainer Pricing Calculator (3-Tier Packages) | ScopeForge"
+  description="Turn project clients into predictable Bronze, Silver & Gold monthly retainers. Calculate discounted effective hourly rates, monthly pricing & annual ACV in seconds."
+  canonicalPath="/retainer-calculator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">Free Agency Pricing Tool · Zero Signup</span>
+      <h1 style="max-width: 23ch;">
+        Package predictable <span class="hero-gradient-text">monthly retainers</span> in 3 tiers
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Stop selling bare hours. Instantly generate Bronze, Silver, and Gold recurring packages with built-in volume anchoring and annual contract totals.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-ret-calc>
+    <div class="glass-card" style="padding: 1.75rem; margin-bottom: 1.5rem;">
+      <div class="form-grid-4">
+        <div class="field">
+          <label for="rt-cur">Currency</label>
+          <select id="rt-cur" data-rt-cur>
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rt-rate">Base Hourly Rate</label>
+          <input id="rt-rate" type="number" min="20" max="500" step="5" value="125" data-rt-rate class="mono" />
+        </div>
+        <div class="field">
+          <label for="rt-hrs">Anchor Silver Hours / Mo</label>
+          <input id="rt-hrs" type="number" min="5" max="120" step="5" value="20" data-rt-hrs class="mono" />
+        </div>
+        <div class="field">
+          <label for="rt-disc">Retainer Commitment Discount %</label>
+          <input id="rt-disc" type="number" min="0" max="30" step="5" value="10" data-rt-disc class="mono" />
+        </div>
+      </div>
+    </div>
+
+    <div class="niche-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.5rem;" data-rt-cards></div>
+
+    <div class="glass-card" style="border-color: var(--emerald-border); background: rgba(16, 185, 129, 0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <strong style="color: var(--emerald-bright);">Guardrail Tip: Never allow infinite hour rollover</strong>
+        <p style="font-size: 0.86rem; color: var(--ink-muted); margin: 0.25rem 0 0;">
+          State in your Scope of Work that reserved monthly capacity expires cleanly at month-end (or caps at 15% rollover for 30 days).
+        </p>
+      </div>
+      <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+        <button type="button" class="btn btn-amber btn-sm" data-rt-copy>Copy 3-Tier Markdown</button>
+        <a href={withBase('/#builder')} class="btn btn-primary btn-sm">Put In Scope Studio →</a>
+        <a href={withBase('/pricing/')} class="btn btn-secondary btn-sm">Unlock Pro ($24)</a>
+      </div>
+    </div>
+    <div class="toast" data-rt-toast>Copied retainer tiers!</div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { formatCurrency } from '../lib/calculator.ts';
+  import { calculateRetainerTiers } from '../lib/freeTools.ts';
+  import type { CurrencyCode } from '../data/types.ts';
+
+  const root = document.querySelector('[data-ret-calc]');
+  if (root) {
+    const curEl = root.querySelector('[data-rt-cur]') as HTMLSelectElement;
+    const rateEl = root.querySelector('[data-rt-rate]') as HTMLInputElement;
+    const hrsEl = root.querySelector('[data-rt-hrs]') as HTMLInputElement;
+    const discEl = root.querySelector('[data-rt-disc]') as HTMLInputElement;
+    const cardsEl = root.querySelector('[data-rt-cards]') as HTMLElement;
+    const copyBtn = root.querySelector('[data-rt-copy]') as HTMLButtonElement;
+    const toastEl = root.querySelector('[data-rt-toast]') as HTMLElement;
+
+    let mdSummary = '';
+
+    function render() {
+      const cur = (curEl.value || 'USD') as CurrencyCode;
+      const tiers = calculateRetainerTiers({
+        baseHourlyRate: Number(rateEl.value) || 125,
+        monthlyHours: Number(hrsEl.value) || 20,
+        discountPct: Number(discEl.value) || 10,
+      });
+
+      cardsEl.innerHTML = tiers
+        .map(
+          (t, i) => `
+          <div class="glass-card" style="${i === 1 ? 'border-color: var(--emerald-border);' : ''}">
+            <span class="badge ${i === 1 ? '' : i === 2 ? 'badge-pro' : 'badge-neutral'}" style="margin-bottom:0.6rem;">${t.name}</span>
+            <div class="mono" style="font-size:1.85rem;font-weight:800;color:${i === 1 ? 'var(--emerald-bright)' : '#ffffff'};">
+              ${formatCurrency(t.monthlyPrice, cur).replace(/\.00$/, '')}<span style="font-size:0.85rem;color:var(--ink-muted);font-weight:500;">/mo</span>
+            </div>
+            <ul style="list-style:none;padding:0;margin:0.85rem 0 0;font-size:0.84rem;color:var(--ink-muted);display:grid;gap:0.35rem;">
+              <li>✓ <strong style="color:#ffffff;">${t.hours} reserved hours</strong> / month</li>
+              <li>✓ Effective rate: <span class="mono">${formatCurrency(t.effectiveHourlyRate, cur)}/hr</span></li>
+              <li>✓ Annual ACV: <span class="mono" style="color:var(--gold);">${formatCurrency(t.annualValue, cur).replace(/\.00$/, '')}/yr</span></li>
+            </ul>
+          </div>`,
+        )
+        .join('');
+
+      mdSummary = tiers
+        .map((t) => `- **${t.name}:** ${formatCurrency(t.monthlyPrice, cur)}/mo (${t.hours}h/mo @ ${formatCurrency(t.effectiveHourlyRate, cur)}/hr) — ${formatCurrency(t.annualValue, cur)}/yr ACV`)
+        .join('\n');
+    }
+
+    [curEl, rateEl, hrsEl, discEl].forEach((el) => el.addEventListener('input', render));
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(`## Monthly Retainer Options\n\n${mdSummary}\n\n*Unused monthly hours do not roll over beyond 30 days.*`);
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2200);
+      } catch {
+        // Ignore clipboard errors
+      }
+    });
+    render();
+  }
+</script>

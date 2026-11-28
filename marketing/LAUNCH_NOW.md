@@ -11,19 +11,19 @@
 - **URL:** `https://scopeforge.app`
 - **Alternatief voor:** HoneyBook, Bonsai, PandaDoc, Better Proposals
 - **Korte beschrijving:**
-  > Free zero-signup Scope of Work & quote builder with 60 industry templates (hours, rates, milestones, and out-of-scope clauses). Pro is a $24 one-time lifetime license (less than 1 month of Bonsai) for Client Intake Briefs, 1-Click Invoicing + Accountant CSV, Local Deal Pipeline, Offline Desktop App (BYOK AI), white-label PDF/Word exports, and an Agency Protection Vault—no $39/month lock-in.
+  > Free zero-signup Scope of Work & quote builder with 100 industry templates (hours, rates, milestones, and out-of-scope clauses), 6 free interactive tools (Scope-Creep, Rate, Retainer & Late-Fee Calculators, Change Order & Invoice Generators), and 5 SOW guides. Pro is a $24 one-time lifetime license (less than 1 month of Bonsai) for Client Intake Briefs, 1-Click Invoicing + Accountant CSV, Local Deal Pipeline, Offline Desktop App (BYOK AI), white-label PDF/Word exports, and an Agency Protection Vault—no $39/month lock-in.
 
 ---
 
 ### 2. Hacker News — Show HN
-- **Title:** `Show HN: ScopeForge – Scope of Work, Intake & Invoice Studio for Freelancers (60 Niches)`
+- **Title:** `Show HN: ScopeForge – Scope of Work, Intake & Invoice Studio for Freelancers (100 Niches)`
 - **URL:** `https://scopeforge.app`
 - **Eerste reactie (direct na plaatsen):**
   > Hey HN — I built ScopeForge because freelancers keep getting burned by two things: vague client scopes and $39/month proposal subscriptions just to send 2–3 quotes a month.
   >
-  > Everything runs local-first in your browser with zero signup: pick from 60 niche templates (Shopify, Next.js MVPs, AI RAG chatbots, SOC 2, Fractional CFO/CMO, etc.), toggle deliverables, configure milestone splits, and switch between 3 paper themes (`Executive`, `Editorial`, `Minimal`).
+  > Everything runs local-first in your browser with zero signup: pick from 100 niche templates (Shopify, Next.js MVPs, AI RAG chatbots, SOC 2, Fractional CFO/CMO, etc.), toggle deliverables, configure milestone splits, and switch between 3 paper themes (`Executive`, `Editorial`, `Minimal`).
   >
-  > Also built 3 free tools with zero signup: Scope-Creep Cost Calculator (`https://scopeforge.app/scope-creep-calculator/`), Freelance Rate Calculator (`https://scopeforge.app/freelance-rate-calculator/`), and Scope Change Order Generator (`https://scopeforge.app/change-order-generator/`). Pro is $24 once via Polar for Client Intake Briefs, 1-Click Invoices + CSV, Local Deal Pipeline, unbranded PDFs/Word exports, and the Offline Desktop App (BYOK AI).
+  > Also built 6 free tools with zero signup: Scope-Creep Cost Calculator (`https://scopeforge.app/scope-creep-calculator/`), Freelance Rate Calculator (`https://scopeforge.app/freelance-rate-calculator/`), Scope Change Order Generator (`https://scopeforge.app/change-order-generator/`), Invoice Generator (`https://scopeforge.app/invoice-generator/`), Retainer Calculator (`https://scopeforge.app/retainer-calculator/`), and Late Fee Calculator (`https://scopeforge.app/late-fee-calculator/`). Pro is $24 once via Polar for Client Intake Briefs, 1-Click Invoices + CSV, Local Deal Pipeline, unbranded PDFs/Word exports, and the Offline Desktop App (BYOK AI).
   >
   > Would love candid feedback on the deliverable defaults and hourly assumptions!
 
@@ -36,10 +36,10 @@
 - **Tekst:**
   > Every time I said "sure, I'll include that small tweak" without a Change Order, I figured it was harmless. When I actually added up 5–6 unpaid hours across ~12 client projects a year, it was almost $10,000 in free work—roughly 2.5 months of unpaid labor.
   >
-  > I built three free tools you can use with zero signup:
+  > I built six free tools you can use with zero signup:
   > 1. **Scope-Creep Cost Calculator:** https://scopeforge.app/scope-creep-calculator/ (plug in your rate & projects to see what free tweaks cost you yearly)
-  > 2. **Freelance Rate & Change Order Tools:** https://scopeforge.app/freelance-rate-calculator/ & https://scopeforge.app/change-order-generator/
-  > 3. **60 Niche Scope of Work Templates + Free Pushback Email Scripts:** https://scopeforge.app/ (pre-loaded with deliverable hours, milestone splits, and explicit out-of-scope clauses)
+  > 2. **Freelance Rate, Retainer, Invoice & Late-Fee Tools:** https://scopeforge.app/freelance-rate-calculator/, https://scopeforge.app/retainer-calculator/, https://scopeforge.app/invoice-generator/, https://scopeforge.app/late-fee-calculator/, & https://scopeforge.app/change-order-generator/
+  > 3. **100 Niche Scope of Work Templates, 5 Pillar Guides & Free Pushback Email Scripts:** https://scopeforge.app/ (pre-loaded with deliverable hours, milestone splits, and explicit out-of-scope clauses)
   >
   > Hope it saves someone from eating another unpaid revision round! Happy to add any missing freelance niches.
 

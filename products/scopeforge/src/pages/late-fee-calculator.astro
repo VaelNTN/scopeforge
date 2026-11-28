@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/late-fee-calculator/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ScopeForge Overdue Invoice Late Fee Calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description:
+      'Calculate overdue freelance invoice late fees, prorated monthly interest, and generate polite-but-firm follow-up emails in 1 click.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What is a fair late fee percentage on freelance and agency invoices?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Most B2B service agreements apply 1.5% per month (or the maximum permitted under local commercial law) plus an optional flat administrative late fee after a 5-day grace period.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'When can I legally charge an overdue invoice late fee?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Late fee and work-pause terms should always be stated in writing inside your signed Scope of Work or MSA before work begins—check your local jurisdiction caps.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Overdue Invoice Late Fee Calculator + Follow-Up Email | ScopeForge"
+  description="Compute overdue invoice interest + late fees accurately and generate a polite, relationship-safe follow-up email in 1 click. Free with zero signup."
+  canonicalPath="/late-fee-calculator/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">Free Cash-Flow Tool · Zero Signup</span>
+      <h1 style="max-width: 22ch;">
+        Calculate <span class="hero-gradient-text">overdue invoice</span> late fees cleanly
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Check exact accrued interest, add contractual late fees, and generate a polite reminder message ready to paste or send via email.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-lf-root>
+    <div class="builder-grid" style="background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card);">
+      <div style="padding: 1.75rem; background: #0b0f17; border-right: 1px solid var(--border); display: grid; gap: 1rem;">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="lf-cur">Currency</label>
+            <select id="lf-cur" data-lf-cur>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lf-inv">Invoice #</label>
+            <input id="lf-inv" type="text" value="INV-2026-014" data-lf-inv class="mono" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="lf-amount">Original Invoice Amount</label>
+            <input id="lf-amount" type="number" min="0" step="50" value="3500" data-lf-amount class="mono" />
+          </div>
+          <div class="field">
+            <label for="lf-days">Days Overdue</label>
+            <input id="lf-days" type="number" min="0" max="365" value="21" data-lf-days class="mono" />
+          </div>
+          <div class="field">
+            <label for="lf-pct">Monthly Interest Rate %</label>
+            <input id="lf-pct" type="number" min="0" max="10" step="0.25" value="1.5" data-lf-pct class="mono" />
+          </div>
+          <div class="field">
+            <label for="lf-flat">Contractual Flat Late Fee</label>
+            <input id="lf-flat" type="number" min="0" step="10" value="50" data-lf-flat class="mono" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="lf-email">Client Billing Email (Optional for 1-Click mailto:)</label>
+          <input id="lf-email" type="email" placeholder="ap@client.com" data-lf-email />
+        </div>
+      </div>
+
+      <div style="padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.15rem;">
+        <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.6rem;">Updated Balance Due</span>
+          <div class="mono" style="font-size: clamp(2.1rem, 4vw, 3rem); font-weight: 800; color: var(--gold); line-height: 1.05;" data-lf-total>
+            $3,586.75
+          </div>
+          <div class="guide-grid" style="margin-top: 1.1rem;">
+            <div class="glass-card" style="padding: 0.9rem;">
+              <div class="benchmark-label">Total Late Fee + Interest</div>
+              <div class="mono" style="font-size: 1.2rem; font-weight: 700; color: #f87171;" data-lf-fee>$86.75</div>
+            </div>
+            <div class="glass-card" style="padding: 0.9rem;">
+              <div class="benchmark-label">Accrued Daily Rate</div>
+              <div class="mono" style="font-size: 1.2rem; font-weight: 700; color: #ffffff;" data-lf-daily>$1.75/day</div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 1rem;">
+            <label>Ready-to-Send Follow-Up Email Draft</label>
+            <textarea rows="4" readonly data-lf-draft style="font-size: 0.82rem; color: #e2e8f0;"></textarea>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-lf-copy>Copy Email Draft</button>
+          <button type="button" class="btn btn-amber btn-sm" data-lf-mailto>Open in Email App (mailto:)</button>
+          <a href={withBase('/vault/')} class="btn btn-secondary btn-sm">Day +3/+14/+30 Scripts →</a>
+        </div>
+        <div class="toast" data-lf-toast>Copied email draft!</div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { formatCurrency } from '../lib/calculator.ts';
+  import { calculateLateFee } from '../lib/freeTools.ts';
+  import type { CurrencyCode } from '../data/types.ts';
+
+  const root = document.querySelector('[data-lf-root]');
+  if (root) {
+    const curEl = root.querySelector('[data-lf-cur]') as HTMLSelectElement;
+    const invEl = root.querySelector('[data-lf-inv]') as HTMLInputElement;
+    const amountEl = root.querySelector('[data-lf-amount]') as HTMLInputElement;
+    const daysEl = root.querySelector('[data-lf-days]') as HTMLInputElement;
+    const pctEl = root.querySelector('[data-lf-pct]') as HTMLInputElement;
+    const flatEl = root.querySelector('[data-lf-flat]') as HTMLInputElement;
+    const emailEl = root.querySelector('[data-lf-email]') as HTMLInputElement;
+
+    const totalEl = root.querySelector('[data-lf-total]') as HTMLElement;
+    const feeEl = root.querySelector('[data-lf-fee]') as HTMLElement;
+    const dailyEl = root.querySelector('[data-lf-daily]') as HTMLElement;
+    const draftEl = root.querySelector('[data-lf-draft]') as HTMLTextAreaElement;
+    const copyBtn = root.querySelector('[data-lf-copy]') as HTMLButtonElement;
+    const mailtoBtn = root.querySelector('[data-lf-mailto]') as HTMLButtonElement;
+    const toastEl = root.querySelector('[data-lf-toast]') as HTMLElement;
+
+    function update() {
+      const cur = (curEl.value || 'USD') as CurrencyCode;
+      const invoiceAmount = Number(amountEl.value) || 0;
+      const daysOverdue = Number(daysEl.value) || 0;
+      const monthlyInterestPct = Number(pctEl.value) || 0;
+      const flatFee = Number(flatEl.value) || 0;
+      const inv = invEl.value.trim() || 'INV-2026-014';
+
+      const res = calculateLateFee({ invoiceAmount, daysOverdue, monthlyInterestPct, flatFee });
+      totalEl.textContent = formatCurrency(res.newTotalDue, cur);
+      feeEl.textContent = formatCurrency(res.totalLateFee, cur);
+      dailyEl.textContent = `${formatCurrency(res.dailyAccrual, cur)}/day`;
+
+      draftEl.value = `Hi there,\n\nQuick note that Invoice ${inv} (${formatCurrency(invoiceAmount, cur)}) is now ${daysOverdue} days past due. Per our Scope of Work payment terms, the accrued late fee/interest is ${formatCurrency(res.totalLateFee, cur)}, bringing the current balance due to ${formatCurrency(res.newTotalDue, cur)}.\n\nPlease confirm settlement timing this week so we keep everything on schedule!`;
+    }
+
+    [curEl, invEl, amountEl, daysEl, pctEl, flatEl].forEach((el) => el.addEventListener('input', update));
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(draftEl.value);
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2200);
+      } catch {
+        // Ignore clipboard errors
+      }
+    });
+    mailtoBtn?.addEventListener('click', () => {
+      const to = encodeURIComponent((emailEl.value || '').trim());
+      const inv = invEl.value.trim() || 'INV-2026-014';
+      const subj = encodeURIComponent(`Overdue Notice: Invoice ${inv}`);
+      const body = encodeURIComponent(draftEl.value);
+      window.location.href = `mailto:${to}?subject=${subj}&body=${body}`;
+    });
+    update();
+  }
+</script>

@@ -1,4 +1,5 @@
 import type { NicheCategory, NicheTemplate } from './types.ts';
+import { NICHES_EXPANDED } from './nichesExpanded.ts';
 
 export const CATEGORIES: NicheCategory[] = [
   'Development',
@@ -2751,6 +2752,7 @@ export const NICHES: NicheTemplate[] = [
     ],
     relatedSlugs: ['shopify-store-setup', 'shopify-cro-redesign', 'nextjs-saas-mvp'],
   },
+  ...NICHES_EXPANDED,
 ];
 
 export function getNicheBySlug(slug: string): NicheTemplate | undefined {

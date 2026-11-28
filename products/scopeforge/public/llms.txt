@@ -4,27 +4,45 @@
 
 ## Core Links
 - Studio Home: https://scopeforge.app/
+- All 100 SOW Templates: https://scopeforge.app/templates/
 - Pricing ($24 One-Time Pro): https://scopeforge.app/pricing/
-- Offline Desktop App (All 60 Templates + BYOK OpenAI/Claude/Gemini/Ollama): https://scopeforge.app/download/
+- Offline Desktop App (All 100 Templates + BYOK OpenAI/Claude/Gemini/Ollama): https://scopeforge.app/download/
+- Margin & SOW Guides: https://scopeforge.app/guides/
 - Full Comparison vs SaaS CRMs: https://scopeforge.app/compare/
-- Complete Index (60 Niches): https://scopeforge.app/llms-full.txt
+- RSS Feed: https://scopeforge.app/rss.xml
+- Complete Index (100 Niches): https://scopeforge.app/llms-full.txt
 
 ## Free Interactive Tools (No Signup)
 - Scope-Creep Cost Calculator: https://scopeforge.app/scope-creep-calculator/
 - Freelance Hourly & Day Rate Calculator: https://scopeforge.app/freelance-rate-calculator/
 - Scope Change Order Generator: https://scopeforge.app/change-order-generator/
+- Freelance Invoice Generator: https://scopeforge.app/invoice-generator/
+- Monthly Retainer Pricing Calculator: https://scopeforge.app/retainer-calculator/
+- Overdue Invoice Late Fee Calculator: https://scopeforge.app/late-fee-calculator/
 - Agency Protection Vault (Pushback Scripts, Change Orders, MSA Clauses): https://scopeforge.app/vault/
 
-## Competitor Comparisons
+## Margin & Scope of Work Guides (5 Pillar Playbooks)
+- How to Write a Client-Proof Scope of Work (SOW) in 2026: https://scopeforge.app/guides/how-to-write-a-scope-of-work/
+- Freelance Payment Schedules: How to Structure Deposits & Milestones: https://scopeforge.app/guides/freelance-payment-schedule-guide/
+- How to Stop Scope Creep Without Losing Clients: https://scopeforge.app/guides/how-to-stop-scope-creep/
+- 5 Essential Contract & MSA Clauses Every Freelancer Needs: https://scopeforge.app/guides/freelance-contract-clauses-checklist/
+- How to Price Freelance Projects Without Undercharging: https://scopeforge.app/guides/how-to-price-freelance-projects/
+
+## Competitor Comparisons (10 SaaS Alternatives)
 - ScopeForge vs HoneyBook ($39/month): https://scopeforge.app/vs/honeybook/
 - ScopeForge vs Bonsai ($29/month): https://scopeforge.app/vs/bonsai/
 - ScopeForge vs PandaDoc ($35/month): https://scopeforge.app/vs/pandadoc/
 - ScopeForge vs Proposify ($29/month): https://scopeforge.app/vs/proposify/
 - ScopeForge vs Better Proposals ($19–$29/month): https://scopeforge.app/vs/better-proposals/
+- ScopeForge vs Qwilr ($35/month): https://scopeforge.app/vs/qwilr/
+- ScopeForge vs Dubsado ($20–$40/month): https://scopeforge.app/vs/dubsado/
+- ScopeForge vs FreshBooks ($21–$38/month): https://scopeforge.app/vs/freshbooks/
+- ScopeForge vs Moxie ($25/month): https://scopeforge.app/vs/moxie/
+- ScopeForge vs DocuSign ($15–$45/month): https://scopeforge.app/vs/docusign/
 
-## Scope of Work Template Categories (60 Total)
-- **Development (17):** [Shopify Store Setup](https://scopeforge.app/templates/shopify-store-setup/), [AI Automation Agency](https://scopeforge.app/templates/ai-automation-agency/), [Freelance Web Dev](https://scopeforge.app/templates/freelance-web-developer/), [Webflow Website](https://scopeforge.app/templates/webflow-website-build/), [WP Care Retainer](https://scopeforge.app/templates/wordpress-maintenance-retainer/)
-- **Design (10):** [Brand Identity](https://scopeforge.app/templates/brand-identity-design/), [UI/UX Product Design](https://scopeforge.app/templates/ui-ux-product-design/), [Pitch Deck Design](https://scopeforge.app/templates/pitch-deck-design/), [Shopify CRO Redesign](https://scopeforge.app/templates/shopify-cro-redesign/), [SaaS Design System](https://scopeforge.app/templates/saas-design-system/)
-- **Marketing (12):** [SEO Retainer](https://scopeforge.app/templates/seo-monthly-retainer/), [Paid Ads Management](https://scopeforge.app/templates/paid-ads-management/), [Landing Page Copy](https://scopeforge.app/templates/copywriting-landing-page/), [Klaviyo Email Flows](https://scopeforge.app/templates/email-marketing-klaviyo-flows/), [LinkedIn Ghostwriting](https://scopeforge.app/templates/b2b-linkedin-ghostwriting/)
-- **Media (9):** [Video Editing Retainer](https://scopeforge.app/templates/video-editing-retainer/), [Podcast Production](https://scopeforge.app/templates/podcast-production-retainer/), [UGC Video Ad Pack](https://scopeforge.app/templates/ugc-video-ad-bundle/), [Motion Explainer](https://scopeforge.app/templates/motion-graphics-explainer/), [YouTube Management](https://scopeforge.app/templates/youtube-channel-management/)
-- **Consulting (12):** [Analytics Dashboard](https://scopeforge.app/templates/data-analytics-dashboard/), [Fractional CFO](https://scopeforge.app/templates/fractional-cfo-advisory/), [HubSpot CRM Setup](https://scopeforge.app/templates/hubspot-crm-implementation/), [Notion Workspace](https://scopeforge.app/templates/notion-workspace-build/), [Bookkeeping Retainer](https://scopeforge.app/templates/bookkeeping-monthly-retainer/)
+## Scope of Work Template Categories (100 Total)
+- **Development (25):** [Shopify Store Setup](https://scopeforge.app/templates/shopify-store-setup/), [AI Automation Agency](https://scopeforge.app/templates/ai-automation-agency/), [Freelance Web Dev](https://scopeforge.app/templates/freelance-web-developer/), [Webflow Website](https://scopeforge.app/templates/webflow-website-build/), [WP Care Retainer](https://scopeforge.app/templates/wordpress-maintenance-retainer/)
+- **Design (18):** [Brand Identity](https://scopeforge.app/templates/brand-identity-design/), [UI/UX Product Design](https://scopeforge.app/templates/ui-ux-product-design/), [Pitch Deck Design](https://scopeforge.app/templates/pitch-deck-design/), [Shopify CRO Redesign](https://scopeforge.app/templates/shopify-cro-redesign/), [SaaS Design System](https://scopeforge.app/templates/saas-design-system/)
+- **Marketing (20):** [SEO Retainer](https://scopeforge.app/templates/seo-monthly-retainer/), [Paid Ads Management](https://scopeforge.app/templates/paid-ads-management/), [Landing Page Copy](https://scopeforge.app/templates/copywriting-landing-page/), [Klaviyo Email Flows](https://scopeforge.app/templates/email-marketing-klaviyo-flows/), [LinkedIn Ghostwriting](https://scopeforge.app/templates/b2b-linkedin-ghostwriting/)
+- **Media (17):** [Video Editing Retainer](https://scopeforge.app/templates/video-editing-retainer/), [Podcast Production](https://scopeforge.app/templates/podcast-production-retainer/), [UGC Video Ad Pack](https://scopeforge.app/templates/ugc-video-ad-bundle/), [Motion Explainer](https://scopeforge.app/templates/motion-graphics-explainer/), [YouTube Management](https://scopeforge.app/templates/youtube-channel-management/)
+- **Consulting (20):** [Analytics Dashboard](https://scopeforge.app/templates/data-analytics-dashboard/), [Fractional CFO](https://scopeforge.app/templates/fractional-cfo-advisory/), [HubSpot CRM Setup](https://scopeforge.app/templates/hubspot-crm-implementation/), [Notion Workspace](https://scopeforge.app/templates/notion-workspace-build/), [Bookkeeping Retainer](https://scopeforge.app/templates/bookkeeping-monthly-retainer/)

@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { GUIDES } from '../../data/guides.ts';
+import { NICHES } from '../../data/niches.ts';
+import { withBase } from '../../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/guides/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Freelance & Agency Scoping, Pricing & Contract Playbooks | ScopeForge',
+    description:
+      'Actionable evergreen guides on writing Scopes of Work, pricing retainers, billing late fees, and preventing unpaid scope creep.',
+    url: fullUrl,
+  },
+];
+---
+
+<BaseLayout
+  title="Freelance & Agency SOW, Pricing & Contract Guides | ScopeForge"
+  description="Read practical, zero-fluff guides on writing Scopes of Work, structuring milestone payments, stopping scope creep, and pricing profitable freelance projects."
+  canonicalPath="/guides/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <div style="font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 0.85rem;">
+        <a href={withBase('/')} style="color: var(--ink-muted);">Home</a>
+        <span style="margin: 0 0.4rem;">/</span>
+        <span style="color: #ffffff; font-weight: 600;">Guides</span>
+      </div>
+      <span class="badge" style="margin-bottom: 0.85rem;">Playbooks · Built From {NICHES.length} Niches</span>
+      <h1 style="max-width: 22ch;">
+        Freelance &amp; Agency <span class="hero-gradient-text">Margin Playbooks</span>
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Clear frameworks to scope projects accurately, lock upfront deposits, defeat scope creep, and invoice with confidence.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;">
+    <div class="guide-grid">
+      {GUIDES.map((g) => (
+        <article class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <span class="badge">{g.category}</span>
+              <span class="mono" style="font-size: 0.76rem; color: var(--ink-muted);">{g.readMinutes} min read</span>
+            </div>
+            <h2 style="font-size: 1.2rem; margin-bottom: 0.45rem;">{g.title}</h2>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); margin: 0;">{g.summary}</p>
+          </div>
+          <div>
+            <a href={withBase(`/guides/${g.slug}/`)} class="btn btn-secondary btn-sm">Read Playbook →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

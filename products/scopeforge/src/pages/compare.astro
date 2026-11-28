@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { COMPETITORS } from '../data/competitors.ts';
 import { NICHES } from '../data/niches.ts';
 import { withBase } from '../lib/paths.ts';
 
@@ -169,13 +170,11 @@ const faqSchema = {
     </div>
 
     <div class="glass-card">
-      <strong style="display: block; margin-bottom: 0.65rem;">Competitor Deep-Dive Comparisons</strong>
+      <strong style="display: block; margin-bottom: 0.65rem;">Competitor Deep-Dive Comparisons ({COMPETITORS.length})</strong>
       <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
-        <a href={withBase('/vs/honeybook/')} class="btn btn-secondary btn-sm">ScopeForge vs HoneyBook</a>
-        <a href={withBase('/vs/bonsai/')} class="btn btn-secondary btn-sm">ScopeForge vs Bonsai</a>
-        <a href={withBase('/vs/pandadoc/')} class="btn btn-secondary btn-sm">ScopeForge vs PandaDoc</a>
-        <a href={withBase('/vs/proposify/')} class="btn btn-secondary btn-sm">ScopeForge vs Proposify</a>
-        <a href={withBase('/vs/better-proposals/')} class="btn btn-secondary btn-sm">ScopeForge vs Better Proposals</a>
+        {COMPETITORS.map((c) => (
+          <a href={withBase(`/vs/${c.slug}/`)} class="btn btn-secondary btn-sm">ScopeForge vs {c.name}</a>
+        ))}
       </div>
     </div>
   </div>

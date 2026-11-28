@@ -1,0 +1,127 @@
+import { NICHES } from '../data/niches.ts';
+import { COMPETITORS } from '../data/competitors.ts';
+import { GUIDES } from '../data/guides.ts';
+
+function escapeXml(value: string): string {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+}
+
+interface FeedItem {
+  title: string;
+  link: string;
+  description: string;
+  category: string;
+}
+
+const SITE = 'https://scopeforge.app';
+const PUB_DATE = 'Fri, 28 Nov 2026 12:00:00 GMT';
+
+export function GET(): Response {
+  const freeTools: FeedItem[] = [
+    {
+      title: 'Free Scope-Creep Cost Calculator',
+      link: `${SITE}/scope-creep-calculator/`,
+      description: 'Calculate how many thousands of dollars per year unpaid client favors and extra revision rounds quietly drain from your margin.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Free Freelance Hourly & Day Rate Calculator',
+      link: `${SITE}/freelance-rate-calculator/`,
+      description: 'Back-calculate your minimum hourly rate, day rate, and 40-hour sprint quote after taxes, expenses, and non-billable time.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Free Scope Change Order Generator',
+      link: `${SITE}/change-order-generator/`,
+      description: 'Turn mid-project client requests into a signed Change Order addendum in 60 seconds with transparent pricing.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Free Freelance & Agency Invoice Generator',
+      link: `${SITE}/invoice-generator/`,
+      description: 'Build print-ready invoices with custom line items, tax percentages, and Stripe, Wise, or IBAN payment details—zero signup.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Free Monthly Retainer Pricing Calculator',
+      link: `${SITE}/retainer-calculator/`,
+      description: 'Compare 3 monthly retainer tiers (Core Support, Growth Partner, Dedicated Embedded) with automatic rollover hour caps.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Free Overdue Invoice Late Fee Calculator',
+      link: `${SITE}/late-fee-calculator/`,
+      description: 'Compute compounding monthly late fees on overdue freelance invoices and launch a 1-click firm payment reminder email.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Agency Protection Vault (Pushback Scripts & MSA Clauses)',
+      link: `${SITE}/vault/`,
+      description: 'Copy battle-tested scope pushback scripts, Change Order templates, kill-fee clauses, and overdue invoice reminders.',
+      category: 'Free Tools',
+    },
+  ];
+
+  const guideItems: FeedItem[] = GUIDES.map((g) => ({
+    title: g.title,
+    link: `${SITE}/guides/${g.slug}/`,
+    description: g.summary,
+    category: `Guides — ${g.category}`,
+  }));
+
+  const competitorItems: FeedItem[] = COMPETITORS.map((c) => ({
+    title: `ScopeForge vs ${c.name} (${c.monthlyPriceLabel} vs $24 Once)`,
+    link: `${SITE}/vs/${c.slug}/`,
+    description: c.metaDescription,
+    category: 'Comparisons',
+  }));
+
+  const latestNiches: FeedItem[] = NICHES.slice(-40)
+    .reverse()
+    .map((n) => ({
+      title: `${n.name} (${n.typicalBudgetRange})`,
+      link: `${SITE}/templates/${n.slug}/`,
+      description: n.metaDescription,
+      category: `SOW Templates — ${n.category}`,
+    }));
+
+  const allItems = [...freeTools, ...guideItems, ...competitorItems, ...latestNiches];
+
+  const itemsXml = allItems
+    .map(
+      (item) => `    <item>
+      <title>${escapeXml(item.title)}</title>
+      <link>${escapeXml(item.link)}</link>
+      <guid isPermaLink="true">${escapeXml(item.link)}</guid>
+      <pubDate>${PUB_DATE}</pubDate>
+      <category>${escapeXml(item.category)}</category>
+      <description>${escapeXml(item.description)}</description>
+    </item>`,
+    )
+    .join('\n');
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ScopeForge — Scope of Work Templates, Free Freelance Tools &amp; Margin Guides</title>
+    <link>${SITE}/</link>
+    <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Free zero-signup Scope of Work (SOW) templates across ${NICHES.length} niches, 6 interactive pricing/invoicing calculators, 5 SOW playbooks, and ${COMPETITORS.length} CRM cost comparisons.</description>
+    <language>en-us</language>
+    <lastBuildDate>${PUB_DATE}</lastBuildDate>
+${itemsXml}
+  </channel>
+</rss>
+`;
+
+  return new Response(xml, {
+    headers: {
+      'Content-Type': 'application/xml; charset=utf-8',
+    },
+  });
+}

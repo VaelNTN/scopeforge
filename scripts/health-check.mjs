@@ -6,11 +6,19 @@ const URLS = [
   'https://scopeforge.app/scope-creep-calculator/',
   'https://scopeforge.app/freelance-rate-calculator/',
   'https://scopeforge.app/change-order-generator/',
+  'https://scopeforge.app/invoice-generator/',
+  'https://scopeforge.app/retainer-calculator/',
+  'https://scopeforge.app/late-fee-calculator/',
+  'https://scopeforge.app/guides/',
+  'https://scopeforge.app/guides/how-to-write-a-scope-of-work/',
   'https://scopeforge.app/vault/',
   'https://scopeforge.app/compare/',
   'https://scopeforge.app/vs/honeybook/',
   'https://scopeforge.app/vs/bonsai/',
+  'https://scopeforge.app/vs/qwilr/',
+  'https://scopeforge.app/vs/dubsado/',
   'https://scopeforge.app/llms.txt',
+  'https://scopeforge.app/rss.xml',
 ];
 
 let failed = false;

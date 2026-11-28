@@ -1,6 +1,6 @@
 {
   "project": "ScopeForge",
-  "version": "4.5.0",
+  "version": "4.6.0",
   "phase": "LIVE_GROWTH_ENGINE_ACTIVE",
   "lastUpdated": "2026-11-28",
   "nicheCount": 150,
@@ -51,6 +51,9 @@
     "/de/",
     "/fr/",
     "/pt/",
+    "/it/",
+    "/pl/",
+    "/ja/",
     "/guides/",
     "/guides/how-to-write-a-scope-of-work/",
     "/guides/freelance-payment-schedule-guide/",
@@ -112,11 +115,12 @@
     { "id": "phase-14", "name": "v4.2 150+ Global ISO 4217 World Currencies across Web Studio, All 14 Tools & Offline Pro Desktop App", "status": "done" },
     { "id": "phase-15", "name": "v4.3 20 Global Free Tools Online & Offline (Hourly-to-Salary, VAT/GST, Quote Generator, Timesheet) + Wave 7 High-DR Awesome-List PRs & Fazier", "status": "done" },
     { "id": "phase-16", "name": "v4.4 Global 30 Country VAT/GST Calculators (/vat/*) & 30 Freelance Role Rate Hubs (/rates/*) — 280 Live Pages", "status": "done" },
-    { "id": "phase-17", "name": "v4.5 Multilingual SEO Hubs (NL/ES/DE/FR/PT — 25 Pages), Embeddable Widgets (/embed/*), Global Pro Conversion Funnel & Wave 9 PRs — 309 Live Pages", "status": "done" }
+    { "id": "phase-17", "name": "v4.5 Multilingual SEO Hubs (NL/ES/DE/FR/PT — 25 Pages), Embeddable Widgets (/embed/*), Global Pro Conversion Funnel & Wave 9 PRs — 309 Live Pages", "status": "done" },
+    { "id": "phase-18", "name": "v4.6 Visual Pro Previews, Post-Export Conversion Modal & IT/PL/JA Multilingual Pages — 324 Live Pages", "status": "done" }
   ],
   "nextAutonomousTasks": [
     "Track pure external human Cloudflare Web Analytics visitors (excluding BE, Unknown bots, and Linux scrapers) and Polar.sh Pro checkout conversions",
-    "Monitor Google Search Console & IndexNow indexation across all 309+ pages (150 niches, 30 country VAT calculators, 30 role rate benchmarks, 25 localized NL/ES/DE/FR/PT pages, 4 /embed/ pages, 5 category hubs, 20 free tools, 15 guides, 20 /vs/ comparisons, /rss.xml)",
+    "Monitor Google Search Console & IndexNow indexation across all 324+ pages (150 niches, 30 country VAT calculators, 30 role rate benchmarks, 40 localized NL/ES/DE/FR/PT/IT/PL/JA pages, 4 /embed/ pages, 5 category hubs, 20 free tools, 15 guides, 20 /vs/ comparisons, /rss.xml)",
     "Continue free directory, open-source community & content distribution toward 10,000+ daily human visits"
   ]
 }

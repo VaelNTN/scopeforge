@@ -1,6 +1,6 @@
 import type { CurrencyCode } from './types.ts';
 
-export type LocaleCode = 'nl' | 'es' | 'de' | 'fr' | 'pt';
+export type LocaleCode = 'nl' | 'es' | 'de' | 'fr' | 'pt' | 'it' | 'pl' | 'ja';
 export type LocalizedToolKind = 'vat' | 'hourly' | 'quote' | 'invoice';
 
 export interface LocaleHub {
@@ -160,6 +160,63 @@ export const LOCALE_HUBS: LocaleHub[] = [
       'Com o ScopeForge Pro ($24 pagamento único na Polar.sh), baixe o app desktop completo com 150 modelos, 20 ferramentas, Portal do Cliente e IA OpenRouter.',
     toolsHeading: 'Calculadoras e Geradores em Português',
   },
+  {
+    lang: 'it',
+    languageName: 'Italiano',
+    flagLabel: 'IT',
+    title: 'Calcolo IVA (22%), Tariffa Oraria, Preventivi e Fatture Gratis | ScopeForge',
+    metaDescription:
+      'Strumenti gratuiti senza registrazione per freelance e agenzie in Italia: scorporo IVA 22%, tariffa oraria, preventivi e fatture in 152 valute.',
+    badge: 'Italiano · Zero Costi Mensili',
+    heroTitle: 'Strumenti Freelance Gratuiti senza Abbonamenti Mensili',
+    heroSubtitle:
+      'Calcola o scorpora l’IVA al 22%, converti la tariffa oraria in fatturato annuo e genera preventivi e fatture pronti per PDF in 152 valute.',
+    ctaPrimary: 'Apri Studio SOW (150 Modelli) →',
+    ctaPro: 'Scarica App Pro Offline ($24 una tantum)',
+    defaultCurrency: 'EUR',
+    proPitchTitle: 'Vuoi tutto offline senza canoni mensili per CRM?',
+    proPitchBody:
+      'Con ScopeForge Pro ($24 una tantum su Polar.sh) sblocchi l’app desktop offline con 150 modelli SOW, 20 calcolatori, Portale Clienti e IA OpenRouter.',
+    toolsHeading: 'Calcolatori e Generatori in Italiano',
+  },
+  {
+    lang: 'pl',
+    languageName: 'Polski',
+    flagLabel: 'PL',
+    title: 'Kalkulator VAT (23%), Stawka Godzinowa, Wyceny i Faktury | ScopeForge',
+    metaDescription:
+      'Darmowe narzędzia dla freelancerów i agencji w Polsce bez rejestracji: kalkulator VAT 23% netto/brutto, stawka godzinowa, wyceny i faktury w PLN i 152 walutach.',
+    badge: 'Polski · Bez Rejestracji',
+    heroTitle: 'Darmowe Narzędzia dla Freelancerów bez Abonamentu',
+    heroSubtitle:
+      'Obliczaj 23% VAT netto/brutto, przeliczaj stawkę godzinową na roczny przychód i generuj wyceny oraz faktury PDF w PLN, EUR lub 152 walutach.',
+    ctaPrimary: 'Otwórz Studio SOW (150 Szablonów) →',
+    ctaPro: 'Pobierz Wersję Pro Offline ($24 jednorazowo)',
+    defaultCurrency: 'PLN',
+    proPitchTitle: 'Chcesz mieć wszystkie 150 szablonów i 20 narzędzi offline?',
+    proPitchBody:
+      'ScopeForge Pro ($24 jednorazowo w Polar.sh, zero miesięcznych opłat) daje pełną aplikację desktopową z 150 szablonami, Portalami Klienta i AI OpenRouter.',
+    toolsHeading: 'Polskie Kalkulatory i Generatory',
+  },
+  {
+    lang: 'ja',
+    languageName: '日本語',
+    flagLabel: 'JP',
+    title: '消費税計算 (10%・8%)・時給年収換算・見積書・請求書作成無料ツール | ScopeForge',
+    metaDescription:
+      '登録不要・完全無料のフリーランス向け業務ツール：消費税10%/8%税込・税抜計算、時給から年収換算、見積書・請求書PDF作成（152通貨対応）。',
+    badge: '日本語 · 登録不要・完全無料',
+    heroTitle: '月額課金なしのフリーランス業務ツール集',
+    heroSubtitle:
+      '消費税10%・8%の税込/税抜計算、時給・日給から年収シミュレーション、見積書・請求書（インボイス対応）をブラウザ上で即作成。152通貨対応。',
+    ctaPrimary: 'SOWスタジオを開く（150テンプレート）→',
+    ctaPro: 'Proオフライン版を取得 ($24 買い切り)',
+    defaultCurrency: 'JPY',
+    proPitchTitle: '150テンプレートと20ツールを完全オフラインで買い切り利用',
+    proPitchBody:
+      'ScopeForge Pro（Polar.shで$24買い切り・月額0円）なら、全機能入りオフラインHTMLアプリ、クライアントポータル、OpenRouter AI連携が使えます。',
+    toolsHeading: '日本語ツール一覧',
+  },
 ];
 
 const LABELS = {
@@ -302,6 +359,90 @@ const LABELS = {
     printBtn: 'Imprimir / Salvar PDF',
     copiedLabel: 'Copiado ✓',
     proCta: 'Desbloquear App Pro Offline ($24 único) →',
+  },
+  it: {
+    currency: 'Valuta (152 ISO)',
+    amount: 'Importo',
+    taxRate: 'Aliquota IVA (%)',
+    modeAdd: 'Aggiungi IVA (Netto → Lordo)',
+    modeRemove: 'Scorpora IVA (Lordo → Netto)',
+    net: 'Imponibile Netto',
+    tax: 'Importo IVA',
+    gross: 'Totale Lordo',
+    hourlyRate: 'Tariffa Oraria',
+    hoursPerWeek: 'Ore / Settimana',
+    billableWeeks: 'Settimane fatturabili / Anno',
+    unbillablePct: 'Tempo non fatturabile (%)',
+    dayRate: 'Tariffa Giornaliera (8h)',
+    monthlyGross: 'Media Mensile',
+    annualGross: 'Fatturato Annuo',
+    w2Eq: 'Equivalente RAL Dipendente',
+    projectTitle: 'Titolo Progetto',
+    clientName: 'Cliente / Azienda',
+    studioName: 'Tuo Studio / Nome',
+    itemsLabel: 'Voci (Descrizione | Q.tà | Prezzo)',
+    subtotal: 'Imponibile',
+    total: 'Totale Documento',
+    copyBtn: 'Copia Markdown',
+    printBtn: 'Stampa / Salva PDF',
+    copiedLabel: 'Copiato ✓',
+    proCta: 'Sblocca App Pro Offline ($24 una tantum) →',
+  },
+  pl: {
+    currency: 'Waluta (152 ISO)',
+    amount: 'Kwota',
+    taxRate: 'Stawka VAT (%)',
+    modeAdd: 'Dodaj VAT (Netto → Brutto)',
+    modeRemove: 'Policz od brutto (Brutto → Netto)',
+    net: 'Kwota Netto',
+    tax: 'Kwota VAT',
+    gross: 'Kwota Brutto',
+    hourlyRate: 'Stawka Godzinowa',
+    hoursPerWeek: 'Godziny / Tydzień',
+    billableWeeks: 'Tygodnie rozliczeniowe / Rok',
+    unbillablePct: 'Czas nierozliczeniowy (%)',
+    dayRate: 'Stawka Dzienna (8h)',
+    monthlyGross: 'Średnio Miesięcznie',
+    annualGross: 'Roczny Przychód Brutto',
+    w2Eq: 'Ekwiwalent UoP Brutto',
+    projectTitle: 'Tytuł Projektu',
+    clientName: 'Klient / Firma',
+    studioName: 'Twoje Studio / Imię',
+    itemsLabel: 'Pozycje (Nazwa | Ilość | Cena)',
+    subtotal: 'Suma Netto',
+    total: 'Razem Brutto',
+    copyBtn: 'Kopiuj Markdown',
+    printBtn: 'Drukuj / Zapisz PDF',
+    copiedLabel: 'Skopiowano ✓',
+    proCta: 'Odblokuj Wersję Pro Offline ($24 raz) →',
+  },
+  ja: {
+    currency: '通貨 (152種)',
+    amount: '金額',
+    taxRate: '消費税率 (%)',
+    modeAdd: '税込価格を計算 (税抜 → 税込)',
+    modeRemove: '税抜価格を逆算 (税込 → 税抜)',
+    net: '税抜金額',
+    tax: '消費税額',
+    gross: '税込金額',
+    hourlyRate: '時給単価',
+    hoursPerWeek: '週間稼働時間',
+    billableWeeks: '年間稼働週数',
+    unbillablePct: '非請求業務割合 (%)',
+    dayRate: '日額単価 (8h)',
+    monthlyGross: '月収見込',
+    annualGross: '年間売上見込',
+    w2Eq: '正社員給与換算',
+    projectTitle: '案件タイトル',
+    clientName: '取引先名',
+    studioName: '屋号・氏名',
+    itemsLabel: '明細 (品目 | 数量 | 単価)',
+    subtotal: '小計 (税抜)',
+    total: '合計 (税込)',
+    copyBtn: 'Markdownコピー',
+    printBtn: '印刷 / PDF保存',
+    copiedLabel: 'コピー完了 ✓',
+    proCta: 'Proオフライン版を取得 ($24買い切り) →',
   },
 };
 
@@ -822,6 +963,317 @@ export const LOCALIZED_TOOLS: LocalizedTool[] = [
       {
         question: 'O que vem no ScopeForge Pro ($24 pagamento único)?',
         answer: 'App desktop offline completo com 150 modelos de contrato/SOW, Portal do Cliente e IA via OpenRouter.',
+      },
+    ],
+  },
+
+  // ================= IT =================
+  {
+    lang: 'it',
+    tool: 'calcolo-iva',
+    kind: 'vat',
+    title: 'Calcolo IVA Online Gratis (22%, 10%, 5%, 4%) — Scorporo IVA | ScopeForge',
+    metaDescription:
+      'Calcola o scorpora l’IVA al 22%, 10%, 5% o 4% al volo in EUR o 152 valute senza registrazione.',
+    badge: 'Italia · Calcolo & Scorporo IVA',
+    h1: 'Calcolo e Scorporo IVA Gratis (22% / 10% / 4%)',
+    lead: 'Aggiungi l’IVA al 22% sull’imponibile oppure scorpora l’IVA dal totale lordo in un clic.',
+    defaultCurrency: 'EUR',
+    defaultTaxRate: 22,
+    taxPresets: [
+      { label: 'Ordinaria 22%', rate: 22, currency: 'EUR' },
+      { label: 'Ridotta 10%', rate: 10, currency: 'EUR' },
+      { label: 'Agevolata 5%', rate: 5, currency: 'EUR' },
+      { label: 'Minima 4%', rate: 4, currency: 'EUR' },
+    ],
+    labels: LABELS.it,
+    faqs: [
+      {
+        question: 'Come si scorpora l’IVA al 22% da un importo lordo?',
+        answer: 'Dividi l’importo lordo per 1,22 per ottenere l’imponibile netto esatto.',
+      },
+      {
+        question: 'Posso impostare 0% IVA per il Regime Forfettario?',
+        answer: 'Sì—imposta l’aliquota a 0% per calcoli esenti.',
+      },
+    ],
+  },
+  {
+    lang: 'it',
+    tool: 'tariffa-oraria-freelance',
+    kind: 'hourly',
+    title: 'Calcolatore Tariffa Oraria Freelance & Fatturato Annuo | ScopeForge',
+    metaDescription:
+      'Converti la tariffa oraria in tariffa giornaliera, fatturato mensile, annuo e RAL equivalente in 152 valute.',
+    badge: 'Tariffa Freelance · 152 Valute',
+    h1: 'Calcolatore Tariffa Oraria → Fatturato Annuo',
+    lead: 'Stima il fatturato annuo reale considerando il 20% di tempo commerciale e amministrativo non fatturabile.',
+    defaultCurrency: 'EUR',
+    defaultHourlyRate: 70,
+    labels: LABELS.it,
+    faqs: [
+      {
+        question: 'Come si calcola la tariffa giornaliera da quella oraria?',
+        answer: 'Moltiplica la tariffa oraria per 8 ore lavorative.',
+      },
+      {
+        question: 'Quante settimane lavorative annue sono realistiche?',
+        answer: 'Tra 46 e 48 settimane dopo ferie e festività.',
+      },
+    ],
+  },
+  {
+    lang: 'it',
+    tool: 'generatore-preventivi',
+    kind: 'quote',
+    title: 'Generatore di Preventivi Freelance Gratis (PDF & Markdown) | ScopeForge',
+    metaDescription:
+      'Crea preventivi dettagliati con voci, IVA 22% e stampa PDF senza account né abbonamenti.',
+    badge: 'Preventivi B2B · Zero Login',
+    h1: 'Generatore di Preventivi Professionali Gratis',
+    lead: 'Compila le voci di costo, applica l’IVA e esporta in Markdown o PDF pronto per il cliente.',
+    defaultCurrency: 'EUR',
+    defaultTaxRate: 22,
+    labels: LABELS.it,
+    faqs: [
+      {
+        question: 'I dati del preventivo vengono caricati su server esterni?',
+        answer: 'No—tutto resta 100% locale nel tuo browser.',
+      },
+      {
+        question: 'Supporta valute diverse dall’Euro?',
+        answer: 'Sì—puoi scegliere tra 152 valute ISO 4217.',
+      },
+    ],
+  },
+  {
+    lang: 'it',
+    tool: 'generatore-fatture',
+    kind: 'invoice',
+    title: 'Generatore di Fatture Gratis senza Registrazione (IVA 22%) | ScopeForge',
+    metaDescription:
+      'Genera bozze fattura e note pro-forma pulite con imponibile, IVA 22% e totale in PDF gratuitamente.',
+    badge: 'Fatture Gratis · Italia',
+    h1: 'Generatore Pro-Forma & Fatture Gratis',
+    lead: 'Inserisci prestazioni, calcola imponibile + 22% IVA e salva o stampa subito in PDF.',
+    defaultCurrency: 'EUR',
+    defaultTaxRate: 22,
+    labels: LABELS.it,
+    faqs: [
+      {
+        question: 'Posso emettere note pro-forma a 0% per il Regime Forfettario?',
+        answer: 'Sì—basta impostare 0% di aliquota.',
+      },
+      {
+        question: 'Cosa include ScopeForge Pro ($24 una tantum)?',
+        answer: 'App desktop offline completa con 150 modelli, Portale Clienti, prima nota fiscale e IA OpenRouter.',
+      },
+    ],
+  },
+
+  // ================= PL =================
+  {
+    lang: 'pl',
+    tool: 'kalkulator-vat',
+    kind: 'vat',
+    title: 'Kalkulator VAT Netto ↔ Brutto (23%, 8%, 5%) Za Darmo | ScopeForge',
+    metaDescription:
+      'Szybki kalkulator VAT 23%, 8% i 5% w PLN lub EUR — przelicz netto na brutto i brutto na netto bez logowania.',
+    badge: 'Polska · Kalkulator VAT',
+    h1: 'Darmowy Kalkulator VAT Netto / Brutto (23%)',
+    lead: 'Dodaj 23%, 8% lub 5% VAT do kwoty netto albo policz kwotę netto z ceny brutto jednym kliknięciem.',
+    defaultCurrency: 'PLN',
+    defaultTaxRate: 23,
+    taxPresets: [
+      { label: 'PL 23%', rate: 23, currency: 'PLN' },
+      { label: 'PL 8%', rate: 8, currency: 'PLN' },
+      { label: 'PL 5%', rate: 5, currency: 'PLN' },
+      { label: 'EUR 23%', rate: 23, currency: 'EUR' },
+    ],
+    labels: LABELS.pl,
+    faqs: [
+      {
+        question: 'Jak policzyć netto z brutto przy 23% VAT?',
+        answer: 'Podziel kwotę brutto przez 1,23, aby otrzymać dokładną kwotę netto.',
+      },
+      {
+        question: 'Czy mogę liczyć faktury zarówno w PLN, jak i w EUR lub USD?',
+        answer: 'Tak—obsługujemy PLN, EUR, USD, GBP i 148 innych walut świata.',
+      },
+    ],
+  },
+  {
+    lang: 'pl',
+    tool: 'stawka-godzinowa-freelancer',
+    kind: 'hourly',
+    title: 'Kalkulator Stawki Godzinowej B2B i Przychodu Rocznego | ScopeForge',
+    metaDescription:
+      'Przelicz stawkę godzinową B2B na stawkę dzienną, przychód miesięczny, roczny i ekwiwalent UoP w PLN lub EUR.',
+    badge: 'B2B & Freelance · 152 Waluty',
+    h1: 'Kalkulator Stawki Godzinowej B2B → Roczny Przychód',
+    lead: 'Sprawdź realny przychód roczny B2B po odjęciu czasu poświęconego na sprzedaż i administrację.',
+    defaultCurrency: 'PLN',
+    defaultHourlyRate: 220,
+    labels: LABELS.pl,
+    faqs: [
+      {
+        question: 'Ile czasu nierozliczeniowego warto uwzględnić na B2B?',
+        answer: 'Zwykle 15–25% tygodnia pochłaniają wyceny, spotkania, księgowość i szukanie zleceń.',
+      },
+      {
+        question: 'Jak wyceniać projekty zamiast rozliczeń godzinowych?',
+        answer: 'Użyj stawki godzinowej jako dolnego progu i wysyłaj wyceny ryczałtowe (Fixed-Fee SOW).',
+      },
+    ],
+  },
+  {
+    lang: 'pl',
+    tool: 'generator-wycen',
+    kind: 'quote',
+    title: 'Darmowy Generator Wycen i Kosztorysów B2B (PDF) | ScopeForge',
+    metaDescription:
+      'Twórz przejrzyste wyceny projektowe z pozycjami, podatkiem VAT 23% i eksportem PDF/Markdown w PLN i EUR.',
+    badge: 'Generator Wycen · Bez Konta',
+    h1: 'Darmowy Generator Wycen i Ofert B2B',
+    lead: 'Dodaj pozycje kosztorysu, ustaw 23% VAT i skopiuj ofertę lub wydrukuj do PDF bez rejestracji.',
+    defaultCurrency: 'PLN',
+    defaultTaxRate: 23,
+    labels: LABELS.pl,
+    faqs: [
+      {
+        question: 'Czy wyceny są zapisywane na zewnętrznych serwerach?',
+        answer: 'Nie—wszystko działa lokalnie w Twojej przeglądarce.',
+      },
+      {
+        question: 'Czy mogę zmienić walutę wyceny na EUR lub USD?',
+        answer: 'Tak—wybierz jedną ze 152 walut z listy rozwijanej.',
+      },
+    ],
+  },
+  {
+    lang: 'pl',
+    tool: 'generator-faktur',
+    kind: 'invoice',
+    title: 'Darmowy Generator Faktur B2B (VAT 23%, PLN / EUR) | ScopeForge',
+    metaDescription:
+      'Wystaw darmową fakturę lub pro-formę z automatycznym wyliczeniem VAT 23% i wydrukiem do PDF.',
+    badge: 'Faktury Online · Zero Opłat',
+    h1: 'Darmowy Generator Faktur i Pro-Form',
+    lead: 'Wpisz pozycje usługi, ustaw stawkę VAT 23% i wygeneruj czysty wydruk PDF w 60 sekund.',
+    defaultCurrency: 'PLN',
+    defaultTaxRate: 23,
+    labels: LABELS.pl,
+    faqs: [
+      {
+        question: 'Czy mogę wystawić fakturę ze stawką 0% / NP dla klienta z USA?',
+        answer: 'Tak—wpisz 0 w polu stawki VAT.',
+      },
+      {
+        question: 'Co daje licencja ScopeForge Pro ($24 jednorazowo)?',
+        answer: 'Kompletną aplikację offline (150 szablonów, 20 kalkulatorów, Portal Klienta i AI OpenRouter).',
+      },
+    ],
+  },
+
+  // ================= JA =================
+  {
+    lang: 'ja',
+    tool: 'shohizei-keisan',
+    kind: 'vat',
+    title: '消費税計算電卓 無料（10%・8% 税込/税抜・インボイス対応）| ScopeForge',
+    metaDescription:
+      '登録不要で使える無料消費税計算ツール。10%・8%の税込計算・税抜逆算を日本円（整数表示）や152通貨で即算出。',
+    badge: '日本 · 消費税10% / 8%計算',
+    h1: '消費税計算・税抜逆算ツール（10% / 8%）',
+    lead: '税抜金額への消費税加算も、税込合計からの税抜価格・消費税額の逆算も1クリックで計算します。',
+    defaultCurrency: 'JPY',
+    defaultTaxRate: 10,
+    taxPresets: [
+      { label: '標準税率 10%', rate: 10, currency: 'JPY' },
+      { label: '軽減税率 8%', rate: 8, currency: 'JPY' },
+      { label: '非課税 0%', rate: 0, currency: 'JPY' },
+    ],
+    labels: LABELS.ja,
+    faqs: [
+      {
+        question: '税込金額から10%の消費税を逆算するには？',
+        answer: '税込総額を1.10で割ると税抜価格が算出されます（例：¥1,100 ÷ 1.10 = ¥1,000 + 消費税¥100）。',
+      },
+      {
+        question: '日本円（JPY）の小数点はどう表示されますか？',
+        answer: 'JPYは自動的に小数点なしの整数（¥1,100形式）で整形されます。',
+      },
+    ],
+  },
+  {
+    lang: 'ja',
+    tool: 'jikyu-nenshu-keisan',
+    kind: 'hourly',
+    title: 'フリーランス時給・日給・年収シミュレーション（非稼働時間考慮）| ScopeForge',
+    metaDescription:
+      'フリーランスの時給単価から日額・月収見込・年間売上・正社員給与換算を無料でシミュレーション。',
+    badge: '時給年収計算 · 152通貨対応',
+    h1: '時給から日給・年収換算シミュレーター',
+    lead: '営業・請求事務などの非請求時間（20%）を差し引いた実質的な年間売上と正社員換算額を計算します。',
+    defaultCurrency: 'JPY',
+    defaultHourlyRate: 6000,
+    labels: LABELS.ja,
+    faqs: [
+      {
+        question: '日額単価（8時間稼働）はいくらになりますか？',
+        answer: '設定した時給×8時間が自動で算出されます（例：¥6,000/h = ¥48,000/日）。',
+      },
+      {
+        question: '外貨建て（USD / EUR）の案件単価も計算できますか？',
+        answer: 'はい—152種類の通貨を切り替えて即計算できます。',
+      },
+    ],
+  },
+  {
+    lang: 'ja',
+    tool: 'mitsumori-sakusei',
+    kind: 'quote',
+    title: '無料見積書作成ツール（登録不要・PDF印刷・Markdown出力）| ScopeForge',
+    metaDescription:
+      '登録不要で即使えるフリーランス向け見積書作成ツール。消費税10%自動計算、PDF保存・Markdownコピー対応。',
+    badge: '見積書作成 · 登録不要',
+    h1: '無料見積書（PDF・Markdown）作成ツール',
+    lead: '作業明細と単価を入力し、消費税10%を含めた清潔な見積書をブラウザ上で作成・印刷できます。',
+    defaultCurrency: 'JPY',
+    defaultTaxRate: 10,
+    labels: LABELS.ja,
+    faqs: [
+      {
+        question: '入力した見積データが外部サーバーに送信されますか？',
+        answer: 'いいえ—すべての処理はお使いのブラウザ内で完結します。',
+      },
+      {
+        question: '米ドルなど海外クライアント向け見積も作れますか？',
+        answer: 'はい—USD、EUR、GBPなど152通貨に対応しています。',
+      },
+    ],
+  },
+  {
+    lang: 'ja',
+    tool: 'seikyusho-sakusei',
+    kind: 'invoice',
+    title: '無料請求書作成・印刷ツール（登録不要・消費税10%自動計算）| ScopeForge',
+    metaDescription:
+      'フリーランス・小規模事業者向けの無料請求書メーカー。ブラウザ上で即PDF印刷でき月額課金なし。',
+    badge: '請求書作成 · 完全無料',
+    h1: '登録不要の無料請求書メーカー',
+    lead: '品目・数量・単価と消費税率を入力するだけで、印刷・PDF保存できる請求書を生成します。',
+    defaultCurrency: 'JPY',
+    defaultTaxRate: 10,
+    labels: LABELS.ja,
+    faqs: [
+      {
+        question: '消費税0%（免税や海外輸出取引）にもできますか？',
+        answer: 'はい—税率欄を0に変更するだけで非課税計算になります。',
+      },
+      {
+        question: 'ScopeForge Pro（$24買い切り）は何が追加されますか？',
+        answer: '150業種SOWテンプレート、20ツール、顧客ポータル、OpenRouter AI対応の完全オフラインデスクトップ版をダウンロードできます。',
       },
     ],
   },

@@ -30,7 +30,7 @@ Model: Free zero-signup browser studio ($0 forever); ScopeForge Pro ($24 one-tim
 - https://scopeforge.app/vat/ — 30 Country-specific VAT, BTW, MwSt, TVA, IVA, Moms & GST calculators
 - https://scopeforge.app/rates/ — 30 B2B freelance role hourly, day-rate & sprint benchmarks
 - https://scopeforge.app/embed/ — Free embeddable iframe widgets (VAT, Hourly-to-Salary, Scope-Creep) in 152 currencies
-- https://scopeforge.app/nl/ | /es/ | /de/ | /fr/ | /pt/ — 5 native-language freelance tool hubs (20 localized calculators)
+- https://scopeforge.app/nl/ | /es/ | /de/ | /fr/ | /pt/ | /it/ | /pl/ | /ja/ — 8 native-language freelance tool hubs (32 localized calculators)
 - https://scopeforge.app/vault/ — Pushback email scripts, Change Orders, MSA clauses & invoice scripts
 
 ## Margin & SOW Playbook Guides (15 Pillar Guides)

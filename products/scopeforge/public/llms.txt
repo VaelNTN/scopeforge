@@ -36,7 +36,7 @@
 - Global VAT & GST Calculators (30 Countries): https://scopeforge.app/vat/
 - Freelance Role Rate Benchmarks (30 Roles): https://scopeforge.app/rates/
 - Free Embeddable Calculator Widgets: https://scopeforge.app/embed/
-- Multilingual Free Tools Hubs: https://scopeforge.app/nl/ | https://scopeforge.app/es/ | https://scopeforge.app/de/ | https://scopeforge.app/fr/ | https://scopeforge.app/pt/
+- Multilingual Free Tools Hubs: https://scopeforge.app/nl/ | https://scopeforge.app/es/ | https://scopeforge.app/de/ | https://scopeforge.app/fr/ | https://scopeforge.app/pt/ | https://scopeforge.app/it/ | https://scopeforge.app/pl/ | https://scopeforge.app/ja/
 - Agency Protection Vault (Pushback Scripts, Change Orders, MSA Clauses): https://scopeforge.app/vault/
 
 ## Category Hubs

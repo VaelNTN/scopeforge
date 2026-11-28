@@ -1,0 +1,90 @@
+---
+import { withBase } from '../lib/paths.ts';
+---
+
+<div
+  class="no-print"
+  data-post-export-modal
+  style="display: none; position: fixed; right: 16px; bottom: 16px; z-index: 60; max-width: 370px; width: calc(100vw - 32px); background: rgba(11, 15, 23, 0.97); border: 1.5px solid var(--gold-border); border-radius: 14px; padding: 1.1rem 1.2rem; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72);"
+  role="dialog"
+  aria-label="ScopeForge Pro Upgrade"
+>
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.65rem; margin-bottom: 0.5rem;">
+    <span class="badge badge-pro" style="font-size: 0.68rem;">Document Ready · Pro ($24 Once)</span>
+    <button
+      type="button"
+      data-post-export-close
+      aria-label="Close upgrade prompt"
+      style="background: transparent; border: none; color: var(--ink-muted); font-size: 1.15rem; line-height: 1; cursor: pointer; padding: 0 0.2rem;"
+    >
+      ×
+    </button>
+  </div>
+  <p style="font-size: 0.86rem; color: #f1f5f9; font-weight: 700; margin: 0 0 0.35rem;">
+    Want white-label Word <code>.doc</code>, Offline Desktop App &amp; Client Portals?
+  </p>
+  <p style="font-size: 0.79rem; color: var(--ink-muted); margin: 0 0 0.85rem;">
+    Own all 150 SOW templates, 20 calculators, 152 currencies &amp; Stripe/Bank Tax Ledger offline forever—<strong>$24 once</strong> vs. $468/yr SaaS.
+  </p>
+  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+    <a
+      href={withBase('/pricing/')}
+      class="btn btn-primary btn-sm"
+      data-post-export-checkout
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Unlock Pro ($24 Once) →
+    </a>
+    <a href={withBase('/download/')} class="btn btn-secondary btn-sm">Preview Offline App</a>
+  </div>
+</div>
+
+<script>
+  import { getPolarCheckoutUrl, getStoredProState } from '../lib/polar.ts';
+
+  const modal = document.querySelector<HTMLElement>('[data-post-export-modal]');
+  if (modal) {
+    const closeBtn = modal.querySelector<HTMLButtonElement>('[data-post-export-close]');
+    const cta = modal.querySelector<HTMLAnchorElement>('[data-post-export-checkout]');
+    const url = getPolarCheckoutUrl();
+    if (cta && url) {
+      cta.href = url;
+    } else if (cta) {
+      cta.removeAttribute('target');
+    }
+
+    const EXPORT_SELECTOR = [
+      '[data-qt-copy]',
+      '[data-qt-print]',
+      '[data-ig-print]',
+      '[data-ts-csv]',
+      '[data-lt-copy]',
+      '[data-lt-print]',
+      '[data-cc-copy]',
+      '[data-export-md]',
+      '[data-print-pdf]',
+    ].join(',');
+
+    function showOnce() {
+      try {
+        if (getStoredProState().active) return;
+        if (window.sessionStorage.getItem('sf_post_export_seen') === '1') return;
+        window.sessionStorage.setItem('sf_post_export_seen', '1');
+      } catch {}
+      modal!.style.display = 'block';
+    }
+
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (target.closest(EXPORT_SELECTOR)) {
+        setTimeout(showOnce, 250);
+      }
+    });
+
+    closeBtn?.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+  }
+</script>

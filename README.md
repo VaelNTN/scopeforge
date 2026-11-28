@@ -12,7 +12,7 @@ ScopeForge is a fast, local-first Scope of Work (SOW), quote calculator, and cli
 - **125 Industry-Specific SOW Templates:** Pre-loaded deliverable hours, market rates, milestone payment schedules, and out-of-scope exclusions across Development, Design, Marketing, Media, and Consulting.
 - **Zero-Signup Interactive Studio:** Compact tabbed editor (`Items`, `Basics`, `Schedule`, `Terms`, `Brand`, `Intake`, `Invoice`, `Pipeline`) with 3 live paper themes (`Executive`, `Editorial`, `Minimal`) and instant Markdown / PDF exports.
 - **Scope-Creep Cost Calculator:** Quantifies unpaid margin lost every year to "quick extras" and uncapped revisions.
-- **ScopeForge Pro (\$24 one-time):** Standalone Offline Desktop App (all 125 templates + 12 tools + 10 guides + BYOK Multi-API AI featuring verified OpenRouter `$0` Free & `$5` ultra-cheap budget presets), Client Intake Briefs + Booking Link, 1-Click SOW-to-Invoice + Accountant CSV & Reminders, Local Deal Pipeline, white-label PDF & Word (`.doc`) exports, and the **Agency Protection Vault**.
+- **ScopeForge Pro (\$24 one-time):** Standalone Offline Desktop App (all 125 templates + 12 tools + 10 guides + BYOK Multi-API AI with OpenRouter `$0`/`$5` presets, **Interactive Branded Client Portal Packager** with SHA-256 e-approval, **Tax Bookkeeping Ledger** with Bank/Stripe CSV import & Quarterly P&L, Client Intake Briefs, 1-Click Invoicing + CSV, Deal Pipeline + **$0/Seat Smart Team Workspace Sync**, white-label PDF & Word exports, and **Agency Protection Vault**).
 
 ## Local Development (`products/scopeforge`)
 ```bash

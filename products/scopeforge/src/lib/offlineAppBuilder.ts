@@ -183,7 +183,9 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
           <button type="button" class="tab" data-tab="brand">Brand</button>
           <button type="button" class="tab" data-tab="intake">Intake</button>
           <button type="button" class="tab" data-tab="invoice">Invoice</button>
+          <button type="button" class="tab" data-tab="portal">Portal</button>
           <button type="button" class="tab" data-tab="pipeline">Pipeline</button>
+          <button type="button" class="tab" data-tab="ledger">Ledger</button>
           <button type="button" class="tab" data-tab="tools">Tools (12)</button>
           <button type="button" class="tab" data-tab="guides">Guides (${guides.length})</button>
           <button type="button" class="tab" data-tab="presets">Presets</button>
@@ -287,10 +289,45 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
             </div>
           </div>
 
+          <div class="pane" data-pane="portal">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
+              <strong>Interactive Client Portal Packager ($0 Hosting)</strong>
+              <span class="badge-offline">Zero Client Login</span>
+            </div>
+            <p style="font-size:0.8rem;color:var(--muted);margin:0 0 0.75rem;">
+              Package this Scope of Work, Deposit Invoice, Client Intake Form &amp; Digital E-Approval Signature Box into a standalone branded HTML file you can email or drop into Google Drive/Dropbox—no client password or monthly portal fee.
+            </p>
+            <div class="field" style="margin-bottom:0.65rem;">
+              <label>Welcome Message to Client</label>
+              <textarea rows="2" id="portalWelcome">Review deliverables and milestone schedule below, complete the kickoff questions, and sign to lock your sprint window.</textarea>
+            </div>
+            <div class="field" style="margin-bottom:0.65rem;">
+              <label>Direct Deposit Payment Link (Stripe, Wise, PayPal — Optional)</label>
+              <input type="url" id="portalPayUrl" placeholder="https://buy.stripe.com/..." />
+            </div>
+            <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:0.85rem;font-size:0.82rem;">
+              <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;">
+                <input type="checkbox" id="portalIncIntake" checked /> Include Fillable Intake Questions
+              </label>
+              <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;">
+                <input type="checkbox" id="portalIncInvoice" checked /> Include Deposit Invoice + Pay Link
+              </label>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="btnExportPortal">Download Interactive Client Portal (.html)</button>
+              <button type="button" class="btn btn-amber" id="btnPreviewPortal">Preview Client Portal</button>
+            </div>
+            <p id="portalPreviewNote" style="font-size:0.78rem;color:var(--muted);margin:0.65rem 0 0;"></p>
+          </div>
+
           <div class="pane" data-pane="pipeline">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
-              <strong>Local Deal Pipeline</strong>
+              <strong>Deal Pipeline &amp; Zero-Seat Team Sync</strong>
               <button type="button" class="btn btn-primary" id="btnAddDeal">+ Track Current Quote</button>
+            </div>
+            <div class="grid-2" style="margin-bottom:0.65rem;">
+              <div class="field"><label>Deal Owner / Rep Name</label><input type="text" id="dealOwnerInput" value="Owner" placeholder="e.g. Alex / Lead Rep" /></div>
+              <div class="field"><label>Filter by Rep</label><select id="pipeRepFilter"><option value="all">All Reps</option></select></div>
             </div>
             <div class="pipe-kpi-grid mono">
               <div class="pipe-kpi"><div style="font-size:0.65rem;color:var(--muted);">OPEN</div><strong id="pipeOpen">$0.00</strong></div>
@@ -301,8 +338,56 @@ export function generateOfflineAppHtml(niches: NicheTemplate[], guides: PillarGu
               <button type="button" class="btn" id="btnExportCsv">Export Accountant CSV</button>
               <button type="button" class="btn" id="btnExportPipeJson">Backup Pipeline JSON</button>
               <label class="btn" style="cursor:pointer;">Restore Pipeline JSON <input type="file" accept="application/json" id="importPipeJson" style="display:none;" /></label>
+              <button type="button" class="btn btn-amber" id="btnExportTeamSync">Export Team Workspace (.json)</button>
+              <label class="btn btn-amber" style="cursor:pointer;">Smart Merge Team Workspace <input type="file" accept="application/json" id="importTeamSync" style="display:none;" /></label>
             </div>
             <div id="pipelineList"></div>
+          </div>
+
+          <div class="pane" data-pane="ledger">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;flex-wrap:wrap;gap:0.5rem;">
+              <strong>Local Tax Ledger &amp; Quarterly P&amp;L</strong>
+              <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.78rem;">
+                <span style="color:var(--muted);">Est. Tax %</span>
+                <input type="number" id="ledgerTaxRate" value="25" min="0" max="60" style="width:62px;padding:0.3rem 0.45rem;" class="mono" />
+              </div>
+            </div>
+            <div class="grid-2 mono" style="margin-bottom:0.75rem;">
+              <div class="pipe-kpi"><div style="font-size:0.65rem;color:var(--muted);">GROSS REVENUE (INCL. PAID DEALS)</div><strong id="ledRev" style="color:var(--emerald-bright);">$0.00</strong></div>
+              <div class="pipe-kpi"><div style="font-size:0.65rem;color:var(--muted);">DEDUCTIBLE EXPENSES</div><strong id="ledExp" style="color:var(--danger);">$0.00</strong></div>
+              <div class="pipe-kpi"><div style="font-size:0.65rem;color:var(--muted);">NET TAXABLE PROFIT</div><strong id="ledProfit">$0.00</strong></div>
+              <div class="pipe-kpi"><div style="font-size:0.65rem;color:var(--muted);">EST. TAX RESERVE</div><strong id="ledTax" style="color:var(--gold);">$0.00</strong></div>
+            </div>
+            <div class="tool-box" style="padding:0.75rem;">
+              <div class="grid-2" style="margin-bottom:0.55rem;">
+                <div class="field"><label>Date</label><input type="date" id="ledDate" class="mono" /></div>
+                <div class="field"><label>Type</label><select id="ledType"><option value="expense">Expense (-)</option><option value="income">Income (+)</option></select></div>
+                <div class="field"><label>Category</label>
+                  <select id="ledCat">
+                    <option value="Software">Software &amp; Hosting</option>
+                    <option value="Contractors">Contractors</option>
+                    <option value="Hardware">Hardware &amp; Gear</option>
+                    <option value="Marketing">Marketing &amp; Ads</option>
+                    <option value="Travel">Travel &amp; Meals</option>
+                    <option value="Office">Home Office</option>
+                    <option value="Client Payment">Client Payment</option>
+                    <option value="Taxes Paid">Quarterly Tax Payment</option>
+                  </select>
+                </div>
+                <div class="field"><label>Amount</label><input type="number" id="ledAmt" min="0" step="0.01" placeholder="120.00" class="mono" /></div>
+              </div>
+              <div style="display:flex;gap:0.55rem;align-items:center;flex-wrap:wrap;">
+                <input type="text" id="ledVendor" placeholder="Vendor / description (e.g. Figma, Stripe Payout)" style="flex:1;min-width:160px;" />
+                <label style="font-size:0.78rem;display:flex;align-items:center;gap:0.3rem;"><input type="checkbox" id="ledDed" checked /> Tax Deductible</label>
+                <button type="button" class="btn btn-primary" id="btnAddLedger">+ Add Entry</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+              <label class="btn" style="cursor:pointer;">Import Bank / Stripe CSV <input type="file" accept=".csv,text/csv" id="importBankCsv" style="display:none;" /></label>
+              <button type="button" class="btn" id="btnExportLedgerCsv">Export CPA Tax CSV</button>
+              <button type="button" class="btn btn-amber" id="btnPrintPnl">Print P&amp;L Statement (PDF)</button>
+            </div>
+            <div id="ledgerList"></div>
           </div>
 
           <div class="pane" data-pane="tools">
@@ -441,6 +526,7 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
       const STORAGE_PREFIX = 'scopeforge_offline_v1_';
       const PRESETS_KEY = 'scopeforge_offline_presets_v1';
       const PIPELINE_KEY = 'scopeforge_offline_pipeline_v1';
+      const LEDGER_KEY = 'scopeforge_offline_ledger_v1';
       const AI_CFG_KEY = 'scopeforge_offline_ai_cfg_v1';
 
       const PROVIDER_DEFAULTS = {
@@ -708,8 +794,18 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
       }
       function savePipe(list) { localStorage.setItem(PIPELINE_KEY, JSON.stringify(list)); }
 
+      const pipeRepFilter = document.getElementById('pipeRepFilter');
+      const dealOwnerInput = document.getElementById('dealOwnerInput');
+
       function renderPipe() {
-        const list = getPipe();
+        const all = getPipe();
+        const reps = [...new Set(all.map((d) => (d.owner || 'Owner').trim()))];
+        const prevRep = pipeRepFilter.value || 'all';
+        pipeRepFilter.innerHTML = '<option value="all">All Reps (' + all.length + ')</option>' +
+          reps.map((r) => '<option value="' + esc(r) + '">' + esc(r) + '</option>').join('');
+        if ([...pipeRepFilter.options].some((o) => o.value === prevRep)) pipeRepFilter.value = prevRep;
+
+        const list = pipeRepFilter.value === 'all' ? all : all.filter((d) => (d.owner || 'Owner').trim() === pipeRepFilter.value);
         let open = 0, paid = 0;
         list.forEach((d) => { if (d.stage === 'paid') paid += Number(d.amount) || 0; else open += Number(d.amount) || 0; });
         const cur = list[0]?.currency || state.currency;
@@ -720,7 +816,7 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
           <div class="pipe-card">
             <div style="min-width:0;flex:1 1 150px;">
               <strong style="display:block;font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">\${esc(d.projectTitle)}</strong>
-              <span style="font-size:0.75rem;color:var(--muted);">\${esc(d.clientCompany || d.clientName)} · <span class="mono" style="color:var(--emerald-bright);">\${esc(fmtMoney(d.amount, d.currency))}</span></span>
+              <span style="font-size:0.75rem;color:var(--muted);">\${esc(d.clientCompany || d.clientName)} · Rep: <strong>\${esc(d.owner || 'Owner')}</strong> · <span class="mono" style="color:var(--emerald-bright);">\${esc(fmtMoney(d.amount, d.currency))}</span></span>
             </div>
             <div style="display:flex;gap:0.35rem;align-items:center;flex-wrap:wrap;">
               <select data-ds="\${esc(d.id)}" style="padding:0.25rem 0.4rem;font-size:0.75rem;">
@@ -734,7 +830,47 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
               <button type="button" class="btn" data-dd="\${esc(d.id)}">✕</button>
             </div>
           </div>\`).join('') : '<p style="color:var(--muted);font-size:0.82rem;margin:0;">No tracked deals yet. Click "+ Track Current Quote".</p>';
+        renderLedger();
       }
+      pipeRepFilter.onchange = renderPipe;
+
+      function getLedger() {
+        try { return JSON.parse(localStorage.getItem(LEDGER_KEY) || '[]'); } catch { return []; }
+      }
+      function saveLedger(items) { localStorage.setItem(LEDGER_KEY, JSON.stringify(items)); }
+
+      const ledDateEl = document.getElementById('ledDate');
+      const ledgerTaxRateEl = document.getElementById('ledgerTaxRate');
+      const ledgerListEl = document.getElementById('ledgerList');
+      if (ledDateEl) ledDateEl.value = new Date().toISOString().slice(0, 10);
+
+      function renderLedger() {
+        const dealsPaid = getPipe().filter((d) => d.stage === 'paid').reduce((s, d) => s + (Number(d.amount) || 0), 0);
+        const entries = getLedger();
+        const extraInc = entries.filter((e) => e.type === 'income').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        const expenses = entries.filter((e) => e.type === 'expense' && e.deductible !== false).reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        const grossRev = roundMoney(dealsPaid + extraInc);
+        const profit = roundMoney(grossRev - expenses);
+        const taxPct = Math.min(60, Math.max(0, Number(ledgerTaxRateEl?.value) || 25));
+        const taxReserve = profit > 0 ? roundMoney(profit * (taxPct / 100)) : 0;
+        const cur = state.currency || 'USD';
+        const revEl = document.getElementById('ledRev');
+        if (!revEl) return;
+        revEl.textContent = fmtMoney(grossRev, cur);
+        document.getElementById('ledExp').textContent = fmtMoney(roundMoney(expenses), cur);
+        document.getElementById('ledProfit').textContent = fmtMoney(profit, cur);
+        document.getElementById('ledTax').textContent = fmtMoney(taxReserve, cur);
+
+        ledgerListEl.innerHTML = entries.length ? entries.map((e) => \`
+          <div class="pipe-card">
+            <div style="min-width:0;flex:1 1 160px;">
+              <strong style="font-size:0.82rem;color:\${e.type === 'income' ? 'var(--emerald-bright)' : '#ffffff'};">\${e.type === 'income' ? '+' : '-'}\${esc(fmtMoney(e.amount, cur))} · \${esc(e.vendor || e.category)}</strong>
+              <div style="font-size:0.74rem;color:var(--muted);">\${esc(e.date)} · \${esc(e.category)}\${e.deductible === false ? ' (non-deductible)' : ''}</div>
+            </div>
+            <button type="button" class="btn" data-led-del="\${esc(e.id)}">✕</button>
+          </div>\`).join('') : '<p style="color:var(--muted);font-size:0.8rem;margin:0;">No ledger entries yet. Track Paid deals in Pipeline, add an expense above, or import a Bank/Stripe CSV.</p>';
+      }
+      ledgerTaxRateEl?.addEventListener('input', renderLedger);
 
       function renderPaper() {
         const t = computeTotals();
@@ -1310,6 +1446,9 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
         } else if (b.dataset.dd) {
           savePipe(getPipe().filter((d) => d.id !== b.dataset.dd));
           renderPipe();
+        } else if (b.dataset.ledDel) {
+          saveLedger(getLedger().filter((x) => x.id !== b.dataset.ledDel));
+          renderLedger();
         }
         else if (b.dataset.copyEl) {
           await navigator.clipboard.writeText(document.getElementById(b.dataset.copyEl).textContent || '');
@@ -1380,8 +1519,181 @@ Hi [Name], checking in on Invoice [INV-#] ([Amount]), now 14 days past due. Per 
       document.getElementById('btnRemindInv').onclick = () => { window.location.href = buildReminderUrl({ clientEmail: state.clientEmail, clientName: state.clientName, projectTitle: state.projectTitle, invoiceNumber: state.invoiceNumber, amount: getInvSel().amount, currency: state.currency, state }); };
       document.getElementById('btnAddDeal').onclick = () => {
         const list = getPipe();
-        list.unshift({ id: 'd-' + Date.now(), projectTitle: state.projectTitle, clientName: state.clientName, clientCompany: state.clientCompany, clientEmail: state.clientEmail || '', currency: state.currency, amount: computeTotals().grandTotal, stage: 'draft', invoiceNumber: state.invoiceNumber || 'INV-2026-001', updatedAt: new Date().toISOString(), state: JSON.parse(JSON.stringify(state)) });
-        savePipe(list); renderPipe(); showToast('Deal added to pipeline.');
+        const owner = (dealOwnerInput.value || 'Owner').trim();
+        list.unshift({ id: 'd-' + Date.now(), owner, projectTitle: state.projectTitle, clientName: state.clientName, clientCompany: state.clientCompany, clientEmail: state.clientEmail || '', currency: state.currency, amount: computeTotals().grandTotal, stage: 'draft', invoiceNumber: state.invoiceNumber || 'INV-2026-001', updatedAt: new Date().toISOString(), state: JSON.parse(JSON.stringify(state)) });
+        savePipe(list); renderPipe(); showToast('Deal added under Rep: ' + owner);
+      };
+      document.getElementById('btnExportTeamSync').onclick = () => {
+        const bundle = {
+          version: '3.9',
+          exportedAt: new Date().toISOString(),
+          pipeline: getPipe(),
+          presets: JSON.parse(localStorage.getItem(PRESETS_KEY) || '[]'),
+          ledger: getLedger(),
+        };
+        dlFile(JSON.stringify(bundle, null, 2), 'application/json', 'scopeforge-team-workspace.json');
+        showToast('Team Workspace exported for Drive/Dropbox sync!');
+      };
+      document.getElementById('importTeamSync').onchange = async (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        try {
+          const inc = JSON.parse(await f.text());
+          function mergeById(existing, incoming) {
+            const map = new Map(existing.map((item) => [item.id, item]));
+            let added = 0, updated = 0;
+            for (const item of (incoming || [])) {
+              if (!item || !item.id) continue;
+              const prev = map.get(item.id);
+              if (!prev) { map.set(item.id, item); added++; }
+              else if ((item.updatedAt || '') > (prev.updatedAt || '')) { map.set(item.id, item); updated++; }
+            }
+            return { merged: [...map.values()], added, updated };
+          }
+          const mPipe = mergeById(getPipe(), inc.pipeline);
+          const mPre = mergeById(JSON.parse(localStorage.getItem(PRESETS_KEY) || '[]'), inc.presets);
+          const mLed = mergeById(getLedger(), inc.ledger);
+          savePipe(mPipe.merged);
+          localStorage.setItem(PRESETS_KEY, JSON.stringify(mPre.merged));
+          saveLedger(mLed.merged);
+          renderPipe(); renderPresets(); renderLedger();
+          showToast('Merged Team Sync: +' + mPipe.added + ' deals, +' + mLed.added + ' ledger entries!');
+        } catch { showToast('Invalid Team Workspace JSON.'); }
+      };
+
+      document.getElementById('btnAddLedger').onclick = () => {
+        const amt = Math.abs(Number(document.getElementById('ledAmt').value) || 0);
+        if (!amt) { showToast('Enter a non-zero amount.'); return; }
+        const list = getLedger();
+        list.unshift({
+          id: 'l-' + Date.now(),
+          date: ledDateEl.value || new Date().toISOString().slice(0, 10),
+          type: document.getElementById('ledType').value === 'income' ? 'income' : 'expense',
+          category: document.getElementById('ledCat').value,
+          vendor: (document.getElementById('ledVendor').value || '').trim() || document.getElementById('ledCat').value,
+          amount: roundMoney(amt),
+          deductible: document.getElementById('ledDed').checked,
+          updatedAt: new Date().toISOString(),
+        });
+        saveLedger(list);
+        document.getElementById('ledAmt').value = '';
+        document.getElementById('ledVendor').value = '';
+        renderLedger(); showToast('Ledger entry recorded!');
+      };
+
+      document.getElementById('importBankCsv').onchange = async (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        try {
+          const text = await f.text();
+          const lines = text.split(/\\r?\\n/).map((l) => l.trim()).filter(Boolean);
+          const list = getLedger();
+          let count = 0;
+          lines.forEach((line, idx) => {
+            const cols = line.split(',').map((c) => c.replace(/^"|"$/g, '').trim());
+            if (cols.length < 3) return;
+            const num = Number(cols[2].replace(/[^0-9.-]/g, ''));
+            if (idx === 0 && Number.isNaN(num)) return;
+            if (!Number.isFinite(num) || num === 0) return;
+            list.unshift({
+              id: 'csv-' + Date.now() + '-' + idx,
+              date: cols[0].slice(0, 10) || new Date().toISOString().slice(0, 10),
+              type: num > 0 ? 'income' : 'expense',
+              category: num > 0 ? 'Client Payment' : 'Software',
+              vendor: cols[1] || 'Imported Bank Entry',
+              amount: roundMoney(Math.abs(num)),
+              deductible: true,
+              updatedAt: new Date().toISOString(),
+            });
+            count++;
+          });
+          saveLedger(list); renderLedger();
+          showToast('Imported ' + count + ' CSV bank transactions!');
+        } catch { showToast('Could not parse CSV file.'); }
+      };
+
+      document.getElementById('btnExportLedgerCsv').onclick = () => {
+        const list = getLedger();
+        const escCsv = (v) => { const s = String(v ?? ''); return /[",\\n\\r]/.test(s) ? '"' + s.replaceAll('"', '""') + '"' : s; };
+        const csv = ['Date,Type,Category,Vendor,Deductible,Amount', ...list.map((e) => [e.date, e.type, e.category, e.vendor, e.deductible ? 'yes' : 'no', Number(e.amount).toFixed(2)].map(escCsv).join(','))].join('\\n');
+        dlFile(csv, 'text/csv;charset=utf-8', 'scopeforge-cpa-ledger.csv');
+      };
+
+      document.getElementById('btnPrintPnl').onclick = () => {
+        const cur = state.currency || 'USD';
+        const html = '<!doctype html><html><head><meta charset="utf-8"><title>P&amp;L Tax Statement</title></head><body style="font-family:Segoe UI,sans-serif;max-width:740px;margin:0 auto;padding:32px;color:#0f172a;">' +
+          '<h1>Profit &amp; Loss Statement — ' + esc(state.providerName) + '</h1><p style="color:#475569;">Generated ' + new Date().toISOString().slice(0, 10) + '</p>' +
+          '<table style="width:100%;border-collapse:collapse;margin-bottom:20px;">' +
+          '<tr><td style="padding:10px;border-bottom:1px solid #cbd5e1;"><strong>Gross Collected Revenue</strong></td><td style="text-align:right;padding:10px;border-bottom:1px solid #cbd5e1;">' + esc(document.getElementById('ledRev').textContent) + '</td></tr>' +
+          '<tr><td style="padding:10px;border-bottom:1px solid #cbd5e1;"><strong>Deductible Business Expenses</strong></td><td style="text-align:right;padding:10px;border-bottom:1px solid #cbd5e1;">' + esc(document.getElementById('ledExp').textContent) + '</td></tr>' +
+          '<tr><td style="padding:10px;border-bottom:1px solid #cbd5e1;"><strong>Net Taxable Profit</strong></td><td style="text-align:right;padding:10px;border-bottom:1px solid #cbd5e1;"><strong>' + esc(document.getElementById('ledProfit').textContent) + '</strong></td></tr>' +
+          '<tr><td style="padding:10px;border-bottom:2px solid #0f172a;"><strong>Estimated Quarterly Tax Reserve (' + esc(ledgerTaxRateEl.value) + '%)</strong></td><td style="text-align:right;padding:10px;border-bottom:2px solid #0f172a;"><strong>' + esc(document.getElementById('ledTax').textContent) + '</strong></td></tr></table>' +
+          '<h3>Itemized Entries</h3><ul>' + getLedger().map((e) => '<li>' + esc(e.date) + ' · ' + esc(e.category) + ' · ' + esc(e.vendor) + ' (' + esc(e.type) + ' ' + esc(fmtMoney(e.amount, cur)) + ')</li>').join('') + '</ul></body></html>';
+        openPrintWin(html);
+      };
+
+      function buildClientPortalHtml() {
+        const t = computeTotals();
+        const ac = state.brandAccentColor || '#10b981';
+        const bk = safeUrl(state.bookingUrl);
+        const pay = safeUrl(document.getElementById('portalPayUrl')?.value || '');
+        const welcome = (document.getElementById('portalWelcome')?.value || '').trim();
+        const incIntake = document.getElementById('portalIncIntake')?.checked;
+        const incInv = document.getElementById('portalIncInvoice')?.checked;
+        const inc = state.deliverables.filter((d) => d.included);
+        const sel = getInvSel();
+        const qs = incIntake ? (state.intakeQuestions || []).filter(Boolean) : [];
+        const qsHtml = qs.length ? '<div class="card"><h2>Client Onboarding Intake</h2>' + qs.map((q, i) => '<label style="display:block;margin-bottom:10px;font-size:13px;"><strong>' + (i + 1) + '. ' + esc(q) + '</strong><input type="text" class="pq" data-q="' + esc(q) + '" placeholder="Type answer..." style="width:100%;margin-top:4px;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" /></label>').join('') + '</div>' : '';
+        const invHtml = incInv ? '<div class="card"><h2>Deposit Invoice (' + esc(state.invoiceNumber || 'INV-2026-001') + ')</h2><p><strong>Amount Due: ' + esc(fmtMoney(sel.amount, state.currency)) + '</strong></p><p style="font-size:13px;color:#475569;">' + esc(state.paymentDetails || state.paymentTerms) + '</p>' + (pay ? '<p><a href="' + esc(pay) + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:' + esc(ac) + ';color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;">Pay Deposit Now -></a></p>' : '') + '</div>' : '';
+        const clientScript = '<' + 'script>' +
+          'async function sfHash(txt){if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt));return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,24);}return "CERT-"+Math.abs(txt.length*7919);}' +
+          'document.getElementById("btnApprovePortal").onclick=async function(){' +
+          'var nm=document.getElementById("cSigName").value.trim(),rl=document.getElementById("cSigTitle").value.trim(),ok=document.getElementById("cSigAgree").checked,msg=document.getElementById("cMsg").value.trim();' +
+          'if(!nm||!ok){alert("Enter full name and check approval box.");return;}' +
+          'var ts=new Date().toISOString();var hash=await sfHash(nm+"|"+ts+"|"+' + JSON.stringify(state.projectTitle) + ');' +
+          'var ans=[];document.querySelectorAll(".pq").forEach(function(el){ans.push("- "+el.dataset.q+": "+(el.value||"(pending)"));});' +
+          'var cert="APPROVED BY: "+nm+(rl?" ("+rl+")":"")+"\\nTIMESTAMP: "+ts+"\\nSHA-256 REF: "+hash;' +
+          'document.getElementById("certBox").style.display="block";document.getElementById("certText").textContent=cert;' +
+          'var mailtoLink="mailto:' + encodeURIComponent(state.providerEmail || '') + '?subject="+encodeURIComponent("SOW Approved: ' + (state.projectTitle || '').replaceAll('"', '') + '")+"&body="+encodeURIComponent(cert+(msg?"\\n\\nClient Note: "+msg:"")+(ans.length?"\\n\\nIntake Answers:\\n"+ans.join("\\n"):""));' +
+          'var mbtn=document.getElementById("btnEmailBack");mbtn.href=mailtoLink;mbtn.style.display="inline-block";' +
+          '};' +
+          '<' + '/script>';
+
+        return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+          '<title>Client Portal — ' + esc(state.projectTitle) + '</title>' +
+          '<style>body{font-family:system-ui,-apple-system,sans-serif;background:#f1f5f9;color:#0f172a;margin:0;padding:24px;line-height:1.5;}' +
+          '.wrap{max-width:820px;margin:0 auto;}.head{background:#0f172a;color:#fff;padding:28px;border-radius:14px;border-bottom:4px solid ' + esc(ac) + ';margin-bottom:18px;}' +
+          '.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:22px;margin-bottom:16px;}' +
+          'table{width:100%;border-collapse:collapse;font-size:14px;}th,td{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left;}.tr{text-align:right;}</style></head><body><div class="wrap">' +
+          '<div class="head"><div style="font-size:12px;text-transform:uppercase;color:#6ee7b7;font-weight:700;">Interactive Client Portal</div>' +
+          '<h1 style="margin:6px 0 8px;">' + esc(state.projectTitle) + '</h1>' +
+          '<p style="margin:0;color:#cbd5e1;font-size:14px;">Prepared for <strong>' + esc(state.clientName) + ' — ' + esc(state.clientCompany) + '</strong> by ' + esc(state.providerName) + '</p>' +
+          (welcome ? '<p style="margin:12px 0 0;font-size:14px;color:#e2e8f0;">' + esc(welcome) + '</p>' : '') +
+          (bk ? '<p style="margin:12px 0 0;"><a href="' + esc(bk) + '" target="_blank" style="color:#6ee7b7;font-weight:700;">Book Kickoff Call -></a></p>' : '') + '</div>' +
+          '<div class="card"><h2>Deliverables (' + esc(fmtMoney(t.grandTotal, state.currency)) + ' Total)</h2><table><thead><tr><th>Deliverable</th><th class="tr">Hours</th><th class="tr">Total</th></tr></thead><tbody>' +
+          inc.map((d) => '<tr><td><strong>' + esc(d.title) + '</strong><div style="font-size:12px;color:#64748b;">' + esc(d.description) + '</div></td><td class="tr">' + d.hours + 'h</td><td class="tr"><strong>' + esc(fmtMoney(d.hours * d.rate, state.currency)) + '</strong></td></tr>').join('') +
+          '</tbody></table></div>' + invHtml + qsHtml +
+          '<div class="card"><h2>Digital Scope Approval &amp; Sign-Off</h2>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">' +
+          '<input id="cSigName" placeholder="Your Full Legal Name" style="padding:9px;border:1px solid #cbd5e1;border-radius:6px;" />' +
+          '<input id="cSigTitle" placeholder="Role / Title (e.g. Founder)" style="padding:9px;border:1px solid #cbd5e1;border-radius:6px;" /></div>' +
+          '<textarea id="cMsg" rows="2" placeholder="Optional kickoff message or notes..." style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:6px;margin-bottom:10px;box-sizing:border-box;"></textarea>' +
+          '<label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:12px;cursor:pointer;"><input type="checkbox" id="cSigAgree" /> I approve this Scope of Work, revision rounds (' + state.revisionRounds + '), and payment schedule.</label>' +
+          '<button type="button" id="btnApprovePortal" style="background:' + esc(ac) + ';color:#fff;border:none;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer;">Sign &amp; Approve Scope</button> ' +
+          '<a id="btnEmailBack" href="#" style="display:none;margin-left:8px;background:#0f172a;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;">Email Signed Approval + Intake -></a>' +
+          '<div id="certBox" style="display:none;margin-top:14px;background:#f0fdf4;border:1px solid #86efac;padding:12px;border-radius:8px;"><pre id="certText" style="margin:0;font-size:12px;white-space:pre-wrap;"></pre></div></div></div>' + clientScript + '</body></html>';
+      }
+
+      document.getElementById('btnExportPortal').onclick = () => {
+        const html = buildClientPortalHtml();
+        const fname = 'client-portal-' + (state.projectTitle || 'scope').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.html';
+        dlFile(html, 'text/html;charset=utf-8', fname);
+        document.getElementById('portalPreviewNote').textContent = 'Exported ' + fname + ' (' + (html.length / 1024).toFixed(1) + ' KB) — send directly or upload to Google Drive.';
+        showToast('Interactive Client Portal downloaded!');
+      };
+      document.getElementById('btnPreviewPortal').onclick = () => {
+        const html = buildClientPortalHtml();
+        const w = window.open('', '_blank');
+        if (!w) { showToast('Pop-up blocked — use Download Interactive Client Portal (.html).'); return; }
+        w.document.open(); w.document.write(html); w.document.close();
       };
       document.getElementById('btnExportCsv').onclick = () => {
         const list = getPipe(); if (!list.length) { showToast('Track at least one deal first.'); return; }

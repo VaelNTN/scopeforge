@@ -52,8 +52,22 @@ test('generateOfflineAppHtml outputs valid self-contained HTML with all niches, 
     assert.ok(html.includes(modelId), `Missing verified OpenRouter preset: ${modelId}`);
   }
 
-  for (const tab of ['intake', 'invoice', 'pipeline', 'tools', 'guides']) {
+  for (const tab of ['intake', 'invoice', 'portal', 'pipeline', 'ledger', 'tools', 'guides']) {
     assert.ok(html.includes(`data-tab="${tab}"`), `Missing offline tab: ${tab}`);
+  }
+  for (const ctrl of [
+    'btnExportPortal',
+    'btnPreviewPortal',
+    'btnAddLedger',
+    'importBankCsv',
+    'btnExportLedgerCsv',
+    'btnPrintPnl',
+    'btnExportTeamSync',
+    'importTeamSync',
+    'pipeRepFilter',
+    'dealOwnerInput',
+  ]) {
+    assert.ok(html.includes(ctrl), `Missing v3.9 enterprise control: ${ctrl}`);
   }
   assert.ok(html.includes('btnSyncOpenRouter'), 'Missing live OpenRouter sync button');
   assert.ok(html.includes('btnTestAi'), 'Missing BYOK connection test button');

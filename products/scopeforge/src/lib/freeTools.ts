@@ -1,6 +1,8 @@
 import { formatCurrency, roundMoney } from './calculator.ts';
 import type { CurrencyCode } from '../data/types.ts';
 
+export { formatCurrency };
+
 export interface RetainerTierInput {
   baseHourlyRate: number;
   monthlyHours: number;

@@ -228,3 +228,8 @@
   - **Permanently Skipped per User:** `Alternative.me`, `BetaList`, and `SourceForge` (`Google OAuth`-only rule saved for future login-gated directories).
   - **StartupBase (`https://startupbase.io/submissions/scopeforge/launch`):** Uploaded `logo-512.png` + 3 screenshots, completed `100%` checklist, selected `Free launch` (`$0`); waiting solely on user's genuine `3 upvotes + 1 comment/review` gate.
   - **FoundrList (`https://foundrlist.com/product/scopeforge`):** Onboarding (`@natan_haesen`) & draft complete; free Dec 28 queue awaits optional footer badge + `@foundrceo` X follow.
+
+## 2026-12-01 — v5.2.0 25 Hourly & Salary Conversion Pages (`/salary/*` · `481` Pages Live)
+- **Analytics Update (`19:26 CET`):** `121` pure external human visits (`140` pageloads, `+3` vs 18:26; US `76`, FR `12`), `140` external incl. Linux, `556` raw visits (`598` pageloads).
+- **25 Salary Conversion Pages (`/salary/` + `/salary/[slug]/`):** Added `salaryConversions.ts` (`15` hourly-to-annual `$15–$200/hr` + `10` annual-to-hourly `$50k–$200k/yr`) with interactive `calculateHourlyToSalary` presets (`Full-Time 2,080h`, `Realistic Freelance 1,536h`, `Part-Time 1,040h`), 152 ISO currencies, nearby rate comparison tables, `[data-lt-copy]` post-export Pro conversion wiring, and cross-links from `/hourly-to-salary-calculator/`, footer, `/rss.xml`, and `/llms.txt`.
+- **Verification (`481` Pages):** `npm test` (`36/36` pass), `npx tsc --noEmit` (`0` errors), `validate-niches.mjs` (`150/150` pass), `npm run build` (`481` static pages).

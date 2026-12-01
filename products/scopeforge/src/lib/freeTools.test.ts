@@ -29,6 +29,7 @@ import { LOCALIZED_TOOLS, LOCALE_HUBS } from '../data/locales.ts';
 import { US_STATES } from '../data/usStates.ts';
 import { FEE_PLATFORMS } from '../data/feePlatforms.ts';
 import { CANADA_PROVINCES } from '../data/canadaProvinces.ts';
+import { SALARY_CONVERSIONS } from '../data/salaryConversions.ts';
 
 test('calculateRetainerTiers produces Bronze, Silver, and Gold monthly tiers with volume discounts', () => {
   const tiers = calculateRetainerTiers({ baseHourlyRate: 100, monthlyHours: 20, discountPct: 10 });
@@ -412,5 +413,19 @@ test('CANADA_PROVINCES has 13 unique provinces/territories with valid rates and 
     for (const pr of p.presets) {
       assert.equal(pr.currency, 'CAD', `${p.slug}: preset currency must be CAD`);
     }
+  }
+});
+
+test('SALARY_CONVERSIONS has 25 unique entries (15 hourly + 10 annual) with consistent 2080h math', () => {
+  assert.equal(SALARY_CONVERSIONS.length, 25);
+  const slugs = new Set(SALARY_CONVERSIONS.map((s) => s.slug));
+  assert.equal(slugs.size, 25);
+  assert.equal(SALARY_CONVERSIONS.filter((s) => s.kind === 'hourly-to-annual').length, 15);
+  assert.equal(SALARY_CONVERSIONS.filter((s) => s.kind === 'annual-to-hourly').length, 10);
+  for (const s of SALARY_CONVERSIONS) {
+    assert.ok(s.hourlyRate > 0, `${s.slug}: hourlyRate > 0`);
+    assert.ok(s.annualFullTime > 0, `${s.slug}: annualFullTime > 0`);
+    assert.ok(Math.abs(s.annualFullTime - s.hourlyRate * 2080) <= 25, `${s.slug}: 2080h reconciliation`);
+    assert.ok(s.faqs.length >= 2, `${s.slug}: missing faqs`);
   }
 });

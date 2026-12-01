@@ -30,6 +30,7 @@
 - Value-Based Project Pricing Calculator: https://scopeforge.app/project-pricing-calculator/
 - Client Onboarding Checklist Generator: https://scopeforge.app/client-onboarding-checklist/
 - Hourly to Salary Calculator: https://scopeforge.app/hourly-to-salary-calculator/
+- Hourly & Salary Conversion Tables (25 Rates): https://scopeforge.app/salary/
 - VAT / GST Calculator: https://scopeforge.app/vat-gst-calculator/
 - Client Quote Generator: https://scopeforge.app/quote-generator/
 - Weekly Timesheet Calculator: https://scopeforge.app/timesheet-calculator/

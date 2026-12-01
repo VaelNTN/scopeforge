@@ -36,6 +36,7 @@
 
 | Repository / Release | Status | URL |
 |---|---|---|
+| `VaelNTN/scopeforge` Release `v5.2.0` | **PUBLISHED** | https://github.com/VaelNTN/scopeforge/releases/tag/v5.2.0 |
 | `VaelNTN/scopeforge` Release `v5.1.0` | **PUBLISHED** | https://github.com/VaelNTN/scopeforge/releases/tag/v5.1.0 |
 | `VaelNTN/scopeforge` Release `v5.0.0` | **PUBLISHED** | https://github.com/VaelNTN/scopeforge/releases/tag/v5.0.0 |
 | `VaelNTN/scopeforge` Release `v4.9.2` | **PUBLISHED** | https://github.com/VaelNTN/scopeforge/releases/tag/v4.9.2 |

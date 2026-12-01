@@ -1,7 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CurrencyOptions from '../components/CurrencyOptions.astro';
+import { SALARY_CONVERSIONS } from '../data/salaryConversions.ts';
 import { withBase } from '../lib/paths.ts';
+
+const featuredSlugs = [
+  '25-an-hour',
+  '30-an-hour',
+  '40-an-hour',
+  '50-an-hour',
+  '75-an-hour',
+  '100-an-hour',
+  '60k-a-year',
+  '80k-a-year',
+  '100k-a-year',
+  '150k-a-year',
+];
+const featuredRates = SALARY_CONVERSIONS.filter((s) => featuredSlugs.includes(s.slug));
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
 const fullUrl = `${siteOrigin}${withBase('/hourly-to-salary-calculator/')}`;
@@ -126,13 +141,33 @@ const jsonLd = [
         </div>
 
         <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-          <a href={withBase('/rates/')} class="btn btn-primary btn-sm">Explore 30 Role Rate Benchmarks →</a>
+          <button type="button" class="btn btn-primary btn-sm" data-lt-copy>Copy Breakdown</button>
+          <a href={withBase('/rates/')} class="btn btn-secondary btn-sm">Explore 30 Role Rate Benchmarks →</a>
           <a href={withBase('/#builder')} class="btn btn-secondary btn-sm">Build Fixed-Fee SOW at This Rate</a>
           <a href={withBase('/embed/#hourly-to-salary')} class="btn btn-ghost btn-sm">Embed Widget &lt;/&gt;</a>
-          <a href={withBase('/freelance-rate-calculator/')} class="btn btn-secondary btn-sm">Reverse Target Income → Rate</a>
+          <a href={withBase('/freelance-rate-calculator/')} class="btn btn-ghost btn-sm">Reverse Target Income → Rate</a>
         </div>
       </div>
     </div>
+
+    <section style="margin-top: 2.25rem;">
+      <div class="glass-card" style="display: grid; gap: 0.9rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <div>
+            <h2 style="font-size: 1.2rem; margin: 0 0 0.25rem;">Pre-Calculated Hourly &amp; Salary Conversion Tables</h2>
+            <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0;">
+              Jump directly to monthly, bi-weekly, annual W-2, and 1099 freelance breakdowns across popular benchmarks.
+            </p>
+          </div>
+          <a href={withBase('/salary/')} class="btn btn-primary btn-sm">Browse All 25 Hourly &amp; Salary Conversion Tables →</a>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          {featuredRates.map((item) => (
+            <a href={withBase(`/salary/${item.slug}/`)} class="btn btn-ghost btn-sm">{item.label}</a>
+          ))}
+        </div>
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
@@ -149,6 +184,8 @@ const jsonLd = [
     const weekEl = root.querySelector('[data-hs-week]') as HTMLElement;
     const monthEl = root.querySelector('[data-hs-month]') as HTMLElement;
     const bhwEl = root.querySelector('[data-hs-bhw]') as HTMLElement;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-lt-copy]');
+    let lastSummary = '';
 
     function readVal(key: string): string {
       return root!.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-hs="${key}"]`)?.value ?? '';
@@ -170,9 +207,19 @@ const jsonLd = [
       weekEl.textContent = formatCurrency(res.weeklyGross, cur);
       monthEl.textContent = formatCurrency(res.monthlyGross, cur);
       bhwEl.textContent = `${res.billableHoursPerWeek} hrs`;
+      lastSummary = `Day: ${dayEl.textContent} | Monthly: ${monthEl.textContent} | Annual: ${annualEl.textContent} | W-2 Equiv: ${w2El.textContent}`;
     }
 
     inputs.forEach((el) => el.addEventListener('input', render));
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(lastSummary);
+      } catch {}
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy Breakdown';
+      }, 1500);
+    });
     render();
   }
 </script>

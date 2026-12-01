@@ -7,6 +7,7 @@ import { GUIDES } from '../products/scopeforge/src/data/guides.ts';
 import { US_STATES } from '../products/scopeforge/src/data/usStates.ts';
 import { CANADA_PROVINCES } from '../products/scopeforge/src/data/canadaProvinces.ts';
 import { FEE_PLATFORMS } from '../products/scopeforge/src/data/feePlatforms.ts';
+import { SALARY_CONVERSIONS } from '../products/scopeforge/src/data/salaryConversions.ts';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(rootDir, 'products', 'scopeforge', 'public');
@@ -46,6 +47,7 @@ const llmsTxt = `# ScopeForge
 - Value-Based Project Pricing Calculator: https://scopeforge.app/project-pricing-calculator/
 - Client Onboarding Checklist Generator: https://scopeforge.app/client-onboarding-checklist/
 - Hourly to Salary Calculator: https://scopeforge.app/hourly-to-salary-calculator/
+- Hourly & Salary Conversion Tables (${SALARY_CONVERSIONS.length} Rates): https://scopeforge.app/salary/
 - VAT / GST Calculator: https://scopeforge.app/vat-gst-calculator/
 - Client Quote Generator: https://scopeforge.app/quote-generator/
 - Weekly Timesheet Calculator: https://scopeforge.app/timesheet-calculator/

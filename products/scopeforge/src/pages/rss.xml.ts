@@ -6,6 +6,7 @@ import { FREELANCE_ROLES } from '../data/freelanceRoles.ts';
 import { LOCALE_HUBS, LOCALIZED_TOOLS } from '../data/locales.ts';
 import { FEE_PLATFORMS } from '../data/feePlatforms.ts';
 import { CANADA_PROVINCES } from '../data/canadaProvinces.ts';
+import { SALARY_CONVERSIONS } from '../data/salaryConversions.ts';
 
 function escapeXml(value: string): string {
   return String(value ?? '')
@@ -166,6 +167,18 @@ export function GET(): Response {
       description: 'Forward payout & reverse target-net fee calculators across 15 payment processors and freelance marketplaces.',
       category: 'Free Tools',
     },
+    {
+      title: 'Hourly & Annual Salary Conversion Tables (25 Rates)',
+      link: `${SITE}/salary/`,
+      description: 'Convert $15–$200/hr and $50k–$200k annual salaries cleanly with W-2 vs 1099 freelance utilization benchmarks.',
+      category: 'Salary Tables',
+    },
+    ...SALARY_CONVERSIONS.filter((s) => ['25-an-hour', '50-an-hour', '75-an-hour', '100-an-hour', '100k-a-year', '150k-a-year'].includes(s.slug)).map((s) => ({
+      title: s.headline,
+      link: `${SITE}/salary/${s.slug}/`,
+      description: s.metaDescription,
+      category: 'Salary Tables',
+    })),
     ...FEE_PLATFORMS.slice(0, 6).map((fp) => ({
       title: `${fp.name} Fee Calculator (${fp.headlineRate})`,
       link: `${SITE}/fees/${fp.slug}/`,

@@ -1,0 +1,321 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CurrencyOptions from '../../components/CurrencyOptions.astro';
+import { SALARY_CONVERSIONS, type SalaryConversion } from '../../data/salaryConversions.ts';
+import { formatCurrency } from '../../lib/freeTools.ts';
+import { withBase } from '../../lib/paths.ts';
+
+export function getStaticPaths() {
+  return SALARY_CONVERSIONS.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: SalaryConversion;
+}
+
+const { entry } = Astro.props;
+const sameKind = SALARY_CONVERSIONS.filter((s) => s.kind === entry.kind);
+const curIdx = sameKind.findIndex((s) => s.slug === entry.slug);
+const neighborStart = Math.max(0, Math.min(sameKind.length - 5, curIdx - 2));
+const neighborRows = sameKind.slice(neighborStart, neighborStart + 5);
+const otherKindSamples = SALARY_CONVERSIONS.filter((s) => s.kind !== entry.kind).slice(0, 4);
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase(`/salary/${entry.slug}/`)}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: entry.headline,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description: entry.metaDescription,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: entry.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ScopeForge', item: siteOrigin },
+      { '@type': 'ListItem', position: 2, name: 'Salary Conversions', item: `${siteOrigin}${withBase('/salary/')}` },
+      { '@type': 'ListItem', position: 3, name: entry.label, item: fullUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={entry.seoTitle}
+  description={entry.metaDescription}
+  canonicalPath={`/salary/${entry.slug}/`}
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+        <span class="badge">{entry.kind === 'hourly-to-annual' ? 'Hourly → Salary Breakdown' : 'Annual Salary → Hourly Rate'}</span>
+        <span class="badge badge-pro">1099 Equivalent: ${entry.contractorRecommendedHourly}/hr · 152 Currencies</span>
+      </div>
+      <h1 style="max-width: 24ch;">
+        <span class="hero-gradient-text">{entry.headline}</span>
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        At 40 hrs/wk (2,080 hrs/yr), ${entry.hourlyRate}/hr equals {formatCurrency(entry.annualFullTime, 'USD')}/yr ({formatCurrency(entry.monthly, 'USD')}/mo). As an independent 1099 freelancer billing 32 hrs/wk across 48 weeks, that rate yields {formatCurrency(entry.freelanceRealisticAnnual, 'USD')}/yr gross.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-sc-calc>
+    <div class="calc-grid">
+      <div class="glass-card" style="padding: 1.75rem;">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="sc-cur">Currency (152 ISO)</label>
+            <select id="sc-cur" data-sc="currency">
+              <CurrencyOptions />
+            </select>
+          </div>
+          <div class="field">
+            <label for="sc-rate">Hourly Rate</label>
+            <input id="sc-rate" type="number" min="1" step="0.5" value={entry.hourlyRate} data-sc="hourlyRate" class="mono" />
+          </div>
+          <div class="field">
+            <label for="sc-hrs">Hours / Week</label>
+            <input id="sc-hrs" type="number" min="1" max="84" step="1" value="40" data-sc="hoursPerWeek" class="mono" />
+          </div>
+          <div class="field">
+            <label for="sc-weeks">Weeks / Year</label>
+            <input id="sc-weeks" type="number" min="1" max="52" step="1" value="52" data-sc="billableWeeksPerYear" class="mono" />
+          </div>
+          <div class="field">
+            <label for="sc-unbillable">Unbillable Admin (%)</label>
+            <input id="sc-unbillable" type="number" min="0" max="80" step="5" value="0" data-sc="unbillablePct" class="mono" />
+          </div>
+          <div class="field">
+            <label for="sc-overhead">1099 Overhead vs. W-2 (%)</label>
+            <input id="sc-overhead" type="number" min="0" max="60" step="1" value="0" data-sc="freelanceOverheadPct" class="mono" />
+          </div>
+        </div>
+
+        <div style="margin-top: 1.1rem;">
+          <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 0.5rem;">
+            1-Click Schedule Presets
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              data-sc-preset
+              data-sc-hrs="40"
+              data-sc-weeks="52"
+              data-sc-unbillable="0"
+              data-sc-overhead="0"
+            >
+              Full-Time W-2 (40h × 52w = 2,080h)
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              data-sc-preset
+              data-sc-hrs="40"
+              data-sc-weeks="48"
+              data-sc-unbillable="20"
+              data-sc-overhead="15"
+            >
+              Realistic Freelance (32h × 48w = 1,536h)
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              data-sc-preset
+              data-sc-hrs="20"
+              data-sc-weeks="52"
+              data-sc-unbillable="0"
+              data-sc-overhead="0"
+            >
+              Part-Time (20h × 52w = 1,040h)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.65rem;" data-sc-badge>Annual Gross Compensation</span>
+          <div class="mono" style="font-size: clamp(2rem, 4vw, 2.85rem); font-weight: 800; color: var(--emerald-bright);" data-sc-annual>
+            {formatCurrency(entry.annualFullTime, 'USD')}
+          </div>
+          <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.35rem 0 1.15rem;">
+            W-2 Equivalent: <strong style="color: var(--gold);" data-sc-w2>{formatCurrency(entry.annualFullTime, 'USD')}/yr</strong> (<span data-sc-hours>2,080</span> billable hrs/yr).
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 0.75rem;">
+            <div class="glass-card" style="padding: 0.85rem;">
+              <div style="font-size: 0.72rem; color: var(--ink-muted);">Daily (8h)</div>
+              <div class="mono" style="font-size: 1.05rem; font-weight: 700; color: #ffffff;" data-sc-day>{formatCurrency(entry.daily8h, 'USD')}</div>
+            </div>
+            <div class="glass-card" style="padding: 0.85rem;">
+              <div style="font-size: 0.72rem; color: var(--ink-muted);">Weekly</div>
+              <div class="mono" style="font-size: 1.05rem; font-weight: 700; color: #ffffff;" data-sc-week>{formatCurrency(entry.weekly40h, 'USD')}</div>
+            </div>
+            <div class="glass-card" style="padding: 0.85rem;">
+              <div style="font-size: 0.72rem; color: var(--ink-muted);">Bi-Weekly</div>
+              <div class="mono" style="font-size: 1.05rem; font-weight: 700; color: #ffffff;" data-sc-biweekly>{formatCurrency(entry.biweekly, 'USD')}</div>
+            </div>
+            <div class="glass-card" style="padding: 0.85rem;">
+              <div style="font-size: 0.72rem; color: var(--ink-muted);">Monthly Avg</div>
+              <div class="mono" style="font-size: 1.05rem; font-weight: 700; color: var(--emerald-bright);" data-sc-month>{formatCurrency(entry.monthly, 'USD')}</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary btn-sm" data-lt-copy>Copy Breakdown</button>
+          <a href={withBase('/#builder')} class="btn btn-secondary btn-sm">Build SOW at This Rate</a>
+          <a href={withBase('/salary/')} class="btn btn-ghost btn-sm">All 25 Salary Charts →</a>
+        </div>
+      </div>
+    </div>
+
+    <section style="margin-top: 2.25rem;">
+      <div class="glass-card" style="overflow-x: auto;">
+        <h2 style="font-size: 1.25rem; margin-bottom: 0.9rem;">Nearby Rate &amp; Salary Comparison</h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--border); color: var(--ink-muted);">
+              <th style="padding: 0.65rem 0.5rem;">Rate</th>
+              <th style="padding: 0.65rem 0.5rem;">Hourly</th>
+              <th style="padding: 0.65rem 0.5rem;">Monthly</th>
+              <th style="padding: 0.65rem 0.5rem;">Full-Time Annual</th>
+              <th style="padding: 0.65rem 0.5rem;">1099 Equivalent</th>
+            </tr>
+          </thead>
+          <tbody>
+            {neighborRows.map((row) => (
+              <tr style={`border-bottom: 1px solid rgba(255,255,255,0.06); ${row.slug === entry.slug ? 'background: rgba(16, 185, 129, 0.08);' : ''}`}>
+                <td style="padding: 0.65rem 0.5rem; font-weight: 600;">
+                  <a href={withBase(`/salary/${row.slug}/`)} style="color: var(--emerald-bright); text-decoration: none;">{row.label}</a>
+                </td>
+                <td class="mono" style="padding: 0.65rem 0.5rem;">${row.hourlyRate.toFixed(2)}/hr</td>
+                <td class="mono" style="padding: 0.65rem 0.5rem;">{formatCurrency(row.monthly, 'USD')}</td>
+                <td class="mono" style="padding: 0.65rem 0.5rem; font-weight: 700; color: #ffffff;">{formatCurrency(row.annualFullTime, 'USD')}</td>
+                <td class="mono" style="padding: 0.65rem 0.5rem; color: var(--gold);">${row.contractorRecommendedHourly}/hr</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="margin-top: 2.25rem;">
+      <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        {entry.faqs.map((f) => (
+          <div class="glass-card">
+            <h3 style="font-size: 1rem; margin-bottom: 0.45rem;">{f.question}</h3>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); margin: 0;">{f.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section style="margin-top: 2.25rem;">
+      <h2 style="font-size: 1.2rem; margin-bottom: 0.85rem;">More Salary Benchmarks &amp; Freelance Tools</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+        <a href={withBase('/salary/')} class="btn btn-secondary btn-sm">All 25 Conversion Tables →</a>
+        {otherKindSamples.map((s) => (
+          <a href={withBase(`/salary/${s.slug}/`)} class="btn btn-ghost btn-sm">{s.label}</a>
+        ))}
+        <a href={withBase('/rates/')} class="btn btn-ghost btn-sm">30 Role Rate Benchmarks</a>
+        <a href={withBase('/freelance-tax-calculator/')} class="btn btn-ghost btn-sm">1099 Tax Calculator</a>
+        <a href={withBase('/fees/')} class="btn btn-ghost btn-sm">Stripe / Upwork Fee Calculators</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { calculateHourlyToSalary, formatCurrency } from '../../lib/freeTools.ts';
+
+  document.querySelectorAll<HTMLElement>('[data-sc-calc]').forEach((root) => {
+    const curSel = root.querySelector<HTMLSelectElement>('[data-sc="currency"]')!;
+    const rateInput = root.querySelector<HTMLInputElement>('[data-sc="hourlyRate"]')!;
+    const hrsInput = root.querySelector<HTMLInputElement>('[data-sc="hoursPerWeek"]')!;
+    const weeksInput = root.querySelector<HTMLInputElement>('[data-sc="billableWeeksPerYear"]')!;
+    const unbillInput = root.querySelector<HTMLInputElement>('[data-sc="unbillablePct"]')!;
+    const overInput = root.querySelector<HTMLInputElement>('[data-sc="freelanceOverheadPct"]')!;
+
+    const badgeEl = root.querySelector<HTMLElement>('[data-sc-badge]')!;
+    const annualEl = root.querySelector<HTMLElement>('[data-sc-annual]')!;
+    const w2El = root.querySelector<HTMLElement>('[data-sc-w2]')!;
+    const hoursEl = root.querySelector<HTMLElement>('[data-sc-hours]')!;
+    const dayEl = root.querySelector<HTMLElement>('[data-sc-day]')!;
+    const weekEl = root.querySelector<HTMLElement>('[data-sc-week]')!;
+    const biweeklyEl = root.querySelector<HTMLElement>('[data-sc-biweekly]')!;
+    const monthEl = root.querySelector<HTMLElement>('[data-sc-month]')!;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-lt-copy]');
+
+    let lastSummary = '';
+
+    function render() {
+      const cur = curSel.value || 'USD';
+      const res = calculateHourlyToSalary({
+        hourlyRate: Number(rateInput.value) || 0,
+        hoursPerWeek: Number(hrsInput.value) || 40,
+        billableWeeksPerYear: Number(weeksInput.value) || 52,
+        unbillablePct: Number(unbillInput.value) || 0,
+        freelanceOverheadPct: Number(overInput.value) || 0,
+      });
+
+      const isFreelanceMode = (Number(unbillInput.value) || 0) > 0 || (Number(overInput.value) || 0) > 0;
+      badgeEl.textContent = isFreelanceMode ? 'Projected Freelance Annual Gross' : 'Annual Gross Compensation';
+      annualEl.textContent = formatCurrency(res.annualGross, cur);
+      w2El.textContent = `${formatCurrency(res.equivalentW2Salary, cur)}/yr`;
+      hoursEl.textContent = res.effectiveBillableHoursPerYear.toLocaleString();
+      dayEl.textContent = formatCurrency(res.dailyRate8h, cur);
+      weekEl.textContent = formatCurrency(res.weeklyGross, cur);
+      biweeklyEl.textContent = formatCurrency(res.weeklyGross * 2, cur);
+      monthEl.textContent = formatCurrency(res.monthlyGross, cur);
+
+      lastSummary = `${formatCurrency(res.hourlyRate, cur)}/hr | Daily: ${dayEl.textContent} | Monthly: ${monthEl.textContent} | Annual: ${annualEl.textContent} (${res.effectiveBillableHoursPerYear} hrs/yr)`;
+    }
+
+    [curSel, rateInput, hrsInput, weeksInput, unbillInput, overInput].forEach((el) => el.addEventListener('input', render));
+
+    root.querySelectorAll<HTMLButtonElement>('[data-sc-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        hrsInput.value = btn.dataset.scHrs || '40';
+        weeksInput.value = btn.dataset.scWeeks || '52';
+        unbillInput.value = btn.dataset.scUnbillable || '0';
+        overInput.value = btn.dataset.scOverhead || '0';
+        render();
+      });
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(lastSummary);
+      } catch {}
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy Breakdown';
+      }, 1500);
+    });
+
+    render();
+  });
+</script>

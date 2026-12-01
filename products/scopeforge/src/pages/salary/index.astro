@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SALARY_CONVERSIONS } from '../../data/salaryConversions.ts';
+import { withBase } from '../../lib/paths.ts';
+
+const hourlyList = SALARY_CONVERSIONS.filter((s) => s.kind === 'hourly-to-annual');
+const annualList = SALARY_CONVERSIONS.filter((s) => s.kind === 'annual-to-hourly');
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/salary/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Hourly to Salary & Annual to Hourly Conversion Tables (25 Rates)',
+    url: fullUrl,
+    description:
+      'Convert $15–$200/hr to annual W-2 salary and $50k–$200k salaries into exact hourly, daily, monthly, and 1099 freelance contractor rates across 152 currencies.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ScopeForge', item: siteOrigin },
+      { '@type': 'ListItem', position: 2, name: 'Hourly to Salary Calculator', item: `${siteOrigin}${withBase('/hourly-to-salary-calculator/')}` },
+      { '@type': 'ListItem', position: 3, name: 'All 25 Conversion Tables', item: fullUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Hourly to Annual Salary Conversion Tables ($15–$200/hr & $50k–$200k/yr) | ScopeForge"
+  description="Instant W-2 & 1099 salary conversion charts for $15–$200/hr and $50k–$200k annual pay: daily, bi-weekly, monthly, realistic freelance utilization & interactive calculator."
+  canonicalPath="/salary/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">25 Instant Salary Charts · W-2 vs 1099 Freelance</span>
+      <h1 style="max-width: 24ch;">
+        Hourly &amp; Annual <span class="hero-gradient-text">Salary Conversion</span> Tables
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 1.35rem;">
+        See exact full-time (2,080 hrs), bi-weekly, and monthly breakdowns alongside realistic 1099 freelance utilization (32 billable hrs/wk × 48 wks).
+      </p>
+      <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+        <a href={withBase('/hourly-to-salary-calculator/')} class="btn btn-primary">Open Custom Rate Converter →</a>
+        <a href={withBase('/freelance-rate-calculator/')} class="btn btn-secondary">Target Take-Home Calculator</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;">
+    <section style="margin-bottom: 2.75rem;">
+      <h2 style="font-size: 1.45rem; margin-bottom: 1rem;">Hourly Rate → Annual Salary ({hourlyList.length} Rates)</h2>
+      <div class="niche-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));">
+        {hourlyList.map((item) => (
+          <a href={withBase(`/salary/${item.slug}/`)} class="glass-card" style="text-decoration: none; color: inherit; display: grid; gap: 0.4rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <strong style="color: #ffffff; font-size: 1.04rem;">${item.hourlyRate} / hour</strong>
+              <span class="badge">${item.annualFullTime.toLocaleString('en-US')}/yr</span>
+            </div>
+            <div style="font-size: 0.84rem; color: var(--emerald-bright);">Monthly: ${item.monthly.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+            <div style="font-size: 0.78rem; color: var(--ink-muted);">1099 W-2 match: ${item.contractorRecommendedHourly}/hr</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section style="margin-bottom: 2.75rem;">
+      <h2 style="font-size: 1.45rem; margin-bottom: 1rem;">Annual Salary → Hourly Rate ({annualList.length} Salaries)</h2>
+      <div class="niche-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));">
+        {annualList.map((item) => (
+          <a href={withBase(`/salary/${item.slug}/`)} class="glass-card" style="text-decoration: none; color: inherit; display: grid; gap: 0.4rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <strong style="color: #ffffff; font-size: 1.04rem;">${(item.annualFullTime / 1000)}k / year</strong>
+              <span class="badge">${item.hourlyRate.toFixed(2)}/hr</span>
+            </div>
+            <div style="font-size: 0.84rem; color: var(--emerald-bright);">Monthly: ${item.monthly.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+            <div style="font-size: 0.78rem; color: var(--ink-muted);">1099 freelance equivalent: ${item.contractorRecommendedHourly}/hr</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

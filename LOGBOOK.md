@@ -223,3 +223,8 @@
 - **13 Canada Province Tax Calculators (`/ca-tax/` + `/ca-tax/[slug]/`):** Added `CANADA_PROVINCES` (`13` provinces & territories with Ontario `13%` HST, Quebec `14.975%` GST+QST, Nova Scotia `14%` HST, BC `12%`, Alberta `5%` GST, etc.), cross-linked from `/gst-hst-calculator/` and footer, plus refreshed `/rss.xml` and `/llms.txt`.
 - **Wave 19 High-DR GitHub PR (`OPEN`):** Submitted [`johnjago/awesome-free-software#184`](https://github.com/johnjago/awesome-free-software/pull/184) (2,996★) under `### Web Applications`.
 - **Verification (`455` Pages):** `npm test` (`35/35` pass), `npx tsc --noEmit` (`0` errors), `validate-niches.mjs` (`150/150` pass), `npm run build` (`455` static pages).
+- **Wave 18 Google-OAuth Directory Completion & User Rules:**
+  - **Analytics Snapshot (`18:26 CET`):** `118` pure external human visits (`+10` in 1 hour; US `74`, FR `12`), `137` external incl. Linux, `553` raw visits.
+  - **Permanently Skipped per User:** `Alternative.me`, `BetaList`, and `SourceForge` (`Google OAuth`-only rule saved for future login-gated directories).
+  - **StartupBase (`https://startupbase.io/submissions/scopeforge/launch`):** Uploaded `logo-512.png` + 3 screenshots, completed `100%` checklist, selected `Free launch` (`$0`); waiting solely on user's genuine `3 upvotes + 1 comment/review` gate.
+  - **FoundrList (`https://foundrlist.com/product/scopeforge`):** Onboarding (`@natan_haesen`) & draft complete; free Dec 28 queue awaits optional footer badge + `@foundrceo` X follow.

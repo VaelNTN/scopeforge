@@ -15,17 +15,17 @@
 | DevHunt | Published tool page & in free queue | https://devhunt.org/tool/scopeforge (Free `$0` queue; `logo-512.png` + 3 screenshots + maker comment; homepage week `November 25, 2031`) |
 | TinyLaunch | Submitted free (`$0`) — Waiting for approval (Jan 4, 2027) | https://www.tinylaunch.com/dashboard/launches/36725/success (dashboard: https://www.tinylaunch.com/dashboard/startups ; `logo-512.png` + 3 screenshots) |
 | SideProjectors | Submitted free (`$0`) showcase — Under review | https://www.sideprojectors.com/submit/done/116071 (project URL: https://www.sideprojectors.com/project/116071/scopeforge ; `logo-512.png` + 3 screenshots + free ComingUp cross-feature) |
-| SourceForge | Login required (`agent-tab-21`) | https://sourceforge.net/auth/ |
-| Alternative.me | Login required (`agent-tab-22`) | https://alternative.me/login/ (`how-to/submit-software` confirms free submission with user account) |
+| SourceForge | Permanently skipped by user | https://sourceforge.net/auth/ (User requested skip; future login-gated sites must support Google OAuth) |
+| Alternative.me | Permanently skipped by user | https://alternative.me/login/ (User requested skip) |
 | Indie Hackers (Community `/new-post`) | Blocked (new-member gate) | https://www.indiehackers.com/new-post — "You can't post just yet. Publishing is open to established members. Join in with a few thoughtful comments on posts you find interesting and we'll open it up for you — or subscribe to IH+ to publish right away." |
 | Product Hunt | Scheduled | https://www.producthunt.com/posts/scopeforge/edit |
 | PeerPush | In free queue, position #15651 (~4 months) | https://peerpush.com/p/scopeforge (screenshots may need replacing with `marketing/screenshots/*.png`) |
 | BuildVoyage | Steps 1–2 done (logo uploaded), paused at Step 3 Turnstile | https://buildvoyage.com/submit — select 2–8 stack items, resolve Turnstile manually, click `Submit and confirm by email` (email `support@scopeforge.app`) |
 | ListMySaaS | Login-gated | https://listmysaas.xyz/submit (`Sign in to submit`; `$0 with badge` also requires 10+ DR & badge) |
 | SaaSCity | Free pool full (`PAID_ONLY`) | https://saascity.io/saascity (Signed in, metadata entered; free Editorial Pool full/paused, only `$19.99`/`$39.99` plans open — skipped without paying) |
-| BetaList | Login required (`Wave 18`) | https://betalist.com/submissions/new (Open for user sign-in via email code, Google, or X) |
-| FoundrList | Login required (`Wave 18`) | https://foundrlist.com/signup?returnUrl=%2Fagent (Open for user sign-in via Google, GitHub, or Email) |
-| StartupBase | Requested login tab (`Wave 18`) | https://startupbase.io/login?origin=%2Fsubmit (Requested to open for user sign-in) |
+| BetaList | Permanently skipped by user | https://betalist.com/submissions/new (User requested skip) |
+| FoundrList | Draft saved (`100%` profile, badge/follow gate) | https://foundrlist.com/agent?id=e986a3c4-fc7a-4dde-a735-2a22fd204994&chat=c21e0304-2580-414c-9571-b0cdb7b1d273&step=launch (Free Dec 28 queue requires `foundrlist.com/api/badge/scopeforge` badge on site or 5 upvotes + 5 comments + following `@foundrceo` on X) |
+| StartupBase | Draft saved (`100%` Media + Checklist, community action gate) | https://startupbase.io/submissions/scopeforge/launch (`Free launch` selected; requires user to upvote 3 launches + leave 1 genuine comment/review before clicking `Join the standard queue`) |
 | OpenSaas.Directory | Rejected (50+ GitHub stars required) | https://opensaas.directory/projects/new — HTTP 400 (`GitHub repository must have at least 50 stars (has 0)`) |
 | Alternative.tools | Temporarily paid-only | https://alternative.tools/submit (`Free listings are paused for the sale and reopen after December 1`) |
 | IndieProducts.io | Unreachable (HTTP 402) | https://www.indieproducts.io/ (`This deployment is temporarily paused`) |

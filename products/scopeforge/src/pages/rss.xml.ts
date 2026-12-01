@@ -9,6 +9,8 @@ import { CANADA_PROVINCES } from '../data/canadaProvinces.ts';
 import { SALARY_CONVERSIONS } from '../data/salaryConversions.ts';
 import { INVOICE_TEMPLATES } from '../data/invoiceTemplates.ts';
 import { CONTRACT_TEMPLATES } from '../data/contractTemplates.ts';
+import { PROPOSAL_TEMPLATES } from '../data/proposalTemplates.ts';
+import { FREELANCE_TAX_COUNTRIES } from '../data/freelanceTaxCountries.ts';
 
 function escapeXml(value: string): string {
   return String(value ?? '')
@@ -134,11 +136,35 @@ export function GET(): Response {
       category: 'Free Tools',
     },
     {
+      title: 'Free B2B Proposal Templates (20 Freelance & Agency Niches)',
+      link: `${SITE}/proposal-templates/`,
+      description: 'Pre-filled client proposal templates for web design, Shopify, SEO, mobile apps, AI automation & consulting.',
+      category: 'Proposal Templates',
+    },
+    ...PROPOSAL_TEMPLATES.slice(0, 4).map((p) => ({
+      title: `Free ${p.name}`,
+      link: `${SITE}/proposal-templates/${p.slug}/`,
+      description: p.defaultSummary,
+      category: 'Proposal Templates',
+    })),
+    {
       title: 'Free 2026 Freelance Quarterly Tax Calculator',
       link: `${SITE}/freelance-tax-calculator/`,
       description: 'Estimate self-employment tax, income tax, net take-home pay, and quarterly IRS/estimated tax reserves in seconds.',
       category: 'Free Tools',
     },
+    {
+      title: 'Global Self-Employed Tax Calculators (15 Countries)',
+      link: `${SITE}/freelance-tax/`,
+      description: 'Country-specific freelance tax & quarterly reserve calculators across US, UK, Canada, Australia, EU, India, Singapore & UAE.',
+      category: 'Freelance Tax',
+    },
+    ...FREELANCE_TAX_COUNTRIES.slice(0, 4).map((ft) => ({
+      title: `${ft.country} Freelance Tax Calculator (${ft.defaultCurrency})`,
+      link: `${SITE}/freelance-tax/${ft.slug}/`,
+      description: ft.deadlineNote,
+      category: 'Freelance Tax',
+    })),
     {
       title: 'Free Value-Based Project Pricing Calculator',
       link: `${SITE}/project-pricing-calculator/`,

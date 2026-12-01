@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CurrencyOptions from '../../components/CurrencyOptions.astro';
+import { PROPOSAL_TEMPLATES, type ProposalTemplate } from '../../data/proposalTemplates.ts';
+import { withBase } from '../../lib/paths.ts';
+
+export function getStaticPaths() {
+  return PROPOSAL_TEMPLATES.map((tpl) => ({
+    params: { slug: tpl.slug },
+    props: { tpl },
+  }));
+}
+
+interface Props {
+  tpl: ProposalTemplate;
+}
+
+const { tpl } = Astro.props;
+const siblingProposals = PROPOSAL_TEMPLATES.filter((p) => p.slug !== tpl.slug).slice(0, 6);
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase(`/proposal-templates/${tpl.slug}/`)}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `ScopeForge Free ${tpl.name}`,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description: `Pre-filled ${tpl.name.toLowerCase()} with executive summary, deliverables, timeline (${tpl.defaultWeeks} weeks), and ${tpl.defaultDepositPct}% deposit split—zero signup.`,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: tpl.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ScopeForge', item: siteOrigin },
+      { '@type': 'ListItem', position: 2, name: 'Proposal Templates', item: `${siteOrigin}${withBase('/proposal-templates/')}` },
+      { '@type': 'ListItem', position: 3, name: tpl.name, item: fullUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`Free ${tpl.name} (2026) — Editable Scope & Deposit Terms | ScopeForge`}
+  description={`Create a winning ${tpl.name.toLowerCase()} online in 60 seconds with pre-loaded deliverables, ${tpl.defaultDepositPct}% deposit split, out-of-scope rules, and instant PDF print—zero signup.`}
+  canonicalPath={`/proposal-templates/${tpl.slug}/`}
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+        <span class="badge">{tpl.category} · {tpl.defaultWeeks} Weeks · {tpl.defaultDepositPct}% Deposit</span>
+        <span class="badge badge-pro">152 Currencies · Zero Signup</span>
+      </div>
+      <h1 style="max-width: 24ch;">
+        Free <span class="hero-gradient-text">{tpl.name}</span>
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Customize deliverables, pricing, timeline, and currency locally—copy Markdown, launch a pre-filled email, or print a clean proposal PDF immediately.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-prop-tpl>
+    <div class="builder-grid" style="background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card);">
+      <div class="editor-panel no-print" style="padding: 1.5rem; gap: 0.85rem;">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="pt-studio">Your Studio / Name</label>
+            <input id="pt-studio" type="text" value="Northstar Digital Studio" data-pg="studioName" />
+          </div>
+          <div class="field">
+            <label for="pt-client">Client Company</label>
+            <input id="pt-client" type="text" value="Acme Commerce Inc." data-pg="clientName" />
+          </div>
+          <div class="field">
+            <label for="pt-title">Proposal Title</label>
+            <input id="pt-title" type="text" value={tpl.defaultTitle} data-pg="projectTitle" />
+          </div>
+          <div class="field">
+            <label for="pt-cur">Currency</label>
+            <select id="pt-cur" data-pg="currency">
+              <CurrencyOptions />
+            </select>
+          </div>
+          <div class="field">
+            <label for="pt-fee">Total Fixed Fee</label>
+            <input id="pt-fee" type="number" min="0" step="100" value={tpl.defaultFee} data-pg="fee" class="mono" />
+          </div>
+          <div class="field">
+            <label for="pt-dep">Kickoff Deposit %</label>
+            <input id="pt-dep" type="number" min="10" max="100" step="5" value={tpl.defaultDepositPct} data-pg="depositPct" class="mono" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="pt-weeks">Estimated Duration (Weeks)</label>
+          <input id="pt-weeks" type="number" min="1" max="52" step="1" value={tpl.defaultWeeks} data-pg="timelineWeeks" class="mono" />
+        </div>
+        <div class="field">
+          <label for="pt-summary">Executive Goal / Outcome Summary</label>
+          <input id="pt-summary" type="text" value={tpl.defaultSummary} data-pg="summary" />
+        </div>
+        <div class="field">
+          <label for="pt-deliv">Deliverables (One per line)</label>
+          <textarea id="pt-deliv" rows="4" data-pg="deliverablesText" style="width: 100%; border-radius: 10px; border: 1px solid var(--border-strong); background: rgba(15, 23, 42, 0.72); color: #f8fafc; padding: 0.65rem 0.8rem; font-family: inherit;">{tpl.defaultDeliverables.join('\n')}</textarea>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.25rem;">
+          <button type="button" class="btn btn-amber btn-sm" data-pg-copy>Copy Markdown Proposal</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">Print / Save PDF</button>
+          <a href="#" class="btn btn-primary btn-sm" data-pg-mail>Send via Email</a>
+          <a href={withBase(`/templates/${tpl.relatedSowSlug}/`)} class="btn btn-ghost btn-sm">Open Priced SOW →</a>
+        </div>
+      </div>
+
+      <div class="preview-panel" style="padding: 1.5rem;">
+        <div class="document-sheet" data-theme="executive" style="max-width: 100%; padding: 2rem; background: #ffffff; color: #0f172a; border-radius: 12px;">
+          <pre data-pg-preview style="white-space: pre-wrap; font-family: inherit; font-size: 0.86rem; line-height: 1.55; margin: 0; color: #0f172a;"></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-grid no-print" style="margin-top: 2.25rem;">
+      <div class="glass-card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.55rem;">Proposal Win-Rate Tip</h2>
+        <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">{tpl.winRateTip}</p>
+      </div>
+      <div class="glass-card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.55rem;">Scope Boundary Protection</h2>
+        <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">{tpl.scopeBoundaryTip}</p>
+      </div>
+    </div>
+
+    <section class="no-print" style="margin-top: 2.25rem;">
+      <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        {tpl.faqs.map((f) => (
+          <div class="glass-card">
+            <h3 style="font-size: 1rem; margin-bottom: 0.45rem;">{f.question}</h3>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); margin: 0;">{f.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="no-print" style="margin-top: 2.25rem;">
+      <h2 style="font-size: 1.2rem; margin-bottom: 0.85rem;">More Industry Proposal Templates &amp; Contract Tools</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+        <a href={withBase('/proposal-templates/')} class="btn btn-secondary btn-sm">All 20 Proposal Templates →</a>
+        {siblingProposals.map((p) => (
+          <a href={withBase(`/proposal-templates/${p.slug}/`)} class="btn btn-ghost btn-sm">{p.name.replace(' Proposal Template', '')}</a>
+        ))}
+        <a href={withBase('/contract-templates/')} class="btn btn-ghost btn-sm">Contract Templates</a>
+        <a href={withBase('/invoice-templates/')} class="btn btn-ghost btn-sm">Invoice Templates</a>
+      </div>
+    </section>
+
+    <div class="toast" data-pg-toast>Proposal Markdown copied!</div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { buildProposalDraft } from '../../lib/freeTools.ts';
+  import type { CurrencyCode } from '../../data/types.ts';
+
+  const root = document.querySelector('[data-prop-tpl]');
+  if (root) {
+    const fields = root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[data-pg]');
+    const previewEl = root.querySelector('[data-pg-preview]') as HTMLElement;
+    const copyBtn = root.querySelector('[data-pg-copy]') as HTMLButtonElement;
+    const mailBtn = root.querySelector('[data-pg-mail]') as HTMLAnchorElement;
+    const toastEl = root.querySelector('[data-pg-toast]') as HTMLElement;
+
+    let currentMd = '';
+
+    function readVal(key: string): string {
+      const el = root!.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`[data-pg="${key}"]`);
+      return el?.value ?? '';
+    }
+
+    function render() {
+      currentMd = buildProposalDraft({
+        studioName: readVal('studioName'),
+        clientName: readVal('clientName'),
+        projectTitle: readVal('projectTitle'),
+        currency: (readVal('currency') || 'USD') as CurrencyCode,
+        fee: Number(readVal('fee')) || 0,
+        depositPct: Number(readVal('depositPct')) || 50,
+        timelineWeeks: Number(readVal('timelineWeeks')) || 4,
+        summary: readVal('summary'),
+        deliverablesText: readVal('deliverablesText'),
+      });
+      previewEl.textContent = currentMd;
+      if (mailBtn) {
+        const subject = encodeURIComponent(`Project Proposal: ${readVal('projectTitle')}`);
+        const body = encodeURIComponent(currentMd);
+        mailBtn.href = `mailto:?subject=${subject}&body=${body}`;
+      }
+    }
+
+    fields.forEach((el) => el.addEventListener('input', render));
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(currentMd);
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2200);
+      } catch {}
+    });
+    render();
+  }
+</script>

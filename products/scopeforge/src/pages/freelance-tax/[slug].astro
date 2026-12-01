@@ -1,0 +1,254 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CurrencyOptions from '../../components/CurrencyOptions.astro';
+import { FREELANCE_TAX_COUNTRIES, type FreelanceTaxCountry } from '../../data/freelanceTaxCountries.ts';
+import { calculateFreelanceTax, formatCurrency } from '../../lib/freeTools.ts';
+import { withBase } from '../../lib/paths.ts';
+
+export function getStaticPaths() {
+  return FREELANCE_TAX_COUNTRIES.map((country) => ({
+    params: { slug: country.slug },
+    props: { country },
+  }));
+}
+
+interface Props {
+  country: FreelanceTaxCountry;
+}
+
+const { country } = Astro.props;
+const initialRes = calculateFreelanceTax({
+  annualRevenue: country.defaultRevenue,
+  deductibleExpenses: country.defaultExpenses,
+  mode: country.regimeMode,
+  incomeTaxPct: country.defaultIncomeTaxPct,
+});
+const siblingCountries = FREELANCE_TAX_COUNTRIES.filter((c) => c.slug !== country.slug).slice(0, 6);
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase(`/freelance-tax/${country.slug}/`)}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `${country.country} Freelance & Self-Employed Tax Calculator`,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description: `Estimate ${country.country} (${country.localTerm}) self-employed tax reserves, quarterly payments, and net take-home in ${country.defaultCurrency} or 152 ISO currencies.`,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: country.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ScopeForge', item: siteOrigin },
+      { '@type': 'ListItem', position: 2, name: 'Freelance Tax by Country', item: `${siteOrigin}${withBase('/freelance-tax/')}` },
+      { '@type': 'ListItem', position: 3, name: country.country, item: fullUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`${country.country} Freelance Tax Calculator (2026) — ${country.defaultCurrency} Quarterly Reserve | ScopeForge`}
+  description={`Free ${country.country} self-employed tax calculator (${country.localTerm}) in ${country.defaultCurrency}. Model deductible expenses, quarterly tax reserves & net take-home—zero signup.`}
+  canonicalPath={`/freelance-tax/${country.slug}/`}
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+        <span class="badge">{country.country} · {country.defaultCurrency}</span>
+        <span class="badge badge-pro">{country.localTerm}</span>
+      </div>
+      <h1 style="max-width: 26ch;">
+        {country.country} <span class="hero-gradient-text">Freelance Tax</span> Calculator
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Model your annual gross revenue, business deductions, quarterly set-aside, and after-tax net income for {country.country} contractors in {country.defaultCurrency} or 152 global currencies.
+      </p>
+    </div>
+  </section>
+
+  <div
+    class="container"
+    style="margin-top: 2.5rem;"
+    data-ft-country
+    data-ft-def-cur={country.defaultCurrency}
+    data-ft-def-mode={country.regimeMode}
+  >
+    <div class="calc-grid">
+      <div class="glass-card" style="padding: 1.75rem;">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="ftc-cur">Currency (152 ISO)</label>
+            <select id="ftc-cur" data-ft="currency">
+              <CurrencyOptions />
+            </select>
+          </div>
+          <div class="field">
+            <label for="ftc-rev">Annual Gross Revenue</label>
+            <input id="ftc-rev" type="number" min="0" step="1000" value={country.defaultRevenue} data-ft="annualRevenue" class="mono" />
+          </div>
+          <div class="field">
+            <label for="ftc-exp">Deductible Business Expenses</label>
+            <input id="ftc-exp" type="number" min="0" step="500" value={country.defaultExpenses} data-ft="deductibleExpenses" class="mono" />
+          </div>
+          <div class="field">
+            <label for="ftc-mode">Tax Regime Mode</label>
+            <select id="ftc-mode" data-ft="mode">
+              <option value="us-se" selected={country.regimeMode === 'us-se'}>US Freelancer (15.3% SE + Income)</option>
+              <option value="custom" selected={country.regimeMode === 'custom'}>Effective Combined Tax Rate (%)</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="ftc-inc">Effective Income / Social Tax Rate (%)</label>
+            <input id="ftc-inc" type="number" min="0" max="60" step="1" value={country.defaultIncomeTaxPct} data-ft="incomeTaxPct" class="mono" />
+          </div>
+        </div>
+        <p style="font-size: 0.78rem; color: var(--ink-subtle); margin: 1rem 0 0;">
+          Planning estimate only—confirm exact bracket thresholds, social charges, and deductions with a local chartered accountant or CPA.
+        </p>
+      </div>
+
+      <div class="calc-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.65rem;">Quarterly Estimated Reserve</span>
+          <div class="mono" style="font-size: clamp(2rem, 4vw, 2.85rem); font-weight: 800; color: var(--gold);" data-ft-quarterly>
+            {formatCurrency(initialRes.quarterlyReserve, country.defaultCurrency)}
+          </div>
+          <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.35rem 0 1.15rem;">
+            Recommended set-aside per quarter (<strong style="color: #fff;" data-ft-monthly>{formatCurrency(initialRes.monthlySetAside, country.defaultCurrency)}/mo</strong> into a tax vault).
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 0.85rem;">
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">Net Profit</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: #ffffff;" data-ft-net>{formatCurrency(initialRes.netProfit, country.defaultCurrency)}</div>
+            </div>
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">Total Annual Tax</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: var(--gold);" data-ft-total>{formatCurrency(initialRes.totalTax, country.defaultCurrency)}</div>
+            </div>
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">After-Tax Take-Home</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: var(--emerald-bright);" data-ft-home>{formatCurrency(initialRes.takeHomeNet, country.defaultCurrency)}</div>
+            </div>
+            <div class="glass-card" style="padding: 1rem;">
+              <div style="font-size: 0.74rem; color: var(--ink-muted);">Effective Rate</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700; color: #ffffff;" data-ft-pct>{initialRes.effectiveTotalPct.toFixed(2)}%</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary btn-sm" data-lt-copy>Copy Tax Breakdown</button>
+          <a href={withBase('/download/')} class="btn btn-amber btn-sm">Track Bank CSV &amp; P&amp;L Offline ($24)</a>
+          <a href={withBase('/freelance-tax/')} class="btn btn-ghost btn-sm">All 15 Countries →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-grid" style="margin-top: 2.25rem;">
+      <div class="glass-card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.55rem;">Filing &amp; Installment Deadlines ({country.country})</h2>
+        <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">{country.deadlineNote}</p>
+      </div>
+      <div class="glass-card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.55rem;">Deductions &amp; Tax Planning Tip</h2>
+        <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">{country.deductionTip}</p>
+      </div>
+    </div>
+
+    <section style="margin-top: 2.25rem;">
+      <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        {country.faqs.map((f) => (
+          <div class="glass-card">
+            <h3 style="font-size: 1rem; margin-bottom: 0.45rem;">{f.question}</h3>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); margin: 0;">{f.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section style="margin-top: 2.25rem;">
+      <h2 style="font-size: 1.2rem; margin-bottom: 0.85rem;">More Country Tax &amp; VAT Calculators</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+        <a href={withBase('/freelance-tax/')} class="btn btn-secondary btn-sm">All 15 Countries →</a>
+        {siblingCountries.map((c) => (
+          <a href={withBase(`/freelance-tax/${c.slug}/`)} class="btn btn-ghost btn-sm">{c.country} ({c.defaultCurrency})</a>
+        ))}
+        <a href={withBase('/vat/')} class="btn btn-ghost btn-sm">VAT / GST Calculators</a>
+        <a href={withBase('/sales-tax/')} class="btn btn-ghost btn-sm">US Sales Tax (50 States)</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { calculateFreelanceTax, formatCurrency } from '../../lib/freeTools.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-ft-country]');
+  if (root) {
+    const defCur = root.dataset.ftDefCur || 'USD';
+    const defMode = root.dataset.ftDefMode === 'custom' ? 'custom' : 'us-se';
+    const curSel = root.querySelector<HTMLSelectElement>('[data-ft="currency"]')!;
+    const modeSel = root.querySelector<HTMLSelectElement>('[data-ft="mode"]')!;
+    if (curSel.querySelector(`option[value="${defCur}"]`)) curSel.value = defCur;
+    modeSel.value = defMode;
+
+    const inputs = root.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-ft]');
+    const qEl = root.querySelector('[data-ft-quarterly]') as HTMLElement;
+    const mEl = root.querySelector('[data-ft-monthly]') as HTMLElement;
+    const netEl = root.querySelector('[data-ft-net]') as HTMLElement;
+    const totEl = root.querySelector('[data-ft-total]') as HTMLElement;
+    const homeEl = root.querySelector('[data-ft-home]') as HTMLElement;
+    const pctEl = root.querySelector('[data-ft-pct]') as HTMLElement;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-lt-copy]');
+    let lastSummary = '';
+
+    function readVal(key: string): string {
+      return root!.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-ft="${key}"]`)?.value ?? '';
+    }
+
+    function render() {
+      const cur = readVal('currency') || defCur;
+      const res = calculateFreelanceTax({
+        annualRevenue: Number(readVal('annualRevenue')) || 0,
+        deductibleExpenses: Number(readVal('deductibleExpenses')) || 0,
+        mode: readVal('mode') === 'custom' ? 'custom' : 'us-se',
+        incomeTaxPct: Number(readVal('incomeTaxPct')) || 0,
+      });
+      qEl.textContent = formatCurrency(res.quarterlyReserve, cur);
+      mEl.textContent = `${formatCurrency(res.monthlySetAside, cur)}/mo`;
+      netEl.textContent = formatCurrency(res.netProfit, cur);
+      totEl.textContent = formatCurrency(res.totalTax, cur);
+      homeEl.textContent = formatCurrency(res.takeHomeNet, cur);
+      pctEl.textContent = `${res.effectiveTotalPct.toFixed(2)}%`;
+      lastSummary = `Net Profit: ${netEl.textContent} | Total Tax (${pctEl.textContent}): ${totEl.textContent} | Quarterly Reserve: ${qEl.textContent} | Take-Home: ${homeEl.textContent}`;
+    }
+
+    inputs.forEach((el) => el.addEventListener('input', render));
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(lastSummary);
+      } catch {}
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy Tax Breakdown';
+      }, 1500);
+    });
+    render();
+  }
+</script>

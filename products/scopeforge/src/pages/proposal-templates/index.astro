@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROPOSAL_TEMPLATES } from '../../data/proposalTemplates.ts';
+import { withBase } from '../../lib/paths.ts';
+
+const categories = ['Development', 'Design', 'Marketing', 'Media', 'Consulting & Ops'] as const;
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/proposal-templates/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Free B2B Project Proposal Templates (20 Freelance & Agency Niches)',
+    url: fullUrl,
+    description:
+      'Customizable zero-signup client proposal templates for web design, Shopify, SEO, mobile apps, branding, AI automation, video production & consulting.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ScopeForge', item: siteOrigin },
+      { '@type': 'ListItem', position: 2, name: 'Proposal Generator', item: `${siteOrigin}${withBase('/proposal-generator/')}` },
+      { '@type': 'ListItem', position: 3, name: 'All 20 Proposal Templates', item: fullUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Free Business Proposal Templates (20 Freelance & Agency Niches) | ScopeForge"
+  description="Browse 20 pre-filled B2B project proposal templates across Development, Design, Marketing, Media & Consulting. Edit deliverables, timeline & deposit %, copy Markdown or print PDF free."
+  canonicalPath="/proposal-templates/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">20 Industry Proposal Templates · Zero Signup</span>
+      <h1 style="max-width: 24ch;">
+        B2B Project <span class="hero-gradient-text">Proposal Templates</span>
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 1.35rem;">
+        Pick your niche for an executive summary, clear deliverable list, change-order protection, and deposit milestones ready to customize in 60 seconds.
+      </p>
+      <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+        <a href={withBase('/proposal-generator/')} class="btn btn-primary">Open Universal Proposal Builder →</a>
+        <a href={withBase('/templates/')} class="btn btn-secondary">All 150 SOW Templates</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;">
+    {categories.map((cat) => {
+      const list = PROPOSAL_TEMPLATES.filter((p) => p.category === cat);
+      return (
+        <section style="margin-bottom: 2.75rem;">
+          <h2 style="font-size: 1.45rem; margin-bottom: 1rem;">{cat} ({list.length})</h2>
+          <div class="niche-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));">
+            {list.map((p) => (
+              <a href={withBase(`/proposal-templates/${p.slug}/`)} class="glass-card" style="text-decoration: none; color: inherit; display: grid; gap: 0.45rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                  <strong style="color: #ffffff; font-size: 1.02rem;">{p.name.replace(' Proposal Template', '')}</strong>
+                  <span class="badge">{p.defaultWeeks}w</span>
+                </div>
+                <div style="font-size: 0.84rem; color: var(--emerald-bright);">
+                  Typical Scope: ${p.defaultFee.toLocaleString('en-US')} ({p.defaultDepositPct}% deposit)
+                </div>
+                <div style="font-size: 0.78rem; color: var(--ink-muted);">Markdown + Mailto + Print PDF</div>
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

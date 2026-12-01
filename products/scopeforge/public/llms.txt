@@ -28,7 +28,9 @@
 - Milestone Payment Schedule Calculator: https://scopeforge.app/milestone-payment-calculator/
 - Deposit & Kill Fee Calculator: https://scopeforge.app/deposit-invoice-calculator/
 - Project Proposal Generator: https://scopeforge.app/proposal-generator/
+- Industry Proposal Templates (20 Niches): https://scopeforge.app/proposal-templates/
 - Freelance Quarterly Tax Calculator: https://scopeforge.app/freelance-tax-calculator/
+- Global Self-Employed Tax by Country (15 Countries): https://scopeforge.app/freelance-tax/
 - Value-Based Project Pricing Calculator: https://scopeforge.app/project-pricing-calculator/
 - Client Onboarding Checklist Generator: https://scopeforge.app/client-onboarding-checklist/
 - Hourly to Salary Calculator: https://scopeforge.app/hourly-to-salary-calculator/

@@ -1,7 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CurrencyOptions from '../components/CurrencyOptions.astro';
+import { FREELANCE_TAX_COUNTRIES } from '../data/freelanceTaxCountries.ts';
 import { withBase } from '../lib/paths.ts';
+
+const featuredTaxCountries = FREELANCE_TAX_COUNTRIES.slice(0, 10);
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
 const fullUrl = `${siteOrigin}${withBase('/freelance-tax-calculator/')}`;
@@ -103,11 +106,31 @@ const jsonLd = [
         </div>
 
         <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary btn-sm" data-lt-copy>Copy Tax Breakdown</button>
           <a href={withBase('/download/')} class="btn btn-amber btn-sm">Track Bank CSV &amp; P&amp;L Offline ($24)</a>
           <a href={withBase('/guides/quarterly-freelance-taxes-guide/')} class="btn btn-secondary btn-sm">Read Tax Reserve Guide</a>
         </div>
       </div>
     </div>
+
+    <section style="margin-top: 2.25rem;">
+      <div class="glass-card" style="display: grid; gap: 0.9rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <div>
+            <h2 style="font-size: 1.2rem; margin: 0 0 0.25rem;">Self-Employed Tax Calculators by Country</h2>
+            <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0;">
+              Pre-loaded currency, local filing deadlines &amp; social contribution notes across 15 countries.
+            </p>
+          </div>
+          <a href={withBase('/freelance-tax/')} class="btn btn-primary btn-sm">Browse All 15 Country Tax Hubs →</a>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          {featuredTaxCountries.map((c) => (
+            <a href={withBase(`/freelance-tax/${c.slug}/`)} class="btn btn-ghost btn-sm">{c.country} ({c.defaultCurrency})</a>
+          ))}
+        </div>
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
@@ -123,6 +146,8 @@ const jsonLd = [
     const totEl = root.querySelector('[data-ft-total]') as HTMLElement;
     const homeEl = root.querySelector('[data-ft-home]') as HTMLElement;
     const pctEl = root.querySelector('[data-ft-pct]') as HTMLElement;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-lt-copy]');
+    let lastSummary = '';
 
     function readVal(key: string): string {
       return root!.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-ft="${key}"]`)?.value ?? '';
@@ -142,9 +167,19 @@ const jsonLd = [
       totEl.textContent = formatCurrency(res.totalTax, cur);
       homeEl.textContent = formatCurrency(res.takeHomeNet, cur);
       pctEl.textContent = `${res.effectiveTotalPct.toFixed(2)}%`;
+      lastSummary = `Net Profit: ${netEl.textContent} | Total Tax (${pctEl.textContent}): ${totEl.textContent} | Quarterly Reserve: ${qEl.textContent} | Take-Home: ${homeEl.textContent}`;
     }
 
     inputs.forEach((el) => el.addEventListener('input', render));
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(lastSummary);
+      } catch {}
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy Tax Breakdown';
+      }, 1500);
+    });
     render();
   }
 </script>

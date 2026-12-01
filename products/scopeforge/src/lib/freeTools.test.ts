@@ -32,6 +32,8 @@ import { CANADA_PROVINCES } from '../data/canadaProvinces.ts';
 import { SALARY_CONVERSIONS } from '../data/salaryConversions.ts';
 import { INVOICE_TEMPLATES } from '../data/invoiceTemplates.ts';
 import { CONTRACT_TEMPLATES } from '../data/contractTemplates.ts';
+import { PROPOSAL_TEMPLATES } from '../data/proposalTemplates.ts';
+import { FREELANCE_TAX_COUNTRIES } from '../data/freelanceTaxCountries.ts';
 
 test('calculateRetainerTiers produces Bronze, Silver, and Gold monthly tiers with volume discounts', () => {
   const tiers = calculateRetainerTiers({ baseHourlyRate: 100, monthlyHours: 20, discountPct: 10 });
@@ -455,6 +457,31 @@ test('CONTRACT_TEMPLATES has 15 unique niches with valid terms and existing SOW 
     assert.ok(c.defaultDepositPct >= 10 && c.defaultDepositPct <= 100, `${c.slug}: deposit range`);
     assert.ok(c.defaultKillFeePct >= 10 && c.defaultKillFeePct <= 100, `${c.slug}: killFee range`);
     assert.ok(nicheSlugs.has(c.relatedSowSlug), `${c.slug}: missing relatedSowSlug ${c.relatedSowSlug}`);
+    assert.ok(c.faqs.length >= 2, `${c.slug}: faqs < 2`);
+  }
+});
+
+test('PROPOSAL_TEMPLATES has 20 unique niches with valid deliverables and existing SOW slugs', () => {
+  assert.equal(PROPOSAL_TEMPLATES.length, 20);
+  const slugs = new Set(PROPOSAL_TEMPLATES.map((p) => p.slug));
+  assert.equal(slugs.size, 20);
+  const nicheSlugs = new Set(NICHES.map((n) => n.slug));
+  for (const p of PROPOSAL_TEMPLATES) {
+    assert.ok(p.defaultFee > 0, `${p.slug}: fee > 0`);
+    assert.ok(p.defaultDeliverables.length >= 3, `${p.slug}: deliverables >= 3`);
+    assert.ok(nicheSlugs.has(p.relatedSowSlug), `${p.slug}: missing relatedSowSlug ${p.relatedSowSlug}`);
+    assert.ok(p.faqs.length >= 2, `${p.slug}: faqs < 2`);
+  }
+});
+
+test('FREELANCE_TAX_COUNTRIES has 15 unique countries with valid ISO currencies and rates', () => {
+  assert.equal(FREELANCE_TAX_COUNTRIES.length, 15);
+  const slugs = new Set(FREELANCE_TAX_COUNTRIES.map((c) => c.slug));
+  assert.equal(slugs.size, 15);
+  const currencyCodes = new Set(CURRENCIES.map((c) => c.code));
+  for (const c of FREELANCE_TAX_COUNTRIES) {
+    assert.ok(currencyCodes.has(c.defaultCurrency), `${c.slug}: invalid currency ${c.defaultCurrency}`);
+    assert.ok(c.defaultIncomeTaxPct >= 0 && c.defaultIncomeTaxPct <= 55, `${c.slug}: tax rate range`);
     assert.ok(c.faqs.length >= 2, `${c.slug}: faqs < 2`);
   }
 });

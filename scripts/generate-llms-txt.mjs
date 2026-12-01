@@ -10,6 +10,8 @@ import { FEE_PLATFORMS } from '../products/scopeforge/src/data/feePlatforms.ts';
 import { SALARY_CONVERSIONS } from '../products/scopeforge/src/data/salaryConversions.ts';
 import { INVOICE_TEMPLATES } from '../products/scopeforge/src/data/invoiceTemplates.ts';
 import { CONTRACT_TEMPLATES } from '../products/scopeforge/src/data/contractTemplates.ts';
+import { PROPOSAL_TEMPLATES } from '../products/scopeforge/src/data/proposalTemplates.ts';
+import { FREELANCE_TAX_COUNTRIES } from '../products/scopeforge/src/data/freelanceTaxCountries.ts';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(rootDir, 'products', 'scopeforge', 'public');
@@ -47,7 +49,9 @@ const llmsTxt = `# ScopeForge
 - Milestone Payment Schedule Calculator: https://scopeforge.app/milestone-payment-calculator/
 - Deposit & Kill Fee Calculator: https://scopeforge.app/deposit-invoice-calculator/
 - Project Proposal Generator: https://scopeforge.app/proposal-generator/
+- Industry Proposal Templates (${PROPOSAL_TEMPLATES.length} Niches): https://scopeforge.app/proposal-templates/
 - Freelance Quarterly Tax Calculator: https://scopeforge.app/freelance-tax-calculator/
+- Global Self-Employed Tax by Country (${FREELANCE_TAX_COUNTRIES.length} Countries): https://scopeforge.app/freelance-tax/
 - Value-Based Project Pricing Calculator: https://scopeforge.app/project-pricing-calculator/
 - Client Onboarding Checklist Generator: https://scopeforge.app/client-onboarding-checklist/
 - Hourly to Salary Calculator: https://scopeforge.app/hourly-to-salary-calculator/

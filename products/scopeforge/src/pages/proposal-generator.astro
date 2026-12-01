@@ -1,7 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CurrencyOptions from '../components/CurrencyOptions.astro';
+import { PROPOSAL_TEMPLATES } from '../data/proposalTemplates.ts';
 import { withBase } from '../lib/paths.ts';
+
+const featuredProposalSlugs = [
+  'web-design',
+  'shopify-store',
+  'seo-campaign',
+  'mobile-app',
+  'brand-identity',
+  'ai-automation',
+  'copywriting',
+  'consulting',
+];
+const featuredProposals = PROPOSAL_TEMPLATES.filter((p) => featuredProposalSlugs.includes(p.slug));
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
 const fullUrl = `${siteOrigin}${withBase('/proposal-generator/')}`;
@@ -115,6 +128,23 @@ Launch Cutover + Loom Handover Training</textarea>
       <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
         <a href={withBase('/templates/')} class="btn btn-secondary btn-sm">Browse 150 SOW Templates</a>
         <a href={withBase('/download/')} class="btn btn-amber btn-sm">Pro Offline ($24 once)</a>
+      </div>
+    </div>
+
+    <div class="glass-card no-print" style="margin-top: 1.5rem; display: grid; gap: 0.9rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <div>
+          <h2 style="font-size: 1.2rem; margin: 0 0 0.25rem;">Pre-Filled Proposal Templates by Industry</h2>
+          <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0;">
+            Start with industry-ready summaries, deliverable checklists, timelines &amp; deposit splits across 20 niches.
+          </p>
+        </div>
+        <a href={withBase('/proposal-templates/')} class="btn btn-primary btn-sm">Browse All 20 Proposal Templates →</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        {featuredProposals.map((p) => (
+          <a href={withBase(`/proposal-templates/${p.slug}/`)} class="btn btn-ghost btn-sm">{p.name.replace(' Proposal Template', '')}</a>
+        ))}
       </div>
     </div>
     <div class="toast" data-pg-toast>Proposal Markdown copied!</div>

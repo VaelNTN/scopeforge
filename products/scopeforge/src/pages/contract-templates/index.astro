@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CONTRACT_TEMPLATES } from '../../data/contractTemplates.ts';
+import { withBase } from '../../lib/paths.ts';
+
+const categories = ['Development', 'Design', 'Marketing', 'Media', 'Consulting & Ops'] as const;
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/contract-templates/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Free Freelance Contract Templates (15 Industry Agreements)',
+    url: fullUrl,
+    description:
+      'Customizable zero-signup service agreements for web development, graphic design, consulting, writing, photography, video production, AI consulting, and retainers.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ScopeForge', item: siteOrigin },
+      { '@type': 'ListItem', position: 2, name: 'Contract Generator', item: `${siteOrigin}${withBase('/contract-generator/')}` },
+      { '@type': 'ListItem', position: 3, name: 'All 15 Contract Templates', item: fullUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Free Freelance Contract Templates (15 Industries) — IP & Kill Fee Clauses | ScopeForge"
+  description="Browse 15 plain-English freelance contract templates with deposit milestones, revision round caps, IP transfer upon final payment, and kill fees—zero signup."
+  canonicalPath="/contract-templates/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">15 Service Agreement Templates · Zero Signup</span>
+      <h1 style="max-width: 24ch;">
+        Industry <span class="hero-gradient-text">Freelance Contract</span> Templates
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 1.35rem;">
+        Choose your niche for pre-configured deposit %, revision limits, kill-fee protection, and plain-English IP clauses—copy Markdown or print PDF immediately.
+      </p>
+      <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+        <a href={withBase('/contract-generator/')} class="btn btn-primary">Open Universal Contract Generator →</a>
+        <a href={withBase('/nda-generator/')} class="btn btn-secondary">Free NDA Generator</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;">
+    {categories.map((cat) => {
+      const list = CONTRACT_TEMPLATES.filter((c) => c.category === cat);
+      return (
+        <section style="margin-bottom: 2.75rem;">
+          <h2 style="font-size: 1.45rem; margin-bottom: 1rem;">{cat} ({list.length})</h2>
+          <div class="niche-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));">
+            {list.map((c) => (
+              <a href={withBase(`/contract-templates/${c.slug}/`)} class="glass-card" style="text-decoration: none; color: inherit; display: grid; gap: 0.45rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                  <strong style="color: #ffffff; font-size: 1.02rem;">{c.name.replace(' Contract Template', '').replace(' Template', '')}</strong>
+                  <span class="badge">{c.defaultDepositPct}% deposit</span>
+                </div>
+                <div style="font-size: 0.84rem; color: var(--emerald-bright);">
+                  {c.defaultRevisionRounds} revisions · {c.defaultKillFeePct}% kill fee
+                </div>
+                <div style="font-size: 0.78rem; color: var(--ink-muted);">IP transfer on final payment · Markdown + PDF</div>
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

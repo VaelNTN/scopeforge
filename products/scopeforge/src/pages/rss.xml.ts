@@ -7,6 +7,8 @@ import { LOCALE_HUBS, LOCALIZED_TOOLS } from '../data/locales.ts';
 import { FEE_PLATFORMS } from '../data/feePlatforms.ts';
 import { CANADA_PROVINCES } from '../data/canadaProvinces.ts';
 import { SALARY_CONVERSIONS } from '../data/salaryConversions.ts';
+import { INVOICE_TEMPLATES } from '../data/invoiceTemplates.ts';
+import { CONTRACT_TEMPLATES } from '../data/contractTemplates.ts';
 
 function escapeXml(value: string): string {
   return String(value ?? '')
@@ -54,6 +56,18 @@ export function GET(): Response {
       category: 'Free Tools',
     },
     {
+      title: 'Free Industry Invoice Templates (25 Freelance & Agency Niches)',
+      link: `${SITE}/invoice-templates/`,
+      description: 'Pre-filled invoice templates for web developers, designers, consultants, writers, photographers & 20 more niches.',
+      category: 'Invoice Templates',
+    },
+    ...INVOICE_TEMPLATES.slice(0, 4).map((t) => ({
+      title: `Free ${t.name}`,
+      link: `${SITE}/invoice-templates/${t.slug}/`,
+      description: t.billingTips,
+      category: 'Invoice Templates',
+    })),
+    {
       title: 'Free Monthly Retainer Pricing Calculator',
       link: `${SITE}/retainer-calculator/`,
       description: 'Compare 3 monthly retainer tiers (Core Support, Growth Partner, Dedicated Embedded) with automatic rollover hour caps.',
@@ -71,6 +85,18 @@ export function GET(): Response {
       description: 'Generate a plain-English Service Agreement with deposit milestones, revision caps, IP transfer upon full payment, and kill fees.',
       category: 'Free Tools',
     },
+    {
+      title: 'Free Freelance Contract Templates (15 Industry Agreements)',
+      link: `${SITE}/contract-templates/`,
+      description: 'Industry-specific service agreements with IP ownership, revision round limits, and kill-fee clauses.',
+      category: 'Contract Templates',
+    },
+    ...CONTRACT_TEMPLATES.slice(0, 4).map((c) => ({
+      title: `Free ${c.name}`,
+      link: `${SITE}/contract-templates/${c.slug}/`,
+      description: c.ipClauseTip,
+      category: 'Contract Templates',
+    })),
     {
       title: 'Free Mutual & One-Way NDA Generator',
       link: `${SITE}/nda-generator/`,

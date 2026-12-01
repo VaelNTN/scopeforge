@@ -8,6 +8,8 @@ import { US_STATES } from '../products/scopeforge/src/data/usStates.ts';
 import { CANADA_PROVINCES } from '../products/scopeforge/src/data/canadaProvinces.ts';
 import { FEE_PLATFORMS } from '../products/scopeforge/src/data/feePlatforms.ts';
 import { SALARY_CONVERSIONS } from '../products/scopeforge/src/data/salaryConversions.ts';
+import { INVOICE_TEMPLATES } from '../products/scopeforge/src/data/invoiceTemplates.ts';
+import { CONTRACT_TEMPLATES } from '../products/scopeforge/src/data/contractTemplates.ts';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(rootDir, 'products', 'scopeforge', 'public');
@@ -34,9 +36,11 @@ const llmsTxt = `# ScopeForge
 - Freelance Hourly & Day Rate Calculator: https://scopeforge.app/freelance-rate-calculator/
 - Scope Change Order Generator: https://scopeforge.app/change-order-generator/
 - Freelance Invoice Generator: https://scopeforge.app/invoice-generator/
+- Industry Invoice Templates (${INVOICE_TEMPLATES.length} Niches): https://scopeforge.app/invoice-templates/
 - Monthly Retainer Pricing Calculator: https://scopeforge.app/retainer-calculator/
 - Overdue Invoice Late Fee Calculator: https://scopeforge.app/late-fee-calculator/
 - Freelance Service Contract Generator: https://scopeforge.app/contract-generator/
+- Freelance Contract Templates (${CONTRACT_TEMPLATES.length} Niches): https://scopeforge.app/contract-templates/
 - Mutual & One-Way NDA Generator: https://scopeforge.app/nda-generator/
 - Project Timeline & Milestone Generator: https://scopeforge.app/project-timeline-generator/
 - Project Profit Margin Calculator: https://scopeforge.app/project-profit-margin-calculator/

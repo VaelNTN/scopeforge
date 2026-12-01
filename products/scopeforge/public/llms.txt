@@ -17,9 +17,11 @@
 - Freelance Hourly & Day Rate Calculator: https://scopeforge.app/freelance-rate-calculator/
 - Scope Change Order Generator: https://scopeforge.app/change-order-generator/
 - Freelance Invoice Generator: https://scopeforge.app/invoice-generator/
+- Industry Invoice Templates (25 Niches): https://scopeforge.app/invoice-templates/
 - Monthly Retainer Pricing Calculator: https://scopeforge.app/retainer-calculator/
 - Overdue Invoice Late Fee Calculator: https://scopeforge.app/late-fee-calculator/
 - Freelance Service Contract Generator: https://scopeforge.app/contract-generator/
+- Freelance Contract Templates (15 Niches): https://scopeforge.app/contract-templates/
 - Mutual & One-Way NDA Generator: https://scopeforge.app/nda-generator/
 - Project Timeline & Milestone Generator: https://scopeforge.app/project-timeline-generator/
 - Project Profit Margin Calculator: https://scopeforge.app/project-profit-margin-calculator/

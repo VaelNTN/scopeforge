@@ -30,6 +30,8 @@ import { US_STATES } from '../data/usStates.ts';
 import { FEE_PLATFORMS } from '../data/feePlatforms.ts';
 import { CANADA_PROVINCES } from '../data/canadaProvinces.ts';
 import { SALARY_CONVERSIONS } from '../data/salaryConversions.ts';
+import { INVOICE_TEMPLATES } from '../data/invoiceTemplates.ts';
+import { CONTRACT_TEMPLATES } from '../data/contractTemplates.ts';
 
 test('calculateRetainerTiers produces Bronze, Silver, and Gold monthly tiers with volume discounts', () => {
   const tiers = calculateRetainerTiers({ baseHourlyRate: 100, monthlyHours: 20, discountPct: 10 });
@@ -427,5 +429,32 @@ test('SALARY_CONVERSIONS has 25 unique entries (15 hourly + 10 annual) with cons
     assert.ok(s.annualFullTime > 0, `${s.slug}: annualFullTime > 0`);
     assert.ok(Math.abs(s.annualFullTime - s.hourlyRate * 2080) <= 25, `${s.slug}: 2080h reconciliation`);
     assert.ok(s.faqs.length >= 2, `${s.slug}: missing faqs`);
+  }
+});
+
+test('INVOICE_TEMPLATES has 25 unique niches with valid currencies, items, and existing SOW slugs', () => {
+  assert.equal(INVOICE_TEMPLATES.length, 25);
+  const slugs = new Set(INVOICE_TEMPLATES.map((t) => t.slug));
+  assert.equal(slugs.size, 25);
+  const nicheSlugs = new Set(NICHES.map((n) => n.slug));
+  const currencyCodes = new Set(CURRENCIES.map((c) => c.code));
+  for (const t of INVOICE_TEMPLATES) {
+    assert.ok(currencyCodes.has(t.defaultCurrency), `${t.slug}: invalid currency`);
+    assert.ok(t.defaultItems.length >= 2, `${t.slug}: defaultItems < 2`);
+    assert.ok(nicheSlugs.has(t.relatedSowSlug), `${t.slug}: missing relatedSowSlug ${t.relatedSowSlug}`);
+    assert.ok(t.faqs.length >= 2, `${t.slug}: faqs < 2`);
+  }
+});
+
+test('CONTRACT_TEMPLATES has 15 unique niches with valid terms and existing SOW slugs', () => {
+  assert.equal(CONTRACT_TEMPLATES.length, 15);
+  const slugs = new Set(CONTRACT_TEMPLATES.map((c) => c.slug));
+  assert.equal(slugs.size, 15);
+  const nicheSlugs = new Set(NICHES.map((n) => n.slug));
+  for (const c of CONTRACT_TEMPLATES) {
+    assert.ok(c.defaultDepositPct >= 10 && c.defaultDepositPct <= 100, `${c.slug}: deposit range`);
+    assert.ok(c.defaultKillFeePct >= 10 && c.defaultKillFeePct <= 100, `${c.slug}: killFee range`);
+    assert.ok(nicheSlugs.has(c.relatedSowSlug), `${c.slug}: missing relatedSowSlug ${c.relatedSowSlug}`);
+    assert.ok(c.faqs.length >= 2, `${c.slug}: faqs < 2`);
   }
 });

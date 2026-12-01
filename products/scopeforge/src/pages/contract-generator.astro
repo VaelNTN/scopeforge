@@ -1,7 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CurrencyOptions from '../components/CurrencyOptions.astro';
+import { CONTRACT_TEMPLATES } from '../data/contractTemplates.ts';
 import { withBase } from '../lib/paths.ts';
+
+const featuredContractSlugs = [
+  'web-development',
+  'graphic-design',
+  'consulting-agreement',
+  'freelance-writing',
+  'photography',
+  'video-production',
+  'seo-retainer',
+  'independent-contractor',
+];
+const featuredContracts = CONTRACT_TEMPLATES.filter((c) => featuredContractSlugs.includes(c.slug));
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
 const fullUrl = `${siteOrigin}${withBase('/contract-generator/')}`;
@@ -126,12 +139,29 @@ const jsonLd = [
       <div>
         <strong style="color: var(--gold);">Need custom SOW deliverables + Client Intake + 1-Click Invoices?</strong>
         <p style="font-size: 0.86rem; color: var(--ink-muted); margin: 0.25rem 0 0;">
-          Pair your contract with any of our 100 pre-priced niche SOW templates—and unlock white-label PDF/Word + Offline App for $24 once.
+          Pair your contract with any of our 150 pre-priced niche SOW templates—and unlock white-label PDF/Word + Offline App for $24 once.
         </p>
       </div>
       <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-        <a href={withBase('/templates/')} class="btn btn-secondary btn-sm">Browse 100 SOW Templates</a>
+        <a href={withBase('/templates/')} class="btn btn-secondary btn-sm">Browse 150 SOW Templates</a>
         <a href={withBase('/pricing/')} class="btn btn-amber btn-sm">Unlock Pro ($24 once)</a>
+      </div>
+    </div>
+
+    <div class="glass-card no-print" style="margin-top: 1.5rem; display: grid; gap: 0.9rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <div>
+          <h2 style="font-size: 1.2rem; margin: 0 0 0.25rem;">Pre-Configured Contract Templates by Niche</h2>
+          <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0;">
+            Start with industry-tuned deposit milestones, revision round caps, and kill fees across 15 specialties.
+          </p>
+        </div>
+        <a href={withBase('/contract-templates/')} class="btn btn-primary btn-sm">Browse All 15 Industry Contract Templates →</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        {featuredContracts.map((c) => (
+          <a href={withBase(`/contract-templates/${c.slug}/`)} class="btn btn-ghost btn-sm">{c.name.replace(' Contract Template', '').replace(' Template', '')}</a>
+        ))}
       </div>
     </div>
     <div class="toast" data-cg-toast>Contract Markdown copied!</div>

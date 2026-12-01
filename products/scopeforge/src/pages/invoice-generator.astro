@@ -1,7 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CurrencyOptions from '../components/CurrencyOptions.astro';
+import { INVOICE_TEMPLATES } from '../data/invoiceTemplates.ts';
 import { withBase } from '../lib/paths.ts';
+
+const featuredInvoiceSlugs = [
+  'web-developer',
+  'graphic-design',
+  'consulting',
+  'freelance-writer',
+  'photography',
+  'video-editing',
+  'seo-agency',
+  'independent-contractor',
+];
+const featuredInvoices = INVOICE_TEMPLATES.filter((t) => featuredInvoiceSlugs.includes(t.slug));
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
 const fullUrl = `${siteOrigin}${withBase('/invoice-generator/')}`;
@@ -148,6 +161,23 @@ const jsonLd = [
             <div data-ig-preview></div>
           </article>
         </div>
+      </div>
+    </div>
+
+    <div class="glass-card no-print" style="margin-top: 2rem; display: grid; gap: 0.9rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <div>
+          <h2 style="font-size: 1.2rem; margin: 0 0 0.25rem;">Pre-Filled Invoice Templates by Industry</h2>
+          <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0;">
+            Launch pre-loaded line items and Net payment terms tailored to 25 freelance specialties.
+          </p>
+        </div>
+        <a href={withBase('/invoice-templates/')} class="btn btn-primary btn-sm">Browse All 25 Industry Invoice Templates →</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        {featuredInvoices.map((t) => (
+          <a href={withBase(`/invoice-templates/${t.slug}/`)} class="btn btn-ghost btn-sm">{t.name.replace(' Invoice Template', '')}</a>
+        ))}
       </div>
     </div>
   </div>

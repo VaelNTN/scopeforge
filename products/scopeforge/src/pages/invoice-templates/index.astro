@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { INVOICE_TEMPLATES } from '../../data/invoiceTemplates.ts';
+import { withBase } from '../../lib/paths.ts';
+
+const categories = ['Development', 'Design', 'Marketing', 'Media', 'Consulting & Ops'] as const;
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/invoice-templates/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Free Industry Invoice Templates (25 Freelance & Agency Niches)',
+    url: fullUrl,
+    description:
+      'Customizable zero-signup commercial invoice templates for web developers, graphic designers, consultants, writers, photographers, SEO agencies & 19 more specialties.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ScopeForge', item: siteOrigin },
+      { '@type': 'ListItem', position: 2, name: 'Invoice Generator', item: `${siteOrigin}${withBase('/invoice-generator/')}` },
+      { '@type': 'ListItem', position: 3, name: 'All 25 Invoice Templates', item: fullUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Free Industry Invoice Templates (25 Freelance Niches) — Zero Signup | ScopeForge"
+  description="Browse 25 pre-filled freelance and agency invoice templates across Development, Design, Marketing, Media & Consulting. Edit line items live, print PDF, or send reminders free."
+  canonicalPath="/invoice-templates/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">25 Pre-Filled Commercial Invoice Templates · Zero Signup</span>
+      <h1 style="max-width: 24ch;">
+        Industry <span class="hero-gradient-text">Invoice Templates</span> for Freelancers
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 1.35rem;">
+        Pick your discipline below for pre-loaded industry line items, Net payment terms, tax/VAT %, 152 ISO currencies, and clean printable PDFs—zero account required.
+      </p>
+      <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+        <a href={withBase('/invoice-generator/')} class="btn btn-primary">Open Blank Invoice Builder →</a>
+        <a href={withBase('/templates/')} class="btn btn-secondary">All 150 SOW Templates</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;">
+    {categories.map((cat) => {
+      const list = INVOICE_TEMPLATES.filter((t) => t.category === cat);
+      return (
+        <section style="margin-bottom: 2.75rem;">
+          <h2 style="font-size: 1.45rem; margin-bottom: 1rem;">{cat} ({list.length})</h2>
+          <div class="niche-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));">
+            {list.map((tpl) => {
+              const total = tpl.defaultItems.reduce((sum, i) => sum + i.hours * i.rate, 0);
+              return (
+                <a href={withBase(`/invoice-templates/${tpl.slug}/`)} class="glass-card" style="text-decoration: none; color: inherit; display: grid; gap: 0.45rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                    <strong style="color: #ffffff; font-size: 1.02rem;">{tpl.name.replace(' Invoice Template', '')}</strong>
+                    <span class="badge">Net-{tpl.defaultDueDays}</span>
+                  </div>
+                  <div style="font-size: 0.84rem; color: var(--emerald-bright);">Sample Total: ${total.toLocaleString('en-US')}</div>
+                  <div style="font-size: 0.78rem; color: var(--ink-muted);">{tpl.defaultItems.length} pre-loaded scope lines · Print PDF</div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

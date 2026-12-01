@@ -25,6 +25,7 @@ import { NICHES } from '../data/niches.ts';
 import { VAT_COUNTRIES } from '../data/vatCountries.ts';
 import { FREELANCE_ROLES } from '../data/freelanceRoles.ts';
 import { LOCALIZED_TOOLS, LOCALE_HUBS } from '../data/locales.ts';
+import { US_STATES } from '../data/usStates.ts';
 
 test('calculateRetainerTiers produces Bronze, Silver, and Gold monthly tiers with volume discounts', () => {
   const tiers = calculateRetainerTiers({ baseHourlyRate: 100, monthlyHours: 20, discountPct: 10 });
@@ -344,4 +345,21 @@ test('calculateBreakEven computes required revenue, break-even hours, and monthl
   assert.equal(res.projectedRevenue, 11000);
   assert.equal(res.projectedMonthlySurplus, 1800);
   assert.equal(res.status, 'profitable');
+});
+
+test('US_STATES has 51 unique entries (50 states + DC) with valid tax rates and USD presets', () => {
+  assert.equal(US_STATES.length, 51);
+  const slugs = new Set(US_STATES.map((s) => s.slug));
+  const abbrs = new Set(US_STATES.map((s) => s.abbr));
+  assert.equal(slugs.size, 51);
+  assert.equal(abbrs.size, 51);
+  for (const s of US_STATES) {
+    assert.ok(s.stateRate >= 0 && s.stateRate <= 10, `${s.slug}: invalid stateRate ${s.stateRate}`);
+    assert.ok(s.avgCombinedRate >= 0 && s.avgCombinedRate <= 15, `${s.slug}: invalid avgCombinedRate ${s.avgCombinedRate}`);
+    assert.ok(s.presets.length >= 2, `${s.slug}: missing presets`);
+    assert.ok(s.faqs.length >= 2, `${s.slug}: missing faqs`);
+    for (const p of s.presets) {
+      assert.equal(p.currency, 'USD', `${s.slug}: preset currency must be USD`);
+    }
+  }
 });

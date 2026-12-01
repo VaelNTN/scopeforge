@@ -12,7 +12,7 @@
 - RSS Feed: https://scopeforge.app/rss.xml
 - Complete Index (150 Niches): https://scopeforge.app/llms-full.txt
 
-## Free Interactive Tools (No Signup)
+## Free Interactive Tools (No Signup — 24+ Tools)
 - Scope-Creep Cost Calculator: https://scopeforge.app/scope-creep-calculator/
 - Freelance Hourly & Day Rate Calculator: https://scopeforge.app/freelance-rate-calculator/
 - Scope Change Order Generator: https://scopeforge.app/change-order-generator/
@@ -30,17 +30,17 @@
 - Value-Based Project Pricing Calculator: https://scopeforge.app/project-pricing-calculator/
 - Client Onboarding Checklist Generator: https://scopeforge.app/client-onboarding-checklist/
 - Hourly to Salary Calculator: https://scopeforge.app/hourly-to-salary-calculator/
-- VAT / GST & Sales Tax Calculator: https://scopeforge.app/vat-gst-calculator/
-- Quote & Estimate Generator: https://scopeforge.app/quote-generator/
-- Weekly Timesheet & Overtime Calculator: https://scopeforge.app/timesheet-calculator/
+- VAT / GST Calculator: https://scopeforge.app/vat-gst-calculator/
+- Client Quote Generator: https://scopeforge.app/quote-generator/
+- Weekly Timesheet Calculator: https://scopeforge.app/timesheet-calculator/
 - US Sales Tax Calculator: https://scopeforge.app/sales-tax-calculator/
-- Canada & Global GST / HST Calculator: https://scopeforge.app/gst-hst-calculator/
+- US Sales Tax by State (51 States + DC): https://scopeforge.app/sales-tax/
+- Canada GST / HST Calculator: https://scopeforge.app/gst-hst-calculator/
 - Freelance Day Rate Calculator: https://scopeforge.app/freelance-day-rate-calculator/
-- Freelance & Agency Break-Even Calculator: https://scopeforge.app/break-even-calculator/
+- Freelance Break-Even Calculator: https://scopeforge.app/break-even-calculator/
 - Global VAT & GST Calculators (30 Countries): https://scopeforge.app/vat/
-- Freelance Role Rate Benchmarks (30 Roles): https://scopeforge.app/rates/
-- Free Embeddable Calculator Widgets: https://scopeforge.app/embed/
-- Multilingual Free Tools Hubs: https://scopeforge.app/nl/ | https://scopeforge.app/es/ | https://scopeforge.app/de/ | https://scopeforge.app/fr/ | https://scopeforge.app/pt/ | https://scopeforge.app/it/ | https://scopeforge.app/pl/ | https://scopeforge.app/ja/ | https://scopeforge.app/tr/ | https://scopeforge.app/ko/ | https://scopeforge.app/zh/ | https://scopeforge.app/hi/ | https://scopeforge.app/ar/ | https://scopeforge.app/ru/ | https://scopeforge.app/id/ | https://scopeforge.app/vi/ | https://scopeforge.app/uk/
+- Freelance Rate Benchmarks (30 Roles): https://scopeforge.app/rates/
+- Free Embeddable Widgets: https://scopeforge.app/embed/
 - Agency Protection Vault (Pushback Scripts, Change Orders, MSA Clauses): https://scopeforge.app/vault/
 
 ## Category Hubs

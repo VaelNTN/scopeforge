@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { NICHES } from '../products/scopeforge/src/data/niches.ts';
 import { COMPETITORS } from '../products/scopeforge/src/data/competitors.ts';
 import { GUIDES } from '../products/scopeforge/src/data/guides.ts';
+import { US_STATES } from '../products/scopeforge/src/data/usStates.ts';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(rootDir, 'products', 'scopeforge', 'public');
@@ -25,7 +26,7 @@ const llmsTxt = `# ScopeForge
 - RSS Feed: https://scopeforge.app/rss.xml
 - Complete Index (${NICHES.length} Niches): https://scopeforge.app/llms-full.txt
 
-## Free Interactive Tools (No Signup)
+## Free Interactive Tools (No Signup — 24+ Tools)
 - Scope-Creep Cost Calculator: https://scopeforge.app/scope-creep-calculator/
 - Freelance Hourly & Day Rate Calculator: https://scopeforge.app/freelance-rate-calculator/
 - Scope Change Order Generator: https://scopeforge.app/change-order-generator/
@@ -42,6 +43,18 @@ const llmsTxt = `# ScopeForge
 - Freelance Quarterly Tax Calculator: https://scopeforge.app/freelance-tax-calculator/
 - Value-Based Project Pricing Calculator: https://scopeforge.app/project-pricing-calculator/
 - Client Onboarding Checklist Generator: https://scopeforge.app/client-onboarding-checklist/
+- Hourly to Salary Calculator: https://scopeforge.app/hourly-to-salary-calculator/
+- VAT / GST Calculator: https://scopeforge.app/vat-gst-calculator/
+- Client Quote Generator: https://scopeforge.app/quote-generator/
+- Weekly Timesheet Calculator: https://scopeforge.app/timesheet-calculator/
+- US Sales Tax Calculator: https://scopeforge.app/sales-tax-calculator/
+- US Sales Tax by State (${US_STATES.length} States + DC): https://scopeforge.app/sales-tax/
+- Canada GST / HST Calculator: https://scopeforge.app/gst-hst-calculator/
+- Freelance Day Rate Calculator: https://scopeforge.app/freelance-day-rate-calculator/
+- Freelance Break-Even Calculator: https://scopeforge.app/break-even-calculator/
+- Global VAT & GST Calculators (30 Countries): https://scopeforge.app/vat/
+- Freelance Rate Benchmarks (30 Roles): https://scopeforge.app/rates/
+- Free Embeddable Widgets: https://scopeforge.app/embed/
 - Agency Protection Vault (Pushback Scripts, Change Orders, MSA Clauses): https://scopeforge.app/vault/
 
 ## Category Hubs

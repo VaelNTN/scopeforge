@@ -32,11 +32,14 @@
 | Reddit (`r/SideProject`) | Removed by Reddit filters | https://www.reddit.com/r/SideProject/comments/1ya0pqu/i_got_tired_of_39mo_proposal_saas_and_scope_creep/ — "Deze post is verwijderd door de filters van Reddit." (`r/BEFreelance` skipped) |
 | Hacker News (Show HN) | Skipped by user | Closed by user during login step |
 
-## GitHub Releases & Awesome-List PRs (Waves 14–15 + Merged Update)
+## GitHub Releases & Awesome-List PRs (Waves 14–19 + Merged Update)
 
 | Repository / Release | Status | URL |
 |---|---|---|
+| `VaelNTN/scopeforge` Release `v5.1.0` | **PUBLISHED** | https://github.com/VaelNTN/scopeforge/releases/tag/v5.1.0 |
+| `VaelNTN/scopeforge` Release `v5.0.0` | **PUBLISHED** | https://github.com/VaelNTN/scopeforge/releases/tag/v5.0.0 |
 | `VaelNTN/scopeforge` Release `v4.9.2` | **PUBLISHED** | https://github.com/VaelNTN/scopeforge/releases/tag/v4.9.2 |
+| `johnjago/awesome-free-software` (3.0k★) | **OPEN** (Wave 19, PR #184) | https://github.com/johnjago/awesome-free-software/pull/184 |
 | `open-saas-directory/awesome-saas-directory` | **OPEN** (Wave 15, PR #62) | https://github.com/open-saas-directory/awesome-saas-directory/pull/62 |
 | `Ibexoft/awesome-startup-tools-list` (1.1k★) | **OPEN** (Wave 15, PR #392) | https://github.com/Ibexoft/awesome-startup-tools-list/pull/392 |
 | `cjbarber/ToolsOfTheTrade` (17.2k★) | **OPEN** (Wave 14, PR #639) | https://github.com/cjbarber/ToolsOfTheTrade/pull/639 |

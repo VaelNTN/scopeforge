@@ -10,6 +10,7 @@ import {
   calculateHourlyToSalary,
   calculateLateFee,
   calculateMilestoneSchedule,
+  calculatePlatformFee,
   calculateProjectPricing,
   calculateProjectProfitMargin,
   calculateProjectTimeline,
@@ -26,6 +27,8 @@ import { VAT_COUNTRIES } from '../data/vatCountries.ts';
 import { FREELANCE_ROLES } from '../data/freelanceRoles.ts';
 import { LOCALIZED_TOOLS, LOCALE_HUBS } from '../data/locales.ts';
 import { US_STATES } from '../data/usStates.ts';
+import { FEE_PLATFORMS } from '../data/feePlatforms.ts';
+import { CANADA_PROVINCES } from '../data/canadaProvinces.ts';
 
 test('calculateRetainerTiers produces Bronze, Silver, and Gold monthly tiers with volume discounts', () => {
   const tiers = calculateRetainerTiers({ baseHourlyRate: 100, monthlyHours: 20, discountPct: 10 });
@@ -360,6 +363,54 @@ test('US_STATES has 51 unique entries (50 states + DC) with valid tax rates and 
     assert.ok(s.faqs.length >= 2, `${s.slug}: missing faqs`);
     for (const p of s.presets) {
       assert.equal(p.currency, 'USD', `${s.slug}: preset currency must be USD`);
+    }
+  }
+});
+
+test('calculatePlatformFee computes forward fees, reverse target-net gross charge, and fee caps accurately', () => {
+  const fwd = calculatePlatformFee({ amount: 100, feePct: 2.9, fixedFee: 0.3, mode: 'charge' });
+  assert.equal(fwd.grossCharge, 100);
+  assert.equal(fwd.feeAmount, 3.2);
+  assert.equal(fwd.netPayout, 96.8);
+  assert.equal(fwd.effectiveFeePct, 3.2);
+
+  const rev = calculatePlatformFee({ amount: 1000, feePct: 2.9, fixedFee: 0.3, mode: 'receive' });
+  assert.equal(rev.grossCharge, 1030.18);
+  assert.equal(rev.netPayout, 1000);
+  assert.equal(rev.feeAmount, 30.18);
+
+  const ach = calculatePlatformFee({ amount: 10000, feePct: 0.8, fixedFee: 0, mode: 'charge', feeCap: 5 });
+  assert.equal(ach.feeAmount, 5);
+  assert.equal(ach.netPayout, 9995);
+});
+
+test('FEE_PLATFORMS has 15 unique platforms with valid currencies, presets, and FAQs', () => {
+  assert.equal(FEE_PLATFORMS.length, 15);
+  const slugs = new Set(FEE_PLATFORMS.map((p) => p.slug));
+  assert.equal(slugs.size, 15);
+  const currencyCodes = new Set(CURRENCIES.map((c) => c.code));
+  for (const p of FEE_PLATFORMS) {
+    assert.ok(currencyCodes.has(p.defaultCurrency), `${p.slug}: invalid currency`);
+    assert.ok(p.presets.length >= 2, `${p.slug}: presets < 2`);
+    assert.ok(p.faqs.length >= 2, `${p.slug}: faqs < 2`);
+    for (const pr of p.presets) {
+      assert.ok(currencyCodes.has(pr.currency), `${p.slug}: preset invalid currency ${pr.currency}`);
+    }
+  }
+});
+
+test('CANADA_PROVINCES has 13 unique provinces/territories with valid rates and CAD presets', () => {
+  assert.equal(CANADA_PROVINCES.length, 13);
+  const slugs = new Set(CANADA_PROVINCES.map((p) => p.slug));
+  const abbrs = new Set(CANADA_PROVINCES.map((p) => p.abbr));
+  assert.equal(slugs.size, 13);
+  assert.equal(abbrs.size, 13);
+  for (const p of CANADA_PROVINCES) {
+    assert.ok(p.totalRate >= 5 && p.totalRate <= 15, `${p.slug}: invalid rate ${p.totalRate}`);
+    assert.ok(p.presets.length >= 2, `${p.slug}: presets < 2`);
+    assert.ok(p.faqs.length >= 2, `${p.slug}: faqs < 2`);
+    for (const pr of p.presets) {
+      assert.equal(pr.currency, 'CAD', `${p.slug}: preset currency must be CAD`);
     }
   }
 });

@@ -4,6 +4,8 @@ import { GUIDES } from '../data/guides.ts';
 import { VAT_COUNTRIES } from '../data/vatCountries.ts';
 import { FREELANCE_ROLES } from '../data/freelanceRoles.ts';
 import { LOCALE_HUBS, LOCALIZED_TOOLS } from '../data/locales.ts';
+import { FEE_PLATFORMS } from '../data/feePlatforms.ts';
+import { CANADA_PROVINCES } from '../data/canadaProvinces.ts';
 
 function escapeXml(value: string): string {
   return String(value ?? '')
@@ -146,6 +148,36 @@ export function GET(): Response {
       description: 'Calculate weekly billable hours after unpaid breaks, overtime pay, and export client CSV logs.',
       category: 'Free Tools',
     },
+    {
+      title: 'US Sales Tax Calculators by State (All 50 States + DC)',
+      link: `${SITE}/sales-tax/`,
+      description: 'State base & metro combined US sales tax calculators for every state + DC with reverse receipt extraction.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Canada Tax Calculators by Province (All 13 Provinces & Territories)',
+      link: `${SITE}/ca-tax/`,
+      description: 'Province-specific Canadian GST, HST, QST, and PST forward & reverse tax calculators in CAD.',
+      category: 'Free Tools',
+    },
+    {
+      title: 'Stripe, PayPal, Upwork & Freelance Fee Calculators (15 Platforms)',
+      link: `${SITE}/fees/`,
+      description: 'Forward payout & reverse target-net fee calculators across 15 payment processors and freelance marketplaces.',
+      category: 'Free Tools',
+    },
+    ...FEE_PLATFORMS.slice(0, 6).map((fp) => ({
+      title: `${fp.name} Fee Calculator (${fp.headlineRate})`,
+      link: `${SITE}/fees/${fp.slug}/`,
+      description: `Forward net payout and reverse target-net invoice calculator for ${fp.name}.`,
+      category: 'Fee Calculators',
+    })),
+    ...CANADA_PROVINCES.slice(0, 4).map((cp) => ({
+      title: `${cp.name} ${cp.taxSystem} Calculator (${cp.totalRate}%)`,
+      link: `${SITE}/ca-tax/${cp.slug}/`,
+      description: `${cp.name} (${cp.abbr}) ${cp.taxSystem} forward & reverse tax calculator in CAD.`,
+      category: 'Canada Tax Calculators',
+    })),
     {
       title: 'Agency Protection Vault (Pushback Scripts & MSA Clauses)',
       link: `${SITE}/vault/`,

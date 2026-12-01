@@ -5,6 +5,8 @@ import { NICHES } from '../products/scopeforge/src/data/niches.ts';
 import { COMPETITORS } from '../products/scopeforge/src/data/competitors.ts';
 import { GUIDES } from '../products/scopeforge/src/data/guides.ts';
 import { US_STATES } from '../products/scopeforge/src/data/usStates.ts';
+import { CANADA_PROVINCES } from '../products/scopeforge/src/data/canadaProvinces.ts';
+import { FEE_PLATFORMS } from '../products/scopeforge/src/data/feePlatforms.ts';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(rootDir, 'products', 'scopeforge', 'public');
@@ -50,6 +52,8 @@ const llmsTxt = `# ScopeForge
 - US Sales Tax Calculator: https://scopeforge.app/sales-tax-calculator/
 - US Sales Tax by State (${US_STATES.length} States + DC): https://scopeforge.app/sales-tax/
 - Canada GST / HST Calculator: https://scopeforge.app/gst-hst-calculator/
+- Canada Tax by Province (${CANADA_PROVINCES.length} Provinces & Territories): https://scopeforge.app/ca-tax/
+- Payment & Marketplace Fee Calculators (${FEE_PLATFORMS.length} Platforms: Stripe, PayPal, Upwork, Fiverr, Wise, Polar.sh): https://scopeforge.app/fees/
 - Freelance Day Rate Calculator: https://scopeforge.app/freelance-day-rate-calculator/
 - Freelance Break-Even Calculator: https://scopeforge.app/break-even-calculator/
 - Global VAT & GST Calculators (30 Countries): https://scopeforge.app/vat/

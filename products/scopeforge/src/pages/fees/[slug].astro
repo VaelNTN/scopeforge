@@ -1,0 +1,296 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CurrencyOptions from '../../components/CurrencyOptions.astro';
+import { FEE_PLATFORMS, type FeePlatform } from '../../data/feePlatforms.ts';
+import { calculatePlatformFee, formatCurrency } from '../../lib/freeTools.ts';
+import { withBase } from '../../lib/paths.ts';
+
+export function getStaticPaths() {
+  return FEE_PLATFORMS.map((platform) => ({
+    params: { slug: platform.slug },
+    props: { platform },
+  }));
+}
+
+interface Props {
+  platform: FeePlatform;
+}
+
+const { platform } = Astro.props;
+const initialRes = calculatePlatformFee({
+  amount: 1000,
+  feePct: platform.defaultFeePct,
+  fixedFee: platform.defaultFixedFee,
+  mode: 'charge',
+  feeCap: platform.presets[0]?.feeCap,
+});
+const siblingPlatforms = FEE_PLATFORMS.filter((p) => p.slug !== platform.slug).slice(0, 6);
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase(`/fees/${platform.slug}/`)}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `${platform.name} Fee Calculator`,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description: `Calculate ${platform.name} processing fees (${platform.headlineRate}) or reverse-calculate what gross invoice to send to net an exact payout.`,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: platform.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ScopeForge', item: siteOrigin },
+      { '@type': 'ListItem', position: 2, name: 'Fee Calculators', item: `${siteOrigin}${withBase('/fees/')}` },
+      { '@type': 'ListItem', position: 3, name: platform.name, item: fullUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`${platform.name} Fee Calculator (2026) — Forward Payout & Reverse Target Net | ScopeForge`}
+  description={`Free ${platform.name} fee calculator (${platform.headlineRate}). See net payout immediately or calculate how much to invoice so you receive 100% of your target rate.`}
+  canonicalPath={`/fees/${platform.slug}/`}
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+        <span class="badge">{platform.category} · {platform.headlineRate}</span>
+        <span class="badge badge-pro">Forward + Reverse Net · 152 Currencies</span>
+      </div>
+      <h1 style="max-width: 24ch;">
+        Free <span class="hero-gradient-text">{platform.name}</span> Fee Calculator
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Check your exact {platform.name} take-home payout—or switch to Reverse Target Net to calculate the exact gross invoice needed to cover processing fees.
+      </p>
+    </div>
+  </section>
+
+  <div
+    class="container"
+    style="margin-top: 2.5rem;"
+    data-pf-calc
+    data-pf-def-cur={platform.defaultCurrency}
+    data-pf-def-pct={String(platform.defaultFeePct)}
+    data-pf-def-fixed={String(platform.defaultFixedFee)}
+    data-pf-def-cap={String(platform.presets[0]?.feeCap || '')}
+  >
+    <div class="calc-grid">
+      <div class="glass-card" style="padding: 1.75rem;">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="pf-cur">Currency (152 ISO)</label>
+            <select id="pf-cur" data-pf="currency">
+              <CurrencyOptions />
+            </select>
+          </div>
+          <div class="field">
+            <label for="pf-mode">Calculation Mode</label>
+            <select id="pf-mode" data-pf="mode">
+              <option value="charge">Forward (Gross Charge → Net Payout)</option>
+              <option value="receive">Reverse (Target Net → Gross Invoice)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pf-amt" data-pf-amt-label>Invoice / Charge Amount</label>
+            <input id="pf-amt" type="number" min="0" step="10" value="1000" data-pf="amount" class="mono" />
+          </div>
+          <div class="field">
+            <label for="pf-pct">Percentage Fee (%)</label>
+            <input id="pf-pct" type="number" min="0" max="80" step="0.01" value={platform.defaultFeePct} data-pf="feePct" class="mono" />
+          </div>
+          <div class="field">
+            <label for="pf-fixed">Fixed Fee per Transaction</label>
+            <input id="pf-fixed" type="number" min="0" step="0.05" value={platform.defaultFixedFee} data-pf="fixedFee" class="mono" />
+          </div>
+          <div class="field">
+            <label for="pf-cap">Fee Cap (Optional, 0 = None)</label>
+            <input id="pf-cap" type="number" min="0" step="0.5" value={platform.presets[0]?.feeCap || 0} data-pf="feeCap" class="mono" />
+          </div>
+        </div>
+
+        <div style="margin-top: 1.1rem;">
+          <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 0.5rem;">
+            1-Click {platform.name} Rate Presets
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+            {platform.presets.map((pr) => (
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                data-pf-preset
+                data-pf-pct={String(pr.feePct)}
+                data-pf-fixed={String(pr.fixedFee)}
+                data-pf-cap={String(pr.feeCap || 0)}
+                data-pf-cur={pr.currency}
+              >
+                {pr.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.65rem;" data-pf-badge>Estimated Net Payout</span>
+          <div class="mono" style="font-size: clamp(2rem, 4vw, 2.85rem); font-weight: 800; color: var(--emerald-bright);" data-pf-hero>
+            {formatCurrency(initialRes.netPayout, platform.defaultCurrency)}
+          </div>
+          <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.35rem 0 1.15rem;">
+            Total fee: <strong style="color: var(--gold);" data-pf-fee>{formatCurrency(initialRes.feeAmount, platform.defaultCurrency)}</strong> (<span data-pf-eff>{initialRes.effectiveFeePct}%</span> effective) on <strong style="color: #fff;" data-pf-gross>{formatCurrency(initialRes.grossCharge, platform.defaultCurrency)}</strong> gross.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 0.75rem;">
+            <div class="glass-card" style="padding: 0.9rem;">
+              <div style="font-size: 0.73rem; color: var(--ink-muted);">Gross Charge</div>
+              <div class="mono" style="font-size: 1.1rem; font-weight: 700; color: #ffffff;" data-pf-gross-card>{formatCurrency(initialRes.grossCharge, platform.defaultCurrency)}</div>
+            </div>
+            <div class="glass-card" style="padding: 0.9rem;">
+              <div style="font-size: 0.73rem; color: var(--ink-muted);">{platform.name} Fee</div>
+              <div class="mono" style="font-size: 1.1rem; font-weight: 700; color: var(--gold);" data-pf-fee-card>{formatCurrency(initialRes.feeAmount, platform.defaultCurrency)}</div>
+            </div>
+            <div class="glass-card" style="padding: 0.9rem;">
+              <div style="font-size: 0.73rem; color: var(--ink-muted);">Net You Keep</div>
+              <div class="mono" style="font-size: 1.1rem; font-weight: 700; color: var(--emerald-bright);" data-pf-net-card>{formatCurrency(initialRes.netPayout, platform.defaultCurrency)}</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary btn-sm" data-lt-copy>Copy Breakdown</button>
+          <a href={withBase('/invoice-generator/')} class="btn btn-secondary btn-sm">Generate Invoice</a>
+          <a href={withBase('/fees/')} class="btn btn-ghost btn-sm">All 15 Platforms →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-grid" style="margin-top: 2.25rem;">
+      <div class="glass-card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.55rem;">Hidden Surcharges &amp; Effective Margin ({platform.name})</h2>
+        <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">{platform.feeTips}</p>
+      </div>
+      <div class="glass-card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.55rem;">Client Invoicing Strategy</h2>
+        <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">{platform.invoiceStrategyNote}</p>
+      </div>
+    </div>
+
+    <section style="margin-top: 2.25rem;">
+      <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        {platform.faqs.map((f) => (
+          <div class="glass-card">
+            <h3 style="font-size: 1rem; margin-bottom: 0.45rem;">{f.question}</h3>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); margin: 0;">{f.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section style="margin-top: 2.25rem;">
+      <h2 style="font-size: 1.2rem; margin-bottom: 0.85rem;">Compare Other Payment &amp; Freelance Fee Calculators</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+        <a href={withBase('/fees/')} class="btn btn-secondary btn-sm">All 15 Platforms →</a>
+        {siblingPlatforms.map((p) => (
+          <a href={withBase(`/fees/${p.slug}/`)} class="btn btn-ghost btn-sm">{p.name} ({p.defaultFeePct}%)</a>
+        ))}
+        <a href={withBase('/freelance-rate-calculator/')} class="btn btn-ghost btn-sm">Hourly Rate Calculator</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { calculatePlatformFee, formatCurrency } from '../../lib/freeTools.ts';
+
+  document.querySelectorAll<HTMLElement>('[data-pf-calc]').forEach((root) => {
+    const curSel = root.querySelector<HTMLSelectElement>('[data-pf="currency"]')!;
+    const modeSel = root.querySelector<HTMLSelectElement>('[data-pf="mode"]')!;
+    const amtInput = root.querySelector<HTMLInputElement>('[data-pf="amount"]')!;
+    const pctInput = root.querySelector<HTMLInputElement>('[data-pf="feePct"]')!;
+    const fixedInput = root.querySelector<HTMLInputElement>('[data-pf="fixedFee"]')!;
+    const capInput = root.querySelector<HTMLInputElement>('[data-pf="feeCap"]')!;
+    const amtLabel = root.querySelector<HTMLElement>('[data-pf-amt-label]')!;
+    const badgeEl = root.querySelector<HTMLElement>('[data-pf-badge]')!;
+    const heroEl = root.querySelector<HTMLElement>('[data-pf-hero]')!;
+    const feeEl = root.querySelector<HTMLElement>('[data-pf-fee]')!;
+    const effEl = root.querySelector<HTMLElement>('[data-pf-eff]')!;
+    const grossEl = root.querySelector<HTMLElement>('[data-pf-gross]')!;
+    const grossCard = root.querySelector<HTMLElement>('[data-pf-gross-card]')!;
+    const feeCard = root.querySelector<HTMLElement>('[data-pf-fee-card]')!;
+    const netCard = root.querySelector<HTMLElement>('[data-pf-net-card]')!;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-lt-copy]');
+
+    const defCur = root.dataset.pfDefCur || 'USD';
+    if (curSel.querySelector(`option[value="${defCur}"]`)) curSel.value = defCur;
+
+    let lastSummary = '';
+
+    function render() {
+      const cur = curSel.value || defCur;
+      const mode = modeSel.value === 'receive' ? 'receive' : 'charge';
+      const capVal = Number(capInput.value) || 0;
+      const res = calculatePlatformFee({
+        amount: Number(amtInput.value) || 0,
+        feePct: Number(pctInput.value) || 0,
+        fixedFee: Number(fixedInput.value) || 0,
+        mode,
+        feeCap: capVal > 0 ? capVal : undefined,
+      });
+
+      amtLabel.textContent = mode === 'receive' ? 'Target Net Payout You Want' : 'Invoice / Charge Amount';
+      badgeEl.textContent = mode === 'receive' ? 'Gross Amount to Invoice Client' : 'Estimated Net Payout';
+      heroEl.textContent = formatCurrency(mode === 'receive' ? res.grossCharge : res.netPayout, cur);
+      feeEl.textContent = formatCurrency(res.feeAmount, cur);
+      effEl.textContent = `${res.effectiveFeePct}%`;
+      grossEl.textContent = formatCurrency(res.grossCharge, cur);
+      grossCard.textContent = formatCurrency(res.grossCharge, cur);
+      feeCard.textContent = formatCurrency(res.feeAmount, cur);
+      netCard.textContent = formatCurrency(res.netPayout, cur);
+      lastSummary = `Gross: ${grossCard.textContent} | Fee (${res.effectiveFeePct}%): ${feeCard.textContent} | Net: ${netCard.textContent}`;
+    }
+
+    [curSel, modeSel, amtInput, pctInput, fixedInput, capInput].forEach((el) => el.addEventListener('input', render));
+
+    root.querySelectorAll<HTMLButtonElement>('[data-pf-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pctInput.value = btn.dataset.pfPct || '0';
+        fixedInput.value = btn.dataset.pfFixed || '0';
+        capInput.value = btn.dataset.pfCap || '0';
+        if (btn.dataset.pfCur && curSel.querySelector(`option[value="${btn.dataset.pfCur}"]`)) {
+          curSel.value = btn.dataset.pfCur;
+        }
+        render();
+      });
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(lastSummary);
+      } catch {}
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy Breakdown';
+      }, 1500);
+    });
+
+    render();
+  });
+</script>

@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TaxPresetCalculator from '../components/TaxPresetCalculator.astro';
+import { CANADA_PROVINCES } from '../data/canadaProvinces.ts';
 import { withBase } from '../lib/paths.ts';
+
+const featuredSlugs = ['ontario', 'quebec', 'british-columbia', 'alberta', 'nova-scotia', 'manitoba', 'saskatchewan'];
+const featuredProvinces = CANADA_PROVINCES.filter((p) => featuredSlugs.includes(p.slug));
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
 const fullUrl = `${siteOrigin}${withBase('/gst-hst-calculator/')}`;
@@ -81,4 +85,23 @@ const jsonLd = [
     crossLinkHref="/sales-tax-calculator/"
     crossLinkLabel="US Sales Tax Calculator →"
   />
+
+  <section class="container" style="margin-top: 2.25rem;">
+    <div class="glass-card" style="display: grid; gap: 0.9rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <div>
+          <h2 style="font-size: 1.2rem; margin: 0 0 0.25rem;">Dedicated Calculators for All 13 Canadian Provinces &amp; Territories</h2>
+          <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0;">
+            Pre-loaded HST, GST+QST, GST+PST, and 5% GST provincial rates with CRA registration rules.
+          </p>
+        </div>
+        <a href={withBase('/ca-tax/')} class="btn btn-primary btn-sm">Browse All 13 Canadian Provinces &amp; Territories →</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        {featuredProvinces.map((p) => (
+          <a href={withBase(`/ca-tax/${p.slug}/`)} class="btn btn-ghost btn-sm">{p.name} ({p.totalRate}%)</a>
+        ))}
+      </div>
+    </div>
+  </section>
 </BaseLayout>

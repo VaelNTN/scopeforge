@@ -36,6 +36,8 @@
 - US Sales Tax Calculator: https://scopeforge.app/sales-tax-calculator/
 - US Sales Tax by State (51 States + DC): https://scopeforge.app/sales-tax/
 - Canada GST / HST Calculator: https://scopeforge.app/gst-hst-calculator/
+- Canada Tax by Province (13 Provinces & Territories): https://scopeforge.app/ca-tax/
+- Payment & Marketplace Fee Calculators (15 Platforms: Stripe, PayPal, Upwork, Fiverr, Wise, Polar.sh): https://scopeforge.app/fees/
 - Freelance Day Rate Calculator: https://scopeforge.app/freelance-day-rate-calculator/
 - Freelance Break-Even Calculator: https://scopeforge.app/break-even-calculator/
 - Global VAT & GST Calculators (30 Countries): https://scopeforge.app/vat/

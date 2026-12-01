@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TaxPresetCalculator from '../../components/TaxPresetCalculator.astro';
+import { CANADA_PROVINCES, type CanadaProvinceTax } from '../../data/canadaProvinces.ts';
+import { withBase } from '../../lib/paths.ts';
+
+export function getStaticPaths() {
+  return CANADA_PROVINCES.map((province) => ({
+    params: { slug: province.slug },
+    props: { province },
+  }));
+}
+
+interface Props {
+  province: CanadaProvinceTax;
+}
+
+const { province } = Astro.props;
+const siblingProvinces = CANADA_PROVINCES.filter((p) => p.slug !== province.slug).slice(0, 6);
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase(`/ca-tax/${province.slug}/`)}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `${province.name} (${province.abbr}) ${province.taxSystem} Calculator (${province.totalRate}%)`,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description: `Add or reverse-extract ${province.name} ${province.totalRate}% ${province.taxSystem} cleanly in CAD or 152 ISO currencies—zero signup.`,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: province.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ScopeForge', item: siteOrigin },
+      { '@type': 'ListItem', position: 2, name: 'Canada Tax by Province', item: `${siteOrigin}${withBase('/ca-tax/')}` },
+      { '@type': 'ListItem', position: 3, name: `${province.name} (${province.totalRate}%)`, item: fullUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`${province.name} ${province.taxSystem} Calculator (${province.totalRate}%) — Forward & Reverse | ScopeForge`}
+  description={`Free ${province.name} (${province.abbr}) ${province.taxSystem} (${province.totalRate}%) tax calculator in CAD. Instantly add tax or reverse-extract pre-tax totals from receipts.`}
+  canonicalPath={`/ca-tax/${province.slug}/`}
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+        <span class="badge">{province.abbr} · {province.taxSystem} · {province.totalRate}%</span>
+        <span class="badge badge-pro">CAD Native + 152 Currencies</span>
+      </div>
+      <h1 style="max-width: 26ch;">
+        {province.name} <span class="hero-gradient-text">{province.taxSystem}</span> Calculator
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Add {province.totalRate}% {province.name} ({province.abbr}) tax to quotes or reverse-extract the net pre-tax subtotal from any CAD receipt or invoice.
+      </p>
+    </div>
+  </section>
+
+  <TaxPresetCalculator
+    defaultCurrency="CAD"
+    defaultRate={province.totalRate}
+    rateLabel={`${province.abbr} ${province.taxSystem} Rate (%)`}
+    presetsHeading={`${province.name} Tax Presets`}
+    presets={province.presets}
+    crossLinkHref="/ca-tax/"
+    crossLinkLabel="All 13 Provinces →"
+  />
+
+  <div class="container" style="margin-top: 2.25rem;">
+    <div class="guide-grid">
+      <div class="glass-card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.55rem;">Service &amp; Software Tax Rules ({province.name})</h2>
+        <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">{province.serviceTaxNote}</p>
+      </div>
+      <div class="glass-card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.55rem;">CRA Registration &amp; Place of Supply</h2>
+        <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">{province.registrationNote}</p>
+      </div>
+    </div>
+
+    <section style="margin-top: 2.25rem;">
+      <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        {province.faqs.map((f) => (
+          <div class="glass-card">
+            <h3 style="font-size: 1rem; margin-bottom: 0.45rem;">{f.question}</h3>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); margin: 0;">{f.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section style="margin-top: 2.25rem;">
+      <h2 style="font-size: 1.2rem; margin-bottom: 0.85rem;">More Canadian Province &amp; Global Tax Calculators</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+        <a href={withBase('/ca-tax/')} class="btn btn-secondary btn-sm">All 13 Provinces →</a>
+        {siblingProvinces.map((p) => (
+          <a href={withBase(`/ca-tax/${p.slug}/`)} class="btn btn-ghost btn-sm">{p.name} ({p.totalRate}%)</a>
+        ))}
+        <a href={withBase('/sales-tax/')} class="btn btn-ghost btn-sm">US Sales Tax (50 States)</a>
+        <a href={withBase('/vat/')} class="btn btn-ghost btn-sm">Global VAT (30 Countries)</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

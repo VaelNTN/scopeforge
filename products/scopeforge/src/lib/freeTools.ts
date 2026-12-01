@@ -836,3 +836,55 @@ export function calculateBreakEven(input: BreakEvenInput): BreakEvenResult {
     status,
   };
 }
+
+export interface PlatformFeeInput {
+  amount: number;
+  feePct: number;
+  fixedFee: number;
+  mode: 'charge' | 'receive';
+  feeCap?: number;
+}
+
+export interface PlatformFeeResult {
+  grossCharge: number;
+  feeAmount: number;
+  netPayout: number;
+  effectiveFeePct: number;
+}
+
+/** Calculate forward payment processing / marketplace fees or reverse-gross invoice totals to net an exact target payout. */
+export function calculatePlatformFee(input: PlatformFeeInput): PlatformFeeResult {
+  const amount = Math.max(0, roundMoney(Number(input.amount) || 0));
+  const feePct = Math.min(80, Math.max(0, Number(input.feePct) || 0));
+  const fixedFee = Math.max(0, roundMoney(Number(input.fixedFee) || 0));
+  const cap = input.feeCap && input.feeCap > 0 ? roundMoney(Number(input.feeCap)) : undefined;
+
+  if (amount === 0) {
+    return { grossCharge: 0, feeAmount: 0, netPayout: 0, effectiveFeePct: 0 };
+  }
+
+  let grossCharge = 0;
+  let feeAmount = 0;
+  let netPayout = 0;
+
+  if (input.mode === 'charge') {
+    const rawFee = (amount * feePct) / 100 + fixedFee;
+    feeAmount = roundMoney(cap !== undefined ? Math.min(rawFee, cap) : rawFee);
+    grossCharge = amount;
+    netPayout = roundMoney(Math.max(0, grossCharge - feeAmount));
+  } else {
+    const uncappedGross = (amount + fixedFee) / (1 - feePct / 100);
+    const uncappedFee = uncappedGross - amount;
+    if (cap !== undefined && uncappedFee > cap) {
+      feeAmount = cap;
+      grossCharge = roundMoney(amount + cap);
+    } else {
+      grossCharge = roundMoney(uncappedGross);
+      feeAmount = roundMoney(grossCharge - amount);
+    }
+    netPayout = roundMoney(grossCharge - feeAmount);
+  }
+
+  const effectiveFeePct = grossCharge > 0 ? roundMoney((feeAmount / grossCharge) * 100) : 0;
+  return { grossCharge, feeAmount, netPayout, effectiveFeePct };
+}

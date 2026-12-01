@@ -1,8 +1,8 @@
 {
   "project": "ScopeForge",
-  "version": "4.9.1",
+  "version": "4.9.2",
   "phase": "LIVE_GROWTH_ENGINE_ACTIVE",
-  "lastUpdated": "2026-11-28",
+  "lastUpdated": "2026-12-01",
   "nicheCount": 150,
   "monetizationProvider": "Polar.sh",
   "polarConnected": true,

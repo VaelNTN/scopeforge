@@ -25,7 +25,7 @@ const {
 } = Astro.props;
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
 const canonicalUrl = `${siteOrigin}${withBase(canonicalPath)}`;
-const ogImageUrl = `${siteOrigin}${withBase('/og-default.svg')}`;
+const ogImageUrl = `${siteOrigin}${withBase('/previews/studio-hero.png')}`;
 ---
 
 <!doctype html>
@@ -53,6 +53,9 @@ const ogImageUrl = `${siteOrigin}${withBase('/og-default.svg')}`;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="628" />
+    <meta property="og:image:alt" content="ScopeForge — Zero-Signup Scope of Work Builder & 24 Freelance Tools" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -90,7 +93,7 @@ const ogImageUrl = `${siteOrigin}${withBase('/og-default.svg')}`;
           <a href={withBase('/vault/')} class="nav-hide-mobile">Vault</a>
           <a href={withBase('/compare/')} class="nav-hide-mobile">Compare</a>
           <a href={withBase('/pricing/')}>Pricing</a>
-          <button type="button" class="btn btn-sm btn-amber" data-open-pro-modal>
+          <button type="button" class="btn btn-sm btn-amber" data-open-pro-modal data-pricing-href={withBase('/pricing/')}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <path d="M12 3l2.2 5.6L20 10l-5.8 1.4L12 17l-2.2-5.6L4 10l5.8-1.4L12 3z" />
             </svg>
@@ -122,8 +125,8 @@ const ogImageUrl = `${siteOrigin}${withBase('/og-default.svg')}`;
           </p>
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;">
             <span class="badge">Local-First Privacy · Zero Monthly Lock-In</span>
-            <a href="https://fazier.com/launches/scopeforge.app" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center;">
-              <img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="120" height="30" alt="Fazier badge" loading="lazy" />
+            <a href="https://fazier.com/launches/scopeforge" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center;">
+              <img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="120" height="30" alt="Fazier badge" loading="lazy" />
             </a>
           </div>
         </div>
@@ -201,6 +204,14 @@ const ogImageUrl = `${siteOrigin}${withBase('/og-default.svg')}`;
 
       syncHeaderProBadge();
       window.addEventListener('scopeforge:pro-updated', syncHeaderProBadge);
+
+      document.querySelectorAll<HTMLButtonElement>('.site-header [data-open-pro-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!document.querySelector('[data-scope-builder]')) {
+            window.location.href = btn.getAttribute('data-pricing-href') || '/pricing/';
+          }
+        });
+      });
     </script>
   </body>
 </html>

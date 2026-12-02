@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { US_1099_STATES, type Us1099State } from '../../data/us1099States.ts';
+import { calculateUs1099StateTax, formatCurrency } from '../../lib/freeTools.ts';
+import { withBase } from '../../lib/paths.ts';
+
+export function getStaticPaths() {
+  return US_1099_STATES.map((state) => ({
+    params: { slug: state.slug },
+    props: { state },
+  }));
+}
+
+interface Props {
+  state: Us1099State;
+}
+
+const { state } = Astro.props;
+const defaultRev = 95000;
+const defaultExp = 15000;
+const defaultFed = 14;
+const initial = calculateUs1099StateTax({
+  annualRevenue: defaultRev,
+  deductibleExpenses: defaultExp,
+  federalIncomeTaxPct: defaultFed,
+  stateIncomeTaxPct: state.defaultStateEffectivePct,
+});
+
+const siblingStates = US_1099_STATES.filter((s) => s.region === state.region && s.slug !== state.slug).slice(0, 6);
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase(`/1099-tax/${state.slug}/`)}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `${state.name} (${state.abbr}) 1099 Self-Employment Tax Calculator`,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    url: fullUrl,
+    description: `Calculate ${state.name} 1099 freelance taxes: 15.3% IRS Self-Employment Tax, federal income tax, ${state.abbr} state tax (${state.taxType === 'none' ? '0%' : `up to ${state.topRate}%`}), and quarterly 1040-ES payments.`,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: state.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ScopeForge', item: siteOrigin },
+      { '@type': 'ListItem', position: 2, name: 'US 1099 Tax by State', item: `${siteOrigin}${withBase('/1099-tax/')}` },
+      { '@type': 'ListItem', position: 3, name: `${state.name} (${state.abbr})`, item: fullUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`${state.name} 1099 Tax Calculator (2026) — Self-Employment & Quarterly Tax | ScopeForge`}
+  description={`Free ${state.name} (${state.abbr}) 1099 contractor tax calculator. Estimate 15.3% IRS SE tax, federal + ${state.abbr} state income tax (${state.taxType === 'none' ? '0%' : `${state.topRate}% top`}), quarterly payments & net take-home.`}
+  canonicalPath={`/1099-tax/${state.slug}/`}
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+        <span class="badge">{state.abbr} · {state.taxType === 'none' ? '0% State Income Tax' : state.taxType === 'flat' ? `${state.topRate}% Flat State Tax` : `Up to ${state.topRate}% State Tax`}</span>
+        <span class="badge badge-pro">15.3% IRS SE Tax + Quarterly 1040-ES</span>
+      </div>
+      <h1 style="max-width: 24ch;">
+        {state.name} <span class="hero-gradient-text">1099 Tax</span> Calculator
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 0;">
+        Model your Schedule C net profit, 15.3% federal self-employment tax, federal income tax, and {state.name} ({state.abbr}) state tax reserve—100% browser-local with zero signup.
+      </p>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;" data-us1099-calc data-state-name={state.name} data-state-abbr={state.abbr}>
+    <div class="calc-grid">
+      <div class="glass-card" style="padding: 1.75rem;">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="u1099-rev">Annual 1099 Gross Revenue (USD)</label>
+            <input id="u1099-rev" type="number" min="0" step="1000" value={defaultRev} data-u1099="annualRevenue" class="mono" />
+          </div>
+          <div class="field">
+            <label for="u1099-exp">Deductible Business Expenses (USD)</label>
+            <input id="u1099-exp" type="number" min="0" step="500" value={defaultExp} data-u1099="deductibleExpenses" class="mono" />
+          </div>
+          <div class="field">
+            <label for="u1099-fed">Effective Federal Income Tax Rate (%)</label>
+            <input id="u1099-fed" type="number" min="0" max="45" step="0.5" value={defaultFed} data-u1099="federalIncomeTaxPct" class="mono" />
+          </div>
+          <div class="field">
+            <label for="u1099-state">{state.abbr} Effective State Income Tax (%)</label>
+            <input id="u1099-state" type="number" min="0" max="20" step="0.1" value={state.defaultStateEffectivePct} data-u1099="stateIncomeTaxPct" class="mono" />
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1rem;">
+          <button type="button" class="pill-btn" data-rev-preset="60000">$60k / yr</button>
+          <button type="button" class="pill-btn active" data-rev-preset="95000">$95k / yr</button>
+          <button type="button" class="pill-btn" data-rev-preset="150000">$150k / yr</button>
+          <button type="button" class="pill-btn" data-rev-preset="220000">$220k / yr</button>
+        </div>
+
+        <p style="font-size: 0.78rem; color: var(--ink-soft); margin: 1rem 0 0;">
+          Uses IRS Schedule SE (92.35% net earnings × 15.3%) and deducts 50% of SE tax from federal &amp; state taxable base. Planning estimate only—verify exact deductions &amp; QBI with a CPA.
+        </p>
+      </div>
+
+      <div class="glass-card" style="padding: 1.75rem; border-color: var(--emerald-border);">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+          <span class="badge">Quarterly Estimated Tax ({state.abbr} + IRS)</span>
+          <span class="mono" style="font-size: 0.85rem; color: var(--ink-muted);" data-out="effRate">Effective: {initial.effectiveTotalRatePct}%</span>
+        </div>
+
+        <div class="mono" style="font-size: 2.35rem; font-weight: 800; color: var(--emerald-bright); line-height: 1.1;" data-out="quarterly">
+          {formatCurrency(initial.quarterlyPayment, 'USD')}
+        </div>
+        <div style="font-size: 0.84rem; color: var(--ink-muted); margin-top: 0.35rem; margin-bottom: 1.25rem;">
+          Set aside <strong class="mono" style="color: #ffffff;" data-out="monthly">{formatCurrency(initial.monthlyReserve, 'USD')}</strong> every month for Apr 15, Jun 15, Sep 15 &amp; Jan 15.
+        </div>
+
+        <div style="display: grid; gap: 0.55rem; font-size: 0.88rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: var(--ink-muted);">Net Schedule C Profit</span>
+            <strong class="mono" data-out="netProfit">{formatCurrency(initial.netProfit, 'USD')}</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: var(--ink-muted);">Federal Self-Employment Tax (15.3%)</span>
+            <strong class="mono" data-out="seTax">{formatCurrency(initial.selfEmploymentTax, 'USD')}</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: var(--ink-muted);">Federal Income Tax</span>
+            <strong class="mono" data-out="fedTax">{formatCurrency(initial.federalIncomeTax, 'USD')}</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: var(--ink-muted);">{state.name} State Income Tax</span>
+            <strong class="mono" data-out="stateTax">{formatCurrency(initial.stateIncomeTax, 'USD')}</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 0.55rem;">
+            <span style="color: #ffffff; font-weight: 700;">Total Annual Estimated Tax</span>
+            <strong class="mono" style="color: var(--gold);" data-out="totalTax">{formatCurrency(initial.totalTax, 'USD')}</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: #ffffff; font-weight: 700;">Estimated Take-Home Net</span>
+            <strong class="mono" style="color: var(--emerald-bright);" data-out="takeHome">{formatCurrency(initial.takeHomeNet, 'USD')}</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.25rem;">
+          <button type="button" class="btn btn-amber btn-sm" data-lt-copy>Copy {state.abbr} Tax Breakdown</button>
+          <a href={withBase(`/sales-tax/${state.slug}/`)} class="btn btn-secondary btn-sm">{state.abbr} Sales Tax →</a>
+          <a href={withBase('/invoice-generator/')} class="btn btn-ghost btn-sm">Free Invoice Tool</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-grid" style="margin-top: 2.25rem;">
+      <div class="glass-card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.55rem;">{state.name} Income Tax Rules for 1099 Contractors</h2>
+        <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">{state.stateSummary}</p>
+      </div>
+      <div class="glass-card">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.55rem;">Quarterly Filing &amp; Deadlines ({state.agency})</h2>
+        <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">{state.quarterlyNote}</p>
+      </div>
+    </div>
+
+    <section style="margin-top: 2.25rem;">
+      <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        {state.faqs.map((f) => (
+          <details class="faq-item" open>
+            <summary>{f.question}</summary>
+            <p>{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section style="margin-top: 2.25rem;">
+      <h2 style="font-size: 1.2rem; margin-bottom: 0.85rem;">More US State 1099 Tax Calculators</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+        <a href={withBase('/1099-tax/')} class="btn btn-secondary btn-sm">All 50 States + DC →</a>
+        {siblingStates.map((s) => (
+          <a href={withBase(`/1099-tax/${s.slug}/`)} class="btn btn-ghost btn-sm">{s.name} ({s.abbr})</a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { calculateUs1099StateTax, formatCurrency } from '../../lib/freeTools.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-us1099-calc]');
+  if (root) {
+    const stateName = root.dataset.stateName || 'US';
+    const stateAbbr = root.dataset.stateAbbr || 'US';
+    const revEl = root.querySelector<HTMLInputElement>('[data-u1099="annualRevenue"]');
+    const expEl = root.querySelector<HTMLInputElement>('[data-u1099="deductibleExpenses"]');
+    const fedEl = root.querySelector<HTMLInputElement>('[data-u1099="federalIncomeTaxPct"]');
+    const stEl = root.querySelector<HTMLInputElement>('[data-u1099="stateIncomeTaxPct"]');
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-lt-copy]');
+    const presets = root.querySelectorAll<HTMLButtonElement>('[data-rev-preset]');
+
+    const setOut = (key: string, val: string) => {
+      const el = root.querySelector<HTMLElement>(`[data-out="${key}"]`);
+      if (el) el.textContent = val;
+    };
+
+    let latestSummary = '';
+
+    function render() {
+      const res = calculateUs1099StateTax({
+        annualRevenue: Number(revEl?.value || 0),
+        deductibleExpenses: Number(expEl?.value || 0),
+        federalIncomeTaxPct: Number(fedEl?.value || 0),
+        stateIncomeTaxPct: Number(stEl?.value || 0),
+      });
+      setOut('quarterly', formatCurrency(res.quarterlyPayment, 'USD'));
+      setOut('monthly', formatCurrency(res.monthlyReserve, 'USD'));
+      setOut('effRate', `Effective: ${res.effectiveTotalRatePct}%`);
+      setOut('netProfit', formatCurrency(res.netProfit, 'USD'));
+      setOut('seTax', formatCurrency(res.selfEmploymentTax, 'USD'));
+      setOut('fedTax', formatCurrency(res.federalIncomeTax, 'USD'));
+      setOut('stateTax', formatCurrency(res.stateIncomeTax, 'USD'));
+      setOut('totalTax', formatCurrency(res.totalTax, 'USD'));
+      setOut('takeHome', formatCurrency(res.takeHomeNet, 'USD'));
+
+      latestSummary = [
+        `${stateName} (${stateAbbr}) 1099 Tax Estimate — ScopeForge`,
+        `Net Schedule C Profit: ${formatCurrency(res.netProfit, 'USD')}`,
+        `Federal SE Tax (15.3%): ${formatCurrency(res.selfEmploymentTax, 'USD')}`,
+        `Federal Income Tax: ${formatCurrency(res.federalIncomeTax, 'USD')}`,
+        `${stateAbbr} State Income Tax: ${formatCurrency(res.stateIncomeTax, 'USD')}`,
+        `Total Annual Tax: ${formatCurrency(res.totalTax, 'USD')} (${res.effectiveTotalRatePct}%)`,
+        `Quarterly 1040-ES Payment: ${formatCurrency(res.quarterlyPayment, 'USD')} | Monthly Reserve: ${formatCurrency(res.monthlyReserve, 'USD')}`,
+        `Estimated Take-Home Net: ${formatCurrency(res.takeHomeNet, 'USD')}`,
+      ].join('\n');
+    }
+
+    [revEl, expEl, fedEl, stEl].forEach((el) => el?.addEventListener('input', render));
+    presets.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        presets.forEach((b) => b.classList.toggle('active', b === btn));
+        if (revEl) revEl.value = btn.dataset.revPreset || '95000';
+        render();
+      });
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(latestSummary);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = 'Copied ✓';
+        setTimeout(() => {
+          copyBtn.textContent = orig;
+        }, 1800);
+      } catch {
+        // Fallback ignored cleanly
+      }
+    });
+
+    render();
+  }
+</script>

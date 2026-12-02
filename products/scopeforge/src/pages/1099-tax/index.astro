@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { US_1099_STATES } from '../../data/us1099States.ts';
+import { withBase } from '../../lib/paths.ts';
+
+const regions = ['West', 'South', 'Northeast', 'Midwest'] as const;
+const zeroTaxStates = US_1099_STATES.filter((s) => s.taxType === 'none');
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'US 1099 Self-Employment Tax Calculators by State (All 50 States + DC)',
+    url: `${siteOrigin}${withBase('/1099-tax/')}`,
+    description: 'Free 2026 US 1099 contractor tax calculators for all 50 states plus DC—federal SE tax (15.3%), federal income tax, state income tax, and quarterly IRS estimates.',
+  },
+];
+---
+
+<BaseLayout
+  title="US 1099 Tax Calculator by State (2026) — All 50 States + DC | ScopeForge"
+  description="Free 1099 self-employment tax calculators for all 50 US states + DC. Compute 15.3% IRS SE tax, federal + state income tax, and quarterly Form 1040-ES payments—zero signup."
+  canonicalPath="/1099-tax/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.5rem 0 3.5rem;">
+    <div class="container">
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+        <span class="badge">All 50 US States + DC · 2026 IRS SE Tax</span>
+        <span class="badge badge-pro">Quarterly 1040-ES · Zero Signup</span>
+      </div>
+      <h1 style="max-width: 24ch;">
+        US <span class="hero-gradient-text">1099 Tax Calculators</span> by State
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 1.25rem;">
+        Select your state to estimate 15.3% federal self-employment tax, federal income tax, state income tax, monthly tax reserve, and quarterly IRS payments in seconds.
+      </p>
+      <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+        <a href={withBase('/freelance-tax-calculator/')} class="btn btn-primary btn-sm">Open General Freelance Tax Calculator →</a>
+        <a href={withBase('/sales-tax/')} class="btn btn-secondary btn-sm">51 US Sales Tax Calculators</a>
+        <a href={withBase('/fees/')} class="btn btn-ghost btn-sm">Stripe &amp; PayPal Fees</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;">
+    <div class="glass-card" style="margin-bottom: 2.25rem;">
+      <span class="badge" style="margin-bottom: 0.5rem;">0% State Income Tax States ({zeroTaxStates.length})</span>
+      <h2 style="font-size: 1.25rem; margin-bottom: 0.65rem;">No-Income-Tax States for 1099 Freelancers</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        {zeroTaxStates.map((s) => (
+          <a href={withBase(`/1099-tax/${s.slug}/`)} class="btn btn-secondary btn-sm">
+            {s.name} ({s.abbr}) · 0% State
+          </a>
+        ))}
+      </div>
+    </div>
+
+    {regions.map((region) => {
+      const list = US_1099_STATES.filter((s) => s.region === region);
+      return (
+        <section style="margin-bottom: 2.5rem;">
+          <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">{region} ({list.length} Jurisdictions)</h2>
+          <div class="niche-grid">
+            {list.map((s) => (
+              <a href={withBase(`/1099-tax/${s.slug}/`)} class="niche-card" style="text-decoration: none;">
+                <div>
+                  <span class="badge badge-neutral" style="margin-bottom: 0.5rem;">
+                    {s.abbr} · {s.taxType === 'none' ? '0% State Tax' : s.taxType === 'flat' ? `${s.topRate}% Flat` : `Up to ${s.topRate}%`}
+                  </span>
+                  <h3 style="font-size: 1.08rem; margin-bottom: 0.35rem;">{s.name} 1099 Tax Calculator</h3>
+                  <p style="font-size: 0.84rem; color: var(--ink-muted); margin: 0;">
+                    {s.stateSummary.slice(0, 118)}...
+                  </p>
+                </div>
+                <div class="niche-card-meta">
+                  <span class="mono">Est. State {s.defaultStateEffectivePct}%</span>
+                  <span style="color: var(--emerald-bright); font-weight: 700;">Calculate →</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

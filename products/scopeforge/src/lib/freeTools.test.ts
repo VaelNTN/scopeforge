@@ -17,6 +17,7 @@ import {
   calculateQuoteTotals,
   calculateRetainerTiers,
   calculateTimesheet,
+  calculateUs1099StateTax,
   calculateVatGst,
   generateContractMarkdown,
   generateNdaMarkdown,
@@ -36,6 +37,8 @@ import { PROPOSAL_TEMPLATES } from '../data/proposalTemplates.ts';
 import { FREELANCE_TAX_COUNTRIES } from '../data/freelanceTaxCountries.ts';
 import { NDA_TEMPLATES } from '../data/ndaTemplates.ts';
 import { RETAINER_PACKAGES } from '../data/retainerPackages.ts';
+import { US_1099_STATES } from '../data/us1099States.ts';
+import { EMAIL_TEMPLATES } from '../data/emailTemplates.ts';
 
 test('calculateRetainerTiers produces Bronze, Silver, and Gold monthly tiers with volume discounts', () => {
   const tiers = calculateRetainerTiers({ baseHourlyRate: 100, monthlyHours: 20, discountPct: 10 });
@@ -510,5 +513,48 @@ test('RETAINER_PACKAGES has 25 unique niches with valid hourly rates and existin
     assert.ok(r.silverHours >= 5, `${r.slug}: silverHours >= 5`);
     assert.ok(nicheSlugs.has(r.relatedSowSlug), `${r.slug}: missing relatedSowSlug ${r.relatedSowSlug}`);
     assert.ok(r.faqs.length >= 2, `${r.slug}: faqs < 2`);
+  }
+});
+
+test('calculateUs1099StateTax computes IRS 15.3% SE tax, half-SE deduction, federal and state taxes accurately', () => {
+  const tx = calculateUs1099StateTax({
+    annualRevenue: 100000,
+    deductibleExpenses: 20000,
+    federalIncomeTaxPct: 14,
+    stateIncomeTaxPct: 0,
+  });
+  assert.equal(tx.netProfit, 80000);
+  // 80000 * 0.9235 * 0.153 = 11303.64
+  assert.equal(tx.selfEmploymentTax, 11303.64);
+  assert.equal(tx.stateIncomeTax, 0);
+  assert.ok(tx.quarterlyPayment > 5000 && tx.takeHomeNet > 55000);
+
+  const ca = calculateUs1099StateTax({
+    annualRevenue: 100000,
+    deductibleExpenses: 20000,
+    federalIncomeTaxPct: 14,
+    stateIncomeTaxPct: 6.5,
+  });
+  assert.ok(ca.stateIncomeTax > 4500);
+  assert.ok(ca.totalTax > tx.totalTax);
+});
+
+test('US_1099_STATES covers all 50 states plus DC (51 unique slugs)', () => {
+  assert.equal(US_1099_STATES.length, 51);
+  assert.equal(new Set(US_1099_STATES.map((s) => s.slug)).size, 51);
+  assert.equal(new Set(US_1099_STATES.map((s) => s.abbr)).size, 51);
+  for (const s of US_1099_STATES) {
+    assert.ok(s.topRate >= 0 && s.topRate <= 15, `${s.slug}: topRate`);
+    assert.ok(s.faqs.length >= 2, `${s.slug}: faqs`);
+  }
+});
+
+test('EMAIL_TEMPLATES has 30 unique freelance email templates with placeholders and FAQs', () => {
+  assert.equal(EMAIL_TEMPLATES.length, 30);
+  assert.equal(new Set(EMAIL_TEMPLATES.map((e) => e.slug)).size, 30);
+  for (const e of EMAIL_TEMPLATES) {
+    assert.ok(e.defaultBody.includes('{{client}}'), `${e.slug}: missing {{client}}`);
+    assert.ok(e.defaultBody.includes('{{sender}}'), `${e.slug}: missing {{sender}}`);
+    assert.ok(e.faqs.length >= 2, `${e.slug}: faqs`);
   }
 });

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { EMAIL_CATEGORIES, EMAIL_TEMPLATES } from '../../data/emailTemplates.ts';
+import { withBase } from '../../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '30 Free Freelance & Agency Client Email Templates',
+    url: `${siteOrigin}${withBase('/email-templates/')}`,
+    description: 'Interactive fill-in-the-blank client email generators for overdue invoices, rate increases, scope creep pushback, proposals, deposits, onboarding & retainers.',
+  },
+];
+---
+
+<BaseLayout
+  title="30 Free Freelance Client Email Templates (Copy & Mailto Generator) | ScopeForge"
+  description="Customize and copy 30 proven client email templates for freelancers & agencies: overdue invoices, rate increases, scope-creep pushback, proposals, deposits & retainers—zero signup."
+  canonicalPath="/email-templates/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.5rem 0 3.5rem;">
+    <div class="container">
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+        <span class="badge">{EMAIL_TEMPLATES.length} Interactive Email Generators · Zero Signup</span>
+        <span class="badge badge-pro">1-Click Copy + Open in Mail App</span>
+      </div>
+      <h1 style="max-width: 24ch;">
+        Free Freelance <span class="hero-gradient-text">Client Email Templates</span>
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 1.25rem;">
+        Stop staring at a blank compose window for awkward client conversations. Pick a scenario, fill in your client &amp; amount, and send a calm, executive email in 20 seconds.
+      </p>
+      <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+        <a href={withBase('/vault/')} class="btn btn-amber btn-sm">Open Agency Protection Vault →</a>
+        <a href={withBase('/invoice-generator/')} class="btn btn-secondary btn-sm">Free Invoice Generator</a>
+        <a href={withBase('/change-order-generator/')} class="btn btn-ghost btn-sm">Change Order Builder</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;">
+    {EMAIL_CATEGORIES.map((cat) => {
+      const list = EMAIL_TEMPLATES.filter((e) => e.category === cat);
+      return (
+        <section style="margin-bottom: 2.5rem;">
+          <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">{cat} ({list.length})</h2>
+          <div class="niche-grid">
+            {list.map((tpl) => (
+              <a href={withBase(`/email-templates/${tpl.slug}/`)} class="niche-card" style="text-decoration: none;">
+                <div>
+                  <span class="badge badge-neutral" style="margin-bottom: 0.55rem;">{tpl.category}</span>
+                  <h3 style="font-size: 1.06rem; margin-bottom: 0.35rem;">{tpl.shortTitle}</h3>
+                  <p style="font-size: 0.85rem; color: var(--ink-muted); margin: 0;">{tpl.searchIntent}</p>
+                </div>
+                <div class="niche-card-meta">
+                  <span>Live Fill-in-the-Blank</span>
+                  <span style="color: var(--emerald-bright); font-weight: 700;">Customize →</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

@@ -888,3 +888,70 @@ export function calculatePlatformFee(input: PlatformFeeInput): PlatformFeeResult
   const effectiveFeePct = grossCharge > 0 ? roundMoney((feeAmount / grossCharge) * 100) : 0;
   return { grossCharge, feeAmount, netPayout, effectiveFeePct };
 }
+
+export interface Us1099StateTaxInput {
+  annualRevenue: number;
+  deductibleExpenses: number;
+  federalIncomeTaxPct: number;
+  stateIncomeTaxPct: number;
+}
+
+export interface Us1099StateTaxResult {
+  netProfit: number;
+  selfEmploymentTax: number;
+  federalIncomeTax: number;
+  stateIncomeTax: number;
+  totalTax: number;
+  quarterlyPayment: number;
+  monthlyReserve: number;
+  takeHomeNet: number;
+  effectiveTotalRatePct: number;
+}
+
+/** Calculate US 1099 contractor Self-Employment Tax (15.3% on 92.35% net earnings), Federal Income Tax, and State Income Tax. */
+export function calculateUs1099StateTax(input: Us1099StateTaxInput): Us1099StateTaxResult {
+  const gross = Math.max(0, roundMoney(Number(input.annualRevenue) || 0));
+  const expenses = Math.max(0, Math.min(gross, roundMoney(Number(input.deductibleExpenses) || 0)));
+  const netProfit = roundMoney(Math.max(0, gross - expenses));
+
+  if (netProfit === 0) {
+    return {
+      netProfit: 0,
+      selfEmploymentTax: 0,
+      federalIncomeTax: 0,
+      stateIncomeTax: 0,
+      totalTax: 0,
+      quarterlyPayment: 0,
+      monthlyReserve: 0,
+      takeHomeNet: 0,
+      effectiveTotalRatePct: 0,
+    };
+  }
+
+  const seTaxableBase = netProfit * 0.9235;
+  const selfEmploymentTax = roundMoney(seTaxableBase * 0.153);
+  const taxableAfterHalfSe = Math.max(0, netProfit - selfEmploymentTax * 0.5);
+
+  const fedPct = Math.min(45, Math.max(0, Number(input.federalIncomeTaxPct) || 0));
+  const statePct = Math.min(20, Math.max(0, Number(input.stateIncomeTaxPct) || 0));
+
+  const federalIncomeTax = roundMoney((taxableAfterHalfSe * fedPct) / 100);
+  const stateIncomeTax = roundMoney((taxableAfterHalfSe * statePct) / 100);
+  const totalTax = roundMoney(selfEmploymentTax + federalIncomeTax + stateIncomeTax);
+  const quarterlyPayment = roundMoney(totalTax / 4);
+  const monthlyReserve = roundMoney(totalTax / 12);
+  const takeHomeNet = roundMoney(Math.max(0, netProfit - totalTax));
+  const effectiveTotalRatePct = roundMoney((totalTax / netProfit) * 100);
+
+  return {
+    netProfit,
+    selfEmploymentTax,
+    federalIncomeTax,
+    stateIncomeTax,
+    totalTax,
+    quarterlyPayment,
+    monthlyReserve,
+    takeHomeNet,
+    effectiveTotalRatePct,
+  };
+}

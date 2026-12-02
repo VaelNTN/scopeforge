@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CURRENCY_CORRIDORS } from '../../data/currencyCorridors.ts';
+import { withBase } from '../../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '40 Cross-Border Freelance Currency Converter & FX Fee Calculators',
+    url: `${siteOrigin}${withBase('/currency/')}`,
+    description: 'Compare Wise Business, PayPal FX markup, and traditional bank wire costs across 40 global freelance invoicing currency corridors.',
+  },
+];
+---
+
+<BaseLayout
+  title="40 Freelance Currency Converter & Invoice FX Fee Calculators | ScopeForge"
+  description="Stop losing 3.5%–4.5% to hidden bank and PayPal currency conversion spreads. Compare Mid-Market, Wise, Bank Wire & PayPal payouts across 40 global freelance billing corridors."
+  canonicalPath="/currency/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.5rem 0 3.5rem;">
+    <div class="container">
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+        <span class="badge">{CURRENCY_CORRIDORS.length} Global Billing Corridors · Zero Signup</span>
+        <span class="badge badge-pro">Mid-Market vs. Wise vs. PayPal vs. Bank Wire</span>
+      </div>
+      <h1 style="max-width: 24ch;">
+        Cross-Border <span class="hero-gradient-text">Currency &amp; FX Fee</span> Calculators
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 1.25rem;">
+        See exactly how much hidden FX markup banks and PayPal skim off international client invoices—then convert and invoice cleanly across 152 ISO world currencies.
+      </p>
+      <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+        <a href={withBase('/fees/')} class="btn btn-primary btn-sm">Stripe, PayPal &amp; Upwork Fees →</a>
+        <a href={withBase('/invoice-generator/')} class="btn btn-secondary btn-sm">Free Multi-Currency Invoice Tool</a>
+        <a href={withBase('/vat/')} class="btn btn-ghost btn-sm">30 Country VAT/GST Hubs</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;">
+    <div class="niche-grid">
+      {CURRENCY_CORRIDORS.map((c) => (
+        <a href={withBase(`/currency/${c.slug}/`)} class="niche-card" style="text-decoration: none;">
+          <div>
+            <span class="badge badge-neutral" style="margin-bottom: 0.55rem;">{c.regionLabel}</span>
+            <h2 style="font-size: 1.12rem; margin-bottom: 0.35rem;">{c.fromCode} to {c.toCode} Invoice FX</h2>
+            <p style="font-size: 0.84rem; color: var(--ink-muted); margin: 0;">
+              {c.fromName} → {c.toName} · Ref rate <strong class="mono" style="color: #ffffff;">{c.referenceRate}</strong>
+            </p>
+          </div>
+          <div class="niche-card-meta">
+            <span>Compare Wise vs. PayPal</span>
+            <span style="color: var(--emerald-bright); font-weight: 700;">Convert →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

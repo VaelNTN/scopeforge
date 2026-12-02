@@ -955,3 +955,59 @@ export function calculateUs1099StateTax(input: Us1099StateTaxInput): Us1099State
     effectiveTotalRatePct,
   };
 }
+
+export interface FxTransferInput {
+  invoiceAmount: number;
+  midMarketRate: number;
+}
+
+export interface FxProviderQuote {
+  provider: string;
+  fxMarkupPct: number;
+  fixedFeeSource: number;
+  receivedTarget: number;
+  hiddenCostTarget: number;
+}
+
+export interface FxTransferResult {
+  midMarketTarget: number;
+  providers: FxProviderQuote[];
+  maxSavingsTarget: number;
+}
+
+/** Compare cross-border freelance invoice payouts across Mid-Market, Wise (~0.5%), PayPal (~4.0% FX markup), and Bank Wire (~3.5% + fixed wire fee). */
+export function calculateCrossBorderFx(input: FxTransferInput): FxTransferResult {
+  const amount = Math.max(0, roundMoney(Number(input.invoiceAmount) || 0));
+  const rate = Math.max(0.000001, Number(input.midMarketRate) || 1);
+  const midMarketTarget = roundMoney(amount * rate);
+
+  if (amount === 0) {
+    return { midMarketTarget: 0, providers: [], maxSavingsTarget: 0 };
+  }
+
+  const specs: Array<{ provider: string; fxMarkupPct: number; fixedFeeSource: number }> = [
+    { provider: 'Wise Business (Mid-Market + ~0.5% fee)', fxMarkupPct: 0.5, fixedFeeSource: 0 },
+    { provider: 'Traditional Bank Wire (~3.5% FX + wire fee)', fxMarkupPct: 3.5, fixedFeeSource: 25 },
+    { provider: 'PayPal Cross-Border (~4.0% FX + transfer fee)', fxMarkupPct: 4.0, fixedFeeSource: 5 },
+  ];
+
+  const providers: FxProviderQuote[] = specs.map((s) => {
+    const netSource = Math.max(0, amount - s.fixedFeeSource);
+    const effectiveRate = rate * (1 - s.fxMarkupPct / 100);
+    const receivedTarget = roundMoney(netSource * effectiveRate);
+    const hiddenCostTarget = roundMoney(Math.max(0, midMarketTarget - receivedTarget));
+    return {
+      provider: s.provider,
+      fxMarkupPct: s.fxMarkupPct,
+      fixedFeeSource: s.fixedFeeSource,
+      receivedTarget,
+      hiddenCostTarget,
+    };
+  });
+
+  const best = Math.max(...providers.map((p) => p.receivedTarget));
+  const worst = Math.min(...providers.map((p) => p.receivedTarget));
+  const maxSavingsTarget = roundMoney(Math.max(0, best - worst));
+
+  return { midMarketTarget, providers, maxSavingsTarget };
+}

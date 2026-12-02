@@ -278,3 +278,10 @@
 - **30 Interactive Freelance Client Email Templates (`/email-templates/` + `/email-templates/[slug]/`):** Added `EMAIL_TEMPLATES` across 5 categories (`Invoicing & Collections`, `Proposals & Sales`, `Scope & Boundaries`, `Client Onboarding`, `Retainers & Growth`) with live fill-in-the-blank preview, 1-click Copy (`[data-lt-copy]`), and `mailto:` launcher.
 - **DeskCrate Sister-App Cross-Link (`BaseLayout.astro`):** Linked `https://deskcrate.download` (`81` private offline PDF, OCR, image & AI tools) site-wide across all `685` ScopeForge pages.
 - **Verification:** `validate-niches.mjs` (`150/150` pass), `npm test` (`45/45` pass), `npx tsc --noEmit` (`0` errors), `npm run build` (`685` static pages in `21.16s`).
+
+## 2026-12-02 — v5.8.0 40 Cross-Border Freelance Currency & FX Fee Hubs (`726` Pages) + DeskCrate Wave 21 PRs
+- **40 Cross-Border Currency & FX Fee Calculators (`/currency/` + `/currency/[slug]/`):** Added unit-tested `calculateCrossBorderFx()` in `freeTools.ts` and `CURRENCY_CORRIDORS` (`40` global billing corridors incl. `USD↔EUR`, `USD↔GBP`, `USD↔CAD`, `USD↔AUD`, `USD→INR/JPY/MXN/BRL/PLN/CHF/PHP/SGD/AED/ZAR/KRW/TRY/VND/IDR/UAH`, `EUR↔GBP/CHF/PLN/CAD/AUD/INR/JPY`) comparing Mid-Market, Wise Business (~0.5%), Traditional Bank Wire (~3.5% + $25), and PayPal (~4.0% FX markup), wired to `[data-lt-copy]` Pro modal.
+- **DeskCrate (`deskcrate.download`) Wave 21 GitHub Awesome-List PRs (`2` New OPEN):**
+  - `alantriesagain/awesome-local-first#92` (`https://github.com/alantriesagain/awesome-local-first/pull/92`)
+  - `jyguyomarch/awesome-productivity#453` (`3,420★`, `https://github.com/jyguyomarch/awesome-productivity/pull/453`)
+- **Verification:** `validate-niches.mjs` (`150/150` pass), `npm test` (`47/47` pass), `npx tsc --noEmit` (`0` errors), `npm run build` (`726` static pages in `14.01s`).

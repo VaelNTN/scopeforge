@@ -5,6 +5,7 @@ import {
   buildProposalDraft,
   buildQuoteMarkdown,
   calculateBreakEven,
+  calculateCrossBorderFx,
   calculateDepositKillFee,
   calculateFreelanceTax,
   calculateHourlyToSalary,
@@ -39,6 +40,7 @@ import { NDA_TEMPLATES } from '../data/ndaTemplates.ts';
 import { RETAINER_PACKAGES } from '../data/retainerPackages.ts';
 import { US_1099_STATES } from '../data/us1099States.ts';
 import { EMAIL_TEMPLATES } from '../data/emailTemplates.ts';
+import { CURRENCY_CORRIDORS } from '../data/currencyCorridors.ts';
 
 test('calculateRetainerTiers produces Bronze, Silver, and Gold monthly tiers with volume discounts', () => {
   const tiers = calculateRetainerTiers({ baseHourlyRate: 100, monthlyHours: 20, discountPct: 10 });
@@ -556,5 +558,25 @@ test('EMAIL_TEMPLATES has 30 unique freelance email templates with placeholders 
     assert.ok(e.defaultBody.includes('{{client}}'), `${e.slug}: missing {{client}}`);
     assert.ok(e.defaultBody.includes('{{sender}}'), `${e.slug}: missing {{sender}}`);
     assert.ok(e.faqs.length >= 2, `${e.slug}: faqs`);
+  }
+});
+
+test('calculateCrossBorderFx compares Wise, Bank Wire, and PayPal payouts accurately', () => {
+  const res = calculateCrossBorderFx({ invoiceAmount: 5000, midMarketRate: 0.92 });
+  assert.equal(res.midMarketTarget, 4600);
+  assert.equal(res.providers.length, 3);
+  assert.ok(res.providers[0].receivedTarget > res.providers[2].receivedTarget);
+  assert.ok(res.maxSavingsTarget > 150);
+});
+
+test('CURRENCY_CORRIDORS has 40 unique billing corridors with valid ISO codes', () => {
+  assert.equal(CURRENCY_CORRIDORS.length, 40);
+  assert.equal(new Set(CURRENCY_CORRIDORS.map((c) => c.slug)).size, 40);
+  const currencyCodes = new Set(CURRENCIES.map((c) => c.code));
+  for (const c of CURRENCY_CORRIDORS) {
+    assert.ok(currencyCodes.has(c.fromCode), `${c.slug}: invalid fromCode ${c.fromCode}`);
+    assert.ok(currencyCodes.has(c.toCode), `${c.slug}: invalid toCode ${c.toCode}`);
+    assert.ok(c.referenceRate > 0, `${c.slug}: positive referenceRate`);
+    assert.ok(c.faqs.length >= 2, `${c.slug}: faqs`);
   }
 });

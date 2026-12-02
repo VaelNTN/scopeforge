@@ -225,12 +225,10 @@ p {
   top: calc(100% + 10px);
   right: -120px;
   width: min(680px, 92vw);
-  background: rgba(11, 15, 24, 0.98);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  background: #0b0f18;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.85), var(--specular);
+  box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.92), var(--specular);
   padding: 1.15rem 1.25rem;
   opacity: 0;
   visibility: hidden;
@@ -2044,17 +2042,21 @@ p {
 
 @media (max-width: 720px) {
   .container {
-    padding: 0 0.85rem;
+    padding: 0 0.75rem;
+  }
+
+  .header-inner {
+    gap: 0.45rem;
   }
 
   .brand-link {
-    font-size: 0.96rem;
-    gap: 0.4rem;
+    font-size: 0.88rem;
+    gap: 0.35rem;
   }
 
   .brand-link svg {
-    width: 26px;
-    height: 26px;
+    width: 22px;
+    height: 22px;
   }
 
   .nav-hide-mobile {
@@ -2076,16 +2078,16 @@ p {
   }
 
   .nav-links {
-    gap: 0.55rem;
+    gap: 0.42rem;
   }
 
   .nav-links a {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
   }
 
   .site-header .btn-sm {
-    padding: 0.32rem 0.52rem;
-    font-size: 0.76rem;
+    padding: 0.28rem 0.46rem;
+    font-size: 0.72rem;
   }
 
   .site-header .btn-sm svg {

@@ -65,7 +65,7 @@ Note: Earlier Product Hunt gallery showed a "$19 Pro" image; site Pro price is $
 - **Observed external referrers:** `www.google.com` (`19`), `bing.com` (`4`), `com.google.android.gm` (`2`), `www.producthunt.com` (`2`), `mail.google.com` (`1`).
 
 ## IndexNow Refresh (2026-12-02)
-- `node scripts/ping-indexnow.mjs` -> **`HTTP 200` (`560` live URLs submitted)** (live production is on `v5.4.0` / `560` pages; `v5.5.0` / `602` pages is staged locally pending deploy).
+- `node scripts/ping-indexnow.mjs` -> **`HTTP 200` (`602` live URLs submitted)** after deploying `v5.6.0` (GitHub Actions `46968296423`, Release `v5.6.0`, `health-check.mjs` `97/97` `OK 200`).
 
 ## Wave 20 GitHub Awesome-List PRs & Status Audit
 
@@ -85,7 +85,7 @@ Note: Earlier Product Hunt gallery showed a "$19 Pro" image; site Pro price is $
 
 | Platform | Status | URL / note |
 |---|---|---|
-| Twelve Tools | **READY AT STEP 4 (Badge verification)** | https://twelve.tools/submit-your-tool?step=badge — Steps 1–3 of `$0` no-login flow completed (`Freelancers` category, `support@scopeforge.app`); requires adding a link/badge to `https://twelve.tools` on `scopeforge.app` and clicking `Verify my website` to go live |
+| Twelve Tools | **LIVE (`$0` FREE)** | https://twelve.tools/scopeforge-app — Verified via live footer badge (`"Your website is live! It is now listed on Twelve Tools."`, HTTP `200`) |
 | Huzzler | **NEEDS_USER_GOOGLE_OAUTH** | https://huzzler.so/submit-product — `$0` Free listing available; supports `"Sign up with Google"` (`$29` boost optional) |
 | LaunchIgniter | **NEEDS_USER_GOOGLE_OAUTH** | https://launchigniter.com/login — `$0` Free Launch available; supports `"Sign in with Google"` (requires badge verification + admin review) |
 | Betabound | **NEEDS_USER_CAPTCHA** | https://betabound.com/announce/ — Free no-login form gated by Google reCAPTCHA |

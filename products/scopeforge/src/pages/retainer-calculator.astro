@@ -1,7 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CurrencyOptions from '../components/CurrencyOptions.astro';
+import { RETAINER_PACKAGES } from '../data/retainerPackages.ts';
 import { withBase } from '../lib/paths.ts';
+
+const featuredRetainers = RETAINER_PACKAGES.slice(0, 8);
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
 const fullUrl = `${siteOrigin}${withBase('/retainer-calculator/')}`;
@@ -98,6 +101,23 @@ const jsonLd = [
         <button type="button" class="btn btn-amber btn-sm" data-rt-copy>Copy 3-Tier Markdown</button>
         <a href={withBase('/#builder')} class="btn btn-primary btn-sm">Put In Scope Studio →</a>
         <a href={withBase('/pricing/')} class="btn btn-secondary btn-sm">Unlock Pro ($24)</a>
+      </div>
+    </div>
+
+    <div class="glass-card no-print" style="margin-top: 1.5rem; display: grid; gap: 0.9rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <div>
+          <h2 style="font-size: 1.2rem; margin: 0 0 0.25rem;">Monthly Retainer Packages by Specialty</h2>
+          <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0;">
+            Pre-loaded hourly benchmarks, rollover guardrails &amp; 3-tier packaging across 25 consulting and agency niches.
+          </p>
+        </div>
+        <a href={withBase('/retainer-packages/')} class="btn btn-primary btn-sm">Browse All 25 Retainer Packages →</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        {featuredRetainers.map((r) => (
+          <a href={withBase(`/retainer-packages/${r.slug}/`)} class="btn btn-ghost btn-sm">{r.name.replace(' Pricing', '')}</a>
+        ))}
       </div>
     </div>
     <div class="toast" data-rt-toast>Copied retainer tiers!</div>

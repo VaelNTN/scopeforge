@@ -12,6 +12,8 @@ import { INVOICE_TEMPLATES } from '../products/scopeforge/src/data/invoiceTempla
 import { CONTRACT_TEMPLATES } from '../products/scopeforge/src/data/contractTemplates.ts';
 import { PROPOSAL_TEMPLATES } from '../products/scopeforge/src/data/proposalTemplates.ts';
 import { FREELANCE_TAX_COUNTRIES } from '../products/scopeforge/src/data/freelanceTaxCountries.ts';
+import { NDA_TEMPLATES } from '../products/scopeforge/src/data/ndaTemplates.ts';
+import { RETAINER_PACKAGES } from '../products/scopeforge/src/data/retainerPackages.ts';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(rootDir, 'products', 'scopeforge', 'public');
@@ -40,10 +42,12 @@ const llmsTxt = `# ScopeForge
 - Freelance Invoice Generator: https://scopeforge.app/invoice-generator/
 - Industry Invoice Templates (${INVOICE_TEMPLATES.length} Niches): https://scopeforge.app/invoice-templates/
 - Monthly Retainer Pricing Calculator: https://scopeforge.app/retainer-calculator/
+- Monthly Retainer Packages (${RETAINER_PACKAGES.length} Niches): https://scopeforge.app/retainer-packages/
 - Overdue Invoice Late Fee Calculator: https://scopeforge.app/late-fee-calculator/
 - Freelance Service Contract Generator: https://scopeforge.app/contract-generator/
 - Freelance Contract Templates (${CONTRACT_TEMPLATES.length} Niches): https://scopeforge.app/contract-templates/
 - Mutual & One-Way NDA Generator: https://scopeforge.app/nda-generator/
+- NDA Templates by Use Case (${NDA_TEMPLATES.length} Types): https://scopeforge.app/nda-templates/
 - Project Timeline & Milestone Generator: https://scopeforge.app/project-timeline-generator/
 - Project Profit Margin Calculator: https://scopeforge.app/project-profit-margin-calculator/
 - Milestone Payment Schedule Calculator: https://scopeforge.app/milestone-payment-calculator/

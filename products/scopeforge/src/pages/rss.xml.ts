@@ -11,6 +11,8 @@ import { INVOICE_TEMPLATES } from '../data/invoiceTemplates.ts';
 import { CONTRACT_TEMPLATES } from '../data/contractTemplates.ts';
 import { PROPOSAL_TEMPLATES } from '../data/proposalTemplates.ts';
 import { FREELANCE_TAX_COUNTRIES } from '../data/freelanceTaxCountries.ts';
+import { NDA_TEMPLATES } from '../data/ndaTemplates.ts';
+import { RETAINER_PACKAGES } from '../data/retainerPackages.ts';
 
 function escapeXml(value: string): string {
   return String(value ?? '')
@@ -76,6 +78,18 @@ export function GET(): Response {
       category: 'Free Tools',
     },
     {
+      title: 'Monthly Retainer Packages by Niche (25 Industries)',
+      link: `${SITE}/retainer-packages/`,
+      description: 'Pre-tuned 3-tier Bronze, Silver & Gold monthly retainer packages across SEO, web care, fractional executives & agencies.',
+      category: 'Retainer Packages',
+    },
+    ...RETAINER_PACKAGES.slice(0, 4).map((rp) => ({
+      title: rp.name,
+      link: `${SITE}/retainer-packages/${rp.slug}/`,
+      description: rp.includedScopeSummary,
+      category: 'Retainer Packages',
+    })),
+    {
       title: 'Free Overdue Invoice Late Fee Calculator',
       link: `${SITE}/late-fee-calculator/`,
       description: 'Compute compounding monthly late fees on overdue freelance invoices and launch a 1-click firm payment reminder email.',
@@ -105,6 +119,18 @@ export function GET(): Response {
       description: 'Create clean Mutual or One-Way Non-Disclosure Agreements for client discovery calls in seconds—zero signup.',
       category: 'Free Tools',
     },
+    {
+      title: 'Free NDA Templates (15 Use Cases — Mutual & One-Way)',
+      link: `${SITE}/nda-templates/`,
+      description: 'Customizable NDA templates for freelancers, software devs, AI consulting, designers, startups & marketing agencies.',
+      category: 'NDA Templates',
+    },
+    ...NDA_TEMPLATES.slice(0, 4).map((nt) => ({
+      title: `Free ${nt.name}`,
+      link: `${SITE}/nda-templates/${nt.slug}/`,
+      description: nt.clauseTip,
+      category: 'NDA Templates',
+    })),
     {
       title: 'Free Project Timeline & Milestone Schedule Generator',
       link: `${SITE}/project-timeline-generator/`,

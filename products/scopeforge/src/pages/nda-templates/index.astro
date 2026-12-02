@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { NDA_TEMPLATES } from '../../data/ndaTemplates.ts';
+import { withBase } from '../../lib/paths.ts';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/nda-templates/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Free Mutual & One-Way NDA Templates (15 Use Cases)',
+    url: fullUrl,
+    description:
+      'Customizable zero-signup Non-Disclosure Agreement (NDA) templates for freelancers, software engineers, designers, AI consultants, marketing agencies & startups.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ScopeForge', item: siteOrigin },
+      { '@type': 'ListItem', position: 2, name: 'NDA Generator', item: `${siteOrigin}${withBase('/nda-generator/')}` },
+      { '@type': 'ListItem', position: 3, name: 'All 15 NDA Templates', item: fullUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Free NDA Templates (15 Use Cases — Mutual & One-Way) | ScopeForge"
+  description="Browse 15 customizable Non-Disclosure Agreement (NDA) templates for freelancers, developers, designers, AI audits, startups & agencies. Edit live, copy Markdown or print PDF free."
+  canonicalPath="/nda-templates/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">15 Confidentiality NDA Templates · Zero Signup</span>
+      <h1 style="max-width: 24ch;">
+        Industry <span class="hero-gradient-text">NDA Templates</span> for Discovery Calls
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 1.35rem;">
+        Choose Mutual or One-Way confidentiality pre-tuned for your project type—customize party names, purpose &amp; governing law and print cleanly in 60 seconds.
+      </p>
+      <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+        <a href={withBase('/nda-generator/')} class="btn btn-primary">Open Universal NDA Generator →</a>
+        <a href={withBase('/contract-templates/')} class="btn btn-secondary">All 15 Service Contract Templates</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;">
+    <div class="niche-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));">
+      {NDA_TEMPLATES.map((tpl) => (
+        <a href={withBase(`/nda-templates/${tpl.slug}/`)} class="glass-card" style="text-decoration: none; color: inherit; display: grid; gap: 0.45rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+            <strong style="color: #ffffff; font-size: 1.02rem;">{tpl.name.replace(' Template', '')}</strong>
+            <span class="badge">{tpl.defaultType === 'mutual' ? 'Mutual' : 'One-Way'}</span>
+          </div>
+          <div style="font-size: 0.84rem; color: var(--emerald-bright);">{tpl.defaultTermYears}-Year Term · {tpl.defaultLaw}</div>
+          <div style="font-size: 0.78rem; color: var(--ink-muted);">Copy Markdown + Print PDF</div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

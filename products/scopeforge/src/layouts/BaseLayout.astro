@@ -88,10 +88,46 @@ const ogImageUrl = `${siteOrigin}${withBase('/previews/studio-hero.png')}`;
         </a>
 
         <nav class="nav-links" aria-label="Main navigation">
-          <a href={withBase('/#templates')}>Templates</a>
-          <a href={withBase('/scope-creep-calculator/')} class="nav-hide-mobile">Calculator</a>
-          <a href={withBase('/vault/')} class="nav-hide-mobile">Vault</a>
+          <a href={withBase('/templates/')}>Templates</a>
+          <div class="nav-dropdown nav-hide-mobile">
+            <a href={withBase('/#toolkit')} class="nav-dropdown-trigger" aria-haspopup="true">
+              Tools <span class="nav-caret" aria-hidden="true">▾</span>
+            </a>
+            <div class="nav-dropdown-panel" role="menu">
+              <div class="nav-drop-grid">
+                <div>
+                  <div class="nav-drop-head">Documents &amp; Legal</div>
+                  <a href={withBase('/#builder')}>SOW &amp; Quote Studio</a>
+                  <a href={withBase('/invoice-generator/')}>Free Invoice Generator</a>
+                  <a href={withBase('/proposal-generator/')}>Proposal Generator</a>
+                  <a href={withBase('/contract-generator/')}>Contract Generator</a>
+                  <a href={withBase('/nda-generator/')}>NDA Generator</a>
+                  <a href={withBase('/change-order-generator/')}>Change Order Builder</a>
+                </div>
+                <div>
+                  <div class="nav-drop-head">Tax, Fees &amp; Pricing</div>
+                  <a href={withBase('/fees/')}>Stripe, PayPal &amp; Upwork Fees</a>
+                  <a href={withBase('/sales-tax/')}>US Sales Tax (50 States)</a>
+                  <a href={withBase('/vat/')}>Global VAT / GST (30 Countries)</a>
+                  <a href={withBase('/freelance-tax/')}>Freelance Tax (15 Countries)</a>
+                  <a href={withBase('/freelance-rate-calculator/')}>Freelance Rate Calculator</a>
+                  <a href={withBase('/scope-creep-calculator/')}>Scope-Creep Calculator</a>
+                </div>
+                <div>
+                  <div class="nav-drop-head">Libraries &amp; Hubs</div>
+                  <a href={withBase('/invoice-templates/')}>25 Invoice Templates</a>
+                  <a href={withBase('/retainer-packages/')}>25 Retainer Packages</a>
+                  <a href={withBase('/salary/')}>25 Salary Converters</a>
+                  <a href={withBase('/rates/')}>30 Role Rate Benchmarks</a>
+                  <a href={withBase('/guides/')}>15 Margin &amp; SOW Guides</a>
+                  <a href={withBase('/vault/')}>Agency Protection Vault</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href={withBase('/#toolkit')} class="nav-show-mobile">Tools</a>
           <a href={withBase('/compare/')} class="nav-hide-mobile">Compare</a>
+          <a href={withBase('/download/')} class="nav-hide-mobile">Offline App</a>
           <a href={withBase('/pricing/')}>Pricing</a>
           <button type="button" class="btn btn-sm btn-amber" data-open-pro-modal data-pricing-href={withBase('/pricing/')}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -110,90 +146,134 @@ const ogImageUrl = `${siteOrigin}${withBase('/previews/studio-hero.png')}`;
     {!hideProStrip && <ProUpgradeStrip lang={lang} />}
 
     <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <div style="display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: 0.65rem;">
-            <svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-              <rect width="36" height="36" rx="9" fill="#0F172A" stroke="#10B981" stroke-opacity="0.45" />
-              <path d="M10 11.5H26M10 18H21M10 24.5H17" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" />
-              <circle cx="25" cy="24.5" r="3" fill="#F5C778" />
-            </svg>
-            <strong style="font-size: 1.05rem;">ScopeForge</strong>
+      <div class="container">
+        <div class="footer-grid-pro">
+          <div class="footer-brand-col">
+            <div style="display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: 0.7rem;">
+              <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect width="36" height="36" rx="9" fill="#0F172A" stroke="#10B981" stroke-opacity="0.45" />
+                <path d="M10 11.5H26M10 18H21M10 24.5H17" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="25" cy="24.5" r="3" fill="#F5C778" />
+              </svg>
+              <strong style="font-size: 1.08rem; letter-spacing: -0.02em;">ScopeForge</strong>
+            </div>
+            <p style="max-width: 38ch; margin-bottom: 0.9rem; font-size: 0.86rem; line-height: 1.6;">
+              Local-first Scope of Work studio, 24 freelance &amp; tax calculators, and 150 pre-priced templates—free forever online with zero signup, or own offline for $24 once.
+            </p>
+            <div class="footer-badges">
+              <span class="badge">Local-First · MIT Open Source</span>
+              <a href="https://fazier.com/launches/scopeforge" target="_blank" rel="noopener noreferrer" class="footer-badge-link">
+                <img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="120" height="30" alt="Featured on Fazier" loading="lazy" />
+              </a>
+              <a href="https://twelve.tools" target="_blank" rel="noopener noreferrer" class="footer-badge-link footer-twelve-pill">
+                <span aria-hidden="true">★</span> Featured on Twelve Tools
+              </a>
+            </div>
           </div>
-          <p style="max-width: 44ch; margin-bottom: 0.75rem;">
-            Zero-signup Scope of Work studio, milestone quote calculator, and scope-creep protection templates built for independent consultants and lean agencies.
-          </p>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;">
-            <span class="badge">Local-First Privacy · Zero Monthly Lock-In</span>
-            <a href="https://fazier.com/launches/scopeforge" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center;">
-              <img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="120" height="30" alt="Fazier badge" loading="lazy" />
-            </a>
+
+          <div class="footer-col">
+            <strong>Documents &amp; Templates</strong>
+            <ul class="footer-list">
+              <li><a href={withBase('/templates/')}>All 150 SOW Templates</a></li>
+              <li><a href={withBase('/invoice-generator/')}>Free Invoice Generator</a></li>
+              <li><a href={withBase('/invoice-templates/')}>25 Industry Invoice Templates</a></li>
+              <li><a href={withBase('/proposal-generator/')}>Proposal Generator</a></li>
+              <li><a href={withBase('/proposal-templates/')}>20 B2B Proposal Templates</a></li>
+              <li><a href={withBase('/contract-generator/')}>Freelance Contract Generator</a></li>
+              <li><a href={withBase('/contract-templates/')}>15 Contract Templates</a></li>
+              <li><a href={withBase('/nda-generator/')}>Free NDA Generator</a></li>
+              <li><a href={withBase('/nda-templates/')}>15 NDA Templates</a></li>
+              <li><a href={withBase('/change-order-generator/')}>Change Order Generator</a></li>
+              <li><a href={withBase('/quote-generator/')}>Client Quote Generator</a></li>
+              <li><a href={withBase('/client-onboarding-checklist/')}>Onboarding Checklist</a></li>
+              <li><a href={withBase('/project-timeline-generator/')}>Project Timeline Generator</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <strong>Tax, Fee &amp; Rate Calculators</strong>
+            <ul class="footer-list">
+              <li><a href={withBase('/fees/')}>Stripe, PayPal &amp; Upwork Fees (15)</a></li>
+              <li><a href={withBase('/sales-tax/')}>US Sales Tax (50 States + DC)</a></li>
+              <li><a href={withBase('/sales-tax-calculator/')}>US Sales Tax Calculator</a></li>
+              <li><a href={withBase('/vat/')}>Global VAT / GST (30 Countries)</a></li>
+              <li><a href={withBase('/vat-gst-calculator/')}>VAT / GST Calculator</a></li>
+              <li><a href={withBase('/freelance-tax/')}>Freelance Tax (15 Countries)</a></li>
+              <li><a href={withBase('/freelance-tax-calculator/')}>Quarterly Tax Calculator</a></li>
+              <li><a href={withBase('/ca-tax/')}>Canada Tax (13 Provinces)</a></li>
+              <li><a href={withBase('/gst-hst-calculator/')}>GST / HST Calculator</a></li>
+              <li><a href={withBase('/rates/')}>Freelance Rate Benchmarks (30)</a></li>
+              <li><a href={withBase('/salary/')}>Hourly &amp; Salary Tables (25)</a></li>
+              <li><a href={withBase('/hourly-to-salary-calculator/')}>Hourly to Salary Calculator</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <strong>Pricing, Margin &amp; Retainers</strong>
+            <ul class="footer-list">
+              <li><a href={withBase('/scope-creep-calculator/')}>Scope-Creep Cost Calculator</a></li>
+              <li><a href={withBase('/freelance-rate-calculator/')}>Freelance Rate Calculator</a></li>
+              <li><a href={withBase('/freelance-day-rate-calculator/')}>Freelance Day Rate Calculator</a></li>
+              <li><a href={withBase('/retainer-calculator/')}>Retainer Pricing Calculator</a></li>
+              <li><a href={withBase('/retainer-packages/')}>25 Retainer Packages</a></li>
+              <li><a href={withBase('/project-pricing-calculator/')}>Value Pricing Calculator</a></li>
+              <li><a href={withBase('/project-profit-margin-calculator/')}>Project Margin Calculator</a></li>
+              <li><a href={withBase('/milestone-payment-calculator/')}>Milestone Payment Calculator</a></li>
+              <li><a href={withBase('/deposit-invoice-calculator/')}>Deposit &amp; Kill Fee Calculator</a></li>
+              <li><a href={withBase('/late-fee-calculator/')}>Late Fee Calculator</a></li>
+              <li><a href={withBase('/timesheet-calculator/')}>Weekly Timesheet Calculator</a></li>
+              <li><a href={withBase('/break-even-calculator/')}>Break-Even Calculator</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <strong>Product, Guides &amp; Compare</strong>
+            <ul class="footer-list">
+              <li><a href={withBase('/download/')}>Offline Desktop App (Pro)</a></li>
+              <li><a href={withBase('/pricing/')}>ScopeForge Pro ($24 once)</a></li>
+              <li><a href={withBase('/compare/')}>Compare vs. HoneyBook &amp; Bonsai</a></li>
+              <li><a href={withBase('/vs/honeybook/')}>ScopeForge vs. HoneyBook</a></li>
+              <li><a href={withBase('/vs/bonsai/')}>ScopeForge vs. Bonsai</a></li>
+              <li><a href={withBase('/guides/')}>15 Margin &amp; SOW Guides</a></li>
+              <li><a href={withBase('/vault/')}>Agency Protection Vault</a></li>
+              <li><a href={withBase('/embed/')}>Free Embeddable Widgets</a></li>
+              <li><a href={withBase('/categories/development/')}>Development Templates</a></li>
+              <li><a href={withBase('/categories/design/')}>Design Templates</a></li>
+              <li><a href={withBase('/templates/shopify-store-setup/')}>Shopify Store Setup SOW</a></li>
+              <li><a href={withBase('/templates/ai-automation-agency/')}>AI Automation SOW</a></li>
+            </ul>
           </div>
         </div>
-        <div>
-          <strong>Flagship Templates</strong>
-          <ul style="list-style: none; padding: 0; margin: 0.65rem 0 0; display: grid; gap: 0.45rem;">
-            <li><a href={withBase('/templates/shopify-store-setup/')}>Shopify Store Setup</a></li>
-            <li><a href={withBase('/templates/ai-automation-agency/')}>AI Automation Agency</a></li>
-            <li><a href={withBase('/templates/nextjs-saas-mvp/')}>Next.js SaaS MVP</a></li>
-            <li><a href={withBase('/templates/webflow-website-build/')}>Webflow Website Build</a></li>
-            <li><a href={withBase('/templates/seo-monthly-retainer/')}>SEO Monthly Retainer</a></li>
-          </ul>
-        </div>
-        <div>
-          <strong>Product &amp; Growth Tools</strong>
-          <ul style="list-style: none; padding: 0; margin: 0.65rem 0 0; display: grid; gap: 0.45rem;">
-            <li><a href={withBase('/templates/')}>All Templates Directory</a></li>
-            <li><a href={withBase('/categories/development/')}>Development Templates</a></li>
-            <li><a href={withBase('/categories/design/')}>Design Templates</a></li>
-            <li><a href={withBase('/download/')}>Offline Desktop App (Pro)</a></li>
-            <li><a href={withBase('/scope-creep-calculator/')}>Scope-Creep Cost Calculator</a></li>
-            <li><a href={withBase('/freelance-rate-calculator/')}>Freelance Rate Calculator</a></li>
-            <li><a href={withBase('/change-order-generator/')}>Change Order Generator</a></li>
-            <li><a href={withBase('/invoice-generator/')}>Free Invoice Generator</a></li>
-            <li><a href={withBase('/invoice-templates/')}>Industry Invoice Templates (25 Niches)</a></li>
-            <li><a href={withBase('/retainer-calculator/')}>Retainer Pricing Calculator</a></li>
-            <li><a href={withBase('/late-fee-calculator/')}>Late Fee Calculator</a></li>
-            <li><a href={withBase('/contract-generator/')}>Contract Generator</a></li>
-            <li><a href={withBase('/contract-templates/')}>Freelance Contract Templates (15 Niches)</a></li>
-            <li><a href={withBase('/nda-generator/')}>Free NDA Generator</a></li>
-            <li><a href={withBase('/project-timeline-generator/')}>Project Timeline Generator</a></li>
-            <li><a href={withBase('/project-profit-margin-calculator/')}>Project Margin Calculator</a></li>
-            <li><a href={withBase('/milestone-payment-calculator/')}>Milestone Payment Calculator</a></li>
-            <li><a href={withBase('/deposit-invoice-calculator/')}>Deposit &amp; Kill Fee Calculator</a></li>
-            <li><a href={withBase('/proposal-generator/')}>Project Proposal Generator</a></li>
-            <li><a href={withBase('/proposal-templates/')}>Industry Proposal Templates (20 Niches)</a></li>
-            <li><a href={withBase('/freelance-tax-calculator/')}>Freelance Tax Calculator</a></li>
-            <li><a href={withBase('/freelance-tax/')}>Global Freelance Tax by Country (15 Countries)</a></li>
-            <li><a href={withBase('/project-pricing-calculator/')}>Value Pricing Calculator</a></li>
-            <li><a href={withBase('/client-onboarding-checklist/')}>Client Onboarding Checklist</a></li>
-            <li><a href={withBase('/hourly-to-salary-calculator/')}>Hourly to Salary Calculator</a></li>
-            <li><a href={withBase('/salary/')}>Hourly &amp; Salary Conversion Tables (25 Rates)</a></li>
-            <li><a href={withBase('/vat-gst-calculator/')}>VAT / GST Calculator</a></li>
-            <li><a href={withBase('/quote-generator/')}>Client Quote Generator</a></li>
-            <li><a href={withBase('/timesheet-calculator/')}>Weekly Timesheet Calculator</a></li>
-            <li><a href={withBase('/sales-tax-calculator/')}>US Sales Tax Calculator</a></li>
-            <li><a href={withBase('/sales-tax/')}>US Sales Tax by State (50 States + DC)</a></li>
-            <li><a href={withBase('/gst-hst-calculator/')}>GST / HST Calculator</a></li>
-            <li><a href={withBase('/ca-tax/')}>Canada Tax by Province (13 Provinces)</a></li>
-            <li><a href={withBase('/fees/')}>Stripe, PayPal &amp; Upwork Fee Calculators (15 Platforms)</a></li>
-            <li><a href={withBase('/freelance-day-rate-calculator/')}>Freelance Day Rate Calculator</a></li>
-            <li><a href={withBase('/break-even-calculator/')}>Break-Even Calculator</a></li>
-            <li><a href={withBase('/vat/')}>Global VAT &amp; GST Calculators (30 Countries)</a></li>
-            <li><a href={withBase('/rates/')}>Freelance Rate Benchmarks (30 Roles)</a></li>
-            <li><a href={withBase('/embed/')}>Free Embeddable Widgets</a></li>
-            <li><a href={withBase('/nl/')}>NL</a> · <a href={withBase('/es/')}>ES</a> · <a href={withBase('/de/')}>DE</a> · <a href={withBase('/fr/')}>FR</a> · <a href={withBase('/pt/')}>PT</a> · <a href={withBase('/it/')}>IT</a> · <a href={withBase('/pl/')}>PL</a> · <a href={withBase('/ja/')}>JA</a> · <a href={withBase('/tr/')}>TR</a> · <a href={withBase('/ko/')}>KO</a> · <a href={withBase('/zh/')}>ZH</a> · <a href={withBase('/hi/')}>HI</a> · <a href={withBase('/ar/')}>AR</a> · <a href={withBase('/ru/')}>RU</a> · <a href={withBase('/id/')}>ID</a> · <a href={withBase('/vi/')}>VI</a> · <a href={withBase('/uk/')}>UK</a></li>
-            <li><a href={withBase('/guides/')}>Margin &amp; SOW Guides</a></li>
-            <li><a href={withBase('/vault/')}>Agency Protection Vault</a></li>
-            <li><a href={withBase('/pricing/')}>ScopeForge Pro ($24 once)</a></li>
-            <li><a href={withBase('/compare/')}>Compare vs. HoneyBook &amp; Bonsai</a></li>
-            <li><a href={withBase('/vs/honeybook/')}>ScopeForge vs HoneyBook</a></li>
-            <li><a href={withBase('/vs/bonsai/')}>ScopeForge vs Bonsai</a></li>
-            <li><a href={withBase('/privacy/')}>Privacy &amp; Terms</a></li>
-            <li><a href={withBase('/llms.txt')}>AI Directory (llms.txt)</a></li>
-            <li><a href={withBase('/rss.xml')}>RSS Feed</a></li>
-            <li><a href={withBase('/sitemap-index.xml')}>XML Sitemap</a></li>
-          </ul>
+
+        <div class="footer-bottom">
+          <div class="footer-lang-bar" aria-label="Language hubs">
+            <span class="footer-lang-label">Languages:</span>
+            <a href={withBase('/')}>EN</a>
+            <a href={withBase('/nl/')}>NL</a>
+            <a href={withBase('/es/')}>ES</a>
+            <a href={withBase('/de/')}>DE</a>
+            <a href={withBase('/fr/')}>FR</a>
+            <a href={withBase('/pt/')}>PT</a>
+            <a href={withBase('/it/')}>IT</a>
+            <a href={withBase('/pl/')}>PL</a>
+            <a href={withBase('/ja/')}>JA</a>
+            <a href={withBase('/tr/')}>TR</a>
+            <a href={withBase('/ko/')}>KO</a>
+            <a href={withBase('/zh/')}>ZH</a>
+            <a href={withBase('/hi/')}>HI</a>
+            <a href={withBase('/ar/')}>AR</a>
+            <a href={withBase('/ru/')}>RU</a>
+            <a href={withBase('/id/')}>ID</a>
+            <a href={withBase('/vi/')}>VI</a>
+            <a href={withBase('/uk/')}>UK</a>
+          </div>
+          <div class="footer-meta-links">
+            <a href={withBase('/privacy/')}>Privacy &amp; Terms</a>
+            <a href="https://github.com/VaelNTN/scopeforge" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
+            <a href={withBase('/llms.txt')}>llms.txt</a>
+            <a href={withBase('/rss.xml')}>RSS</a>
+            <a href={withBase('/sitemap-index.xml')}>Sitemap</a>
+          </div>
         </div>
       </div>
     </footer>

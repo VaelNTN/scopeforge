@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { NDA_TEMPLATES } from '../data/ndaTemplates.ts';
 import { withBase } from '../lib/paths.ts';
+
+const featuredNdas = NDA_TEMPLATES.slice(0, 8);
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
 const fullUrl = `${siteOrigin}${withBase('/nda-generator/')}`;
@@ -116,12 +119,29 @@ const jsonLd = [
       <div>
         <strong style="color: var(--emerald-bright);">Ready to send deliverables &amp; pricing after the NDA is signed?</strong>
         <p style="font-size: 0.86rem; color: var(--ink-muted); margin: 0.25rem 0 0;">
-          Pick from 100 pre-priced Scope of Work templates and send a crisp Executive PDF + Client Intake Brief in under 2 minutes.
+          Pick from 150 pre-priced Scope of Work templates and send a crisp Executive PDF + Client Intake Brief in under 2 minutes.
         </p>
       </div>
       <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
         <a href={withBase('/#builder')} class="btn btn-primary btn-sm">Open Scope Studio →</a>
         <a href={withBase('/pricing/')} class="btn btn-secondary btn-sm">ScopeForge Pro ($24)</a>
+      </div>
+    </div>
+
+    <div class="glass-card no-print" style="margin-top: 1.5rem; display: grid; gap: 0.9rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <div>
+          <h2 style="font-size: 1.2rem; margin: 0 0 0.25rem;">Pre-Configured NDA Templates by Use Case</h2>
+          <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0;">
+            Tailored Mutual &amp; One-Way confidentiality templates across 15 freelance and agency engagements.
+          </p>
+        </div>
+        <a href={withBase('/nda-templates/')} class="btn btn-primary btn-sm">Browse All 15 NDA Templates →</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        {featuredNdas.map((n) => (
+          <a href={withBase(`/nda-templates/${n.slug}/`)} class="btn btn-ghost btn-sm">{n.name.replace(' Template', '')}</a>
+        ))}
       </div>
     </div>
     <div class="toast" data-ng-toast>NDA Markdown copied!</div>

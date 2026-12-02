@@ -16,17 +16,56 @@ const appSchema = {
   operatingSystem: 'Web',
   url: `${siteOrigin}${withBase('/')}`,
   description:
-    `Interactive Scope of Work generator, freelance quote calculator, and scope-creep protection builder across ${NICHES.length}+ service niches.`,
+    `Interactive Scope of Work generator, freelance quote calculator, and 24 zero-signup financial & legal tools across ${NICHES.length} service niches and 152 currencies.`,
   offers: [
-    { '@type': 'Offer', price: '0', priceCurrency: 'USD', name: 'Free Builder' },
+    { '@type': 'Offer', price: '0', priceCurrency: 'USD', name: 'Free Online Suite' },
     { '@type': 'Offer', price: '24', priceCurrency: 'USD', name: 'ScopeForge Pro (One-Time)' },
   ],
 };
+
+const TOOLKIT_GROUPS = [
+  {
+    id: 'docs',
+    label: 'Documents & Legal (10)',
+    items: [
+      { badge: 'Commercial Billing', title: 'Free Invoice Generator', desc: 'Build multi-line invoices with tax, Stripe/Wise/IBAN payment details, CSV export & reminders.', href: '/invoice-generator/', cta: 'Create Invoice →', extraHref: '/invoice-templates/', extraLabel: '25 Templates' },
+      { badge: 'B2B Pitch Builder', title: 'Project Proposal Generator', desc: 'Turn discovery notes into executive client proposals with deliverables, pricing & timelines.', href: '/proposal-generator/', cta: 'Build Proposal →', extraHref: '/proposal-templates/', extraLabel: '20 Templates' },
+      { badge: 'IP & Kill-Fee Shield', title: 'Freelance Contract Generator', desc: 'Draft airtight service agreements with deposit terms, revision caps & IP transfer clauses.', href: '/contract-generator/', cta: 'Draft Contract →', extraHref: '/contract-templates/', extraLabel: '15 Templates' },
+      { badge: 'Mutual & One-Way', title: 'Free NDA Generator', desc: 'Generate plain-English mutual or one-way confidentiality agreements in 60 seconds.', href: '/nda-generator/', cta: 'Generate NDA →', extraHref: '/nda-templates/', extraLabel: '15 Templates' },
+      { badge: 'Mid-Project Guardrail', title: 'Scope Change Order Builder', desc: 'Convert extra client requests into a signed, billable addendum with adjusted launch dates.', href: '/change-order-generator/', cta: 'Build Addendum →' },
+      { badge: 'Fast Estimates', title: 'Client Quote & Timeline Tools', desc: 'Generate formal itemized quotes, weekday milestone roadmaps & client onboarding checklists.', href: '/quote-generator/', cta: 'Create Quote →', extraHref: '/project-timeline-generator/', extraLabel: 'Timeline' },
+    ],
+  },
+  {
+    id: 'pricing',
+    label: 'Pricing, Retainers & Margin (9)',
+    items: [
+      { badge: 'Margin Diagnostic', title: 'Scope-Creep Cost Calculator', desc: 'See how many thousands of dollars unpaid "quick favors" cost you every year.', href: '/scope-creep-calculator/', cta: 'Calculate Leak →' },
+      { badge: 'Rate Engineering', title: 'Freelance Rate & Day-Rate Tools', desc: 'Compute your sustainable hourly, day, and sprint rate factoring in taxes, overhead & time off.', href: '/freelance-rate-calculator/', cta: 'Calculate Rate →', extraHref: '/rates/', extraLabel: '30 Role Benchmarks' },
+      { badge: 'Recurring Revenue', title: 'Monthly Retainer Calculator', desc: 'Package Bronze, Silver & Gold retainers cleanly with effective discounts and annual ACV.', href: '/retainer-calculator/', cta: 'Build Tiers →', extraHref: '/retainer-packages/', extraLabel: '25 Packages' },
+      { badge: 'Cash-Flow Splits', title: 'Milestone, Deposit & Kill Fee', desc: 'Structure 50/30/20 project milestones, kickoff deposits, and cancellation protection clauses.', href: '/milestone-payment-calculator/', cta: 'Split Milestones →', extraHref: '/deposit-invoice-calculator/', extraLabel: 'Deposit & Kill Fee' },
+      { badge: 'Profitability Audit', title: 'Margin, Value Pricing & Break-Even', desc: 'Verify net project margin, compare 3 value-priced tiers, and compute exact break-even volume.', href: '/project-profit-margin-calculator/', cta: 'Audit Margin →', extraHref: '/break-even-calculator/', extraLabel: 'Break-Even' },
+      { badge: 'Collections & Tracking', title: 'Late Fee & Weekly Timesheet', desc: 'Compute overdue invoice interest with polite collection emails, plus log billable weekly hours.', href: '/late-fee-calculator/', cta: 'Late Fee Tool →', extraHref: '/timesheet-calculator/', extraLabel: 'Timesheet' },
+    ],
+  },
+  {
+    id: 'taxes',
+    label: 'Taxes, Fees & Salary (7 Hubs)',
+    items: [
+      { badge: '15 Platforms', title: 'Stripe, PayPal & Upwork Fee Calculators', desc: 'Calculate exact payment processor & marketplace fees—including reverse gross-up to net your target.', href: '/fees/', cta: 'Open Fee Hubs →' },
+      { badge: '50 States + DC', title: 'US Sales Tax Calculators', desc: 'State & metro combined sales tax rates (NYC, LA, Chicago, Seattle & more) with reverse tax lookup.', href: '/sales-tax/', cta: 'Browse 51 States →', extraHref: '/sales-tax-calculator/', extraLabel: 'Quick Calc' },
+      { badge: '30 Countries', title: 'Global VAT & GST Calculators', desc: 'Add or remove VAT/BTW/MwSt/TVA/IVA/GST across 30 countries with native currency formatting.', href: '/vat/', cta: 'Browse 30 Countries →', extraHref: '/vat-gst-calculator/', extraLabel: 'Quick Calc' },
+      { badge: '15 Countries', title: 'Self-Employed Freelance Tax Hubs', desc: 'Estimate quarterly income tax & social contributions across US, UK, EU, Canada, Australia & APAC.', href: '/freelance-tax/', cta: 'Estimate Taxes →', extraHref: '/freelance-tax-calculator/', extraLabel: 'Quarterly Calc' },
+      { badge: '13 Provinces', title: 'Canada GST / HST / QST Calculators', desc: 'Province-exact GST, HST, PST, and Quebec QST calculations across all 13 Canadian jurisdictions.', href: '/ca-tax/', cta: 'Browse Provinces →', extraHref: '/gst-hst-calculator/', extraLabel: 'Quick Calc' },
+      { badge: '25 Rate Tables', title: 'Hourly to Salary & W-2 vs. 1099', desc: 'Convert hourly rates ($15–$200/hr) and annual salaries ($50k–$200k) with realistic freelance utilization.', href: '/salary/', cta: 'Explore 25 Tables →', extraHref: '/hourly-to-salary-calculator/', extraLabel: 'Converter' },
+    ],
+  },
+];
 ---
 
 <BaseLayout
-  title="ScopeForge — Executive Scope of Work & Quote Studio"
-  description={`Stop giving away free work. Build boardroom-grade Scopes of Work, milestone payment schedules, and quotes in 2 minutes across ${NICHES.length} freelance & agency niches.`}
+  title="ScopeForge — Free Scope of Work, Invoice & Freelance Quote Studio"
+  description={`Stop giving away free work and $39/month CRM fees. Build client-ready Scopes of Work, invoices, contracts & tax quotes in 2 minutes across ${NICHES.length} templates and 24 free tools.`}
   canonicalPath="/"
   jsonLd={[appSchema]}
 >
@@ -35,41 +74,49 @@ const appSchema = {
     <div class="container hero-split">
       <div>
         <div style="margin-bottom: 1.05rem;">
-          <span class="badge">✦ {NICHES.length} Industry Templates · Zero Signup · Free Forever</span>
+          <span class="badge">✦ {NICHES.length} Templates · 24 Free Tools · Zero Signup</span>
         </div>
         <h1>
-          Stop giving away free work. <span class="hero-gradient-text">Ship ironclad Scopes</span> in 2 minutes.
+          Win better clients. <span class="hero-gradient-text">Stop giving away free work.</span>
         </h1>
         <p class="hero-lead">
-          Choose a pre-priced niche template, toggle deliverables, switch between 3 executive paper themes, and export a client-ready proposal—without paying $39/month for bloated CRM suites.
+          Build executive Scopes of Work, proposals, contracts, and invoices in 2 minutes—100% free in your browser with zero signup, or own the full Offline Desktop Suite forever for <strong>$24 once</strong> instead of $468/year.
         </p>
         <div class="hero-actions">
-          <a href="#builder" class="btn btn-primary">Launch Scope Studio ↓</a>
-          <a href="#templates" class="btn btn-secondary">Browse {NICHES.length} Templates</a>
-          <a href={withBase('/download/')} class="btn btn-amber">Download Offline App (Pro)</a>
+          <a href="#builder" class="btn btn-primary btn-lg">Start Building Free ↓</a>
+          <a href="#toolkit" class="btn btn-secondary btn-lg">Explore 24 Free Tools</a>
         </div>
         <div class="hero-trust">
-          <span><strong style="color: var(--emerald-bright);">✓</strong> $0 to build &amp; export Markdown/PDF</span>
-          <span><strong style="color: var(--gold);">✦</strong> $24 once for white-label Pro — less than 1 mo of Bonsai</span>
-          <span><strong style="color: var(--emerald-bright);">✓</strong> 100% browser-local</span>
+          <span><strong style="color: var(--emerald-bright);">✓</strong> $0 online forever (no credit card)</span>
+          <span><strong style="color: var(--gold);">✦</strong> <a href={withBase('/download/')} style="color: var(--gold); text-decoration: underline;">$24 once for Offline Pro</a> (vs. $39/mo)</span>
+          <span><strong style="color: var(--emerald-bright);">✓</strong> MIT open source · 100% private</span>
         </div>
       </div>
 
-      <!-- Layered 3D-Depth Product Stage -->
-      <div class="stage-visual" aria-hidden="true">
-        <div class="stage-aura"></div>
-        <div class="stage-chip-top">
-          <span style="color: var(--emerald-bright);">🛡</span>
-          <span>Scope Shield Active · 2 Revisions Cap</span>
+      <!-- Interactive Live Proposal Stage (Show, Don't Tell) -->
+      <div class="stage-visual">
+        <div class="stage-aura" aria-hidden="true"></div>
+
+        <div class="stage-controls" role="group" aria-label="Try live preview theme and currency">
+          <div class="stage-pill-group">
+            <button type="button" class="stage-mini-btn active" data-hero-theme="executive">Executive</button>
+            <button type="button" class="stage-mini-btn" data-hero-theme="editorial">Editorial</button>
+            <button type="button" class="stage-mini-btn" data-hero-theme="minimal">Minimal</button>
+          </div>
+          <div class="stage-pill-group">
+            <button type="button" class="stage-mini-btn active" data-hero-cur="USD">$ USD</button>
+            <button type="button" class="stage-mini-btn" data-hero-cur="EUR">€ EUR</button>
+            <button type="button" class="stage-mini-btn" data-hero-cur="GBP">£ GBP</button>
+          </div>
         </div>
 
-        <div class="stage-sheet">
+        <div class="stage-sheet" data-hero-sheet>
           <div class="stage-sheet-head">
             <div>
-              <div class="mono" style="font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6ee7b7;">
+              <div class="mono stage-sheet-kicker" data-hero-kicker>
                 Scope of Work · Executive
               </div>
-              <div class="font-serif" style="font-size: 1.45rem; color: #ffffff; margin-top: 2px;">
+              <div class="font-serif stage-sheet-title">
                 Shopify Store Launch
               </div>
             </div>
@@ -78,28 +125,28 @@ const appSchema = {
           <div class="stage-sheet-body">
             <div class="stage-line">
               <span>OS 2.0 Theme &amp; Brand Styling</span>
-              <span class="mono" style="font-weight: 700;">$1,540.00</span>
+              <span class="mono" style="font-weight: 700;" data-hero-price="1540">$1,540.00</span>
             </div>
             <div class="stage-line">
               <span>Catalog &amp; Variant Import (50 SKUs)</span>
-              <span class="mono" style="font-weight: 700;">$660.00</span>
+              <span class="mono" style="font-weight: 700;" data-hero-price="660">$660.00</span>
             </div>
             <div class="stage-line">
               <span>Checkout, Payments &amp; QA Cutover</span>
-              <span class="mono" style="font-weight: 700;">$2,200.00</span>
+              <span class="mono" style="font-weight: 700;" data-hero-price="2200">$2,200.00</span>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 0.85rem;">
               <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b;">
                 Total Client Quote
               </span>
-              <span class="mono" style="font-size: 1.38rem; font-weight: 800; color: #0d6b63;">$4,400.00</span>
+              <span class="mono" style="font-size: 1.38rem; font-weight: 800; color: #0d6b63;" data-hero-price="4400">$4,400.00</span>
             </div>
           </div>
         </div>
 
         <div class="stage-chip-bottom">
           <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.73rem;">
-            <span style="color: var(--ink-muted);">Milestone Payment Split</span>
+            <span style="color: var(--ink-muted);">Milestone Split · Scope Shield Active</span>
             <span class="mono" style="color: var(--emerald-bright); font-weight: 700;">50% / 30% / 20%</span>
           </div>
           <div style="display: flex; height: 7px; border-radius: 999px; overflow: hidden; gap: 2px;">
@@ -110,118 +157,109 @@ const appSchema = {
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- 4-Tile Bento Showcase -->
-  <div class="container">
-    <div class="bento-grid">
-      <!-- Tile 1: Chaos to Clarity -->
-      <div class="bento-card bento-7">
-        <div>
-          <span class="badge" style="margin-bottom: 0.6rem;">01 · Structured Precision</span>
-          <h2 style="font-size: 1.3rem;">Turn vague client calls into line-item clarity</h2>
-          <p style="font-size: 0.9rem; color: var(--ink-muted); margin: 0;">
-            Every template comes pre-loaded with realistic hours, hourly rates, and descriptions—or paste a messy brief into Claude AI (Pro).
-          </p>
+    <!-- Credibility & Scale Metric Bar -->
+    <div class="container">
+      <div class="proof-bar" aria-label="Platform capabilities">
+        <div class="proof-stat">
+          <span class="proof-num mono">{NICHES.length}</span>
+          <span class="proof-lbl">Pre-Priced SOW Niches</span>
         </div>
-        <div class="bento-visual" style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.75rem; align-items: center;">
-          <div style="font-size: 0.78rem; color: var(--ink-muted); font-style: italic;">
-            “Need a Shopify site, 40 SKUs, Klaviyo popup, launch ASAP…”
-          </div>
-          <span style="color: var(--emerald-bright); font-weight: 800;">→</span>
-          <div class="mono" style="font-size: 0.78rem; color: #ffffff;">
-            <div>✓ 6 Deliverables · 40h</div>
-            <div style="color: var(--emerald-bright); margin-top: 2px;">Total Quote: $4,400.00</div>
-          </div>
+        <div class="proof-stat">
+          <span class="proof-num mono">24</span>
+          <span class="proof-lbl">Free Zero-Login Tools</span>
         </div>
-      </div>
-
-      <!-- Tile 2: Milestone Math -->
-      <div class="bento-card bento-5">
-        <div>
-          <span class="badge" style="margin-bottom: 0.6rem;">02 · Cash-Flow Protection</span>
-          <h2 style="font-size: 1.3rem;">Visual milestone splits</h2>
-          <p style="font-size: 0.9rem; color: var(--ink-muted); margin: 0;">
-            Never wait until launch for 100% of your fee. Split deposits cleanly in USD, EUR, or GBP.
-          </p>
+        <div class="proof-stat">
+          <span class="proof-num mono">152</span>
+          <span class="proof-lbl">ISO World Currencies</span>
         </div>
-        <div class="bento-visual">
-          <div style="display: flex; height: 10px; border-radius: 999px; overflow: hidden; gap: 3px; margin-bottom: 0.6rem;">
-            <span style="width: 50%; background: #10b981;"></span>
-            <span style="width: 30%; background: #34d399;"></span>
-            <span style="width: 20%; background: #a7f3d0;"></span>
-          </div>
-          <div class="mono" style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--ink-muted);">
-            <span>Deposit 50%</span>
-            <span>Staging 30%</span>
-            <span>Launch 20%</span>
-          </div>
+        <div class="proof-stat">
+          <span class="proof-num mono">18</span>
+          <span class="proof-lbl">Localized Languages</span>
         </div>
-      </div>
-
-      <!-- Tile 3: Scope-Creep Shield -->
-      <div class="bento-card bento-5">
-        <div>
-          <span class="badge badge-pro" style="margin-bottom: 0.6rem;">03 · Margin Guardrails</span>
-          <h2 style="font-size: 1.3rem;">Out-of-scope shields</h2>
-          <p style="font-size: 0.9rem; color: var(--ink-muted); margin: 0;">
-            Stop "just one tiny extra page" with pre-written exclusions &amp; revision round caps.
-          </p>
-        </div>
-        <div class="bento-visual" style="display: grid; gap: 0.45rem; font-size: 0.78rem;">
-          <div style="color: #fca5a5;">✕ Paid third-party apps &amp; API usage excluded</div>
-          <div style="color: #fca5a5;">✕ Max 2 consolidated revision rounds per milestone</div>
-          <div style="color: var(--emerald-bright);">✓ Extra requests trigger written Change Order</div>
-        </div>
-      </div>
-
-      <!-- Tile 4: 3 Themes & Instant Exports -->
-      <div class="bento-card bento-7">
-        <div>
-          <span class="badge" style="margin-bottom: 0.6rem;">04 · Boardroom Ready</span>
-          <h2 style="font-size: 1.3rem;">3 executive paper themes + instant exports</h2>
-          <p style="font-size: 0.9rem; color: var(--ink-muted); margin: 0;">
-            Switch between Executive, Editorial, and Minimal sheet styles live—then copy Markdown, print PDF, or export branded Word (<code>.doc</code>) files.
-          </p>
-        </div>
-        <div class="bento-visual" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-          <span class="badge">Executive Dark Header</span>
-          <span class="badge badge-neutral">Editorial Serif</span>
-          <span class="badge badge-neutral">Swiss Minimal</span>
-          <span class="badge badge-pro">PDF · Word .doc · Markdown</span>
+        <div class="proof-stat">
+          <span class="proof-num mono" style="color: var(--emerald-bright);">$0/mo</span>
+          <span class="proof-lbl">Free Online · $24 Once Pro</span>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Compact Tabbed Studio -->
+  <!-- 4-Step Freelance Clientflow Strip (Bonsai / HoneyBook Workflow Pattern) -->
+  <section class="container" style="margin-top: 2.75rem; margin-bottom: 2.75rem;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.2rem;">
+      <div>
+        <span class="badge" style="margin-bottom: 0.45rem;">End-to-End Clientflow</span>
+        <h2 class="section-heading" style="margin-bottom: 0;">Everything from first discovery call to paid invoice</h2>
+      </div>
+      <a href={withBase('/guides/')} class="btn btn-ghost btn-sm">Read 15 Margin Playbooks →</a>
+    </div>
+    <div class="workflow-strip">
+      <a href="#builder" class="workflow-card">
+        <span class="workflow-step mono">01</span>
+        <h3>Scope &amp; Quote</h3>
+        <p>Pick from 150 pre-priced templates, toggle deliverables, and lock revision caps in 152 currencies.</p>
+        <span class="workflow-link">Open Studio →</span>
+      </a>
+      <a href={withBase('/contract-generator/')} class="workflow-card">
+        <span class="workflow-step mono">02</span>
+        <h3>Contract &amp; NDA</h3>
+        <p>Pair every quote with an IP-protected freelance agreement, kill-fee clause, and mutual NDA.</p>
+        <span class="workflow-link">Draft Legal Docs →</span>
+      </a>
+      <a href={withBase('/download/')} class="workflow-card">
+        <span class="workflow-step mono">03</span>
+        <h3>Client Portal &amp; Deposit</h3>
+        <p>Send a zero-login client portal with SHA-256 approval, onboarding brief &amp; 50% deposit invoice.</p>
+        <span class="workflow-link">See Offline Pro →</span>
+      </a>
+      <a href={withBase('/invoice-generator/')} class="workflow-card">
+        <span class="workflow-step mono">04</span>
+        <h3>Invoice &amp; Tax Ledger</h3>
+        <p>Bill milestones in 1 click, calculate VAT/US sales tax &amp; Stripe fees, and export CPA-ready CSVs.</p>
+        <span class="workflow-link">Create Invoice →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Compact Tabbed Studio (Live Product First) -->
   <div class="container">
-    <div style="margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem;">
+    <div style="margin-bottom: 0.85rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem;">
       <div>
         <h2 class="section-heading">ScopeForge Studio</h2>
         <p style="font-size: 0.94rem; color: var(--ink-muted); margin: 0;">
-          Loaded template: <strong style="color: #ffffff;">{defaultNiche.name}</strong> — switch tabs on the left or pick your niche below.
+          Loaded template: <strong style="color: #ffffff;">{defaultNiche.name}</strong> — edit deliverables live or pick any of {NICHES.length} niches below.
         </p>
       </div>
-      <a href={withBase(`/templates/${defaultNiche.slug}/`)} class="btn btn-secondary btn-sm">
-        Open {defaultNiche.shortName} Guide →
-      </a>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <a href={withBase(`/templates/${defaultNiche.slug}/`)} class="btn btn-secondary btn-sm">
+          Open {defaultNiche.shortName} Guide →
+        </a>
+        <a href={withBase('/templates/')} class="btn btn-ghost btn-sm">
+          All {NICHES.length} Templates
+        </a>
+      </div>
     </div>
 
     <ScopeBuilder niche={defaultNiche} />
   </div>
 
-  <!-- Searchable 40-Template Directory -->
+  <!-- Curated Featured Templates + Instant Search Across All 150 -->
   <section id="templates" class="section-block">
     <div class="container">
-      <h2 class="section-heading">{NICHES.length} Specialized Scope of Work Templates</h2>
-      <p style="color: var(--ink-muted); margin-bottom: 1.4rem; max-width: 65ch;">
-        Pre-populated with industry benchmark hours, realistic market rates, milestone triggers, and tested scope-creep protections.
-      </p>
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.6rem;">
+        <div>
+          <h2 class="section-heading">{NICHES.length} Specialized Scope of Work Templates</h2>
+          <p style="color: var(--ink-muted); margin: 0; max-width: 65ch;">
+            Pre-populated with industry benchmark hours, realistic market rates, milestone triggers, and tested out-of-scope protections.
+          </p>
+        </div>
+        <a href={withBase('/templates/')} class="btn btn-secondary btn-sm">Full Directory ({NICHES.length}) →</a>
+      </div>
 
-      <div class="directory-controls">
+      <div class="directory-controls" style="margin-top: 1.25rem;">
         <div class="filter-pills" role="tablist" aria-label="Filter templates by category">
-          <button type="button" class="pill-btn active" data-filter-cat="All">All ({NICHES.length})</button>
+          <button type="button" class="pill-btn active" data-filter-cat="All">Featured (12 of {NICHES.length})</button>
           {CATEGORIES.map((cat) => (
             <button type="button" class="pill-btn" data-filter-cat={cat}>
               {cat} ({NICHES.filter((n) => n.category === cat).length})
@@ -237,7 +275,7 @@ const appSchema = {
           <input
             type="search"
             class="search-input"
-            placeholder={`Search ${NICHES.length} templates (Shopify, SOC 2, AI)...`}
+            placeholder={`Search all ${NICHES.length} templates (Shopify, SOC 2, AI)...`}
             aria-label="Search Scope of Work templates"
             data-template-search
           />
@@ -245,147 +283,75 @@ const appSchema = {
       </div>
 
       <div class="niche-grid" data-template-grid>
-        {NICHES.map((niche) => <NicheCard niche={niche} />)}
+        {NICHES.map((niche, idx) => (
+          <div class="niche-slot" data-slot-idx={idx} style={idx >= 12 ? 'display: none;' : undefined}>
+            <NicheCard niche={niche} />
+          </div>
+        ))}
+      </div>
+
+      <div class="template-expand-bar" data-expand-bar>
+        <button type="button" class="btn btn-secondary" data-toggle-all-templates>
+          Show All {NICHES.length} Templates ↓
+        </button>
+        <a href={withBase('/templates/')} class="btn btn-ghost btn-sm">
+          Or browse by category hub →
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Free Growth & Margin Tools Callout -->
-  <section class="section-block">
+  <!-- Complete Tabbed 24 Free Freelance, Tax & Fee Toolkit -->
+  <section id="toolkit" class="section-block">
     <div class="container">
-      <div class="guide-grid">
-        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
-          <div>
-            <span class="badge" style="margin-bottom: 0.55rem;">Free Margin Diagnostic</span>
-            <h2 style="font-size: 1.3rem;">Scope-Creep Cost Calculator</h2>
-            <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
-              Plug in your hourly rate and project count to see how many thousands of dollars you give away every year in unpaid favors.
-            </p>
-          </div>
-          <div>
-            <a href={withBase('/scope-creep-calculator/')} class="btn btn-secondary btn-sm">Calculate Your Leak →</a>
-          </div>
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.4rem;">
+        <div>
+          <span class="badge" style="margin-bottom: 0.5rem;">100% Free · Zero Signup · 152 Currencies</span>
+          <h2 class="section-heading" style="margin-bottom: 0.25rem;">Complete Freelance, Tax &amp; Pricing Toolkit</h2>
+          <p style="color: var(--ink-muted); margin: 0; max-width: 66ch;">
+            Every calculator, legal generator, and regional tax hub runs locally in your browser—no paywalls, no account walls, no data harvesting.
+          </p>
         </div>
-
-        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
-          <div>
-            <span class="badge" style="margin-bottom: 0.55rem;">Free Pricing Diagnostic</span>
-            <h2 style="font-size: 1.3rem;">Freelance Rate Calculator</h2>
-            <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
-              Compute your true sustainable hourly, day, and 40h sprint rate factoring in taxes, software overhead, vacation, and utilization.
-            </p>
-          </div>
-          <div>
-            <a href={withBase('/freelance-rate-calculator/')} class="btn btn-secondary btn-sm">Calculate Your Rate →</a>
-          </div>
-        </div>
-
-        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
-          <div>
-            <span class="badge" style="margin-bottom: 0.55rem;">Free Scope Addendum Builder</span>
-            <h2 style="font-size: 1.3rem;">Change Order Generator</h2>
-            <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
-              Turn mid-project client requests into a signed, billable addendum with extra hours, fee total, and shifted launch days.
-            </p>
-          </div>
-          <div>
-            <a href={withBase('/change-order-generator/')} class="btn btn-secondary btn-sm">Build Change Order →</a>
-          </div>
-        </div>
-
-        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
-          <div>
-            <span class="badge" style="margin-bottom: 0.55rem;">Free Commercial Billing</span>
-            <h2 style="font-size: 1.3rem;">Free Invoice Generator</h2>
-            <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
-              Build clean commercial invoices with Stripe, Wise, ACH, or IBAN details and 1-click reminder triggers—zero login.
-            </p>
-          </div>
-          <div>
-            <a href={withBase('/invoice-generator/')} class="btn btn-secondary btn-sm">Create Invoice →</a>
-          </div>
-        </div>
-
-        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
-          <div>
-            <span class="badge" style="margin-bottom: 0.55rem;">3-Tier Retainer Builder</span>
-            <h2 style="font-size: 1.3rem;">Monthly Retainer Calculator</h2>
-            <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
-              Package Bronze, Silver &amp; Gold recurring monthly retainers cleanly with effective hourly discounts and annual ACV.
-            </p>
-          </div>
-          <div>
-            <a href={withBase('/retainer-calculator/')} class="btn btn-secondary btn-sm">Build Retainer Tiers →</a>
-          </div>
-        </div>
-
-        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
-          <div>
-            <span class="badge" style="margin-bottom: 0.55rem;">Overdue Recovery Tool</span>
-            <h2 style="font-size: 1.3rem;">Late Fee Calculator + Playbooks</h2>
-            <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
-              Compute overdue invoice interest + flat fees and generate polite collection drafts—plus explore all 10 SOW &amp; margin <a href={withBase('/guides/')} style="color: var(--emerald-bright); text-decoration: underline;">Guides</a>.
-            </p>
-          </div>
-          <div>
-            <a href={withBase('/late-fee-calculator/')} class="btn btn-secondary btn-sm">Calculate Late Fee →</a>
-          </div>
-        </div>
-
-        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
-          <div>
-            <span class="badge" style="margin-bottom: 0.55rem;">Free Legal Ops</span>
-            <h2 style="font-size: 1.3rem;">Contract &amp; NDA Generators</h2>
-            <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
-              Draft clean Freelance Service Agreements (IP transfer + kill fee) or Mutual/One-Way <a href={withBase('/nda-generator/')} style="color: var(--emerald-bright); text-decoration: underline;">NDAs</a> in 60 seconds.
-            </p>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-            <a href={withBase('/contract-generator/')} class="btn btn-secondary btn-sm">Contract Builder →</a>
-            <a href={withBase('/nda-generator/')} class="btn btn-secondary btn-sm">NDA Builder →</a>
-          </div>
-        </div>
-
-        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
-          <div>
-            <span class="badge" style="margin-bottom: 0.55rem;">Weekday Roadmap Builder</span>
-            <h2 style="font-size: 1.3rem;">Project Timeline Generator</h2>
-            <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
-              Turn delivery phases &amp; business days into visual client milestone bars skipping weekends, or browse <a href={withBase('/categories/development/')} style="color: var(--emerald-bright); text-decoration: underline;">Categories</a>.
-            </p>
-          </div>
-          <div>
-            <a href={withBase('/project-timeline-generator/')} class="btn btn-secondary btn-sm">Plan Timeline →</a>
-          </div>
-        </div>
-
-        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
-          <div>
-            <span class="badge" style="margin-bottom: 0.55rem;">Agency Margin &amp; Risk Suite</span>
-            <h2 style="font-size: 1.3rem;">Margin, Milestone &amp; Deposit Tools</h2>
-            <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
-              Verify net project <a href={withBase('/project-profit-margin-calculator/')} style="color: var(--emerald-bright); text-decoration: underline;">Margin</a>, split <a href={withBase('/milestone-payment-calculator/')} style="color: var(--emerald-bright); text-decoration: underline;">Milestones</a>, and compute <a href={withBase('/deposit-invoice-calculator/')} style="color: var(--emerald-bright); text-decoration: underline;">Deposit + Kill Fees</a> free.
-            </p>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-            <a href={withBase('/project-profit-margin-calculator/')} class="btn btn-secondary btn-sm">Margin Audit →</a>
-            <a href={withBase('/milestone-payment-calculator/')} class="btn btn-secondary btn-sm">Milestones →</a>
-          </div>
-        </div>
-
-        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; border-color: var(--gold-border);">
-          <div>
-            <span class="badge badge-pro" style="margin-bottom: 0.55rem;">3 Free Scripts + Pro Vault</span>
-            <h2 style="font-size: 1.3rem;">Agency Protection Vault</h2>
-            <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0;">
-              Copy 3 free client pushback email scripts immediately—or unlock MSA Clauses &amp; Overdue Invoice Scripts with Pro ($24 once).
-            </p>
-          </div>
-          <div>
-            <a href={withBase('/vault/')} class="btn btn-amber btn-sm">Open Agency Vault →</a>
-          </div>
-        </div>
+        <a href={withBase('/vault/')} class="btn btn-amber btn-sm">Open Agency Protection Vault →</a>
       </div>
+
+      <div class="toolkit-tabs" role="tablist" aria-label="Filter free tools by workflow">
+        {TOOLKIT_GROUPS.map((group, idx) => (
+          <button
+            type="button"
+            class={`pill-btn ${idx === 0 ? 'active' : ''}`}
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-toolkit-tab={group.id}
+          >
+            {group.label}
+          </button>
+        ))}
+      </div>
+
+      {TOOLKIT_GROUPS.map((group, idx) => (
+        <div
+          class="toolkit-grid"
+          data-toolkit-panel={group.id}
+          style={idx === 0 ? undefined : 'display: none;'}
+        >
+          {group.items.map((item) => (
+            <div class="toolkit-card">
+              <div>
+                <span class="badge badge-neutral" style="margin-bottom: 0.65rem;">{item.badge}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+              <div class="toolkit-card-actions">
+                <a href={withBase(item.href)} class="btn btn-secondary btn-sm">{item.cta}</a>
+                {item.extraHref && item.extraLabel && (
+                  <a href={withBase(item.extraHref)} class="btn btn-ghost btn-sm">{item.extraLabel} →</a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
     </div>
   </section>
 
@@ -394,9 +360,10 @@ const appSchema = {
     <div class="container">
       <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem;">
         <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.5rem;">Save $1,020–$1,380 Over 3 Years</span>
           <h2 class="section-heading">Why freelancers ditch $39/month proposal subscriptions</h2>
           <p style="color: var(--ink-muted); margin: 0; max-width: 62ch;">
-            Pay $24 once (less than a single month of Bonsai or HoneyBook) for lifetime white-label exports, Client Intake, 1-Click Invoicing &amp; Local Deal Pipeline.
+            Pay $24 once (less than a single month of Bonsai or HoneyBook) for lifetime white-label exports, Client Portals, 1-Click Invoicing, Tax Ledger &amp; Offline Desktop App.
           </p>
         </div>
         <a href={withBase('/compare/')} class="btn btn-secondary btn-sm">Full 3-Year Cost Breakdown →</a>
@@ -416,17 +383,17 @@ const appSchema = {
           <tbody>
             <tr>
               <td><strong>Price</strong></td>
-              <td class="col-sf mono">$24 once (Free tier $0)</td>
-              <td class="mono">$39/mo ($468/yr)</td>
-              <td class="mono">$29/mo ($348/yr)</td>
-              <td class="mono">$35/mo ($420/yr)</td>
+              <td class="col-sf mono">$24 once (Online $0)</td>
+              <td class="mono">$39/mo ($1,404 / 3yr)</td>
+              <td class="mono">$29/mo ($1,044 / 3yr)</td>
+              <td class="mono">$35/mo ($1,260 / 3yr)</td>
             </tr>
             <tr>
-              <td><strong>Client Intake, 1-Click Invoice &amp; Pipeline</strong></td>
+              <td><strong>Client Portal, 1-Click Invoice &amp; Tax Ledger</strong></td>
               <td class="col-sf">Included in Pro ($24 once)</td>
               <td>Requires $39/mo</td>
               <td>Requires $29/mo</td>
-              <td>Add-on</td>
+              <td>Paid add-on</td>
             </tr>
             <tr>
               <td><strong>Account / Login Required</strong></td>
@@ -436,8 +403,8 @@ const appSchema = {
               <td>Required</td>
             </tr>
             <tr>
-              <td><strong>{NICHES.length} Pre-Priced Niche SOWs</strong></td>
-              <td class="col-sf">Included (hours + rates + exclusions)</td>
+              <td><strong>{NICHES.length} Pre-Priced Niche SOWs + 24 Free Tools</strong></td>
+              <td class="col-sf">Included (152 currencies)</td>
               <td>Generic blanks</td>
               <td>Generic blanks</td>
               <td>Generic blanks</td>
@@ -450,11 +417,11 @@ const appSchema = {
               <td>Paid add-on</td>
             </tr>
             <tr>
-              <td><strong>Local-First Client Privacy</strong></td>
-              <td class="col-sf">100% browser-local</td>
-              <td>Cloud stored</td>
-              <td>Cloud stored</td>
-              <td>Cloud stored</td>
+              <td><strong>Offline Desktop App &amp; Local Privacy</strong></td>
+              <td class="col-sf">Single-file HTML5 + BYOK AI</td>
+              <td>Cloud lock-in</td>
+              <td>Cloud lock-in</td>
+              <td>Cloud lock-in</td>
             </tr>
           </tbody>
         </table>
@@ -464,20 +431,82 @@ const appSchema = {
 </BaseLayout>
 
 <script>
+  // 1. Interactive Hero Proposal Preview (Theme + Currency live switcher)
+  const heroSheet = document.querySelector<HTMLElement>('[data-hero-sheet]');
+  const heroKicker = document.querySelector<HTMLElement>('[data-hero-kicker]');
+  const heroPrices = document.querySelectorAll<HTMLElement>('[data-hero-price]');
+  const themeBtns = document.querySelectorAll<HTMLButtonElement>('[data-hero-theme]');
+  const curBtns = document.querySelectorAll<HTMLButtonElement>('[data-hero-cur]');
+
+  const CUR_MAP: Record<string, { sym: string; mult: number }> = {
+    USD: { sym: '$', mult: 1 },
+    EUR: { sym: '€', mult: 0.92 },
+    GBP: { sym: '£', mult: 0.79 },
+  };
+  const THEME_LABELS: Record<string, string> = {
+    executive: 'Scope of Work · Executive',
+    editorial: 'Scope of Work · Editorial',
+    minimal: 'Scope of Work · Swiss Minimal',
+  };
+
+  themeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const theme = btn.dataset.heroTheme || 'executive';
+      themeBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      if (heroSheet) {
+        heroSheet.classList.remove('is-editorial', 'is-minimal');
+        if (theme === 'editorial') heroSheet.classList.add('is-editorial');
+        if (theme === 'minimal') heroSheet.classList.add('is-minimal');
+      }
+      if (heroKicker) heroKicker.textContent = THEME_LABELS[theme] || THEME_LABELS.executive;
+    });
+  });
+
+  curBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const code = btn.dataset.heroCur || 'USD';
+      const cfg = CUR_MAP[code] || CUR_MAP.USD;
+      curBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      heroPrices.forEach((el) => {
+        const base = Number(el.dataset.heroPrice || '0');
+        const val = Math.round((base * cfg.mult) / 10) * 10;
+        el.textContent = `${cfg.sym}${val.toLocaleString('en-US')}.00`;
+      });
+    });
+  });
+
+  // 2. Curated 12-Template Featured Directory with Instant Search & Show All toggle
   const pills = document.querySelectorAll<HTMLButtonElement>('[data-filter-cat]');
   const searchInput = document.querySelector<HTMLInputElement>('[data-template-search]');
-  const cards = document.querySelectorAll<HTMLElement>('[data-template-grid] .niche-card');
+  const slots = document.querySelectorAll<HTMLElement>('[data-template-grid] .niche-slot');
+  const toggleBtn = document.querySelector<HTMLButtonElement>('[data-toggle-all-templates]');
+  const expandBar = document.querySelector<HTMLElement>('[data-expand-bar]');
   let activeCategory = 'All';
+  let showAll = false;
 
   function applyFilters() {
     const query = (searchInput?.value || '').trim().toLowerCase();
-    cards.forEach((card) => {
-      const cat = card.dataset.category || '';
-      const hay = card.dataset.search || '';
+    const isDefaultFeatured = activeCategory === 'All' && !query && !showAll;
+    let shown = 0;
+
+    slots.forEach((slot) => {
+      const card = slot.querySelector<HTMLElement>('.niche-card');
+      const idx = Number(slot.dataset.slotIdx || '0');
+      const cat = card?.dataset.category || '';
+      const hay = card?.dataset.search || '';
       const catMatch = activeCategory === 'All' || cat === activeCategory;
       const textMatch = !query || hay.includes(query);
-      card.style.display = catMatch && textMatch ? 'flex' : 'none';
+      const visible = catMatch && textMatch && (!isDefaultFeatured || idx < 12);
+      slot.style.display = visible ? '' : 'none';
+      if (visible) shown += 1;
     });
+
+    if (expandBar && toggleBtn) {
+      expandBar.style.display = activeCategory === 'All' && !query ? 'flex' : 'none';
+      toggleBtn.textContent = showAll
+        ? 'Collapse to Featured 12 ↑'
+        : `Show All ${slots.length} Templates ↓`;
+    }
   }
 
   pills.forEach((pill) => {
@@ -490,4 +519,26 @@ const appSchema = {
   });
 
   searchInput?.addEventListener('input', applyFilters);
+
+  toggleBtn?.addEventListener('click', () => {
+    showAll = !showAll;
+    applyFilters();
+  });
+
+  // 3. Tabbed Toolkit Switcher
+  const toolkitTabs = document.querySelectorAll<HTMLButtonElement>('[data-toolkit-tab]');
+  const toolkitPanels = document.querySelectorAll<HTMLElement>('[data-toolkit-panel]');
+  toolkitTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.toolkitTab;
+      toolkitTabs.forEach((t) => {
+        const isActive = t === tab;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      toolkitPanels.forEach((panel) => {
+        panel.style.display = panel.dataset.toolkitPanel === target ? '' : 'none';
+      });
+    });
+  });
 </script>

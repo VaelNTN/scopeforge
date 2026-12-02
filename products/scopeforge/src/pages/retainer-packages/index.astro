@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { RETAINER_PACKAGES } from '../../data/retainerPackages.ts';
+import { calculateRetainerTiers } from '../../lib/freeTools.ts';
+import { withBase } from '../../lib/paths.ts';
+
+const categories = ['Development', 'Design', 'Marketing', 'Media', 'Consulting & Ops'] as const;
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://scopeforge.app';
+const fullUrl = `${siteOrigin}${withBase('/retainer-packages/')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Freelance & Agency Monthly Retainer Pricing Packages (25 Specialties)',
+    url: fullUrl,
+    description:
+      'Interactive 3-tier Bronze, Silver & Gold monthly retainer pricing templates across SEO, Web Maintenance, Fractional CFO/CMO/CTO, AI Automation, Design & Marketing.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ScopeForge', item: siteOrigin },
+      { '@type': 'ListItem', position: 2, name: 'Retainer Calculator', item: `${siteOrigin}${withBase('/retainer-calculator/')}` },
+      { '@type': 'ListItem', position: 3, name: 'All 25 Retainer Packages', item: fullUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Monthly Retainer Package Pricing by Niche (25 Industries) | ScopeForge"
+  description="Package predictable Bronze, Silver & Gold monthly retainers across 25 freelance & agency niches. Pre-tuned hourly benchmarks, volume anchoring & annual ACV calculators."
+  canonicalPath="/retainer-packages/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-stage" style="padding: 3.25rem 0 3.5rem;">
+    <div class="container">
+      <span class="badge" style="margin-bottom: 0.85rem;">25 Monthly Retainer Pricing Hubs · 152 Currencies</span>
+      <h1 style="max-width: 24ch;">
+        Industry <span class="hero-gradient-text">Retainer Pricing</span> Packages
+      </h1>
+      <p class="hero-lead" style="margin-bottom: 1.35rem;">
+        Convert one-off project buyers into recurring monthly revenue with 3-tier Bronze/Silver/Gold anchoring, rollover guardrails &amp; annual contract totals.
+      </p>
+      <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+        <a href={withBase('/retainer-calculator/')} class="btn btn-primary">Open Blank Retainer Calculator →</a>
+        <a href={withBase('/templates/')} class="btn btn-secondary">All 150 SOW Templates</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="margin-top: 2.5rem;">
+    {categories.map((cat) => {
+      const list = RETAINER_PACKAGES.filter((r) => r.category === cat);
+      return (
+        <section style="margin-bottom: 2.75rem;">
+          <h2 style="font-size: 1.45rem; margin-bottom: 1rem;">{cat} ({list.length})</h2>
+          <div class="niche-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));">
+            {list.map((pkg) => {
+              const silver = calculateRetainerTiers({
+                baseHourlyRate: pkg.defaultHourlyRate,
+                monthlyHours: pkg.silverHours,
+                discountPct: pkg.discountPct,
+              })[1];
+              return (
+                <a href={withBase(`/retainer-packages/${pkg.slug}/`)} class="glass-card" style="text-decoration: none; color: inherit; display: grid; gap: 0.45rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                    <strong style="color: #ffffff; font-size: 1.02rem;">{pkg.name.replace(' Pricing', '')}</strong>
+                    <span class="badge">${pkg.defaultHourlyRate}/hr</span>
+                  </div>
+                  <div style="font-size: 0.84rem; color: var(--emerald-bright);">
+                    Silver Anchor: ${silver.monthlyPrice.toLocaleString('en-US')}/mo ({silver.hours}h)
+                  </div>
+                  <div style="font-size: 0.78rem; color: var(--ink-muted);">3 Tiers + Markdown Export</div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

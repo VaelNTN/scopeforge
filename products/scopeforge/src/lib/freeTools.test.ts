@@ -34,6 +34,8 @@ import { INVOICE_TEMPLATES } from '../data/invoiceTemplates.ts';
 import { CONTRACT_TEMPLATES } from '../data/contractTemplates.ts';
 import { PROPOSAL_TEMPLATES } from '../data/proposalTemplates.ts';
 import { FREELANCE_TAX_COUNTRIES } from '../data/freelanceTaxCountries.ts';
+import { NDA_TEMPLATES } from '../data/ndaTemplates.ts';
+import { RETAINER_PACKAGES } from '../data/retainerPackages.ts';
 
 test('calculateRetainerTiers produces Bronze, Silver, and Gold monthly tiers with volume discounts', () => {
   const tiers = calculateRetainerTiers({ baseHourlyRate: 100, monthlyHours: 20, discountPct: 10 });
@@ -483,5 +485,30 @@ test('FREELANCE_TAX_COUNTRIES has 15 unique countries with valid ISO currencies 
     assert.ok(currencyCodes.has(c.defaultCurrency), `${c.slug}: invalid currency ${c.defaultCurrency}`);
     assert.ok(c.defaultIncomeTaxPct >= 0 && c.defaultIncomeTaxPct <= 55, `${c.slug}: tax rate range`);
     assert.ok(c.faqs.length >= 2, `${c.slug}: faqs < 2`);
+  }
+});
+
+test('NDA_TEMPLATES has 15 unique entries with valid related contract slugs', () => {
+  assert.equal(NDA_TEMPLATES.length, 15);
+  const slugs = new Set(NDA_TEMPLATES.map((n) => n.slug));
+  assert.equal(slugs.size, 15);
+  const contractSlugs = new Set(CONTRACT_TEMPLATES.map((c) => c.slug));
+  for (const n of NDA_TEMPLATES) {
+    assert.ok(n.defaultTermYears >= 1 && n.defaultTermYears <= 10, `${n.slug}: termYears`);
+    assert.ok(contractSlugs.has(n.relatedContractSlug), `${n.slug}: missing relatedContractSlug ${n.relatedContractSlug}`);
+    assert.ok(n.faqs.length >= 2, `${n.slug}: faqs < 2`);
+  }
+});
+
+test('RETAINER_PACKAGES has 25 unique niches with valid hourly rates and existing SOW slugs', () => {
+  assert.equal(RETAINER_PACKAGES.length, 25);
+  const slugs = new Set(RETAINER_PACKAGES.map((r) => r.slug));
+  assert.equal(slugs.size, 25);
+  const nicheSlugs = new Set(NICHES.map((n) => n.slug));
+  for (const r of RETAINER_PACKAGES) {
+    assert.ok(r.defaultHourlyRate >= 20, `${r.slug}: rate >= 20`);
+    assert.ok(r.silverHours >= 5, `${r.slug}: silverHours >= 5`);
+    assert.ok(nicheSlugs.has(r.relatedSowSlug), `${r.slug}: missing relatedSowSlug ${r.relatedSowSlug}`);
+    assert.ok(r.faqs.length >= 2, `${r.slug}: faqs < 2`);
   }
 });

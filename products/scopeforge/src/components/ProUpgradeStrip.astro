@@ -185,37 +185,29 @@ const STRIP_COPY: Record<string, StripCopy> = {
 const copy = STRIP_COPY[lang] || STRIP_COPY.en;
 ---
 
-<section class="container no-print" style="margin-top: 3.5rem;" data-global-pro-strip>
-  <div
-    class="glass-card"
-    style="border: 1px solid var(--gold-border); background: linear-gradient(145deg, rgba(245, 199, 120, 0.09), rgba(14, 19, 30, 0.96)); padding: 1.85rem 2rem;"
-  >
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
-      <div style="max-width: 60ch;">
-        <span class="badge badge-pro" style="margin-bottom: 0.65rem;">{copy.badge}</span>
-        <h2 style="font-size: 1.42rem; margin-bottom: 0.5rem;">{copy.headline}</h2>
-        <p style="color: var(--ink-muted); font-size: 0.92rem; margin: 0; line-height: 1.65;" set:html={copy.body} />
+<section class="pro-band no-print" data-global-pro-strip aria-labelledby="pro-band-title">
+  <div class="container pro-band-inner">
+    <div class="pro-band-copy">
+      <p class="pro-band-kicker">{copy.badge}</p>
+      <h2 id="pro-band-title" class="pro-band-title">{copy.headline}</h2>
+      <p class="pro-band-body" set:html={copy.body} />
+    </div>
+    <div class="pro-band-actions">
+      <a
+        href={withBase('/pricing/')}
+        class="btn btn-primary pro-band-cta"
+        data-global-pro-checkout
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {copy.cta}
+      </a>
+      <div class="pro-band-links">
+        <a href={withBase('/download/')} class="btn btn-secondary btn-sm">{copy.preview}</a>
+        <a href={withBase('/pricing/#activate')} class="btn btn-ghost btn-sm">{copy.activate}</a>
+        <a href={withBase('/embed/')} class="btn btn-ghost btn-sm">Embed Widget ↗</a>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 0.55rem; min-width: min(100%, 260px);">
-        <a
-          href={withBase('/pricing/')}
-          class="btn btn-primary"
-          data-global-pro-checkout
-          target="_blank"
-          rel="noopener noreferrer"
-          style="justify-content: center; text-align: center;"
-        >
-          {copy.cta}
-        </a>
-        <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
-          <a href={withBase('/download/')} class="btn btn-secondary btn-sm">{copy.preview}</a>
-          <a href={withBase('/pricing/#activate')} class="btn btn-ghost btn-sm">{copy.activate}</a>
-          <a href={withBase('/embed/')} class="btn btn-ghost btn-sm">Embed Widget ↗</a>
-        </div>
-        <div style="text-align: center; font-size: 0.74rem; color: var(--ink-soft);">
-          {copy.footnote}
-        </div>
-      </div>
+      <p class="pro-band-foot">{copy.footnote}</p>
     </div>
   </div>
 </section>

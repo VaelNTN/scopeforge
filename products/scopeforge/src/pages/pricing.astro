@@ -23,50 +23,47 @@ import { withBase } from '../lib/paths.ts';
   </section>
 
   <div class="container" style="margin-top: 2.5rem;">
-    <div class="guide-grid" style="margin-bottom: 2.5rem;">
-      <div class="glass-card" style="padding: 1.75rem;">
-        <span class="badge badge-neutral" style="margin-bottom: 0.75rem;">Free Forever</span>
-        <div class="mono" style="font-size: 2.35rem; font-weight: 700; color: #ffffff; margin-bottom: 0.35rem;">$0</div>
-        <p style="color: var(--ink-muted); margin-bottom: 1.25rem;">Instant SOW builder with zero signup required.</p>
-        <ul style="list-style: none; padding: 0; margin: 0 0 1.5rem; color: var(--ink-muted); display: grid; gap: 0.55rem;">
-          <li>✓ All {NICHES.length}+ niche templates &amp; calculators</li>
-          <li>✓ 3 executive paper themes &amp; live milestone splits</li>
-          <li>✓ Markdown copy &amp; Draft PDF preview (with Draft stamp)</li>
-          <li>✓ 3 free client pushback email scripts</li>
-          <li>✓ 1 browser-saved preset slot</li>
+    <div class="tier-grid">
+      <article class="tier-card">
+        <h2 class="tier-name">Free Forever</h2>
+        <p class="tier-desc">Instant SOW builder with zero signup required.</p>
+        <p class="tier-price"><span class="mono">$0</span><span>no signup</span></p>
+        <a href={withBase('/#builder')} class="btn btn-secondary tier-cta">Use Free Studio →</a>
+        <ul class="tier-list">
+          <li>All {NICHES.length}+ niche templates &amp; calculators</li>
+          <li>3 executive paper themes &amp; live milestone splits</li>
+          <li>Markdown copy &amp; Draft PDF preview (with Draft stamp)</li>
+          <li>3 free client pushback email scripts</li>
+          <li>1 browser-saved preset slot</li>
         </ul>
-        <a href={withBase('/#builder')} class="btn btn-secondary">Use Free Studio →</a>
-      </div>
+      </article>
 
-      <div class="glass-card" style="padding: 1.75rem; border: 1.5px solid var(--emerald-border); background: linear-gradient(160deg, rgba(16, 185, 129, 0.09), rgba(17, 23, 36, 0.88));">
-        <span class="badge badge-pro" style="margin-bottom: 0.75rem;">ScopeForge Pro · Lifetime License</span>
-        <div style="display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.35rem;">
-          <span class="mono" style="font-size: 2.35rem; font-weight: 700; color: var(--emerald-bright);">$24</span>
-          <span style="font-size: 0.92rem; font-weight: 600; color: var(--ink-muted);">one-time payment</span>
-        </div>
-        <p style="color: var(--ink-muted); margin-bottom: 1.25rem;">Complete freelance workflow: Offline Desktop App, Intake Briefs, 1-Click Invoices, Deal Pipeline &amp; Agency Vault.</p>
-        <ul style="list-style: none; padding: 0; margin: 0 0 1.5rem; color: var(--ink-muted); display: grid; gap: 0.55rem;">
-          <li><strong style="color: var(--emerald-bright);">✓</strong> <a href={withBase('/download/')} style="color: var(--emerald-bright); text-decoration: underline;">Offline Desktop App Download</a> (all {NICHES.length} templates + 20 tools + 15 guides + 152 currencies + OpenRouter $0/$5 AI)</li>
-          <li><strong style="color: var(--emerald-bright);">✓</strong> <strong>Interactive Client Portal + Two-Way Chat</strong> (SHA-256 digital approval, webhook chat &amp; 1-click live GitHub Pages hosting)</li>
-          <li><strong style="color: var(--emerald-bright);">✓</strong> <strong>Tax Bookkeeping Ledger + Live Bank/Stripe API Sync</strong> (direct Stripe/Plaid/Wise feed + Bank CSV + Quarterly P&amp;L)</li>
-          <li><strong style="color: var(--emerald-bright);">✓</strong> Client Intake Brief Builder + Kickoff Booking Link (PDF &amp; Word)</li>
-          <li><strong style="color: var(--emerald-bright);">✓</strong> 1-Click SOW → Client Invoice (Full or Milestone) + Accountant CSV &amp; Reminders</li>
-          <li><strong style="color: var(--emerald-bright);">✓</strong> Local Deal Pipeline + <strong>Per-Deal Locking &amp; BYOK Cloud Team Sync ($0/seat)</strong></li>
-          <li><strong style="color: var(--emerald-bright);">✓</strong> Clean client-ready PDF &amp; Word (<code>.doc</code>) exports + custom studio logo</li>
-          <li><strong style="color: var(--emerald-bright);">✓</strong> Full <a href={withBase('/vault/')} style="color: var(--emerald-bright); text-decoration: underline;">Agency Protection Vault</a> (Change Orders, MSA Clauses &amp; Invoice Scripts)</li>
-          <li><strong style="color: var(--emerald-bright);">✓</strong> Unlimited local presets + JSON export/import &amp; Claude AI Scope Polisher</li>
-        </ul>
+      <article class="tier-card is-pro">
+        <h2 class="tier-name">ScopeForge Pro · Lifetime License</h2>
+        <p class="tier-desc">Complete freelance workflow: Offline Desktop App, Intake Briefs, 1-Click Invoices, Deal Pipeline &amp; Agency Vault.</p>
+        <p class="tier-price"><span class="mono">$24</span><span>one-time payment</span></p>
         <a
           href="#"
-          class="btn btn-primary"
+          class="btn btn-primary tier-cta"
           data-pricing-checkout
           target="_blank"
           rel="noopener noreferrer"
         >
           Buy ScopeForge Pro ($24) →
         </a>
-        <p data-checkout-note style="font-size: 0.82rem; color: var(--ink-muted); margin-top: 0.7rem; margin-bottom: 0;"></p>
-      </div>
+        <p data-checkout-note class="tier-note"></p>
+        <ul class="tier-list">
+          <li><a href={withBase('/download/')}>Offline Desktop App Download</a> (all {NICHES.length} templates + 20 tools + 15 guides + 152 currencies + OpenRouter $0/$5 AI)</li>
+          <li><strong>Interactive Client Portal + Two-Way Chat</strong> (SHA-256 digital approval, webhook chat &amp; 1-click live GitHub Pages hosting)</li>
+          <li><strong>Tax Bookkeeping Ledger + Live Bank/Stripe API Sync</strong> (direct Stripe/Plaid/Wise feed + Bank CSV + Quarterly P&amp;L)</li>
+          <li>Client Intake Brief Builder + Kickoff Booking Link (PDF &amp; Word)</li>
+          <li>1-Click SOW → Client Invoice (Full or Milestone) + Accountant CSV &amp; Reminders</li>
+          <li>Local Deal Pipeline + <strong>Per-Deal Locking &amp; BYOK Cloud Team Sync ($0/seat)</strong></li>
+          <li>Clean client-ready PDF &amp; Word (<code>.doc</code>) exports + custom studio logo</li>
+          <li>Full <a href={withBase('/vault/')}>Agency Protection Vault</a> (Change Orders, MSA Clauses &amp; Invoice Scripts)</li>
+          <li>Unlimited local presets + JSON export/import &amp; Claude AI Scope Polisher</li>
+        </ul>
+      </article>
     </div>
 
     <!-- License Activation Card -->

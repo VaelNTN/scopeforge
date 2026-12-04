@@ -74,13 +74,13 @@ const jsonLd = [
 
   <div class="container" style="margin-top: 2.5rem; max-width: 900px;">
     <article>
-      <div style="display: grid; gap: 1.5rem; margin-bottom: 2.25rem;">
+      <div class="guide-sections">
         {guide.sections.map((sec) => (
-          <section class="glass-card">
-            <h2 style="font-size: 1.3rem; margin-bottom: 0.65rem;">{sec.heading}</h2>
-            <p style="color: var(--ink-muted); margin: 0 0 0.65rem;">{sec.body}</p>
+          <section class="guide-section">
+            <h2>{sec.heading}</h2>
+            <p>{sec.body}</p>
             {sec.bullets && (
-              <ul style="padding-left: 1.25rem; color: var(--ink-muted); margin: 0; display: grid; gap: 0.45rem;">
+              <ul class="guide-checklist">
                 {sec.bullets.map((b) => <li>{b}</li>)}
               </ul>
             )}
@@ -88,8 +88,8 @@ const jsonLd = [
         ))}
       </div>
 
-      <div class="glass-card" style="border: 1.5px solid var(--emerald-border); background: rgba(16, 185, 129, 0.08); margin-bottom: 2.25rem;">
-        <strong style="color: var(--emerald-bright); display: block; margin-bottom: 0.35rem;">Put this framework into practice free</strong>
+      <div class="next-step">
+        <strong class="next-step-title">Put this framework into practice free</strong>
         <p style="color: var(--ink-muted); font-size: 0.9rem; margin: 0 0 0.85rem;">
           Customize deliverables, milestone splits, and exclusions interactively—or unlock Pro ($24 once) for white-label PDF/Word exports &amp; Offline Desktop App.
         </p>

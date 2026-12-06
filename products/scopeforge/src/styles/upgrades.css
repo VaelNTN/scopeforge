@@ -271,7 +271,7 @@ textarea.sf-auto-ta {
 }
 
 .sf-footer-details summary::after {
-  content: "Show ▾";
+  content: "▾";
   font-size: 0.76rem;
   color: var(--emerald-bright);
   white-space: nowrap;
@@ -280,7 +280,7 @@ textarea.sf-auto-ta {
 }
 
 .sf-footer-details[open] summary::after {
-  content: "Hide ▴";
+  content: "▴";
 }
 
 .sf-footer-details .footer-lang-bar {

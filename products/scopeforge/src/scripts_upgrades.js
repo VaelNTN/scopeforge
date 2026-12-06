@@ -28,11 +28,11 @@
     drawer.className = 'sf-mob-drawer';
     drawer.setAttribute('aria-label', 'Mobile navigation');
     drawer.innerHTML =
-      '<a href="/templates/"><span>150 SOW Templates</span><span>→</span></a>' +
-      '<a href="/#toolkit"><span>24 Free Freelance Tools</span><span>→</span></a>' +
-      '<a href="/compare/"><span>Compare vs. Bonsai / HoneyBook</span><span>→</span></a>' +
-      '<a href="/download/"><span>Offline Desktop App</span><span>→</span></a>' +
-      '<a href="/pricing/"><span>Pricing ($24 One-Time)</span><span>→</span></a>';
+      '<a href="/templates/"><span>Templates</span><span>→</span></a>' +
+      '<a href="/#toolkit"><span>Tools</span><span>→</span></a>' +
+      '<a href="/compare/"><span>Compare</span><span>→</span></a>' +
+      '<a href="/download/"><span>Offline App</span><span>→</span></a>' +
+      '<a href="/pricing/"><span>Pricing</span><span>→</span></a>';
 
     btn.addEventListener('click', function () {
       var open = drawer.classList.toggle('is-open');
@@ -103,12 +103,12 @@
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'sf-footer-more-btn';
-        btn.textContent = 'Show all calculators & regional guides ▾';
+        btn.textContent = 'More ▾';
         btn.addEventListener('click', function () {
           var expanded = grid.classList.toggle('sf-footer-expanded');
           btn.textContent = expanded
-            ? 'Show fewer footer links ▴'
-            : 'Show all calculators & regional guides ▾';
+            ? 'Less ▴'
+            : 'More ▾';
         });
         grid.insertAdjacentElement('afterend', btn);
       }
@@ -119,7 +119,7 @@
       var details = document.createElement('details');
       details.className = 'sf-footer-details';
       var summary = document.createElement('summary');
-      summary.textContent = '18 Localized Language Hubs (EN, NL, ES, DE, FR, JA, and 12 more)';
+      summary.textContent = 'Languages';
       details.appendChild(summary);
       langBar.parentElement.insertBefore(details, langBar);
       details.appendChild(langBar);

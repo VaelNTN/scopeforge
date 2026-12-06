@@ -1,0 +1,316 @@
+/* === ScopeForge Visual & UX Upgrades (2026-12) ===
+ * Appended to _astro/_slug_.C-kXYOxU.css (all 795 pages) and stored standalone
+ * here for easy porting back into the Astro source repo.
+ */
+
+/* 1. Sticky left Studio editor eliminates 1,500px empty void while scrolling A4 preview */
+@media (min-width: 1024px) {
+  .builder-shell {
+    overflow: clip !important;
+  }
+  .builder-grid {
+    align-items: start !important;
+  }
+  .builder-grid > .editor-panel {
+    position: sticky;
+    top: 82px;
+    max-height: calc(100vh - 98px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  }
+  .builder-grid > .editor-panel::-webkit-scrollbar {
+    width: 6px;
+  }
+  .builder-grid > .editor-panel::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .builder-grid > .editor-panel::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+  }
+  .builder-grid > .editor-panel::-webkit-scrollbar-thumb:hover {
+    background: rgba(52, 211, 153, 0.45);
+  }
+}
+
+/* 2. Scrollable Pro ($24) modal so short laptop viewports (665px-768px) never clip header/footer */
+.modal-backdrop[data-pro-modal] {
+  padding: 16px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow-y: auto !important;
+}
+
+.modal-backdrop[data-pro-modal] .modal-card {
+  max-height: calc(100vh - 32px) !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 199, 120, 0.35) transparent;
+}
+
+.modal-backdrop[data-pro-modal] .modal-hero {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: #0b0f18;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+@media (max-height: 780px) {
+  .modal-backdrop[data-pro-modal] .modal-hero {
+    padding: 0.95rem 1.25rem !important;
+  }
+  .modal-backdrop[data-pro-modal] .modal-body {
+    padding: 1rem 1.25rem 1.2rem !important;
+  }
+  .modal-backdrop[data-pro-modal] .modal-body img[src*="offline-desktop"] {
+    max-height: 155px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+  }
+}
+
+/* 3. Single-row 8 Studio tabs (no orphaned Pipeline tab on row 2) + tidy Studio toolbar */
+.editor-tabs-bar {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 2px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none;
+}
+
+.editor-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.editor-tabs-bar .studio-tab {
+  flex: 1 0 auto;
+  padding: 0.45rem 0.52rem !important;
+  font-size: 0.76rem !important;
+  white-space: nowrap !important;
+  text-align: center;
+}
+
+.builder-toolbar,
+.studio-topbar {
+  gap: 0.5rem 0.65rem !important;
+}
+
+.toolbar-group {
+  gap: 0.35rem !important;
+}
+
+.toolbar-group .btn-sm {
+  padding: 0.38rem 0.62rem !important;
+  font-size: 0.77rem !important;
+}
+
+/* Multi-line auto-sizing deliverable textareas (prevents mid-word truncation) */
+textarea.sf-auto-ta {
+  font-family: inherit;
+  resize: none !important;
+  overflow: hidden !important;
+  line-height: 1.42 !important;
+  min-height: 34px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding-top: 0.44rem !important;
+  padding-bottom: 0.44rem !important;
+}
+
+.deliverable-desc textarea.sf-auto-ta {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  padding: 0.42rem 0.6rem !important;
+  min-height: 44px;
+  outline: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.deliverable-desc textarea.sf-auto-ta:focus {
+  border-color: var(--emerald-border);
+  color: var(--ink);
+}
+
+/* 4. Prevent awkward wrapping on hero milestone chip, proof-bar stat #5 & mobile badge */
+.stage-chip-bottom .mono,
+.stage-sheet-head .badge-pro {
+  white-space: nowrap !important;
+  flex-shrink: 0;
+}
+
+.stage-chip-bottom > div:first-child {
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.proof-stat .proof-lbl {
+  text-wrap: balance;
+  font-size: 0.78rem;
+}
+
+/* 5. Clean Mobile Hamburger Menu Drawer (<= 860px) */
+.sf-mob-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sf-mob-toggle:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.sf-mob-drawer {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(9, 13, 20, 0.97);
+  border-bottom: 1px solid var(--border-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 0.85rem 1.25rem 1.1rem;
+  flex-direction: column;
+  gap: 0.35rem;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.85);
+  z-index: 90;
+}
+
+.sf-mob-drawer.is-open {
+  display: flex;
+}
+
+.sf-mob-drawer a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.8rem;
+  border-radius: 9px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+}
+
+.sf-mob-drawer a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border);
+  color: var(--emerald-bright);
+}
+
+@media (max-width: 860px) {
+  .site-header {
+    position: sticky;
+  }
+  .header-inner {
+    height: 60px;
+    gap: 0.5rem;
+  }
+  .site-header .nav-links > a:not(.btn-amber):not([data-open-pro-modal]),
+  .site-header .nav-links > .nav-dropdown {
+    display: none !important;
+  }
+  .site-header .nav-links {
+    gap: 0.5rem;
+  }
+  .sf-mob-toggle {
+    display: inline-flex !important;
+  }
+  .stage-sheet-head {
+    gap: 0.65rem;
+  }
+}
+
+/* 6. Calmer, collapsible secondary SEO footer hubs (preserves 100% of SEO links in DOM) */
+.sf-footer-toggle-wrap {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.sf-footer-details {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.65rem 1rem;
+}
+
+.sf-footer-details summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  user-select: none;
+}
+
+.sf-footer-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.sf-footer-details summary::after {
+  content: "Show ▾";
+  font-size: 0.76rem;
+  color: var(--emerald-bright);
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.sf-footer-details[open] summary::after {
+  content: "Hide ▴";
+}
+
+.sf-footer-details .footer-lang-bar {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-grid-pro.sf-footer-calm ul li:nth-child(n + 7) {
+  display: none;
+}
+
+.footer-grid-pro.sf-footer-calm.sf-footer-expanded ul li:nth-child(n + 7) {
+  display: list-item;
+}
+
+.sf-footer-more-btn {
+  margin-top: 0.55rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  border-radius: 8px;
+  padding: 0.34rem 0.72rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.sf-footer-more-btn:hover {
+  color: var(--ink);
+  border-color: var(--emerald-border);
+}

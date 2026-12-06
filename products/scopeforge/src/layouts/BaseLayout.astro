@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/redesign.css';
+import '../styles/upgrades.css';
 import ProUpgradeStrip from '../components/ProUpgradeStrip.astro';
 import ProPostExportModal from '../components/ProPostExportModal.astro';
 import { withBase } from '../lib/paths.ts';
@@ -282,6 +283,10 @@ const ogImageUrl = `${siteOrigin}${withBase('/previews/studio-hero.png')}`;
         </div>
       </div>
     </footer>
+
+    <script>
+      import '../scripts_upgrades.js';
+    </script>
 
     <ProPostExportModal lang={lang} />
 

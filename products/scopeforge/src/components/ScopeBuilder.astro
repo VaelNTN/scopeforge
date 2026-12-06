@@ -668,13 +668,13 @@ const pricingHref = withBase('/pricing/');
           <div class="deliverable-row ${item.included ? '' : 'excluded'}" data-deliv-idx="${index}">
             <div class="deliverable-top">
               <input class="sf-check" type="checkbox" ${item.included ? 'checked' : ''} data-deliv-field="included" aria-label="Include deliverable" />
-              <input type="text" class="studio-mini-input" value="${escapeHtml(item.title)}" data-deliv-field="title" placeholder="Deliverable title" style="font-weight:600;" />
+              <textarea rows="1" class="studio-mini-input sf-auto-ta" data-deliv-field="title" placeholder="Deliverable title" aria-label="Deliverable title" style="font-weight:600;">${escapeHtml(item.title)}</textarea>
               <input type="number" class="studio-mini-input mono" min="0" step="0.5" value="${item.hours}" data-deliv-field="hours" title="Hours" style="text-align:right;" />
               <input type="number" class="studio-mini-input mono" min="0" step="5" value="${item.rate}" data-deliv-field="rate" title="Hourly rate" style="text-align:right;" />
               <button type="button" class="btn btn-ghost btn-sm" data-deliv-remove="${index}" aria-label="Remove deliverable" style="padding:0.28rem 0.45rem;">✕</button>
             </div>
             <div class="deliverable-desc">
-              <input type="text" value="${escapeHtml(item.description)}" data-deliv-field="description" placeholder="Brief description of what is included..." />
+              <textarea rows="2" class="sf-auto-ta" data-deliv-field="description" placeholder="Brief description of what is included..." aria-label="Deliverable description">${escapeHtml(item.description)}</textarea>
             </div>
           </div>`,
         )

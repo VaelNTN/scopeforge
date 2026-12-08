@@ -42,6 +42,9 @@ export interface LicenseValidationResult {
   state?: ProLicenseState;
 }
 
+/** The Polar API version this site is written for (sent as the Polar-Version header). */
+export const POLAR_API_VERSION = '2026-10';
+
 export async function validatePolarLicenseKey(rawKey: string): Promise<LicenseValidationResult> {
   const key = rawKey.trim();
   if (!key) {
@@ -75,6 +78,8 @@ export async function validatePolarLicenseKey(rawKey: string): Promise<LicenseVa
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
+        // pinned: Polar versions its API; without this header the version silently moves with each new release
+        'Polar-Version': POLAR_API_VERSION,
       },
       body: JSON.stringify({
         key,
